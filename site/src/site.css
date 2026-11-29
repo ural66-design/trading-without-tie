@@ -16,19 +16,28 @@ h1{font-size:clamp(28px,3vw,32px);line-height:1.2;letter-spacing:-.025em;margin:
 .language-menu>div{padding:4px;background:#fff;border:1px solid #d8e0e8;border-radius:16px;box-shadow:0 12px 40px #0a2e4f26;max-height:calc(100dvh - 84px);overflow:auto}
 .language-menu a{display:flex;gap:12px;align-items:center;min-height:44px;padding:8px 12px;border-radius:10px;white-space:nowrap;text-decoration:none;color:#1f2933;font-weight:400}
 .language-menu a[aria-current=page]{background:#eaf0f4}
+:root:has(> .home){scrollbar-gutter:stable both-edges}
 .home{
   --avatar:clamp(136px,21dvh,184px);
   --overlap:calc(var(--avatar)*.3);
   --home-edge:max(4px,env(safe-area-inset-top),env(safe-area-inset-bottom));
+  --home-panel-width:520px;
+  --home-viewport-width:var(--segment-width,100vw);
+  /* Allow for both classic scrollbar gutters when checking horizontal overlap. */
+  --picker-distance:calc(2 * (max(16px,env(safe-area-inset-right)) + 76px) + 32px);
+  --picker-clear-edge:calc(max(16px,env(safe-area-inset-top)) + 56px - var(--home-edge));
+  --panel-clearance:clamp(0px,calc((var(--home-panel-width) + var(--picker-distance) - var(--home-viewport-width)) * 100),max(0px,calc(var(--picker-clear-edge) - var(--overlap))));
+  --portrait-clearance:clamp(0px,calc((var(--avatar) + var(--picker-distance) - var(--home-viewport-width)) * 100),max(0px,var(--picker-clear-edge)));
   color:var(--home-text);background:var(--home-background);padding:var(--home-edge) 16px;
   --home-viewport-height:100dvh;
-  --home-center-space:calc((var(--home-viewport-height) - 2 * var(--home-edge) - var(--overlap) - var(--home-panel-height,100dvh)) / 2);
-  display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:max(var(--picker-clearance,0px),var(--home-center-space)) auto;align-content:start;isolation:isolate
+  display:grid;grid-template-columns:minmax(0,1fr);
+  grid-template-rows:minmax(max(var(--panel-clearance),var(--portrait-clearance)),1fr) auto minmax(0px,1fr);
+  isolation:isolate
 }
 .home .language-menu>div{max-height:calc(var(--home-viewport-height) - max(16px,env(safe-area-inset-top)) - max(16px,env(safe-area-inset-bottom)) - 52px)}
 .sea{position:fixed;inset:-14px;z-index:-2;background-image:var(--home-background-image);background-repeat:no-repeat;background-size:600% 100%;background-position:left top;filter:blur(9px)}
 .home::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,var(--home-overlay-top),var(--home-overlay-middle) 50%,var(--home-overlay-bottom))}
-.home .panel{position:relative;max-width:520px;grid-row:2;margin:var(--overlap) auto 0;padding:calc(var(--avatar) - var(--overlap) + 24px) 24px 24px;text-align:center;background:linear-gradient(135deg,var(--home-glass-top),var(--home-glass-middle) 45%,var(--home-glass-bottom));border:1.5px solid var(--home-glass-border);color:var(--home-text);box-shadow:inset 0 0 20px var(--home-glass-highlight),0 15px 45px var(--home-glass-shadow)}
+.home .panel{position:relative;max-width:var(--home-panel-width);grid-row:2;margin:var(--overlap) auto 0;padding:calc(var(--avatar) - var(--overlap) + 24px) 24px 24px;text-align:center;background:linear-gradient(135deg,var(--home-glass-top),var(--home-glass-middle) 45%,var(--home-glass-bottom));border:1.5px solid var(--home-glass-border);color:var(--home-text);box-shadow:inset 0 0 20px var(--home-glass-highlight),0 15px 45px var(--home-glass-shadow)}
 .portrait{position:absolute;top:calc(0px - var(--overlap));left:50%;transform:translateX(-50%);width:var(--avatar);aspect-ratio:1;border:2px solid var(--home-avatar-border);border-radius:50%;overflow:hidden;box-shadow:0 12px 24px var(--home-avatar-shadow);background:var(--home-accent)}
 /* Keep the existing avatar crop and appearance exactly. */
 .portrait img{position:absolute;width:145%;height:145%;max-width:none;left:-22.5%;top:-3%;object-fit:cover;transform:scaleX(.96);transform-origin:center}
@@ -54,7 +63,7 @@ h1{font-size:clamp(28px,3vw,32px);line-height:1.2;letter-spacing:-.025em;margin:
   .home .actions { margin-top: 8px; }
   .home .panel { padding-bottom: 20px; }
 }
-@media(min-width:601px) and (orientation:landscape){.home .panel{max-width:clamp(520px,calc(2016px - 100vw),650px)}}
+@media(min-width:601px) and (orientation:landscape){.home{--home-panel-width:clamp(520px,calc(2016px - 100vw),650px)}}
 @media(max-width:600px){body{padding-block:max(68px,calc(env(safe-area-inset-top) + 52px)) 20px}.panel{padding:16px 12px}.project-logo{width:80px;height:80px;margin-bottom:16px}.fmb .actions{grid-template-columns:1fr}.step-head{flex-wrap:wrap}.step-toggle{flex-basis:100%}.step-label{margin-left:auto}.home{
   --avatar:clamp(112px,18dvh,160px);
   padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))
@@ -139,6 +148,7 @@ body:not(.home) :is(main:not(.placeholder), .legal-copy) :is(p:not([role="status
 }
 /* Keep panels centered when a classic scrollbar consumes part of the viewport. */
 main.panel, dialog { translate: var(--panel-center-offset,0px) 0; }
+.home main.panel { translate: none; }
 
 /* Keep the page and top-layer dialogs in one unobstructed viewport segment. */
 @media (horizontal-viewport-segments > 1), (vertical-viewport-segments > 1) {

@@ -40,7 +40,7 @@ picker.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')picker.ope
 picker.querySelector('summary').addEventListener('click',e=>{
   if(e.pointerType==='mouse'&&matchMedia('(hover:hover)').matches){e.preventDefault();picker.open=true;}
 });
-picker.addEventListener('focusout',e=>{if(!picker.contains(e.relatedTarget))picker.open=false;});
+picker.addEventListener('focusout',e=>{if(e.relatedTarget&&!picker.contains(e.relatedTarget))picker.open=false;});
 document.addEventListener('pointerdown',e=>{if(!picker.contains(e.target))picker.open=false;});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&picker.open){picker.open=false;picker.querySelector('summary').focus();}});
 let modal=null, lastFocus=null,scrollTop=0;

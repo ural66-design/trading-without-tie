@@ -210,7 +210,6 @@ if(page==='guide'){
     document.querySelector('#progress-fill').style.width=(state.count/total*100)+'%';
     document.querySelector('[role=progressbar]').setAttribute('aria-valuenow',state.count);
     document.querySelector('#completion').hidden=state.count!==total;
-    document.querySelector('#restart').hidden=state.count!==total;
   }
   const stepHeads=[...document.querySelectorAll('.step-head')];
   function changeStep(next, destination){
@@ -238,9 +237,13 @@ if(page==='guide'){
     if(fmbGuide||tcGuide){
       try{localStorage.removeItem(leaderAck);}catch{}
     }
-    state=readState({visited:true,count:0,open:0});save();render();
+    changeStep(readState({visited:true,count:0,open:0}));
   }
-  document.querySelectorAll('[data-restart]').forEach(b=>b.addEventListener('click',()=>{restart();if(modal)closeModal();}));
+  document.querySelectorAll('[data-restart]').forEach(b=>b.addEventListener('click',()=>{
+    if(!modal){restart();return;}
+    dialog.addEventListener('close',restart,{once:true});
+    closeModal();
+  }));
   document.querySelector('[data-continue]').addEventListener('click',closeModal);
   document.querySelector('[data-already]')?.addEventListener('click',()=>openModal('confirm',null,true));
   document.querySelector('[data-confirm-return]')?.addEventListener('click',()=>openModal('restore',null,true));

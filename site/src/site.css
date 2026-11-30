@@ -283,11 +283,12 @@ body.guide.tc-guide { --accent: #101315; --positive: #20B454; }
   .fmb-guide .guide-nav > .back:last-child { max-width: 8.5rem; }
 }
 .fmb-guide .risk-important > [aria-hidden] { margin-inline-end: 8px; }
-.fmb-guide [data-panel=leader] :is(p,li) { font-size: 16px; line-height: 1.55; text-wrap: wrap; }
-.fmb-guide [data-panel=leader] h3 { font-size: 16px; line-height: 1.55; margin: 0 0 8px; }
-.fmb-guide [data-panel=leader] ol { padding-inline-start: 24px; margin: 0; }
-.fmb-guide [data-panel=leader] li { padding-inline-start: 4px; margin-bottom: 12px; }
-.fmb-guide [data-panel=leader] li:last-child { margin-bottom: 0; }
+:is(.fmb-guide,.tc-guide) [data-panel=leader] :is(p,li) { font-size: 16px; line-height: 1.55; text-wrap: wrap; }
+:is(.fmb-guide,.tc-guide) [data-panel=leader] h3 { font-size: 16px; line-height: 1.55; margin: 0 0 8px; }
+:is(.fmb-guide,.tc-guide) [data-panel=leader] ol { padding-inline-start: 24px; margin: 0; }
+:is(.fmb-guide,.tc-guide) [data-panel=leader] li { padding-inline-start: 4px; margin-bottom: 12px; }
+:is(.fmb-guide,.tc-guide) [data-panel=leader] li:last-child { margin-bottom: 0; }
+.tc-guide [data-leader-confirm] { width: 100%; }
 .fmb-guide [data-leader-confirm] { background: #B7E600; border-color: #B7E600; color: #0B1F3A; width: 100%; }
 .guide-return { display: contents; }
 
@@ -424,7 +425,7 @@ body.fmb-guide.telegram-guide {
 .fmb-guide #faq > .faq-topic > summary > .faq-arrow { font-size: 14px; opacity: 1; }
 .fmb-guide #faq .answer { padding: 12px 10px; background: #fff; }
 
-.fmb-guide[data-page="guide"] {
+:is(.fmb-guide,.tc-guide)[data-page="guide"] {
   --fmb-guide-scroll-top: max(8px, env(safe-area-inset-top));
   overflow-anchor: none;
 }
@@ -432,7 +433,7 @@ body.fmb-guide.telegram-guide {
   --fmb-guide-scroll-top: max(8px, env(safe-area-inset-top),
     calc(var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px)));
 }
-.fmb-guide[data-page="guide"] .progress.sticky { top: var(--fmb-guide-scroll-top); }
-.fmb-guide[data-page="guide"] :is(.step-head, #completion, #faq summary) {
+:is(.fmb-guide,.tc-guide)[data-page="guide"] .progress.sticky { top: var(--fmb-guide-scroll-top); }
+:is(.fmb-guide,.tc-guide)[data-page="guide"] :is(.step-head, #completion, #faq summary) {
   scroll-margin-top: var(--fmb-guide-scroll-top);
 }

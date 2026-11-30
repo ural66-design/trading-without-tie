@@ -1,6 +1,7 @@
 import {normalise,checkStep,toggleStep,progressSticky} from './state.js?v=20261120fmb';
 import {bindFaq, createItemPositioner} from './fmb-item-position.js?v=6';
 const body=document.body, page=body.dataset.page,lang=document.documentElement.lang;
+const tcGuide=page==='guide'&&body.classList.contains('tc-guide');
 const fmbGuide=page==='guide'&&body.classList.contains('fmb-guide');
 if(page==='guide'&&body.classList.contains('fmb-guide')&&new URLSearchParams(location.search).get('view')==='telegram'){
   body.classList.add('telegram-guide');
@@ -176,7 +177,7 @@ if(dialog){
 document.querySelector('[data-open-legal]')?.addEventListener('click',e=>{e.preventDefault();openModal('legal','legal');});
 const faq=document.querySelector('#faq');
 let guidePositioner;
-if(fmbGuide){
+if(fmbGuide||tcGuide){
   const progress=document.querySelector('#progress');
   guidePositioner=createItemPositioner(target=>{
     const margin=parseFloat(getComputedStyle(target).scrollMarginTop);
@@ -185,6 +186,7 @@ if(fmbGuide){
 }
 const closeGuideFaq=faq?bindFaq(faq,guidePositioner,{closeOutside:true}):null;
 if(page==='guide'){
+  const leaderAck=tcGuide?'vladimir1:t-capital:markets4you:leader-redirect-ack:v1':'vladimir1:markets4you:leader-redirect-ack:v1';
   try{state=readState(JSON.parse(localStorage.getItem(KEY)));}catch{storageFailed=true;}
   if(isTransfer&&transfer.state)state=readState(transfer.state);
   const returning=state.visited, boxes=[...document.querySelectorAll('[data-step-check]')];
@@ -233,8 +235,8 @@ if(page==='guide'){
   }));
   function restart(){
     guidePositioner?.reset();
-    if(body.classList.contains('fmb-guide')){
-      try{localStorage.removeItem('vladimir1:markets4you:leader-redirect-ack:v1');}catch{}
+    if(fmbGuide||tcGuide){
+      try{localStorage.removeItem(leaderAck);}catch{}
     }
     state=readState({visited:true,count:0,open:0});save();render();
   }
@@ -245,14 +247,13 @@ if(page==='guide'){
   document.querySelector('[data-confirm-done]')?.addEventListener('click',()=>{guidePositioner?.reset();state={visited:true,count:total,open:null};save();render();closeModal();});
   const leader=document.querySelector('[data-leader-link]');
   if(leader){
-    const ack='vladimir1:markets4you:leader-redirect-ack:v1';
     leader.addEventListener('click',event=>{
       if(event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
-      let acknowledged=false;try{acknowledged=localStorage.getItem(ack)==='1';}catch{}
+      let acknowledged=false;try{acknowledged=localStorage.getItem(leaderAck)==='1';}catch{}
       if(!acknowledged){event.preventDefault();openModal('leader');}
     });
     document.querySelector('[data-leader-confirm]').addEventListener('click',()=>{
-      try{localStorage.setItem(ack,'1');}catch{}
+      try{localStorage.setItem(leaderAck,'1');}catch{}
       window.open(leader.href,'_blank','noopener,noreferrer');
       closeModal();
     });

@@ -192,7 +192,8 @@ main.panel, dialog { translate: var(--panel-center-offset,0px) 0; }
   :root { overflow: hidden; }
   body { block-size: var(--segment-height); min-block-size: 0; overflow-y: auto; }
   .home { --home-viewport-height:var(--segment-height); }
-  body.guide:is(.tc-guide,.fmb-guide) .legal-dialog { max-block-size: var(--segment-height); }
+  body.guide:is(.tc-guide,.fmb-guide) .legal-dialog,
+  body:is(.fmb,.trading) .legal-dialog { max-block-size: var(--segment-height); }
   .legal-dialog-header:has(details[open]) { position: relative; }
   dialog { translate:none; }
 }
@@ -272,7 +273,7 @@ body.guide.tc-guide { --accent: #101315; --positive: #20B454; }
 .fmb-guide #progress-fill { background: #B7E600; }
 .fmb-guide .completion { border-color: #B7E600; background: #B7E6000D; }
 .fmb-guide .storage-status { color: #F21D2A; }
-.fmb-guide :is(.back,.text-button) { color: #0B1F3A; background: #0B1F3A08; }
+.fmb-guide :is(.back,.text-button), .fmb .project-panel [data-open-legal] { color: #0B1F3A; background: #0B1F3A08; }
 .fmb-guide .support-card { background: #0B1F3A0D; border-color: #0B1F3A33; }
 .fmb-guide .modal-actions .button.secondary { color: #0B1F3A; background: #0B1F3A08; border-color: #0B1F3A; }
 .fmb-guide .dialog-close { color: #0B1F3A; }

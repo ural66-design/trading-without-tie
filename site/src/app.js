@@ -291,12 +291,13 @@ if(page==='guide'){
     });
   }
   save();render();
-  if(requestedDoc){
-    const loaded=openModal('legal',requestedDoc,true,history.state?.vladimirModal?.replaceOnClose??true);
-    const copy=dialog.querySelector('[data-legal-doc]:not([hidden])');
-    loaded.then(ready=>{
-      if(ready&&modal?.kind==='legal'&&modal.doc===requestedDoc)restoreTransferredReading(copy,dialog);
-    });
-  }else if(returning&&state.count<total&&!isTransfer&&!isHistoryReturn)openModal('restore',null,Boolean(history.state?.vladimirModal));
+  if(!requestedDoc&&returning&&state.count<total&&!isTransfer&&!isHistoryReturn)openModal('restore',null,Boolean(history.state?.vladimirModal));
+}
+if(requestedDoc){
+  const loaded=openModal('legal',requestedDoc,true,history.state?.vladimirModal?.replaceOnClose??true);
+  const copy=dialog.querySelector('[data-legal-doc]:not([hidden])');
+  loaded.then(ready=>{
+    if(ready&&modal?.kind==='legal'&&modal.doc===requestedDoc)restoreTransferredReading(copy,dialog);
+  });
 }
 if(standaloneCopy)restoreTransferredReading(standaloneCopy,document.scrollingElement);

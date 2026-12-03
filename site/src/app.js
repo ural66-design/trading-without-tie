@@ -99,7 +99,7 @@ picker.querySelectorAll('a').forEach(a=>a.addEventListener('click',event=>{
   try {localStorage.setItem(LANG,a.dataset.lang);}catch{}
   picker.open=false;
   if((inLegalModal||standaloneCopy)&&a.dataset.lang===lang){event.preventDefault();return;}
-  const current=copy?readingPosition(copy,inLegalModal?dialog:document.scrollingElement):null;
+  const current=copy&&(!inLegalModal||copy.dataset.loaded==='true')?readingPosition(copy,inLegalModal?dialog:document.scrollingElement):null;
   const reading=!inLegalModal&&current?.atStart?standaloneReading??current:current;
   try {sessionStorage.setItem('vladimir1:transfer',JSON.stringify({target:target.pathname,time:Date.now(),state:page==='guide'?state:null,reading}));}catch{}
   if(inLegalModal){
@@ -109,6 +109,34 @@ picker.querySelectorAll('a').forEach(a=>a.addEventListener('click',event=>{
 }));
 if(!dialog&&history.state?.vladimirModal){
   const clean={...history.state};delete clean.vladimirModal;history.replaceState(clean,'');
+}
+const pendingLegalCopies=new WeakMap();
+function loadLegalCopy(copy){
+  if(copy.dataset.loaded==='true')return Promise.resolve(true);
+  if(pendingLegalCopies.has(copy))return pendingLegalCopies.get(copy);
+  const url=DATA.legalURLs[copy.dataset.legalDoc];
+  copy.setAttribute('aria-busy','true');
+  const pending=fetch(url).then(response=>{
+    if(!response.ok)throw Error(`Legal document request failed: ${response.status}`);
+    return response.text();
+  }).then(html=>{
+    const source=new DOMParser().parseFromString(html,'text/html').querySelector('main.legal-copy');
+    if(!source?.firstElementChild?.matches('h1')||!source.querySelector('h2'))throw Error('Missing legal document');
+    source.firstElementChild.remove();
+    source.querySelector(':scope > a.back')?.remove();
+    for(const link of source.querySelectorAll('a[href]')){
+      link.href=new URL(link.getAttribute('href'),url).href;
+    }
+    copy.replaceChildren(...source.childNodes);
+    copy.dataset.loaded='true';
+    document.dispatchEvent(new CustomEvent('vladimir1:legal-copy-loaded',{detail:copy}));
+    return true;
+  }).catch(()=>false).finally(()=>{
+    pendingLegalCopies.delete(copy);
+    copy.removeAttribute('aria-busy');
+  });
+  pendingLegalCopies.set(copy,pending);
+  return pending;
 }
 function displayModal(kind,doc) {
   const documentChanged=modal?.doc!==doc;
@@ -132,6 +160,7 @@ function displayModal(kind,doc) {
   }
   if(kind==='legal'&&documentChanged)dialog.scrollTop=0;
   dialog.querySelector(`[data-panel="${kind}"] button:not([hidden])`)?.focus({preventScroll:true});
+  if(kind==='legal')return loadLegalCopy(dialog.querySelector('[data-legal-doc]:not([hidden])'));
 }
 function openModal(kind,doc=null,replace=false,replaceOnClose=history.state?.vladimirModal?.replaceOnClose??false){
   let url=baseURL;
@@ -141,7 +170,7 @@ function openModal(kind,doc=null,replace=false,replaceOnClose=history.state?.vla
   }
   const h={...history.state,vladimirModal:{kind,doc,base:baseURL,replaceOnClose}};
   (replace?history.replaceState:history.pushState).call(history,h,'',url);
-  displayModal(kind,doc);
+  return displayModal(kind,doc);
 }
 function hideModal(){
   if(!dialog?.open)return;
@@ -263,8 +292,11 @@ if(page==='guide'){
   }
   save();render();
   if(requestedDoc){
-    openModal('legal',requestedDoc,true,history.state?.vladimirModal?.replaceOnClose??true);
-    restoreTransferredReading(dialog.querySelector('[data-legal-doc]:not([hidden])'),dialog);
+    const loaded=openModal('legal',requestedDoc,true,history.state?.vladimirModal?.replaceOnClose??true);
+    const copy=dialog.querySelector('[data-legal-doc]:not([hidden])');
+    loaded.then(ready=>{
+      if(ready&&modal?.kind==='legal'&&modal.doc===requestedDoc)restoreTransferredReading(copy,dialog);
+    });
   }else if(returning&&state.count<total&&!isTransfer&&!isHistoryReturn)openModal('restore',null,Boolean(history.state?.vladimirModal));
 }
 if(standaloneCopy)restoreTransferredReading(standaloneCopy,document.scrollingElement);

@@ -585,6 +585,16 @@ if(!document[initialized]){
     if(changed.length)safelyRefresh(changed);
   });
   for(const block of blocks)observer.observe(block,{box:'border-box'});
+  document.addEventListener('vladimir1:legal-copy-loaded',({detail:copy})=>{
+    const added=[...copy.querySelectorAll(textBlocks)].filter(block=>!registered.has(block)&&!block.closest(controls));
+    for(const block of added){
+      registered.add(block);
+      blocks.push(block);
+      observer.observe(block,{box:'border-box'});
+    }
+    safelyRefresh(added);
+  });
+
 
   // Disclosures become measurable in the mutation microtask before the next paint.
   const visibility=new MutationObserver(records=>{

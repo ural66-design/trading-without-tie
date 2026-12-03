@@ -159,9 +159,12 @@ body:not(.home) :is(main:not(.placeholder), .legal-copy) :is(p:not([role="status
 .step-content ol:has(+ .step-note) { margin-bottom: 16px; }
 .support-card { padding: 12px 16px; font-size: 16px; }
 .support-card a { padding: 0; font-weight: 400; }
-.guide-footer [data-open-legal] {
+.project-panel > .guide-footer { margin-block-start: 16px; }
+.guide-footer:has(> [data-open-legal]) { row-gap: 16px; }
+.guide-footer > [data-open-legal] {
   display: inline-flex;
   min-height: 44px;
+  width: 240px;
   max-width: 100%;
   padding: 10px 16px;
   line-height: 1.4;
@@ -316,7 +319,7 @@ body.guide.tc-guide { --accent: #101315; --positive: #20B454; }
   .step-content ol { padding-inline-start: 20px; margin-bottom: 16px; }
   .progress { margin-block: 16px; padding-inline: 9px; }
   .step { margin-bottom: 12px; }
-  :is(#faq,.guide-footer) { margin-top: 24px; }
+  #faq, footer.guide-footer { margin-top: 24px; }
   body.legal-page main.panel { padding-inline: 7px; }
   .legal-dialog [data-legal-doc] { padding-inline: 3px; }
   .legal-copy h2 { margin-block: 20px 12px; }

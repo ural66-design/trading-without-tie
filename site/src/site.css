@@ -118,7 +118,26 @@ strong{font-weight:700}
 .back,.text-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border:1px solid var(--line);border-radius:12px;background:#f2f6fa;color:var(--accent);text-decoration:none;font-size:14px;line-height:1.4;text-align:center}
 .back-arrow{width:1em;height:1em;flex:none;margin-right:.25em;transform:translateY(-.05em)}
 .support-card{display:flex;flex-direction:column;align-items:center;padding:16px;border:1px solid #bccbd8;border-radius:14px;background:#e6eef5;gap:4px}
-.support-card>span{font-weight:600}.support-card a{max-width:100%}
+.support-card:has(.support-title) { gap: 12px; padding: 16px; }
+.support-card .support-title { margin: 0; font-size: 16px; font-weight: 600; }
+.support-group { display: grid; justify-items: center; gap: 8px; width: 100%; font-size: 14px; }
+.support-card .support-telegram {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 240px; max-width: 100%; min-height: 44px; padding: 4px 8px;
+  border-radius: 12px; text-decoration: none; font-size: 16px; font-weight: 600;
+  color: #101315; background: #20B454;
+}
+.fmb-guide .support-card .support-telegram { color: #0B1F3A; background: #B7E600; }
+.support-telegram img, .support-copy svg { flex: none; }
+.support-copy {
+  display: inline-flex; align-items: center; gap: 8px; max-width: 100%;
+  border: 0; padding: 0; background: transparent; color: var(--accent);
+  text-decoration: underline; text-underline-offset: 4px;
+}
+.support-copy span { min-width: 0; overflow-wrap: anywhere; }
+.support-copy .support-check-icon, .support-copy[data-copy-success] .support-copy-icon { display: none; }
+.support-copy[data-copy-success] .support-check-icon { display: inline; }
+.support-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .guide-footer{gap:12px}.guide-footer .text-button{align-self:center;margin:0}
 .legal-dialog [data-panel=legal]{padding:0 24px 24px}
 .legal-dialog-header{padding-top:24px;top:0}

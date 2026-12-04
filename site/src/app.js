@@ -179,6 +179,44 @@ if(dialog){
     });
   });
 }
+const supportCopy = document.querySelector('.support-copy');
+if (supportCopy) {
+  const address = supportCopy.querySelector('span');
+  const status = supportCopy.nextElementSibling;
+  let resetCopy;
+  supportCopy.addEventListener('click', async () => {
+    clearTimeout(resetCopy);
+    supportCopy.removeAttribute('data-copy-success');
+    status.textContent = '';
+    try {
+      await navigator.clipboard.writeText(address.textContent);
+    } catch {
+      const selection = window.getSelection();
+      if (!selection) {
+        status.textContent = supportCopy.dataset.copyFailed;
+        return;
+      }
+      const range = document.createRange();
+      range.selectNodeContents(address);
+      selection.removeAllRanges();
+      selection.addRange(range);
+      try {
+        if (!document.execCommand('copy')) throw new Error('Copy unavailable');
+        selection.removeAllRanges();
+      } catch {
+        status.textContent = supportCopy.dataset.copyFailed;
+        return;
+      }
+    }
+    supportCopy.setAttribute('data-copy-success', '');
+    status.textContent = supportCopy.dataset.copied;
+    clearTimeout(resetCopy);
+    resetCopy = setTimeout(() => {
+      supportCopy.removeAttribute('data-copy-success');
+      status.textContent = '';
+    }, 2000);
+  });
+}
 document.querySelector('[data-open-legal]')?.addEventListener('click',e=>{e.preventDefault();openModal('legal','legal');});
 const faq=document.querySelector('#faq');
 let guidePositioner;

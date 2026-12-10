@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="fmb-timezone-endpoint" content="https://api.vladimir1.com/miniapp/timezone">
+<meta name="robots" content="noindex">
+<title>Estrategia de trading de Fast Money Bot — Fast Money Bot</title>
+<link rel="icon" href="../../../../assets/tabs/fmb.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../../../src/site.css?v=45b18b501594">
+<link rel="stylesheet" href="../../../../src/fmb-articles.css">
+<script type="module" src="../../../../src/fmb-timezone.js?v=20261128miniapp"></script>
+<script type="module" src="../../../../src/fmb-articles.js"></script>
+</head>
+<body class="guide fmb fmb-guide telegram-guide fmb-articles" data-page="fmb-articles">
+<main class="panel">
+<nav aria-label="Artículos útiles"><a data-article-nav class="back" href="../">Volver al índice</a></nav>
+<article>
+<h1>Estrategia de trading de Fast Money Bot</h1>
+<p>Fast Money Bot (FMB) es un sistema de trading automatizado en el mercado de divisas.</p>
+<h2>1. Estrategia de trading</h2>
+<p>FMB se basa en tres cestas de operaciones, cada una de las cuales sigue su propia lógica de trading.</p>
+<p><strong>Cesta tendencial</strong></p>
+<p>Está destinada a operar en la dirección del movimiento principal del precio: comprar en una tendencia alcista y vender en una tendencia bajista.</p>
+<p><strong>Cesta</strong><strong> contratendencial</strong></p>
+<p>Se basa en una característica importante del mercado de divisas: los retrocesos.</p>
+<p>Un retroceso es un movimiento temporal del precio en contra de la tendencia principal. Los grandes participantes del mercado aprovechan los retrocesos para acumular posiciones, mientras que el cierre de operaciones y la ejecución de órdenes en sentido contrario contribuyen a que se produzcan.</p>
+<p>Incluso en una tendencia fuerte, el precio se mueve en ondas. Los retrocesos son parte inherente del mercado de divisas. En esta característica se basa la estrategia contratendencial de FMB, que aplica el promediado del precio.</p>
+<p><strong>Compensador</strong></p>
+<p>Desarrollo exclusivo de FMB destinado a operar en movimientos laterales, compensar la carga operativa y acelerar la recuperación del capital.</p>
+<figure class="fmb-article-figure" data-figure="strategy-1"></figure>
+<p>Las tres cestas funcionan simultáneamente y se complementan, lo que permite aprovechar distintos movimientos del mercado dentro de un único sistema de trading.</p>
+<h2>2. Tecnologías de trading</h2>
+<p>Las tres cestas incorporan algoritmos propios para gestionar de forma dinámica los parámetros de trading.</p>
+<p>Esto permite:</p>
+<ul>
+<li>Aprovechar con mayor eficacia los pequeños movimientos de precio en un mercado tranquilo.</li>
+<li>Adaptar la intensidad del trading a los cambios en la actividad del mercado.</li>
+<li>Gestionar la carga operativa durante tendencias prolongadas.</li>
+<li>Reducir la magnitud del retroceso necesario para cerrar una cesta de operaciones.</li>
+</ul>
+<h2>3. Configuración de trading</h2>
+<ul>
+<li><strong>Par de divisas: </strong>EUR/USD.</li>
+<li><strong>Marco temporal: </strong>M1 (1 minuto).</li>
+<li><strong>Configuración: </strong>agresiva.</li>
+</ul>
+<p>Se eligió EUR/USD por su alta liquidez y sus costes operativos relativamente bajos.</p>
+<p>El marco temporal de un minuto permite aprovechar incluso movimientos pequeños del precio, mientras que los ajustes agresivos dan lugar a una mayor intensidad operativa.</p>
+<h2>4. Capital de trading y de reserva</h2>
+<p>Durante tendencias prolongadas, la carga operativa puede aumentar. Para mantener el funcionamiento del algoritmo en esos periodos, se recomienda disponer de capital de reserva y utilizarlo.</p>
+<p><strong>Capital de trading</strong>: fondos utilizados directamente para operar.</p>
+<p><strong>Capital de reserva</strong>: fondos que se mantienen por separado y se utilizan cuando es necesario.</p>
+<p>La opción preferente para mantener la reserva es otra cuenta con el mismo bróker. Así se pueden transferir fondos con rapidez a la cuenta de trading.</p>
+<figure class="fmb-article-figure" data-figure="strategy-2"></figure>
+<p>La distribución del capital y el uso de la reserva se explican con más detalle en el artículo «Reglas de trading».</p>
+<h2>5. Gestión del capital de trading</h2>
+<p>El planteamiento de Fast Money Bot contempla retirar mensualmente los beneficios de la cuenta del robot de trading para restablecer el saldo a su valor inicial.</p>
+<p>La finalidad principal de este enfoque es mantener accesible el umbral de incorporación para los nuevos participantes de FMB, independientemente del tiempo que lleve funcionando el algoritmo y del resultado financiero acumulado.</p>
+<p>Los participantes deciden por su cuenta el importe de su capital de trading y la frecuencia de retiro de beneficios.</p>
+</article>
+</main>
+</body>
+</html>

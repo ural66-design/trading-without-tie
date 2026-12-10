@@ -101,6 +101,7 @@ if (new URLSearchParams(location.search).get('view') === 'telegram') {
 const loadLocale = {
   ru: () => import('./fmb-articles-ru.js'),
   en: () => import('./fmb-articles-en.js'),
+  "es": () => import('./fmb-articles-es.js'),
 };
 const locale = await (loadLocale[document.documentElement.lang] || loadLocale.ru)();
 const copy = locale.articles;

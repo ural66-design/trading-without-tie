@@ -101,7 +101,15 @@ if (new URLSearchParams(location.search).get('view') === 'telegram') {
 const loadLocale = {
   ru: () => import('./fmb-articles-ru.js'),
   en: () => import('./fmb-articles-en.js'),
-  "es": () => import('./fmb-articles-es.js'),
+  hi: () => import('./fmb-articles-hi.js'),
+  th: () => import('./fmb-articles-th.js'),
+  fil: () => import('./fmb-articles-fil.js'),
+  ms: () => import('./fmb-articles-ms.js'),
+  id: () => import('./fmb-articles-id.js'),
+  vi: () => import('./fmb-articles-vi.js'),
+  tr: () => import('./fmb-articles-tr.js'),
+  'pt-BR': () => import('./fmb-articles-pt-BR.js'),
+  es: () => import('./fmb-articles-es.js'),
 };
 const locale = await (loadLocale[document.documentElement.lang] || loadLocale.ru)();
 const copy = locale.articles;

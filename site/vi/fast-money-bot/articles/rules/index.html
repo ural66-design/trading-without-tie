@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="fmb-timezone-endpoint" content="https://api.vladimir1.com/miniapp/timezone">
+<meta name="robots" content="noindex">
+<title>Quy tắc giao dịch với Fast Money Bot — Fast Money Bot</title>
+<link rel="icon" href="../../../../assets/tabs/fmb.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../../../src/site.css?v=45b18b501594">
+<link rel="stylesheet" href="../../../../src/fmb-articles.css">
+<script type="module" src="../../../../src/fmb-timezone.js?v=20261128miniapp"></script>
+<script type="module" src="../../../../src/fmb-articles.js"></script>
+</head>
+<body class="guide fmb fmb-guide telegram-guide fmb-articles" data-page="fmb-articles">
+<main class="panel">
+<nav aria-label="Bài viết hữu ích"><a data-article-nav class="back" href="../">Quay lại mục lục</a></nav>
+<article>
+<h1>Quy tắc giao dịch với Fast Money Bot</h1>
+<p>Fast Money Bot tự động hóa các giao dịch, còn việc quản lý vốn thuộc trách nhiệm của người tham gia. Các khuyến nghị khi sử dụng FMB được xây dựng có tính đến đặc điểm của thuật toán giao dịch và mô hình toán học của hệ thống.</p>
+<h2>1. Phân bổ vốn</h2>
+<p>Nên chia vốn dành cho FMB thành hai phần:</p>
+<p><strong>Vốn giao dịch</strong> là khoản tiền được sử dụng trực tiếp để giao dịch.</p>
+<p><strong>Vốn dự phòng</strong> là khoản tiền bổ sung giúp thuật toán tiếp tục hoạt động trong giai đoạn tải giao dịch tăng cao.</p>
+<p>Vốn dự phòng không phải điều kiện bắt buộc để kết nối với FMB, nhưng rất nên chuẩn bị khoản vốn này.</p>
+<p>Với thiết lập tiêu chuẩn, nên phân bổ vốn theo tỷ lệ 50/50.</p>
+<figure class="fmb-article-figure" data-figure="rules-1"></figure>
+<p>Nên giữ khoản dự phòng trong một tài khoản riêng tại cùng nhà môi giới để có thể chuyển tiền nhanh vào tài khoản giao dịch khi cần.</p>
+<p>Có thể giữ khoản dự phòng theo cách khác, miễn là có thể nạp tiền vào tài khoản giao dịch kịp thời.</p>
+<p>Mức vốn dự phòng được khuyến nghị dựa trên mô hình toán học và kết quả kiểm thử FMB. Trong toàn bộ thời gian kiểm thử, không phát sinh nhu cầu bổ sung tiền vượt quá khoản dự phòng dự kiến. Tuy nhiên, không thể loại trừ hoàn toàn khả năng xuất hiện tình huống thị trường bất thường đòi hỏi tăng thêm một phần vốn dự phòng. Hiện tại, đây chỉ là một kịch bản giả định.</p>
+<h2>2. Hệ số sao chép</h2>
+<p>Hệ số sao chép xác định khối lượng các giao dịch được sao chép và tác động trực tiếp đến tải giao dịch.</p>
+<p><strong>Hệ số được khuyến nghị là 1.</strong> Mô hình toán học cơ sở của Fast Money Bot được tính toán cho giá trị này.</p>
+<p>Khi tăng hệ số, cả kết quả tài chính tiềm năng và biên độ biến động của vốn chủ sở hữu trên tài khoản giao dịch đều tăng.</p>
+<p>Mức vốn dự phòng được khuyến nghị được tính theo tỷ lệ với hệ số đã chọn.</p>
+<figure class="fmb-article-figure" data-figure="rules-2"></figure>
+<h3>Lưu ý khi sử dụng hệ số cao hơn</h3>
+<p>Trong điều kiện giao dịch tương đương, tài khoản dùng hệ số trên 1 sẽ chạm mức sụt giảm 50% sớm hơn tài khoản của robot giao dịch.</p>
+<figure class="fmb-article-figure" data-figure="rules-3"></figure>
+<p class="fmb-article-caption">Ví dụ tính toán với cơ chế sao chép theo tỷ lệ và điều kiện giao dịch tương đương.</p>
+<p>Bot Telegram của FMB chỉ gửi thông báo cần sử dụng vốn dự phòng khi tài khoản của robot giao dịch chạm mức sụt giảm 50%.</p>
+<p>FMB không có thông tin về thông số riêng và trạng thái tài khoản giao dịch của từng người tham gia, vì vậy không có thông báo cá nhân hóa theo hệ số đã chọn.</p>
+<p>Khi sử dụng hệ số trên 1, cần tự theo dõi tài khoản giao dịch và sử dụng vốn dự phòng kịp thời, không chờ thông báo tương ứng của FMB.</p>
+<p><strong>Hệ số cao hơn chỉ dành cho người tham gia có kinh nghiệm</strong>, hiểu nguyên lý của thị trường ngoại hối, cách quản lý vốn và cách trạng thái tài khoản thay đổi khi tăng khối lượng giao dịch.</p>
+<p>Nên ưu tiên hệ số 1, phù hợp với mô hình toán học cơ sở của FMB.</p>
+<h2>3. Sử dụng vốn dự phòng</h2>
+<p>Khi mức sụt giảm hiện tại chạm 50%, nên sử dụng toàn bộ phần vốn dự phòng đã chuẩn bị.</p>
+<p>Để tự theo dõi tài khoản, cần căn cứ vào hai chỉ số trên nền tảng giao dịch:</p>
+<p><strong>Balance (Số dư)</strong> là tổng số tiền đã tính đến các giao dịch đã đóng, các khoản nạp và rút.</p>
+<p><strong>Equity (Vốn chủ sở hữu)</strong> là giá trị hiện tại của vốn, có tính đến các vị thế mở.</p>
+<p>Nếu Equity bằng một nửa Balance, mức sụt giảm hiện tại là 50%.</p>
+<figure class="fmb-article-figure" data-figure="rules-4"></figure>
+<p class="fmb-article-caption">Ví dụ giả định kết quả tài chính của các vị thế mở không đổi tại thời điểm nạp tiền.</p>
+<p>Nạp vốn dự phòng làm tăng ký quỹ khả dụng và tạo thêm dư địa để thuật toán tiếp tục giao dịch.</p>
+<p>Sau khi lưới giao dịch dẫn đến nhu cầu nạp thêm được đóng, có thể chuyển khoản dự phòng về tài khoản riêng, tùy theo trạng thái tài khoản giao dịch và khả năng rút tiền.</p>
+<h2>4. Thay đổi vốn giao dịch</h2>
+<p>Người tham gia FMB tự xác định quy mô vốn giao dịch và có thể tăng vốn trong quá trình tham gia.</p>
+<p>Khi tăng vốn giao dịch, cần tính đến tỷ lệ sao chép hiện tại. Cơ chế điều chỉnh tỷ lệ tự động cập nhật khối lượng của các giao dịch tiếp theo theo tỷ lệ mới giữa số dư của người tham gia và của robot giao dịch.</p>
+<p>Tỷ lệ có thể không được tính lại ngay sau khi nạp tiền. Vì vậy, không nên tự thay đổi hệ số sao chép để đẩy nhanh quá trình này.</p>
+<p>Khi tăng vốn giao dịch, nên tăng quy mô vốn dự phòng theo tỷ lệ tương ứng.</p>
+<figure class="fmb-article-figure" data-figure="rules-5"></figure>
+<p class="fmb-article-caption">Hệ số sao chép giữ nguyên.</p>
+<p>Người tham gia tự quyết định tần suất rút lợi nhuận.</p>
+<p>Nhà môi giới thực hiện quyết toán hai lần mỗi tháng. Sau khi quyết toán xong và trước khi bắt đầu tuần giao dịch tiếp theo, có thể rút phần lợi nhuận khả dụng mà không cần tắt sao chép.</p>
+<h2>5. Can thiệp trực tiếp vào giao dịch</h2>
+<p>Các nhóm giao dịch của FMB hoạt động có liên kết với nhau. Kết quả tài chính của từng giao dịch không phản ánh kết quả của toàn bộ hệ thống.</p>
+<p>Để duy trì logic giao dịch mà thuật toán dự kiến, nên:</p>
+<ul>
+<li>Không đóng thủ công từng giao dịch riêng lẻ khi chưa đánh giá tác động đến các vị thế còn lại.</li>
+<li>Không mở giao dịch riêng trên tài khoản đã kết nối với FMB.</li>
+<li>Không thay đổi hệ số sao chép khi không cần thiết.</li>
+<li>Khi kết nối, chỉ sao chép các vị thế giao dịch mới.</li>
+</ul>
+<p>Khi tắt sao chép, những vị thế sao chép đang mở được đóng theo giá thị trường hiện tại. Vì vậy, cần xem xét trạng thái tài khoản trước khi tắt sao chép.</p>
+<h2>6. Theo dõi tài khoản giao dịch</h2>
+<p>Các giao dịch được sao chép tự động ở phía nhà môi giới. Không cần bật máy tính hoặc nền tảng giao dịch liên tục.</p>
+<p>Có thể theo dõi tài khoản giao dịch cá nhân qua MetaTrader 4 hoặc cổng khách hàng của nhà môi giới.</p>
+<p>Bot Telegram của FMB thông báo khi tài khoản robot giao dịch chạm ngưỡng sử dụng vốn dự phòng và khi nhóm giao dịch tương ứng được đóng sau đó.</p>
+<figure class="fmb-article-figure" data-figure="rules-6"></figure>
+<p>Để nhận thông tin kịp thời, cần đăng ký theo dõi <a href="https://t.me/FastMoneyBot_Robot"><u>bot Telegram của FMB</u></a> và giữ thông báo ở trạng thái bật.</p>
+<p>Thông báo được tạo dựa trên trạng thái tài khoản của robot giao dịch. Người tham gia tự theo dõi tài khoản của mình, nhất là khi dùng hệ số sao chép cao hơn.</p>
+<h2>7. Kỷ luật tài chính</h2>
+<p>Nên giao dịch bằng vốn nhàn rỗi, không dành cho các chi phí sinh hoạt thiết yếu.</p>
+<p>Không nên sử dụng tiền vay, tăng tải giao dịch do ảnh hưởng của kết quả trước đó hoặc ra quyết định theo cảm xúc.</p>
+<p>FMB sử dụng cấu hình giao dịch mạnh. Vốn dự phòng hỗ trợ ký quỹ bổ sung, nhưng không bảo đảm an toàn cho khoản tiền đã đầu tư.</p>
+<figure class="fmb-article-figure" data-figure="rules-7"></figure>
+<p>Việc tuân thủ các khuyến nghị này giúp sử dụng Fast Money Bot theo đúng mô hình toán học đã định, đồng thời duy trì quyền kiểm soát độc lập đối với vốn của mình.</p>
+</article>
+</main>
+</body>
+</html>

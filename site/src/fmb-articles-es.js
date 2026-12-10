@@ -63,6 +63,8 @@ export const articles = {
 };
 
 export const reportLabels = {
+  "profit-factor": "Factor de beneficio",
+  "recovery-factor": "Factor de recuperación",
   "jan": "Ene",
   "feb": "Feb",
   "mar": "Mar",

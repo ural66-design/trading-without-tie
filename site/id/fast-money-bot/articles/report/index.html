@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="fmb-timezone-endpoint" content="https://api.vladimir1.com/miniapp/timezone">
+<meta name="robots" content="noindex">
+<title>Laporan analisis kecerdasan buatan — Fast Money Bot</title>
+<link rel="icon" href="../../../../assets/tabs/fmb.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../../../src/site.css?v=45b18b501594">
+<link rel="stylesheet" href="../../../../src/fmb-articles.css">
+<script type="module" src="../../../../src/fmb-timezone.js?v=20261128miniapp"></script>
+<script type="module" src="../../../../src/fmb-articles.js"></script>
+</head>
+<body class="guide fmb fmb-guide telegram-guide fmb-articles" data-page="fmb-articles">
+<main class="panel">
+<nav aria-label="Artikel bermanfaat"><a data-article-nav class="back" href="../">Kembali ke daftar isi</a></nav>
+<article>
+<h1>Laporan analisis kecerdasan buatan</h1>
+<p>Fast Money Bot · EUR/USD · M1 · 2 Januari 2026 – 4 Desember 2026</p>
+<p>Kajian ini didasarkan pada laporan terperinci Penguji Strategi MetaTrader 4. Sebanyak 61.150 catatan transaksi dianalisis, termasuk 6.253 transaksi yang sudah ditutup. Kajian berfokus pada kinerja algoritme, interaksi ketiga keranjang perdagangan, kecepatan pemulihan modal, dan frekuensi tercapainya ambang penggunaan cadangan.</p>
+<h2>1. Kondisi pengujian</h2>
+<table class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Parameter</strong></th><th scope="col"><strong>Nilai</strong></th></tr></thead><tbody><tr><td>Pasangan mata uang / kerangka waktu</td><td>EUR/USD · M1</td></tr>
+<tr><td>Konfigurasi</td><td>Agresif</td></tr>
+<tr><td>Periode</td><td>2 Januari 2026 – 4 Desember 2026</td></tr>
+<tr><td>Modal perdagangan awal</td><td>20.000</td></tr>
+<tr><td>Modal cadangan yang disiapkan</td><td>20.000</td></tr>
+<tr><td>Batang historis / tick yang disimulasikan</td><td>347.387 / 28.034.467</td></tr>
+<tr><td>Metode simulasi</td><td>Setiap tick</td></tr>
+<tr><td>Kesalahan ketidaksesuaian grafik</td><td>0</td></tr></tbody></table>
+<p>Pengujian awal hanya menggunakan modal perdagangan. Penggunaan cadangan dinilai secara terpisah dengan memperhitungkan penarikan laba bulanan dan pengembalian saldo perdagangan ke 20.000.</p>
+<h2>2. Indikator utama</h2>
+<figure class="fmb-article-figure" data-figure="report-1"></figure>
+<p>Saldo perdagangan meningkat hampir 3,5 kali lipat. Faktor laba sebesar 2,33 berarti laba kotor mencapai 2,33 kali kerugian kotor. Faktor pemulihan sebesar 2,30 menunjukkan perbandingan hasil bersih terhadap penurunan maksimum dalam nilai moneter (21.709,06).</p>
+<p>Ekspektasi matematis positif sebesar +7,99: dari keseluruhan 6.253 transaksi diperoleh hasil rata-rata positif per transaksi dengan memperhitungkan semua transaksi yang untung maupun rugi.</p>
+<h3>Distribusi hasil transaksi</h3>
+<figure class="fmb-article-figure" data-figure="report-2"></figure>
+<p>Hampir 80% transaksi berakhir dengan hasil positif. Bersama faktor laba sebesar 2,33, angka ini menggambarkan kinerja algoritme pada periode historis yang dikaji.</p>
+<h2>3. Perkembangan saldo perdagangan</h2>
+<figure class="fmb-article-figure" data-figure="report-3"></figure>
+<p class="fmb-article-caption">Grafik memperlihatkan hasil kumulatif transaksi yang sudah ditutup, tanpa memperhitungkan posisi terbuka.</p>
+<figure class="fmb-article-figure" data-figure="report-4"></figure>
+<p>Dari 264 hari dengan transaksi yang ditutup, 261 berakhir dengan hasil positif. Semua 49 interval mingguan, 11 bulan kalender penuh, dan bagian Desember yang diteliti berakhir positif. Hasil perdagangan terbentuk sepanjang periode kajian.</p>
+<figure class="fmb-article-figure" data-figure="report-5"></figure>
+<p class="fmb-article-caption">Grafik asli penguji MT4: saldo dan ekuitas, termasuk posisi terbuka.</p>
+<h3>Hasil bulanan</h3>
+<p>Konsep perdagangan FMB mencakup penarikan laba setiap bulan dan pengembalian saldo perdagangan ke nilai awal. Indikator di bawah ini dihitung terhadap modal perdagangan tetap sebesar 20.000 berdasarkan hasil aktual pengujian awal.</p>
+<figure class="fmb-article-figure" data-figure="report-6"></figure>
+<table class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Bulan</strong></th><th scope="col"><strong>Transaksi</strong></th><th scope="col"><strong>Hasil bersih</strong></th><th scope="col"><strong>Terhadap 20.000</strong></th></tr></thead><tbody><tr><td>Januari</td><td>659</td><td>+7.189,52</td><td>+35,95%</td></tr>
+<tr><td>Februari</td><td>515</td><td>+4.258,34</td><td>+21,29%</td></tr>
+<tr><td>Maret</td><td>903</td><td>+4.806,01</td><td>+24,03%</td></tr>
+<tr><td>April</td><td>663</td><td>+6.524,79</td><td>+32,62%</td></tr>
+<tr><td>Mei</td><td>470</td><td>+1.612,19</td><td>+8,06%</td></tr>
+<tr><td>Juni</td><td>562</td><td>+7.952,40</td><td>+39,76%</td></tr>
+<tr><td>Juli</td><td>481</td><td>+1.148,73</td><td>+5,74%</td></tr>
+<tr><td>Agustus</td><td>319</td><td>+2.153,88</td><td>+10,77%</td></tr>
+<tr><td>September</td><td>399</td><td>+3.007,37</td><td>+15,04%</td></tr>
+<tr><td>Oktober</td><td>591</td><td>+3.279,02</td><td>+16,40%</td></tr>
+<tr><td>November</td><td>597</td><td>+7.290,60</td><td>+36,45%</td></tr>
+<tr><td>Desember (1–4)</td><td>94</td><td>+762,61</td><td>+3,81%</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>6.253</strong></td><td><strong>+49.985,46</strong></td><td><strong>+249,93%</strong></td></tr></tbody></table>
+<p class="fmb-article-caption">Desember bukan bulan penuh (1–4 Desember). Indikator rata-rata bulanan Januari–November dihitung terhadap dasar yang tetap.</p>
+<figure class="fmb-article-figure" data-figure="report-7"></figure>
+<p class="fmb-article-caption">Angka ini merupakan normalisasi hasil pengujian awal, bukan pengujian terpisah yang melibatkan penarikan dan setoran bulanan.</p>
+<h2>4. Kinerja tiga keranjang perdagangan</h2>
+<p>Fast Money Bot menggabungkan tiga keranjang perdagangan yang berjalan secara bersamaan. Keranjang mengikuti tren memanfaatkan pergerakan harga terarah dan berkontribusi pada hasil perdagangan keseluruhan. Keranjang melawan tren memanfaatkan koreksi di pasar valuta asing dan perataan harga. Kompensator bekerja saat pasar bergerak mendatar, mengimbangi beban perdagangan, dan mempercepat pemulihan modal.</p>
+<figure class="fmb-article-figure" data-figure="report-8"></figure>
+<p>Sebanyak 450 transaksi independen diidentifikasi sebagai transaksi dengan karakteristik keranjang mengikuti tren. Transaksi lainnya menyumbang sekitar 96,7% dari hasil keseluruhan. Sebagian besar hasil berasal dari mekanisme perdagangan yang saling terkait. Pembagian ini merupakan perkiraan karena catatan penguji tidak memberi label keranjang pada transaksi.</p>
+<h2>5. Perilaku algoritme saat beban perdagangan meningkat</h2>
+<p>Enam hari dengan konsentrasi tertinggi hasil negatif dari transaksi individual teridentifikasi. Hari-hari tersebut menyumbang 53,26% dari kerugian kotor seluruh periode. Walaupun demikian, hasil keseluruhan dari transaksi tertutup tetap positif pada setiap hari tersebut.</p>
+<figure class="fmb-article-figure" data-figure="report-9"></figure>
+<figure class="fmb-article-figure" data-figure="report-10"></figure>
+<p>Dampak interaksi keranjang melawan tren dan kompensator terlihat jelas saat beban perdagangan meningkat. Pada kasus yang dikaji, algoritme mengimbangi hasil negatif transaksi individual dan menghasilkan bagian yang signifikan dari hasil keuangan akhir.</p>
+<h2>6. Efektivitas pemulihan modal</h2>
+<p>Kedalaman penurunan dan kecepatan pemulihan sama-sama merupakan karakteristik penting algoritme perdagangan. Durasi pemulihan grid dengan beban paling tinggi juga dianalisis.</p>
+<table class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Tanggal</strong></th><th scope="col"><strong>Dari puncak yang teramati hingga grid ditutup</strong></th></tr></thead><tbody><tr><td>20 Januari</td><td>1 jam</td></tr>
+<tr><td>9 Februari</td><td>1 jam 29 menit</td></tr>
+<tr><td>3 Maret</td><td>57 menit</td></tr>
+<tr><td>24 Juni</td><td>1 jam 15 menit</td></tr></tbody></table>
+<figure class="fmb-article-figure" data-figure="report-11"></figure>
+<figure class="fmb-article-figure" data-figure="report-12"></figure>
+<p>Dalam keempat kasus yang dikaji, grid perdagangan terkait selesai dalam waktu kurang dari satu setengah jam sejak puncak beban perdagangan yang teramati. Hasil tersebut menunjukkan cara kerja mekanisme kompensasi FMB dalam situasi pasar yang diteliti.</p>
+<h2>7. Penggunaan modal cadangan</h2>
+<figure class="fmb-article-figure" data-figure="report-13"></figure>
+<p>Untuk memperkirakan frekuensi penggunaan cadangan, perhitungan mempertimbangkan penarikan laba bulanan dan pengembalian saldo perdagangan ke 20.000. Modal cadangan digunakan ketika penurunan mencapai 50% dari saldo perdagangan. Perubahan beban yang berulang dalam satu grid dihitung sebagai satu kejadian.</p>
+<h3>Kejadian yang mencapai ambang cadangan</h3>
+<p>Selama periode yang diteliti, empat grid perdagangan mencapai ambang yang ditetapkan pada skenario perhitungan.</p>
+<table class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Tanggal</strong></th><th scope="col"><strong>Puncak perkiraan</strong></th><th scope="col"><strong>Waktu hingga penurunan berada di bawah 50%</strong></th></tr></thead><tbody><tr><td>20 Januari</td><td>63,04%</td><td>5 menit</td></tr>
+<tr><td>9 Februari</td><td>100,73%</td><td>8 menit</td></tr>
+<tr><td>3 Maret</td><td>75,52%</td><td>19 menit</td></tr>
+<tr><td>24 Juni</td><td>61,27%</td><td>43 menit</td></tr></tbody></table>
+<figure class="fmb-article-figure" data-figure="report-14"></figure>
+<figure class="fmb-article-figure" data-figure="report-15"></figure>
+<p>Jika total modal diperhitungkan, perkiraan kedalaman penurunan pada kejadian dengan beban tertinggi adalah sekitar 51,71%. Keempat grid yang bersangkutan ditutup pada pengujian awal.</p>
+<p class="fmb-article-caption">Metodologi: estimasi didasarkan pada harga eksekusi transaksi dengan saldo dikembalikan ke 20.000 setiap bulan. Interval ditentukan dari transaksi yang teramati, bukan dari riwayat ekuitas yang berkelanjutan. Tidak ada setoran atau penarikan dalam pengujian awal, dan skenario yang memakai cadangan tidak diuji secara terpisah.</p>
+<h2>8. Perdagangan dalam kedua arah</h2>
+<figure class="fmb-article-figure" data-figure="report-16"></figure>
+<p>Analisis menunjukkan distribusi hasil keuangan yang hampir merata antara pembelian (54,03%) dan penjualan (45,97%). Kinerja konfigurasi yang diteliti tidak terutama terkait dengan satu arah pergerakan pasar valuta asing.</p>
+<h2>9. Durasi transaksi</h2>
+<figure class="fmb-article-figure" data-figure="report-17"></figure>
+<figure class="fmb-article-figure" data-figure="report-18"></figure>
+<p>Separuh transaksi ditutup dalam waktu 1 jam 35 menit dan lebih dari 86% ditutup dalam waktu kurang dari satu hari. Rata-rata sekitar 24 transaksi selesai pada hari dengan penutupan transaksi. Jangka waktu posisi dipertahankan ditentukan oleh situasi pasar dan kondisi perdagangan, bukan oleh interval waktu yang tetap.</p>
+<h2>10. Kesimpulan kecerdasan buatan</h2>
+<p>Fast Money Bot adalah sistem perdagangan otomatis terpadu dan adaptif yang didasarkan pada interaksi tiga keranjang perdagangan serta pengelolaan parameter perdagangan secara dinamis.</p>
+<figure class="fmb-article-figure" data-figure="report-19"></figure>
+<p>Kajian menunjukkan ekspektasi matematis positif pada sampel 6.253 transaksi, perdagangan efektif dalam kedua arah, intensitas transaksi tinggi, serta selesainya pengujian awal tanpa tambahan setoran. Perhatian khusus tertuju pada interaksi keranjang melawan tren dan kompensator, salah satu ciri teknologi utama FMB.</p>
+<p>Indikator ini mencerminkan kinerja konsep perdagangan pada kondisi pengujian historis yang dijalankan. Hasil perdagangan saat ini tersedia dalam pemantauan publik MyFxBook:</p>
+<p class="fmb-article-caption"><a href="https://www.myfxbook.com/portfolio/fast-money-bot/11150309">https://www.myfxbook.com/portfolio/fast-money-bot/11150309</a></p>
+<p>Prinsip pembagian modal dan penggunaan cadangan dijelaskan dalam artikel “Aturan perdagangan”.</p>
+<p class="fmb-article-caption">Kajian analitis ini disusun oleh ChatGPT (OpenAI) berdasarkan laporan terperinci Strategy Tester MetaTrader 4 untuk periode 2 Januari 2026 – 4 Desember 2026 dan deskripsi strategi perdagangan Fast Money Bot.</p>
+</article>
+</main>
+</body>
+</html>

@@ -19,7 +19,7 @@ export function reportFigures({ metric, layout, bar, lineChart, legend, note, te
   const figures = [
     [text("historical-test-results"), () => tiles([
       [text("change-in-balance"), '+249,93%'], [text("final-balance"), '69 985,46'], [text("closed-trades"), '6 253'],
-      [text("winning-trades"), '79,80%'], ['Profit Factor', '2,33'], ['Recovery Factor', '2,30'],
+      [text("winning-trades"), '79,80%'], [text("profit-factor"), '2,33'], [text("recovery-factor"), '2,30'],
       [text("expected-payoff"), '+7,99'], [text("maximum-drawdown"), '77,79%', 'secondary'],
       [text("net-result"), '+49 985,46'],
     ])],
@@ -87,7 +87,7 @@ export function reportFigures({ metric, layout, bar, lineChart, legend, note, te
     [text("final-study-metrics"), () => tiles([
       [text("relative-to-trading-capital"), '+249,93%'], [text("relative-to-total-capital"), '+124,96%'],
       [text("positive-trading-days"), '98,86%'], [text("positive-weeks"), text("of-93", "49", "49")],
-      [text("positive-full-months"), text("of-95", "11", "11")], ['Profit Factor', '2,33'],
+      [text("positive-full-months"), text("of-95", "11", "11")], [text("profit-factor"), '2,33'],
       [text("reserve-episodes-identified"), '4'], [text("average-time-to-close-the-grids-studied"), text("h-min", "1", "10")],
     ])],
   ];

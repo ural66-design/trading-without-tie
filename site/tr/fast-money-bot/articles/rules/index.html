@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="fmb-timezone-endpoint" content="https://api.vladimir1.com/miniapp/timezone">
+<meta name="robots" content="noindex">
+<title>Fast Money Bot ile işlem yapma kuralları — Fast Money Bot</title>
+<link rel="icon" href="../../../../assets/tabs/fmb.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../../../src/site.css?v=45b18b501594">
+<link rel="stylesheet" href="../../../../src/fmb-articles.css">
+<script type="module" src="../../../../src/fmb-timezone.js?v=20261128miniapp"></script>
+<script type="module" src="../../../../src/fmb-articles.js"></script>
+</head>
+<body class="guide fmb fmb-guide telegram-guide fmb-articles" data-page="fmb-articles">
+<main class="panel">
+<nav aria-label="Yararlı makaleler"><a data-article-nav class="back" href="../">İçindekilere dön</a></nav>
+<article>
+<h1>Fast Money Bot ile işlem yapma kuralları</h1>
+<p>Fast Money Bot işlemleri otomatikleştirir, sermaye yönetimi ise katılımcının sorumluluğundadır. FMB için geliştirilen öneriler, işlem algoritmasının ve matematiksel modelinin özelliklerini dikkate alır.</p>
+<h2>1. Sermaye dağılımı</h2>
+<p>FMB’de kullanılacak sermayenin ikiye ayrılması önerilir:</p>
+<p><strong>İşlem sermayesi</strong>, işlemlerde doğrudan kullanılan fonlardır.</p>
+<p><strong>Rezerv sermayesi</strong>, işlem yükünün arttığı dönemlerde algoritmanın çalışmasını sürdürmesini sağlayan ek fonlardır.</p>
+<p>Rezerv sermayesi, FMB’ye bağlanmanın zorunlu koşulu değildir. Ancak rezerv ayrılması önemle tavsiye edilir.</p>
+<p>Standart ayarlarda sermayenin 50/50 oranında bölünmesi önerilir.</p>
+<figure class="fmb-article-figure" data-figure="rules-1"></figure>
+<p>Gerektiğinde işlem hesabına hızlıca fon aktarılabilmesi için rezervin aynı aracı kurumda ayrı bir hesapta tutulması tercih edilir.</p>
+<p>İşlem hesabına zamanında fon yatırılabilmesi koşuluyla, rezerv başka şekillerde de tutulabilir.</p>
+<p>Önerilen rezerv tutarı, matematiksel model ve FMB test sonuçlarına göre belirlenmiştir. Test döneminin tamamında öngörülen rezervin üzerinde ek fona gerek duyulmamıştır. Bununla birlikte, rezervin bir miktar artırılmasını gerektirebilecek olağan dışı bir piyasa durumu tamamen göz ardı edilemez. Şu an için bu yalnızca varsayımsal bir senaryodur.</p>
+<h2>2. Kopyalama çarpanı</h2>
+<p>Kopyalama çarpanı, kopyalanan işlemlerin hacmini belirler ve işlem yükünü doğrudan etkiler.</p>
+<p><strong>Önerilen çarpan 1’dir.</strong> Fast Money Bot’un temel matematiksel modeli bu değer üzerinden hesaplanmıştır.</p>
+<p>Çarpan artırıldığında hem olası finansal sonuç hem de işlem hesabındaki özsermaye değişimlerinin büyüklüğü artar.</p>
+<p>Önerilen rezerv sermayesi tutarı, seçilen çarpanla orantılı olarak hesaplanır.</p>
+<figure class="fmb-article-figure" data-figure="rules-2"></figure>
+<h3>Daha yüksek çarpan kullanımında dikkat edilecek hususlar</h3>
+<p>Karşılaştırılabilir işlem koşullarında, çarpanı 1’in üzerinde olan hesap %50 düşüşe işlem robotunun hesabından daha erken ulaşır.</p>
+<figure class="fmb-article-figure" data-figure="rules-3"></figure>
+<p class="fmb-article-caption">Orantılı kopyalama ve karşılaştırılabilir işlem koşulları için hesaplama örneği.</p>
+<p>FMB Telegram botu, yalnızca işlem robotunun hesabında %50 düşüşe ulaşıldığında rezerv sermayesinin kullanılması için bildirim gönderir.</p>
+<p>FMB, katılımcıların işlem hesaplarının bireysel ayarlarını ve durumunu bilmediğinden, seçilen çarpana göre kişiselleştirilmiş bildirim sunulmaz.</p>
+<p>Çarpan 1’in üzerinde olduğunda, FMB’den bildirim beklemeden hesabın bağımsız olarak izlenmesi ve rezerv sermayesinin zamanında kullanılması gerekir.</p>
+<p><strong>Daha yüksek çarpan yalnızca deneyimli katılımcılar içindir.</strong> Bu katılımcıların döviz piyasasını, sermaye yönetimini ve işlem hacmindeki artışın hesap durumuna etkisini anlamaları gerekir.</p>
+<p>FMB’nin temel matematiksel modeline uygun olan 1 çarpanı tercih edilir.</p>
+<h2>3. Rezerv sermayesinin kullanımı</h2>
+<p>Mevcut düşüş %50’ye ulaştığında, ayrılan rezerv sermayesinin tamamının kullanılması önerilir.</p>
+<p>Hesabın bağımsız olarak izlenmesinde işlem platformundaki iki gösterge esas alınır:</p>
+<p><strong>Balance (Bakiye)</strong>, kapanan işlemler, para yatırma ve çekme işlemleri hesaba katıldığında elde edilen fon tutarıdır.</p>
+<p><strong>Equity (Özsermaye)</strong>, açık pozisyonlar da hesaba katıldığında sermayenin güncel değeridir.</p>
+<p>Equity, Balance değerinin yarısına eşitse mevcut düşüş %50’dir.</p>
+<figure class="fmb-article-figure" data-figure="rules-4"></figure>
+<p class="fmb-article-caption">Para yatırıldığı anda açık pozisyonların finansal sonucu değişmediğinde geçerli bir örnek.</p>
+<p>Rezerv sermayesinin yatırılması serbest teminatı artırır ve algoritmaya işlemleri sürdürmesi için ek alan sağlar.</p>
+<p>Para yatırmayı gerektiren işlem ızgarası kapandıktan sonra, işlem hesabının durumu ve para çekme olanağı dikkate alınarak rezerv ayrı hesaba geri aktarılabilir.</p>
+<h2>4. İşlem sermayesinin değiştirilmesi</h2>
+<p>FMB katılımcıları işlem sermayelerinin büyüklüğünü kendileri belirler ve katılım süresince bu tutarı artırabilir.</p>
+<p>İşlem sermayesini artırırken geçerli kopyalama ölçeği dikkate alınmalıdır. Otomatik ölçekleme, katılımcı ve robotun hesap bakiyeleri arasındaki yeni orana göre sonraki işlemlerin hacmini ayarlar.</p>
+<p>Ölçek, para yatırıldıktan hemen sonra yeniden hesaplanmayabilir. Bu süreci hızlandırmak amacıyla kopyalama çarpanının elle değiştirilmesi önerilmez.</p>
+<p>İşlem sermayesi artırıldığında rezerv sermayesinin orantılı olarak artırılması önerilir.</p>
+<figure class="fmb-article-figure" data-figure="rules-5"></figure>
+<p class="fmb-article-caption">Kopyalama çarpanı değişmeden kalır.</p>
+<p>Kâr çekme sıklığını katılımcılar kendileri belirler.</p>
+<p>Aracı kurum ayda iki kez hesaplaşma yapar. Hesaplaşma tamamlandıktan sonra ve bir sonraki işlem haftası başlamadan önce, kopyalamayı durdurmadan mevcut kâr çekilebilir.</p>
+<h2>5. İşlemlere doğrudan müdahale</h2>
+<p>FMB’nin işlem sepetleri birbirine bağlı çalışır. Tek tek işlemlerin finansal sonucu, işlem sisteminin tamamının sonucunu yansıtmaz.</p>
+<p>Algoritmada öngörülen işlem mantığını korumak için şu öneriler geçerlidir:</p>
+<ul>
+<li>Diğer pozisyonlar üzerindeki sonuçları değerlendirmeden tekil işlemleri elle kapatmamak.</li>
+<li>FMB’ye bağlı hesapta bağımsız işlem açmamak.</li>
+<li>Gerekmedikçe kopyalama çarpanını değiştirmemek.</li>
+<li>Bağlantı sırasında yalnızca yeni pozisyonları kopyalamak.</li>
+</ul>
+<p>Kopyalama durdurulunca açık kopyalanmış pozisyonlar güncel piyasa fiyatlarından kapatılır. Bu nedenle kopyalama durdurulmadan önce işlem hesabının durumu dikkate alınmalıdır.</p>
+<h2>6. İşlem hesabının izlenmesi</h2>
+<p>İşlemler aracı kurum tarafından otomatik olarak kopyalanır. Bilgisayarın veya işlem platformunun sürekli açık kalması gerekmez.</p>
+<p>Katılımcı kendi işlem hesabını MetaTrader 4 veya aracı kurumun müşteri panelinden izleyebilir.</p>
+<p>FMB Telegram botu, robot hesabında rezerv kullanma eşiğine ulaşıldığında ve ardından ilgili işlem sepeti kapandığında bildirim gönderir.</p>
+<figure class="fmb-article-figure" data-figure="rules-6"></figure>
+<p>Bilgilerin zamanında alınması için <a href="https://t.me/FastMoneyBot_Robot"><u>FMB Telegram botuna</u></a> abone olunması ve bildirimlerin açık tutulması gerekir.</p>
+<p>Bildirimler işlem robotunun hesap durumuna göre oluşturulur. Özellikle daha yüksek bir kopyalama çarpanı kullanıldığında, katılımcı kendi hesabını bağımsız olarak izler.</p>
+<h2>7. Finansal disiplin</h2>
+<p>İşlemlerde zorunlu günlük giderler için ayrılmamış, serbest sermayenin kullanılması önerilir.</p>
+<p>Borç alınan kaynakların kullanılması, önceki sonuçların etkisiyle işlem yükünün artırılması veya duygularla karar verilmesi önerilmez.</p>
+<p>FMB agresif bir işlem yapılandırması kullanır. Rezerv sermayesi ek teminat desteği sağlar ancak fonların korunmasını garanti etmez.</p>
+<figure class="fmb-article-figure" data-figure="rules-7"></figure>
+<p>Bu önerilere uyulması, katılımcının kendi sermayesi üzerindeki bağımsız kontrolünü korurken Fast Money Bot’u öngörülen matematiksel modele uygun biçimde kullanmasını sağlar.</p>
+</article>
+</main>
+</body>
+</html>

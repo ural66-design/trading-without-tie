@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="fmb-timezone-endpoint" content="https://api.vladimir1.com/miniapp/timezone">
+<meta name="robots" content="noindex">
+<title>Fast Money Bot işlem stratejisi — Fast Money Bot</title>
+<link rel="icon" href="../../../../assets/tabs/fmb.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../../../src/site.css?v=45b18b501594">
+<link rel="stylesheet" href="../../../../src/fmb-articles.css">
+<script type="module" src="../../../../src/fmb-timezone.js?v=20261128miniapp"></script>
+<script type="module" src="../../../../src/fmb-articles.js"></script>
+</head>
+<body class="guide fmb fmb-guide telegram-guide fmb-articles" data-page="fmb-articles">
+<main class="panel">
+<nav aria-label="Yararlı makaleler"><a data-article-nav class="back" href="../">İçindekilere dön</a></nav>
+<article>
+<h1>Fast Money Bot işlem stratejisi</h1>
+<p>Fast Money Bot (FMB), döviz piyasasında otomatik işlem yapan bir sistemdir.</p>
+<h2>1. İşlem stratejisi</h2>
+<p>FMB, her biri kendi işlem mantığına göre çalışan üç işlem sepetine dayanır.</p>
+<p><strong>Trend sepeti</strong></p>
+<p>Fiyatın ana hareket yönünde işlem yapmak üzere tasarlanmıştır: yükseliş trendinde alış, düşüş trendinde satış yapılır.</p>
+<p><strong>Trend karşıtı</strong><strong> sepet</strong></p>
+<p>Döviz piyasasının önemli bir özelliği olan geri çekilmelere dayanır.</p>
+<p>Geri çekilme, fiyatın ana trendin tersine geçici olarak hareket etmesidir. Büyük piyasa katılımcıları pozisyon oluşturmak için geri çekilmelerden yararlanır. İşlemlerin kapatılması ve karşı yöndeki emirlerin gerçekleşmesi geri çekilmelerin oluşmasına katkıda bulunur.</p>
+<p>Güçlü bir trendde bile fiyat dalgalar hâlinde hareket eder. Geri çekilmeler döviz piyasasının ayrılmaz bir parçasıdır. FMB’nin fiyat ortalaması alma yöntemini kullanan trend karşıtı stratejisi bu özelliğe dayanır.</p>
+<p><strong>Dengeleyici</strong></p>
+<p>Yatay hareketlerde işlem yapmak, işlem yükünü dengelemek ve sermayenin toparlanmasını hızlandırmak için FMB tarafından geliştirilmiştir.</p>
+<figure class="fmb-article-figure" data-figure="strategy-1"></figure>
+<p>Üç sepet eş zamanlı çalışarak birbirini tamamlar ve tek bir işlem sistemi içinde farklı piyasa hareketlerinden yararlanılmasını sağlar.</p>
+<h2>2. İşlem teknolojileri</h2>
+<p>Üç sepetin her birinde işlem parametrelerinin dinamik yönetimi için özel algoritmalar kullanılır.</p>
+<p>Böylece:</p>
+<ul>
+<li>Sakin piyasalardaki küçük fiyat hareketlerinden daha verimli yararlanılabilir.</li>
+<li>İşlem yoğunluğu piyasa aktivitesindeki değişimlere uyarlanabilir.</li>
+<li>Uzun süren trendlerde işlem yükü yönetilebilir.</li>
+<li>İşlem sepetini kapatmak için gereken geri çekilmenin büyüklüğü azaltılabilir.</li>
+</ul>
+<h2>3. İşlem yapılandırması</h2>
+<ul>
+<li><strong>Döviz çifti: </strong>EUR/USD.</li>
+<li><strong>Zaman dilimi: </strong>M1 (1 dakika).</li>
+<li><strong>Yapılandırma: </strong>agresif.</li>
+</ul>
+<p>EUR/USD, likiditesi yüksek ve işlem maliyetleri görece düşük olduğu için seçilmiştir.</p>
+<p>Dakikalık zaman dilimi küçük fiyat hareketlerinden bile yararlanılmasını sağlar. Agresif ayarlar işlem yoğunluğunu artırır.</p>
+<h2>4. İşlem ve rezerv sermayesi</h2>
+<p>Uzun süren trendlerde işlem yükü artabilir. Bu dönemlerde algoritmanın çalışmasını sürdürmek için rezerv sermayesi bulundurulması ve kullanılması önerilir.</p>
+<p><strong>İşlem sermayesi</strong>, işlemlerde doğrudan kullanılan fonlardır.</p>
+<p><strong>Rezerv sermayesi</strong>, ayrı tutulan ve gerektiğinde kullanılan fonlardır.</p>
+<p>Rezervin aynı aracı kurumdaki başka bir hesapta tutulması tercih edilir. Bu sayede fonlar işlem hesabına hızla aktarılabilir.</p>
+<figure class="fmb-article-figure" data-figure="strategy-2"></figure>
+<p>Sermayenin dağılımı ve rezervin kullanımı «İşlem kuralları» makalesinde ayrıntılı olarak ele alınır.</p>
+<h2>5. İşlem sermayesinin yönetimi</h2>
+<p>Fast Money Bot’un işlem yaklaşımı, kârın robotun hesabından her ay çekilmesini ve bakiyenin başlangıç düzeyine döndürülmesini öngörür.</p>
+<p>Bu yaklaşımın temel amacı, algoritmanın çalışma süresine ve birikmiş finansal sonuca bakılmaksızın yeni FMB katılımcıları için başlangıç eşiğini erişilebilir tutmaktır.</p>
+<p>Katılımcılar kendi işlem sermayelerinin tutarını ve kâr çekme sıklığını kendileri belirler.</p>
+</article>
+</main>
+</body>
+</html>

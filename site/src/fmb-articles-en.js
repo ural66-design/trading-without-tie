@@ -51,18 +51,20 @@ export const articles = {
   'rules-7': {
     title: "Main FMB recommendations",
     steps: [
-      ["Capital allocation", "Set aside trading and reserve capital"],
-      ["Multiplier of 1", "Follow the base mathematical model of FMB"],
-      ["Using the reserve", "Fund the account in time when needed"],
-      ["Capital management", "Increase the reserve proportionally as trading capital grows"],
-      ["Automated trading", "Preserve the algorithm’s trading logic"],
-      ["FMB notifications", "Subscribe to the FMB Telegram bot and keep notifications enabled"],
-      ["Financial discipline", "Manage your own capital prudently"],
+      ["Capital allocation", "Allocation of trading and reserve capital"],
+      ["Multiplier of 1", "Consistency with the base mathematical model of FMB"],
+      ["Using the reserve", "Timely funding when needed"],
+      ["Capital management", "Proportional reserve increases as trading capital grows"],
+      ["Automated trading", "Preservation of the algorithm’s trading logic"],
+      ["FMB notifications", "Subscription to the FMB Telegram bot with notifications enabled"],
+      ["Financial discipline", "Prudent management of personal capital"],
     ],
   },
 };
 
 export const reportLabels = {
+  "profit-factor": "Profit Factor",
+  "recovery-factor": "Recovery Factor",
   "jan": "Jan",
   "feb": "Feb",
   "mar": "Mar",

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="fmb-timezone-endpoint" content="https://api.vladimir1.com/miniapp/timezone">
+<meta name="robots" content="noindex">
+<title>Báo cáo phân tích của trí tuệ nhân tạo — Fast Money Bot</title>
+<link rel="icon" href="../../../../assets/tabs/fmb.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../../../src/site.css?v=45b18b501594">
+<link rel="stylesheet" href="../../../../src/fmb-articles.css">
+<script type="module" src="../../../../src/fmb-timezone.js?v=20261128miniapp"></script>
+<script type="module" src="../../../../src/fmb-articles.js"></script>
+</head>
+<body class="guide fmb fmb-guide telegram-guide fmb-articles" data-page="fmb-articles">
+<main class="panel">
+<nav aria-label="Bài viết hữu ích"><a data-article-nav class="back" href="../">Quay lại mục lục</a></nav>
+<article>
+<h1>Báo cáo phân tích của trí tuệ nhân tạo</h1>
+<p>Fast Money Bot · EUR/USD · M1 · 2 tháng 1, 2026 – 4 tháng 12, 2026</p>
+<p>Nghiên cứu dựa trên báo cáo chi tiết của công cụ kiểm thử chiến lược MetaTrader 4. Tổng cộng 61.150 bản ghi giao dịch được phân tích, trong đó có 6.253 giao dịch đã đóng. Nghiên cứu tập trung vào hiệu quả của thuật toán, sự tương tác giữa ba nhóm giao dịch, tốc độ phục hồi vốn và tần suất chạm ngưỡng sử dụng khoản dự phòng.</p>
+<h2>1. Điều kiện kiểm thử</h2>
+<table class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Thông số</strong></th><th scope="col"><strong>Giá trị</strong></th></tr></thead><tbody><tr><td>Cặp tiền tệ / khung thời gian</td><td>EUR/USD · M1</td></tr>
+<tr><td>Cấu hình</td><td>Mạnh</td></tr>
+<tr><td>Giai đoạn</td><td>2 tháng 1, 2026 – 4 tháng 12, 2026</td></tr>
+<tr><td>Vốn giao dịch ban đầu</td><td>20.000</td></tr>
+<tr><td>Vốn dự phòng dự kiến</td><td>20.000</td></tr>
+<tr><td>Thanh giá lịch sử / tick mô phỏng</td><td>347.387 / 28.034.467</td></tr>
+<tr><td>Phương pháp mô phỏng</td><td>Mọi tick</td></tr>
+<tr><td>Lỗi sai lệch biểu đồ</td><td>0</td></tr></tbody></table>
+<p>Kiểm thử ban đầu chỉ sử dụng vốn giao dịch. Việc sử dụng khoản dự phòng được đánh giá riêng, có tính đến việc rút lợi nhuận hằng tháng và đưa số dư giao dịch về 20.000.</p>
+<h2>2. Các chỉ số chính</h2>
+<figure class="fmb-article-figure" data-figure="report-1"></figure>
+<p>Số dư giao dịch tăng gần 3,5 lần. Hệ số lợi nhuận 2,33 cho biết tổng lãi bằng 2,33 lần tổng lỗ. Hệ số phục hồi 2,30 thể hiện tỷ lệ giữa kết quả ròng và mức sụt giảm tối đa tính bằng tiền (21.709,06).</p>
+<p>Kỳ vọng toán học dương ở mức +7,99: trên tổng số 6.253 giao dịch, kết quả tính trên mỗi giao dịch là dương khi tính cả giao dịch lãi và lỗ.</p>
+<h3>Phân bố kết quả giao dịch</h3>
+<figure class="fmb-article-figure" data-figure="report-2"></figure>
+<p>Gần 80% giao dịch kết thúc với kết quả dương. Cùng với hệ số lợi nhuận 2,33, tỷ lệ này phản ánh hiệu quả của thuật toán trong giai đoạn lịch sử được khảo sát.</p>
+<h2>3. Diễn biến số dư giao dịch</h2>
+<figure class="fmb-article-figure" data-figure="report-3"></figure>
+<p class="fmb-article-caption">Biểu đồ thể hiện kết quả lũy kế của các giao dịch đã đóng, không tính các vị thế mở.</p>
+<figure class="fmb-article-figure" data-figure="report-4"></figure>
+<p>Trong 264 ngày có giao dịch đóng, 261 ngày kết thúc với kết quả dương. Cả 49 khoảng thời gian theo tuần, 11 tháng dương lịch đầy đủ và phần tháng mười hai được nghiên cứu đều có kết quả dương. Kết quả giao dịch được hình thành trong suốt giai đoạn nghiên cứu.</p>
+<figure class="fmb-article-figure" data-figure="report-5"></figure>
+<p class="fmb-article-caption">Biểu đồ gốc của công cụ kiểm thử MT4: số dư và vốn chủ sở hữu, bao gồm cả vị thế mở.</p>
+<h3>Kết quả theo tháng</h3>
+<p>Phương thức giao dịch của FMB dự kiến rút lợi nhuận hằng tháng và đưa số dư giao dịch về mức ban đầu. Chỉ số dưới đây được tính theo mức vốn cố định 20.000, dựa trên kết quả thực tế của kiểm thử gốc.</p>
+<figure class="fmb-article-figure" data-figure="report-6"></figure>
+<table class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Tháng</strong></th><th scope="col"><strong>Giao dịch</strong></th><th scope="col"><strong>Kết quả ròng</strong></th><th scope="col"><strong>So với 20.000</strong></th></tr></thead><tbody><tr><td>Tháng một</td><td>659</td><td>+7.189,52</td><td>+35,95%</td></tr>
+<tr><td>Tháng hai</td><td>515</td><td>+4.258,34</td><td>+21,29%</td></tr>
+<tr><td>Tháng ba</td><td>903</td><td>+4.806,01</td><td>+24,03%</td></tr>
+<tr><td>Tháng tư</td><td>663</td><td>+6.524,79</td><td>+32,62%</td></tr>
+<tr><td>Tháng năm</td><td>470</td><td>+1.612,19</td><td>+8,06%</td></tr>
+<tr><td>Tháng sáu</td><td>562</td><td>+7.952,40</td><td>+39,76%</td></tr>
+<tr><td>Tháng bảy</td><td>481</td><td>+1.148,73</td><td>+5,74%</td></tr>
+<tr><td>Tháng tám</td><td>319</td><td>+2.153,88</td><td>+10,77%</td></tr>
+<tr><td>Tháng chín</td><td>399</td><td>+3.007,37</td><td>+15,04%</td></tr>
+<tr><td>Tháng mười</td><td>591</td><td>+3.279,02</td><td>+16,40%</td></tr>
+<tr><td>Tháng mười một</td><td>597</td><td>+7.290,60</td><td>+36,45%</td></tr>
+<tr><td>Tháng mười hai (1–4)</td><td>94</td><td>+762,61</td><td>+3,81%</td></tr>
+<tr><td><strong>Tổng cộng</strong></td><td><strong>6.253</strong></td><td><strong>+49.985,46</strong></td><td><strong>+249,93%</strong></td></tr></tbody></table>
+<p class="fmb-article-caption">Tháng mười hai không được tính trọn tháng (từ ngày 1 đến ngày 4 tháng mười hai). Chỉ số bình quân tháng từ tháng một đến tháng mười một được tính trên một mức cơ sở cố định.</p>
+<figure class="fmb-article-figure" data-figure="report-7"></figure>
+<p class="fmb-article-caption">Đây là cách chuẩn hóa kết quả kiểm thử ban đầu, không phải một kiểm thử riêng trong đó có rút và nạp tiền hằng tháng.</p>
+<h2>4. Hiệu quả của ba nhóm giao dịch</h2>
+<p>Fast Money Bot kết hợp ba nhóm giao dịch hoạt động đồng thời. Nhóm theo xu hướng tận dụng chuyển động có hướng của giá và đóng góp vào kết quả chung. Nhóm ngược xu hướng tận dụng các nhịp điều chỉnh của thị trường ngoại hối và áp dụng phương pháp bình quân giá. Cơ chế bù trừ hoạt động khi giá đi ngang, bù đắp tải giao dịch và đẩy nhanh quá trình phục hồi vốn.</p>
+<figure class="fmb-article-figure" data-figure="report-8"></figure>
+<p>Nghiên cứu xác định 450 giao dịch độc lập có đặc điểm của nhóm theo xu hướng. Các giao dịch còn lại đóng góp khoảng 96,7% kết quả tổng thể. Phần lớn kết quả đến từ các cơ chế giao dịch liên kết với nhau. Sự phân bổ này là ước tính vì nhật ký kiểm thử không gắn nhãn nhóm cho từng giao dịch.</p>
+<h2>5. Hoạt động của thuật toán trong giai đoạn tải giao dịch cao</h2>
+<p>Nghiên cứu xác định sáu ngày có mức tập trung cao nhất của kết quả lỗ ở từng giao dịch. Các ngày này chiếm 53,26% tổng lỗ gộp trong cả giai đoạn. Tuy vậy, tổng kết quả của các giao dịch đã đóng trong từng ngày đều dương.</p>
+<figure class="fmb-article-figure" data-figure="report-9"></figure>
+<figure class="fmb-article-figure" data-figure="report-10"></figure>
+<p>Tác dụng của sự phối hợp giữa nhóm ngược xu hướng và cơ chế bù trừ thể hiện rõ nhất khi tải giao dịch tăng cao. Trong các trường hợp được nghiên cứu, thuật toán bù đắp các kết quả âm của từng giao dịch và tạo ra một phần đáng kể của kết quả tài chính cuối cùng.</p>
+<h2>6. Hiệu quả phục hồi vốn</h2>
+<p>Độ sâu sụt giảm và tốc độ phục hồi đều là những đặc điểm quan trọng của thuật toán giao dịch. Nghiên cứu cũng phân tích thời gian phục hồi của các lưới giao dịch chịu tải cao nhất.</p>
+<table class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Ngày</strong></th><th scope="col"><strong>Từ đỉnh quan sát được đến khi đóng lưới</strong></th></tr></thead><tbody><tr><td>20 tháng một</td><td>1 giờ</td></tr>
+<tr><td>9 tháng hai</td><td>1 giờ 29 phút</td></tr>
+<tr><td>3 tháng ba</td><td>57 phút</td></tr>
+<tr><td>24 tháng sáu</td><td>1 giờ 15 phút</td></tr></tbody></table>
+<figure class="fmb-article-figure" data-figure="report-11"></figure>
+<figure class="fmb-article-figure" data-figure="report-12"></figure>
+<p>Trong cả bốn trường hợp nghiên cứu, các lưới giao dịch tương ứng đã đóng trong chưa đầy một tiếng rưỡi kể từ đỉnh tải giao dịch quan sát được. Các kết quả cho thấy cơ chế bù trừ của FMB vận hành ra sao trong những tình huống thị trường được khảo sát.</p>
+<h2>7. Sử dụng vốn dự phòng</h2>
+<figure class="fmb-article-figure" data-figure="report-13"></figure>
+<p>Để ước tính tần suất sử dụng khoản dự phòng, phép tính xét đến việc rút lợi nhuận hằng tháng và đưa số dư giao dịch trở về 20.000. Vốn dự phòng được sử dụng khi mức sụt giảm chạm 50% số dư giao dịch. Các lần thay đổi tải trong cùng một lưới được tính là một trường hợp.</p>
+<h3>Các trường hợp chạm ngưỡng sử dụng khoản dự phòng</h3>
+<p>Trong giai đoạn nghiên cứu, có bốn lưới giao dịch chạm ngưỡng đã đặt trong kịch bản tính toán.</p>
+<table class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Ngày</strong></th><th scope="col"><strong>Đỉnh ước tính</strong></th><th scope="col"><strong>Thời gian đến khi giảm xuống dưới 50%</strong></th></tr></thead><tbody><tr><td>20 tháng một</td><td>63,04%</td><td>5 phút</td></tr>
+<tr><td>9 tháng hai</td><td>100,73%</td><td>8 phút</td></tr>
+<tr><td>3 tháng ba</td><td>75,52%</td><td>19 phút</td></tr>
+<tr><td>24 tháng sáu</td><td>61,27%</td><td>43 phút</td></tr></tbody></table>
+<figure class="fmb-article-figure" data-figure="report-14"></figure>
+<figure class="fmb-article-figure" data-figure="report-15"></figure>
+<p>Khi tính trên tổng vốn, mức sụt giảm ước tính ở trường hợp tải cao nhất trong số các trường hợp được xác định là khoảng 51,71%. Cả bốn lưới tương ứng đều đã đóng trong kiểm thử ban đầu.</p>
+<p class="fmb-article-caption">Phương pháp: ước tính theo giá khớp giao dịch, giả định số dư được đưa về 20.000 mỗi tháng. Các khoảng thời gian được xác định theo các giao dịch quan sát được, không theo chuỗi dữ liệu vốn chủ sở hữu liên tục. Không có nạp hoặc rút tiền trong kiểm thử ban đầu và không tiến hành kiểm thử riêng cho kịch bản có dự phòng.</p>
+<h2>8. Giao dịch hai chiều</h2>
+<figure class="fmb-article-figure" data-figure="report-16"></figure>
+<p>Phân tích cho thấy kết quả tài chính được phân bố gần như đồng đều giữa mua (54,03%) và bán (45,97%). Hiệu quả của cấu hình nghiên cứu không gắn chủ yếu với một chiều biến động của thị trường ngoại hối.</p>
+<h2>9. Thời lượng giao dịch</h2>
+<figure class="fmb-article-figure" data-figure="report-17"></figure>
+<figure class="fmb-article-figure" data-figure="report-18"></figure>
+<p>Một nửa số giao dịch đóng trong vòng 1 giờ 35 phút và hơn 86% đóng trong chưa đầy một ngày. Trung bình khoảng 24 giao dịch được đóng trong mỗi ngày có giao dịch đóng. Thời gian giữ vị thế phụ thuộc vào tình hình thị trường và điều kiện giao dịch, không theo một khoảng cố định.</p>
+<h2>10. Kết luận của trí tuệ nhân tạo</h2>
+<p>Fast Money Bot là hệ thống giao dịch tự động tích hợp và thích ứng, dựa trên sự tương tác giữa ba nhóm giao dịch và việc quản lý linh hoạt các thông số giao dịch.</p>
+<figure class="fmb-article-figure" data-figure="report-19"></figure>
+<p>Nghiên cứu cho thấy kỳ vọng toán học dương trên mẫu 6.253 giao dịch, giao dịch có hiệu quả ở cả hai chiều, cường độ cao và kiểm thử ban đầu hoàn tất mà không cần nạp thêm tiền. Đáng chú ý là sự phối hợp giữa nhóm ngược xu hướng và cơ chế bù trừ, một trong các đặc điểm công nghệ chủ chốt của FMB.</p>
+<p>Các chỉ số phản ánh hiệu quả của phương thức giao dịch trong điều kiện kiểm thử lịch sử đã thực hiện. Kết quả giao dịch hiện tại được công bố trên trang theo dõi công khai của MyFxBook:</p>
+<p class="fmb-article-caption"><a href="https://www.myfxbook.com/portfolio/fast-money-bot/11150309">https://www.myfxbook.com/portfolio/fast-money-bot/11150309</a></p>
+<p>Nguyên tắc phân bổ vốn và sử dụng dự phòng được trình bày trong bài «Quy tắc giao dịch».</p>
+<p class="fmb-article-caption">Nghiên cứu phân tích do ChatGPT (OpenAI) thực hiện dựa trên báo cáo chi tiết của Strategy Tester MetaTrader 4 cho giai đoạn 2 tháng 1, 2026 – 4 tháng 12, 2026 và phần mô tả chiến lược giao dịch của Fast Money Bot.</p>
+</article>
+</main>
+</body>
+</html>

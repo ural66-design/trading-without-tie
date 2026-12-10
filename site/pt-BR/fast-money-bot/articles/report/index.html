@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="fmb-timezone-endpoint" content="https://api.vladimir1.com/miniapp/timezone">
+<meta name="robots" content="noindex">
+<title>Relatório analítico de inteligência artificial — Fast Money Bot</title>
+<link rel="icon" href="../../../../assets/tabs/fmb.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../../../src/site.css?v=45b18b501594">
+<link rel="stylesheet" href="../../../../src/fmb-articles.css">
+<script type="module" src="../../../../src/fmb-timezone.js?v=20261128miniapp"></script>
+<script type="module" src="../../../../src/fmb-articles.js"></script>
+</head>
+<body class="guide fmb fmb-guide telegram-guide fmb-articles" data-page="fmb-articles">
+<main class="panel">
+<nav aria-label="Artigos úteis"><a data-article-nav class="back" href="../">Voltar ao sumário</a></nav>
+<article>
+<h1>Relatório analítico de inteligência artificial</h1>
+<p>Fast Money Bot · EUR/USD · M1 · 2 de janeiro de 2026 – 4 de dezembro de 2026</p>
+<p>O estudo foi realizado com base em um relatório detalhado do testador de estratégias do MetaTrader 4. Foram analisados 61.150 registros de operações, incluindo 6.253 operações encerradas. A análise deu atenção especial ao desempenho do algoritmo, à interação das três cestas, à velocidade de recuperação do capital e à frequência com que o limite para uso da reserva foi atingido.</p>
+<h2>1. Condições dos testes</h2>
+<table class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Parâmetro</strong></th><th scope="col"><strong>Valor</strong></th></tr></thead><tbody><tr><td>Par de moedas / período gráfico</td><td>EUR/USD · M1</td></tr>
+<tr><td>Configuração</td><td>Agressiva</td></tr>
+<tr><td>Período</td><td>2 de janeiro de 2026 – 4 de dezembro de 2026</td></tr>
+<tr><td>Capital inicial de negociação</td><td>20.000</td></tr>
+<tr><td>Capital de reserva previsto</td><td>20.000</td></tr>
+<tr><td>Barras históricas / ticks simulados</td><td>347.387 / 28.034.467</td></tr>
+<tr><td>Método de simulação</td><td>Cada tick</td></tr>
+<tr><td>Erros de divergência nos gráficos</td><td>0</td></tr></tbody></table>
+<p>No teste original, foi usado exclusivamente o capital de negociação. O uso da reserva foi avaliado separadamente, considerando a retirada mensal dos lucros e o retorno do saldo a 20.000.</p>
+<h2>2. Indicadores principais</h2>
+<figure class="fmb-article-figure" data-figure="report-1"></figure>
+<p>O saldo de negociação cresceu quase 3,5 vezes. O fator de lucro de 2,33 significa que o lucro bruto foi 2,33 vezes a perda bruta. O fator de recuperação de 2,30 mostra a relação entre o resultado líquido e a queda máxima em termos monetários (21.709,06).</p>
+<p>Expectativa matemática positiva de +7,99: no conjunto de 6.253 operações, o resultado por operação foi positivo, considerando todas as operações lucrativas e deficitárias.</p>
+<h3>Distribuição dos resultados das operações</h3>
+<figure class="fmb-article-figure" data-figure="report-2"></figure>
+<p>Quase 80% das operações foram encerradas com resultado positivo. Aliado ao fator de lucro de 2,33, esse dado caracteriza o desempenho do algoritmo no período histórico estudado.</p>
+<h2>3. Evolução do saldo de negociação</h2>
+<figure class="fmb-article-figure" data-figure="report-3"></figure>
+<p class="fmb-article-caption">O gráfico mostra o resultado acumulado das operações encerradas, sem considerar as posições abertas.</p>
+<figure class="fmb-article-figure" data-figure="report-4"></figure>
+<p>Dos 264 dias em que houve encerramento de operações, 261 terminaram com resultado positivo. Os 49 intervalos semanais, os 11 meses completos do calendário e a parte de dezembro estudada também terminaram com resultado positivo. O resultado das operações foi gerado ao longo de todo o período analisado.</p>
+<figure class="fmb-article-figure" data-figure="report-5"></figure>
+<p class="fmb-article-caption">Gráfico original do testador do MT4: saldo e patrimônio, incluindo posições abertas.</p>
+<h3>Resultados mensais</h3>
+<p>A abordagem de negociação do FMB prevê a retirada mensal dos lucros e o retorno do saldo ao seu valor inicial. Os indicadores abaixo foram calculados em relação ao capital fixo de negociação de 20.000, com base nos resultados efetivos do teste original.</p>
+<figure class="fmb-article-figure" data-figure="report-6"></figure>
+<table class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Mês</strong></th><th scope="col"><strong>Operações</strong></th><th scope="col"><strong>Resultado líquido</strong></th><th scope="col"><strong>Sobre 20.000</strong></th></tr></thead><tbody><tr><td>Janeiro</td><td>659</td><td>+7.189,52</td><td>+35,95%</td></tr>
+<tr><td>Fevereiro</td><td>515</td><td>+4.258,34</td><td>+21,29%</td></tr>
+<tr><td>Março</td><td>903</td><td>+4.806,01</td><td>+24,03%</td></tr>
+<tr><td>Abril</td><td>663</td><td>+6.524,79</td><td>+32,62%</td></tr>
+<tr><td>Maio</td><td>470</td><td>+1.612,19</td><td>+8,06%</td></tr>
+<tr><td>Junho</td><td>562</td><td>+7.952,40</td><td>+39,76%</td></tr>
+<tr><td>Julho</td><td>481</td><td>+1.148,73</td><td>+5,74%</td></tr>
+<tr><td>Agosto</td><td>319</td><td>+2.153,88</td><td>+10,77%</td></tr>
+<tr><td>Setembro</td><td>399</td><td>+3.007,37</td><td>+15,04%</td></tr>
+<tr><td>Outubro</td><td>591</td><td>+3.279,02</td><td>+16,40%</td></tr>
+<tr><td>Novembro</td><td>597</td><td>+7.290,60</td><td>+36,45%</td></tr>
+<tr><td>Dezembro (1–4)</td><td>94</td><td>+762,61</td><td>+3,81%</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>6.253</strong></td><td><strong>+49.985,46</strong></td><td><strong>+249,93%</strong></td></tr></tbody></table>
+<p class="fmb-article-caption">Dezembro é um mês parcial (1–4 de dezembro). A média mensal de janeiro a novembro foi calculada em relação a uma base fixa.</p>
+<figure class="fmb-article-figure" data-figure="report-7"></figure>
+<p class="fmb-article-caption">Trata-se de uma normalização dos resultados do teste original, e não de um teste independente com retiradas e depósitos mensais.</p>
+<h2>4. Desempenho das três cestas de operações</h2>
+<p>O Fast Money Bot reúne três cestas de operações que funcionam simultaneamente. A cesta de tendência aproveita movimentos direcionais do preço e contribui para o resultado geral. A cesta de contratendência utiliza as retrações do mercado de câmbio e o cálculo do preço médio. O compensador opera em movimentos laterais, compensa a carga operacional e acelera a recuperação do capital.</p>
+<figure class="fmb-article-figure" data-figure="report-8"></figure>
+<p>Foram identificadas 450 operações independentes com características da cesta de tendência. As demais operações responderam por cerca de 96,7% do resultado total. A maior parte do resultado vem de mecanismos de negociação interligados. A distribuição é estimada: o registro do testador não identifica as operações por cesta.</p>
+<h2>5. Comportamento do algoritmo sob maior carga operacional</h2>
+<p>Foram identificados os seis dias com a maior concentração de resultados negativos em operações individuais. Esses dias responderam por 53,26% da perda bruta de todo o período. Ainda assim, cada um deles terminou com resultado agregado positivo das operações encerradas.</p>
+<figure class="fmb-article-figure" data-figure="report-9"></figure>
+<figure class="fmb-article-figure" data-figure="report-10"></figure>
+<p>O efeito da interação entre a cesta de contratendência e o compensador é particularmente visível nos períodos de maior carga operacional. Nos episódios analisados, o algoritmo compensou os resultados negativos de operações individuais e gerou uma parcela significativa do resultado financeiro final.</p>
+<h2>6. Desempenho na recuperação do capital</h2>
+<p>Entre as características mais importantes de um algoritmo de negociação estão tanto a profundidade da queda quanto a velocidade de recuperação. Também foi analisado o tempo de recuperação das grades de operações sob maior carga.</p>
+<table class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Data</strong></th><th scope="col"><strong>Do pico observado até o encerramento da grade</strong></th></tr></thead><tbody><tr><td>20 de janeiro</td><td>1 h</td></tr>
+<tr><td>9 de fevereiro</td><td>1 h 29 min</td></tr>
+<tr><td>3 de março</td><td>57 min</td></tr>
+<tr><td>24 de junho</td><td>1 h 15 min</td></tr></tbody></table>
+<figure class="fmb-article-figure" data-figure="report-11"></figure>
+<figure class="fmb-article-figure" data-figure="report-12"></figure>
+<p>Nos quatro episódios estudados, as grades correspondentes foram encerradas em menos de uma hora e meia após o pico observado da carga operacional. Os resultados mostram como os mecanismos de compensação do FMB funcionaram nas situações de mercado analisadas.</p>
+<h2>7. Uso do capital de reserva</h2>
+<figure class="fmb-article-figure" data-figure="report-13"></figure>
+<p>Para estimar a frequência de uso da reserva, o cálculo considerou a retirada mensal dos lucros e o retorno do saldo a 20.000. O capital de reserva é utilizado quando a queda atinge 50% do saldo de negociação. Variações sucessivas na carga dentro de uma mesma grade são contabilizadas como um único episódio.</p>
+<h3>Episódios que atingiram o limite de uso da reserva</h3>
+<p>No período estudado, foram identificadas quatro grades de operações que atingiram o limite definido no cenário de cálculo.</p>
+<table class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Data</strong></th><th scope="col"><strong>Pico estimado</strong></th><th scope="col"><strong>Tempo até a queda ficar abaixo de 50%</strong></th></tr></thead><tbody><tr><td>20 de janeiro</td><td>63,04%</td><td>5 min</td></tr>
+<tr><td>9 de fevereiro</td><td>100,73%</td><td>8 min</td></tr>
+<tr><td>3 de março</td><td>75,52%</td><td>19 min</td></tr>
+<tr><td>24 de junho</td><td>61,27%</td><td>43 min</td></tr></tbody></table>
+<figure class="fmb-article-figure" data-figure="report-14"></figure>
+<figure class="fmb-article-figure" data-figure="report-15"></figure>
+<p>Considerando o capital total, a profundidade estimada da queda no episódio de maior carga foi de aproximadamente 51,71%. As quatro grades correspondentes foram encerradas no teste original.</p>
+<p class="fmb-article-caption">Metodologia: estimativa com base nos preços de execução das operações e retorno mensal do saldo a 20.000. Os intervalos foram determinados pelas operações observadas, e não pelo histórico contínuo do patrimônio. No teste original, não houve depósitos nem retiradas. O cenário com reserva não foi testado separadamente.</p>
+<h2>8. Negociação nas duas direções</h2>
+<figure class="fmb-article-figure" data-figure="report-16"></figure>
+<p>A análise mostrou uma distribuição praticamente uniforme do resultado financeiro entre compras (54,03%) e vendas (45,97%). O desempenho da configuração estudada não esteve ligado predominantemente a uma única direção do mercado de câmbio.</p>
+<h2>9. Duração das operações</h2>
+<figure class="fmb-article-figure" data-figure="report-17"></figure>
+<figure class="fmb-article-figure" data-figure="report-18"></figure>
+<p>Metade das operações foi encerrada em até 1 hora e 35 minutos e mais de 86% em menos de um dia. Em média, foram encerradas cerca de 24 operações por dia com encerramentos. O tempo de manutenção das posições é determinado pela situação do mercado e pelas condições de negociação, e não por um intervalo fixo.</p>
+<h2>10. Conclusão da inteligência artificial</h2>
+<p>O Fast Money Bot é um sistema integrado e adaptativo de negociação automatizada, baseado na interação entre três cestas de operações e no gerenciamento dinâmico dos parâmetros de negociação.</p>
+<figure class="fmb-article-figure" data-figure="report-19"></figure>
+<p>O estudo mostrou expectativa matemática positiva em uma amostra de 6.253 operações, desempenho nas duas direções, alta intensidade operacional e conclusão do teste original sem depósitos adicionais. Merece atenção especial a interação entre a cesta de contratendência e o compensador, uma das principais características tecnológicas do FMB.</p>
+<p>Os indicadores obtidos caracterizam o desempenho da abordagem de negociação nas condições do teste histórico realizado. Os resultados das operações atuais estão disponíveis no monitoramento público do MyFxBook:</p>
+<p class="fmb-article-caption"><a href="https://www.myfxbook.com/portfolio/fast-money-bot/11150309">https://www.myfxbook.com/portfolio/fast-money-bot/11150309</a></p>
+<p>Os princípios de distribuição do capital e uso da reserva são apresentados no artigo “Regras de negociação”.</p>
+<p class="fmb-article-caption">O estudo analítico foi preparado pelo ChatGPT (OpenAI) com base no relatório detalhado do Strategy Tester do MetaTrader 4 para o período de 2 de janeiro de 2026 – 4 de dezembro de 2026 e na descrição da estratégia de negociação do Fast Money Bot.</p>
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="fmb-timezone-endpoint" content="https://api.vladimir1.com/miniapp/timezone">
+<meta name="robots" content="noindex">
+<title>Regras para operar com o Fast Money Bot — Fast Money Bot</title>
+<link rel="icon" href="../../../../assets/tabs/fmb.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../../../src/site.css?v=45b18b501594">
+<link rel="stylesheet" href="../../../../src/fmb-articles.css">
+<script type="module" src="../../../../src/fmb-timezone.js?v=20261128miniapp"></script>
+<script type="module" src="../../../../src/fmb-articles.js"></script>
+</head>
+<body class="guide fmb fmb-guide telegram-guide fmb-articles" data-page="fmb-articles">
+<main class="panel">
+<nav aria-label="Artigos úteis"><a data-article-nav class="back" href="../">Voltar ao sumário</a></nav>
+<article>
+<h1>Regras para operar com o Fast Money Bot</h1>
+<p>O Fast Money Bot automatiza as operações, enquanto a gestão do capital continua a cargo do participante. As recomendações de uso do FMB consideram as características do algoritmo de negociação e de seu modelo matemático.</p>
+<h2>1. Distribuição do capital</h2>
+<p>Recomenda-se dividir em duas partes o capital destinado ao uso com o FMB:</p>
+<p><strong>Capital de negociação</strong> é o conjunto de recursos usados diretamente nas operações.</p>
+<p><strong>Capital de reserva</strong> é o conjunto de recursos extras para manter o algoritmo em funcionamento em períodos de maior carga operacional.</p>
+<p>Ter capital de reserva não é condição para se conectar ao FMB, mas recomenda-se fortemente constituí-lo.</p>
+<p>Com os ajustes padrão, recomenda-se distribuir o capital na proporção de 50/50.</p>
+<figure class="fmb-article-figure" data-figure="rules-1"></figure>
+<p>De preferência, a reserva deve ficar em uma conta separada na mesma corretora, para que os recursos possam ser transferidos rapidamente para a conta de negociação quando necessário.</p>
+<p>Outras formas de manter a reserva são aceitáveis, desde que seja possível depositar recursos a tempo na conta de negociação.</p>
+<p>O valor recomendado para a reserva foi determinado com base no modelo matemático e nos resultados dos testes do FMB. Durante todo o período de testes, não foi necessário aportar recursos acima da reserva prevista. Ainda assim, não se pode excluir totalmente a possibilidade de uma condição atípica de mercado que exija algum aumento da reserva. No momento, trata-se de um cenário exclusivamente hipotético.</p>
+<h2>2. Multiplicador de cópia</h2>
+<p>O multiplicador de cópia determina o volume das operações copiadas e influencia diretamente a carga operacional.</p>
+<p><strong>O multiplicador recomendado é 1.</strong> O modelo matemático básico do Fast Money Bot foi calculado para esse valor.</p>
+<p>Com o aumento do multiplicador, crescem tanto o resultado financeiro potencial quanto a amplitude das variações do patrimônio da conta de negociação.</p>
+<p>O valor recomendado do capital de reserva é calculado em proporção ao multiplicador escolhido.</p>
+<figure class="fmb-article-figure" data-figure="rules-2"></figure>
+<h3>Considerações sobre o uso de um multiplicador maior</h3>
+<p>Em condições operacionais comparáveis, uma conta com multiplicador acima de 1 atinge uma queda de 50% antes da conta do robô.</p>
+<figure class="fmb-article-figure" data-figure="rules-3"></figure>
+<p class="fmb-article-caption">Exemplo de cálculo com cópia proporcional e condições de negociação comparáveis.</p>
+<p>O bot do FMB no Telegram envia um aviso para utilizar o capital de reserva somente quando a conta do robô atinge uma queda de 50%.</p>
+<p>O FMB não tem informações sobre os parâmetros individuais nem sobre o estado das contas de negociação dos participantes. Por isso, não são previstos avisos personalizados que levem em conta o multiplicador escolhido.</p>
+<p>Ao utilizar um multiplicador acima de 1, é necessário acompanhar a conta por conta própria e usar a reserva a tempo, sem esperar pelo aviso correspondente do FMB.</p>
+<p><strong>O multiplicador maior é destinado exclusivamente a participantes experientes</strong>, que compreendam o funcionamento do mercado de câmbio, a gestão do capital e como o aumento do volume das operações afeta a conta de negociação.</p>
+<p>O multiplicador preferencial é 1, conforme o modelo matemático básico do FMB.</p>
+<h2>3. Uso do capital de reserva</h2>
+<p>Quando a queda atual chega a 50%, recomenda-se utilizar todo o capital de reserva previsto.</p>
+<p>Para acompanhamento independente, são usados dois indicadores da plataforma de negociação:</p>
+<p><strong>Balance (saldo)</strong> é o montante dos recursos considerando as operações encerradas, os depósitos e as retiradas.</p>
+<p><strong>Equity (patrimônio)</strong> é o valor atual do capital considerando as posições abertas.</p>
+<p>Se o indicador Equity corresponder à metade do Balance, a queda atual é de 50%.</p>
+<figure class="fmb-article-figure" data-figure="rules-4"></figure>
+<p class="fmb-article-caption">Exemplo em que o resultado financeiro das posições abertas permanece igual no momento do depósito.</p>
+<p>O depósito do capital de reserva aumenta a margem livre e dá ao algoritmo espaço adicional para continuar operando.</p>
+<p>Depois de encerrada a grade de operações que exigiu o depósito, a reserva pode retornar à conta separada, levando em conta a situação da conta de negociação e a possibilidade de retirada.</p>
+<h2>4. Alteração do capital de negociação</h2>
+<p>Os participantes do FMB determinam o tamanho do próprio capital de negociação e podem aumentá-lo durante a participação.</p>
+<p>Ao aumentar o capital de negociação, é necessário considerar a escala de cópia vigente. O ajuste automático da escala adapta o volume das operações seguintes à nova relação entre os saldos do participante e do robô.</p>
+<p>Como o recálculo da escala pode demorar após o depósito, não se recomenda mudar o multiplicador de cópia por conta própria para acelerar esse processo.</p>
+<p>Ao aumentar o capital de negociação, recomenda-se elevar proporcionalmente o capital de reserva.</p>
+<figure class="fmb-article-figure" data-figure="rules-5"></figure>
+<p class="fmb-article-caption">O multiplicador de cópia permanece inalterado.</p>
+<p>Os participantes determinam por conta própria a frequência de retirada dos lucros.</p>
+<p>A corretora realiza as liquidações duas vezes por mês. Após a conclusão das liquidações e antes do início da semana de negociação seguinte, é possível retirar os lucros disponíveis sem desativar a cópia.</p>
+<h2>5. Intervenção direta na negociação</h2>
+<p>As cestas de operações do FMB funcionam de forma interligada. O resultado financeiro de operações individuais não reflete o resultado de todo o sistema de negociação.</p>
+<p>Para preservar a lógica de negociação prevista pelo algoritmo, recomenda-se:</p>
+<ul>
+<li>Não encerrar operações individuais manualmente sem avaliar as consequências para as demais posições.</li>
+<li>Não abrir operações próprias na conta conectada ao FMB.</li>
+<li>Não alterar o multiplicador de cópia sem necessidade.</li>
+<li>Ao se conectar, copiar apenas posições novas.</li>
+</ul>
+<p>Quando a cópia é desativada, as posições copiadas que continuam abertas são encerradas aos preços atuais de mercado. Por isso, é necessário considerar a situação da conta de negociação antes de desativar a cópia.</p>
+<h2>6. Acompanhamento da conta de negociação</h2>
+<p>A corretora copia as operações automaticamente. Não é necessário manter o computador ou a plataforma de negociação ligados o tempo todo.</p>
+<p>O acompanhamento da conta de negociação própria é feito no MetaTrader 4 ou na área do cliente da corretora.</p>
+<p>O bot do FMB no Telegram informa quando a conta do robô chega ao limite para o uso do capital de reserva e quando a cesta de operações correspondente é encerrada posteriormente.</p>
+<figure class="fmb-article-figure" data-figure="rules-6"></figure>
+<p>Para receber as informações a tempo, é necessário inscrever-se no <a href="https://t.me/FastMoneyBot_Robot"><u>bot do FMB no Telegram</u></a> e manter as notificações ativadas.</p>
+<p>As notificações são geradas com base no estado da conta do robô de negociação. Cada participante acompanha sua própria conta de forma independente, especialmente ao usar um multiplicador de cópia maior.</p>
+<h2>7. Disciplina financeira</h2>
+<p>Recomenda-se negociar com capital disponível que não esteja destinado a despesas cotidianas essenciais.</p>
+<p>Não se recomenda usar recursos emprestados, aumentar a carga operacional sob influência de resultados anteriores ou tomar decisões baseadas em emoções.</p>
+<p>O FMB usa uma configuração de negociação agressiva. O capital de reserva fornece margem adicional, mas não garante a preservação dos recursos.</p>
+<figure class="fmb-article-figure" data-figure="rules-7"></figure>
+<p>Seguir essas recomendações permite usar o Fast Money Bot de acordo com o modelo matemático previsto e manter o controle independente sobre o próprio capital.</p>
+</article>
+</main>
+</body>
+</html>

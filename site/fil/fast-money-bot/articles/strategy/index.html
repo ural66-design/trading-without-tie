@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fil">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="fmb-timezone-endpoint" content="https://api.vladimir1.com/miniapp/timezone">
+<meta name="robots" content="noindex">
+<title>Diskarte sa pag-trade ng Fast Money Bot — Fast Money Bot</title>
+<link rel="icon" href="../../../../assets/tabs/fmb.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../../../src/site.css?v=45b18b501594">
+<link rel="stylesheet" href="../../../../src/fmb-articles.css">
+<script type="module" src="../../../../src/fmb-timezone.js?v=20261128miniapp"></script>
+<script type="module" src="../../../../src/fmb-articles.js"></script>
+</head>
+<body class="guide fmb fmb-guide telegram-guide fmb-articles" data-page="fmb-articles">
+<main class="panel">
+<nav aria-label="Mga kapaki-pakinabang na artikulo"><a data-article-nav class="back" href="../">Bumalik sa talaan ng nilalaman</a></nav>
+<article>
+<h1>Diskarte sa pag-trade ng Fast Money Bot</h1>
+<p>Ang Fast Money Bot (FMB) ay isang awtomatikong sistema ng pag-trade sa merkado ng palitan ng pera.</p>
+<h2>1. Diskarte sa pag-trade</h2>
+<p>Gumagamit ang FMB ng tatlong pangkat ng mga trade. Bawat pangkat ay sumusunod sa sarili nitong lohika sa pag-trade.</p>
+<p><strong>Pangkat na sumusunod sa trend</strong></p>
+<p>Dinisenyo ito para mag-trade kasabay ng pangunahing direksiyon ng presyo: bumili sa pataas na trend at magbenta sa pababang trend.</p>
+<p><strong>Pangkat</strong><strong> na sumasalungat sa trend</strong></p>
+<p>Nakabatay ito sa isang mahalagang katangian ng merkado ng palitan ng pera: ang mga pansamantalang pag-atras ng presyo o pullback.</p>
+<p>Ang pullback ay pansamantalang paggalaw ng presyo na salungat sa pangunahing trend. Sinasamantala ito ng malalaking kalahok sa merkado upang makabuo ng mga posisyon. Nakakatulong sa paglitaw nito ang pagsasara ng mga trade at pagpapatupad ng mga order sa kabaligtarang direksiyon.</p>
+<p>Kahit malakas ang trend, paalon ang galaw ng presyo. Likas na bahagi ng merkado ng palitan ng pera ang mga pullback. Dito nakabatay ang diskarte ng FMB laban sa trend, na gumagamit ng pag-average ng presyo.</p>
+<p><strong>Pambalanse</strong></p>
+<p>Natatanging mekanismo ng FMB na dinisenyo para mag-trade kapag patagilid ang galaw ng presyo, balansehin ang bigat ng pag-trade, at pabilisin ang pagbangon ng kapital.</p>
+<figure class="fmb-article-figure" data-figure="strategy-1"></figure>
+<p>Sabay-sabay na umaandar at nagtutulungan ang tatlong pangkat, kaya nagagamit ang iba’t ibang paggalaw ng merkado sa iisang sistema ng pag-trade.</p>
+<h2>2. Mga teknolohiya sa pag-trade</h2>
+<p>Bawat isa sa tatlong pangkat ay may sariling algorithm para sa dinamikong pamamahala ng mga parameter sa pag-trade.</p>
+<p>Dahil dito, maaaring:</p>
+<ul>
+<li>Mas mahusay na mapakinabangan ang maliliit na galaw ng presyo kapag kalmado ang merkado.</li>
+<li>Maiangkop ang tindi ng pag-trade sa mga pagbabago sa aktibidad ng merkado.</li>
+<li>Mapamahalaan ang bigat ng pag-trade habang tumatagal ang isang trend.</li>
+<li>Mapaliit ang pullback na kailangan upang maisara ang pangkat ng mga trade.</li>
+</ul>
+<h2>3. Konpigurasyon ng pag-trade</h2>
+<ul>
+<li><strong>Pares ng pera: </strong>EUR/USD.</li>
+<li><strong>Time frame: </strong>M1 (1 minuto).</li>
+<li><strong>Konpigurasyon: </strong>agresibo.</li>
+</ul>
+<p>Pinili ang EUR/USD dahil sa mataas na liquidity at relatibong mababang gastos sa pag-trade.</p>
+<p>Sa isang minutong time frame, napapakinabangan kahit ang maliliit na galaw ng presyo. Pinatataas naman ng agresibong setting ang tindi ng pag-trade.</p>
+<h2>4. Kapital sa pag-trade at reserbang kapital</h2>
+<p>Maaaring lumaki ang bigat ng pag-trade habang tumatagal ang isang trend. Upang mapanatili ang operasyon ng algorithm sa mga panahong iyon, inirerekomenda ang paghahanda at paggamit ng reserbang kapital.</p>
+<p><strong>Kapital sa pag-trade</strong> ang pondong direktang ginagamit sa pag-trade.</p>
+<p><strong>Reserbang kapital</strong> ang pondong nakahiwalay at ginagamit kung kinakailangan.</p>
+<p>Mas mainam na itago ang reserba sa isa pang account sa parehong broker. Sa ganitong paraan, mabilis na maililipat ang pondo sa trading account.</p>
+<figure class="fmb-article-figure" data-figure="strategy-2"></figure>
+<p>Tinalakay nang mas detalyado ang paghahati ng kapital at paggamit ng reserba sa artikulong “Mga tuntunin sa pag-trade”.</p>
+<h2>5. Pamamahala ng kapital sa pag-trade</h2>
+<p>Sa konsepto ng pag-trade ng Fast Money Bot, buwanang inaalis ang tubo mula sa account ng robot upang maibalik ang balanse sa orihinal na halaga.</p>
+<p>Pangunahing layunin nito na manatiling abot-kaya para sa mga bagong kalahok ang halagang kailangan upang makasali sa FMB, anuman ang itinagal ng operasyon ng algorithm at ang naipong resulta sa pananalapi.</p>
+<p>Ang mga kalahok ang nagpapasya sa halaga ng sarili nilang kapital sa pag-trade at sa dalas ng pag-withdraw ng tubo.</p>
+</article>
+</main>
+</body>
+</html>

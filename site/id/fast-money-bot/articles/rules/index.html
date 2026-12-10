@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="fmb-timezone-endpoint" content="https://api.vladimir1.com/miniapp/timezone">
+<meta name="robots" content="noindex">
+<title>Aturan trading dengan Fast Money Bot — Fast Money Bot</title>
+<link rel="icon" href="../../../../assets/tabs/fmb.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../../../src/site.css?v=45b18b501594">
+<link rel="stylesheet" href="../../../../src/fmb-articles.css">
+<script type="module" src="../../../../src/fmb-timezone.js?v=20261128miniapp"></script>
+<script type="module" src="../../../../src/fmb-articles.js"></script>
+</head>
+<body class="guide fmb fmb-guide telegram-guide fmb-articles" data-page="fmb-articles">
+<main class="panel">
+<nav aria-label="Artikel bermanfaat"><a data-article-nav class="back" href="../">Kembali ke daftar isi</a></nav>
+<article>
+<h1>Aturan trading dengan Fast Money Bot</h1>
+<p>Fast Money Bot mengotomatiskan transaksi, sedangkan pengelolaan modal tetap menjadi tanggung jawab peserta. Rekomendasi penggunaan FMB disusun dengan mempertimbangkan karakteristik algoritme perdagangan dan model matematisnya.</p>
+<h2>1. Pembagian modal</h2>
+<p>Modal yang akan digunakan bersama FMB sebaiknya dibagi menjadi dua:</p>
+<p><strong>Modal perdagangan</strong> adalah dana yang digunakan langsung untuk transaksi.</p>
+<p><strong>Modal cadangan</strong> adalah dana tambahan untuk menjaga agar algoritme tetap beroperasi saat beban perdagangan meningkat.</p>
+<p>Modal cadangan bukan syarat wajib untuk terhubung ke FMB, tetapi menyediakan cadangan sangat disarankan.</p>
+<p>Dengan pengaturan standar, pembagian modal yang disarankan adalah 50/50.</p>
+<figure class="fmb-article-figure" data-figure="rules-1"></figure>
+<p>Cadangan sebaiknya disimpan di rekening terpisah pada broker yang sama agar dapat dipindahkan dengan cepat ke rekening perdagangan apabila diperlukan.</p>
+<p>Penyimpanan dengan cara lain juga dimungkinkan selama rekening perdagangan dapat diisi tepat waktu.</p>
+<p>Jumlah modal cadangan yang disarankan ditentukan berdasarkan model matematis dan hasil pengujian FMB. Selama seluruh periode pengujian, tidak diperlukan dana tambahan di luar cadangan yang disiapkan. Meski demikian, kemungkinan munculnya kondisi pasar yang tidak biasa sehingga diperlukan sedikit tambahan cadangan tidak dapat dikesampingkan sepenuhnya. Saat ini, skenario tersebut sepenuhnya bersifat hipotetis.</p>
+<h2>2. Pengali penyalinan</h2>
+<p>Pengali penyalinan menentukan volume transaksi yang disalin dan langsung memengaruhi beban perdagangan.</p>
+<p><strong>Pengali yang disarankan adalah 1.</strong> Model matematis dasar Fast Money Bot dirancang untuk nilai ini.</p>
+<p>Pengali yang lebih tinggi memperbesar potensi hasil keuangan sekaligus besarnya perubahan ekuitas rekening perdagangan.</p>
+<p>Jumlah modal cadangan yang disarankan dihitung secara proporsional terhadap pengali yang dipilih.</p>
+<figure class="fmb-article-figure" data-figure="rules-2"></figure>
+<h3>Hal yang perlu diperhatikan saat memakai pengali lebih tinggi</h3>
+<p>Dalam kondisi perdagangan yang sebanding, rekening dengan pengali di atas 1 mencapai penurunan 50% lebih cepat daripada rekening robot perdagangan.</p>
+<figure class="fmb-article-figure" data-figure="rules-3"></figure>
+<p class="fmb-article-caption">Contoh perhitungan dengan penyalinan proporsional dan kondisi perdagangan yang sebanding.</p>
+<p>Bot Telegram FMB mengirim pemberitahuan untuk menggunakan modal cadangan hanya apabila rekening robot perdagangan mencapai penurunan 50%.</p>
+<p>FMB tidak mengetahui parameter individu dan keadaan rekening perdagangan setiap peserta. Karena itu, tidak ada pemberitahuan personal berdasarkan pengali yang dipilih.</p>
+<p>Apabila pengali di atas 1 digunakan, rekening perdagangan perlu dipantau secara mandiri dan modal cadangan digunakan tepat waktu tanpa menunggu pemberitahuan dari FMB.</p>
+<p><strong>Pengali yang lebih tinggi hanya diperuntukkan bagi peserta berpengalaman</strong> yang memahami cara kerja pasar valuta asing, pengelolaan modal, dan perubahan kondisi rekening ketika volume transaksi naik.</p>
+<p>Pengali 1 lebih disarankan karena sesuai dengan model matematis dasar FMB.</p>
+<h2>3. Penggunaan modal cadangan</h2>
+<p>Saat penurunan saat ini mencapai 50%, seluruh modal cadangan yang telah disiapkan sebaiknya digunakan.</p>
+<p>Untuk memantau rekening secara mandiri, dua indikator berikut pada terminal perdagangan perlu diperhatikan:</p>
+<p><strong>Balance (Saldo)</strong> adalah jumlah dana setelah memperhitungkan transaksi tertutup, setoran, dan penarikan.</p>
+<p><strong>Equity (Ekuitas)</strong> adalah nilai modal saat ini, termasuk posisi terbuka.</p>
+<p>Apabila Equity bernilai setengah dari Balance, penurunan saat ini adalah 50%.</p>
+<figure class="fmb-article-figure" data-figure="rules-4"></figure>
+<p class="fmb-article-caption">Contoh dengan asumsi hasil keuangan posisi terbuka tetap sama pada saat penyetoran.</p>
+<p>Setoran modal cadangan meningkatkan margin bebas dan memberi ruang tambahan bagi algoritme untuk melanjutkan perdagangan.</p>
+<p>Setelah grid perdagangan yang menyebabkan perlunya setoran ditutup, cadangan dapat dikembalikan ke rekening terpisah dengan mempertimbangkan kondisi rekening perdagangan dan ketersediaan penarikan.</p>
+<h2>4. Perubahan modal perdagangan</h2>
+<p>Peserta FMB menentukan sendiri jumlah modal perdagangan dan dapat menambahnya selama berpartisipasi.</p>
+<p>Saat modal perdagangan ditambah, skala penyalinan yang berlaku perlu diperhatikan. Penskalaan otomatis menyesuaikan volume transaksi berikutnya dengan perubahan rasio saldo peserta terhadap saldo robot.</p>
+<p>Skala penyalinan mungkin tidak langsung dihitung ulang setelah penyetoran. Karena itu, mengubah sendiri pengali penyalinan untuk mempercepat proses tersebut tidak disarankan.</p>
+<p>Saat modal perdagangan ditambah, modal cadangan sebaiknya ditambah secara proporsional.</p>
+<figure class="fmb-article-figure" data-figure="rules-5"></figure>
+<p class="fmb-article-caption">Pengali penyalinan tetap sama.</p>
+<p>Peserta menentukan sendiri frekuensi penarikan laba.</p>
+<p>Broker melakukan penyelesaian perhitungan dua kali sebulan. Setelah penyelesaian selesai dan sebelum pekan perdagangan berikutnya dimulai, laba yang tersedia dapat ditarik tanpa menonaktifkan penyalinan.</p>
+<h2>5. Campur tangan langsung dalam perdagangan</h2>
+<p>Keranjang perdagangan FMB bekerja secara saling terkait. Hasil keuangan transaksi individual tidak mencerminkan hasil seluruh sistem perdagangan.</p>
+<p>Untuk mempertahankan logika perdagangan yang dirancang dalam algoritme, disarankan untuk:</p>
+<ul>
+<li>Tidak menutup transaksi tertentu secara manual tanpa menilai dampaknya terhadap posisi lain.</li>
+<li>Tidak membuka transaksi sendiri di rekening yang terhubung ke FMB.</li>
+<li>Tidak mengubah pengali penyalinan tanpa alasan yang perlu.</li>
+<li>Hanya menyalin posisi baru saat mulai terhubung.</li>
+</ul>
+<p>Ketika penyalinan dinonaktifkan, posisi salinan yang masih terbuka ditutup pada harga pasar saat itu. Karena itu, kondisi rekening perdagangan perlu diperhatikan sebelum penyalinan dinonaktifkan.</p>
+<h2>6. Pemantauan rekening perdagangan</h2>
+<p>Penyalinan transaksi berlangsung otomatis di sisi broker. Komputer atau terminal perdagangan tidak perlu terus menyala.</p>
+<p>Rekening perdagangan sendiri dapat dipantau melalui MetaTrader 4 atau portal nasabah broker.</p>
+<p>Bot Telegram FMB memberi tahu ketika rekening robot perdagangan mencapai ambang penggunaan modal cadangan dan ketika keranjang perdagangan terkait kemudian ditutup.</p>
+<figure class="fmb-article-figure" data-figure="rules-6"></figure>
+<p>Agar informasi diterima tepat waktu, perlu berlangganan <a href="https://t.me/FastMoneyBot_Robot"><u>bot Telegram FMB</u></a> dan memastikan pemberitahuan tetap aktif.</p>
+<p>Pemberitahuan dibuat berdasarkan kondisi rekening robot perdagangan. Peserta memantau rekening sendiri secara mandiri, terutama saat menggunakan pengali penyalinan yang lebih tinggi.</p>
+<h2>7. Disiplin keuangan</h2>
+<p>Perdagangan sebaiknya menggunakan modal bebas yang tidak diperuntukkan bagi pengeluaran wajib sehari-hari.</p>
+<p>Penggunaan dana pinjaman, peningkatan beban perdagangan karena terpengaruh hasil sebelumnya, dan pengambilan keputusan berdasarkan emosi tidak disarankan.</p>
+<p>FMB menggunakan konfigurasi perdagangan agresif. Modal cadangan menyediakan dukungan margin tambahan, tetapi tidak menjamin keamanan dana.</p>
+<figure class="fmb-article-figure" data-figure="rules-7"></figure>
+<p>Dengan mengikuti rekomendasi ini, Fast Money Bot dapat digunakan sesuai model matematisnya sambil mempertahankan kendali mandiri atas modal sendiri.</p>
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fil">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="fmb-timezone-endpoint" content="https://api.vladimir1.com/miniapp/timezone">
+<meta name="robots" content="noindex">
+<title>Mga tuntunin sa pag-trade gamit ang Fast Money Bot — Fast Money Bot</title>
+<link rel="icon" href="../../../../assets/tabs/fmb.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../../../src/site.css?v=45b18b501594">
+<link rel="stylesheet" href="../../../../src/fmb-articles.css">
+<script type="module" src="../../../../src/fmb-timezone.js?v=20261128miniapp"></script>
+<script type="module" src="../../../../src/fmb-articles.js"></script>
+</head>
+<body class="guide fmb fmb-guide telegram-guide fmb-articles" data-page="fmb-articles">
+<main class="panel">
+<nav aria-label="Mga kapaki-pakinabang na artikulo"><a data-article-nav class="back" href="../">Bumalik sa talaan ng nilalaman</a></nav>
+<article>
+<h1>Mga tuntunin sa pag-trade gamit ang Fast Money Bot</h1>
+<p>Awtomatikong isinasagawa ng Fast Money Bot ang mga trade, habang ang pamamahala ng kapital ay pananagutan pa rin ng kalahok. Ang mga rekomendasyon sa paggamit ng FMB ay nakabatay sa mga katangian ng algorithm sa pag-trade at ng modelong matematikal nito.</p>
+<h2>1. Paghahati ng kapital</h2>
+<p>Inirerekomendang hatiin sa dalawang bahagi ang kapital na gagamitin sa FMB:</p>
+<p><strong>Kapital sa pag-trade</strong> ang pondong direktang ginagamit sa pag-trade.</p>
+<p><strong>Reserbang kapital</strong> ang dagdag na pondo upang mapanatili ang operasyon ng algorithm sa mga panahong mabigat ang pag-trade.</p>
+<p>Hindi kailangang may reserbang kapital para makakonekta sa FMB, ngunit mariing inirerekomenda ang paghahanda nito.</p>
+<p>Sa mga karaniwang setting, inirerekomenda ang paghahati ng kapital sa hatian na 50/50.</p>
+<figure class="fmb-article-figure" data-figure="rules-1"></figure>
+<p>Mas mainam na itago ang reserba sa hiwalay na account sa parehong broker, upang mabilis na mailipat ang pondo sa trading account kung kailangan.</p>
+<p>Maaari din ang ibang paraan ng pag-iimbak basta maaaring madagdagan ang pondo ng trading account sa tamang oras.</p>
+<p>Ang inirerekomendang halaga ng reserbang kapital ay ibinatay sa modelong matematikal at sa mga resulta ng pagsubok sa FMB. Sa buong panahon ng pagsubok, hindi kinailangan ang pondong higit sa inilaan na reserba. Gayunman, hindi lubos na maaalis ang posibilidad ng di-karaniwang kondisyon ng merkado na maaaring mangailangan ng kaunting dagdag sa reserba. Sa ngayon, isa lamang itong hipotetikal na sitwasyon.</p>
+<h2>2. Multiplier sa pagkopya</h2>
+<p>Itinatakda ng multiplier sa pagkopya ang laki ng mga kinokopyang trade at direkta nitong naaapektuhan ang bigat ng pag-trade.</p>
+<p><strong>Ang inirerekomendang multiplier ay 1.</strong> Para sa halagang ito idinisenyo ang pangunahing modelong matematikal ng Fast Money Bot.</p>
+<p>Kapag tinaasan ang multiplier, tumataas ang potensiyal na resulta sa pananalapi at lumalaki rin ang pagbabago sa equity ng trading account.</p>
+<p>Kinakalkula ang inirerekomendang reserbang kapital ayon sa proporsiyon ng napiling multiplier.</p>
+<figure class="fmb-article-figure" data-figure="rules-2"></figure>
+<h3>Mga dapat isaalang-alang sa paggamit ng mas mataas na multiplier</h3>
+<p>Sa magkatulad na kondisyon ng pag-trade, mas maagang umaabot sa 50% na drawdown ang account na may multiplier na higit sa 1 kaysa sa account ng robot.</p>
+<figure class="fmb-article-figure" data-figure="rules-3"></figure>
+<p class="fmb-article-caption">Halimbawang kalkulasyon para sa proporsiyonal na pagkopya sa magkatulad na kondisyon ng pag-trade.</p>
+<p>Nagpapadala lamang ang Telegram bot ng FMB ng abisong gamitin ang reserbang kapital kapag umabot sa 50% na drawdown ang account ng robot.</p>
+<p>Walang impormasyon ang FMB tungkol sa indibidwal na mga parameter at kalagayan ng trading account ng mga kalahok, kaya walang personalisadong abiso ayon sa napiling multiplier.</p>
+<p>Kapag gumagamit ng multiplier na higit sa 1, kailangang subaybayan nang sarili ang trading account at gamitin ang reserbang kapital sa tamang oras nang hindi naghihintay ng abiso mula sa FMB.</p>
+<p><strong>Ang mas mataas na multiplier ay para lamang sa mga may karanasang kalahok</strong> na nakauunawa sa merkado ng palitan ng pera, sa pamamahala ng kapital, at sa epekto ng paglaki ng mga trade sa kalagayan ng account.</p>
+<p>Mas mainam ang multiplier na 1 dahil tugma ito sa pangunahing modelong matematikal ng FMB.</p>
+<h2>3. Paggamit ng reserbang kapital</h2>
+<p>Kapag umabot sa 50% ang kasalukuyang drawdown, inirerekomendang gamitin ang buong inilaan na reserbang kapital.</p>
+<p>Sa sariling pagsubaybay, dalawang sukatan sa trading terminal ang dapat pagbatayan:</p>
+<p><strong>Balance (Balanse)</strong> ang halaga ng pondo matapos isaalang-alang ang mga saradong trade, deposito, at withdrawal.</p>
+<p><strong>Equity</strong> ang kasalukuyang halaga ng kapital kapag isinama ang mga bukas na posisyon.</p>
+<p>Kapag kalahati ng Balance ang Equity, 50% ang kasalukuyang drawdown.</p>
+<figure class="fmb-article-figure" data-figure="rules-4"></figure>
+<p class="fmb-article-caption">Halimbawa kung hindi nagbabago ang resulta sa pananalapi ng mga bukas na posisyon sa oras ng pagdeposito.</p>
+<p>Ang pagdeposito ng reserbang kapital ay nagpapalaki sa libreng margin at nagbibigay ng dagdag na puwang upang makapagpatuloy ang algorithm sa pag-trade.</p>
+<p>Kapag nagsara na ang grid ng mga trade na naging dahilan ng pagdeposito, maaaring ibalik ang reserba sa hiwalay na account ayon sa kalagayan ng trading account at sa posibilidad ng pag-withdraw.</p>
+<h2>4. Pagbabago ng kapital sa pag-trade</h2>
+<p>Ang mga kalahok sa FMB ang nagpapasya sa laki ng sarili nilang kapital sa pag-trade at maaari nila itong dagdagan habang kalahok sila.</p>
+<p>Kapag dinagdagan ang kapital sa pag-trade, kailangang isaalang-alang ang umiiral na iskala ng pagkopya. Awtomatikong inaayos ng sistema ang laki ng mga susunod na trade ayon sa bagong ratio ng balanse ng kalahok at ng robot.</p>
+<p>Maaaring hindi agad makalkula muli ang iskala pagkatapos magdeposito. Kaya hindi inirerekomendang baguhin nang kusa ang multiplier sa pagkopya upang pabilisin ang proseso.</p>
+<p>Kapag dinagdagan ang kapital sa pag-trade, inirerekomenda ring dagdagan nang proporsiyonal ang reserbang kapital.</p>
+<figure class="fmb-article-figure" data-figure="rules-5"></figure>
+<p class="fmb-article-caption">Hindi nagbabago ang multiplier sa pagkopya.</p>
+<p>Ang mga kalahok ang nagpapasya sa dalas ng pag-withdraw ng tubo.</p>
+<p>Dalawang beses sa isang buwan nagkakalkula at nagsasara ng mga bayarin ang broker. Pagkatapos ng settlement at bago magsimula ang susunod na linggo ng pag-trade, maaaring i-withdraw ang tubo na magagamit nang hindi itinitigil ang pagkopya.</p>
+<h2>5. Sariling pakikialam sa pag-trade</h2>
+<p>Magkakaugnay ang mga pangkat ng mga trade ng FMB. Hindi ipinakikita ng resulta sa pananalapi ng isang trade ang resulta ng buong sistema ng pag-trade.</p>
+<p>Upang mapanatili ang lohika ng algorithm, inirerekomendang:</p>
+<ul>
+<li>Huwag magsara ng isang trade nang manu-mano nang hindi tinatasa ang epekto sa ibang mga posisyon.</li>
+<li>Huwag magbukas ng sariling trade sa account na konektado sa FMB.</li>
+<li>Huwag baguhin ang multiplier sa pagkopya kung hindi kinakailangan.</li>
+<li>Mga bagong posisyon lamang ang kopyahin sa pagkonekta.</li>
+</ul>
+<p>Kapag itinigil ang pagkopya, isinasara sa kasalukuyang presyo ng merkado ang mga bukas na posisyong kinopya. Dahil dito, kailangang isaalang-alang ang kalagayan ng trading account bago itigil ang pagkopya.</p>
+<h2>6. Pagsubaybay sa trading account</h2>
+<p>Awtomatikong kinokopya ng broker ang mga trade. Hindi kailangang manatiling bukas ang computer o trading terminal.</p>
+<p>Maaaring subaybayan ang sariling trading account sa pamamagitan ng MetaTrader 4 o ng portal para sa mga kliyente ng broker.</p>
+<p>Nag-aabiso ang Telegram bot ng FMB kapag naabot na ng account ng robot ang antas ng paggamit ng reserba at kapag nagsara na ang kaukulang pangkat ng mga trade.</p>
+<figure class="fmb-article-figure" data-figure="rules-6"></figure>
+<p>Upang makatanggap ng impormasyon sa tamang oras, kailangang mag-subscribe sa <a href="https://t.me/FastMoneyBot_Robot"><u>Telegram bot ng FMB</u></a> at panatilihing naka-on ang mga abiso.</p>
+<p>Batay ang mga abiso sa kalagayan ng account ng robot. Ang kalahok ang sumusubaybay sa sarili niyang trading account, lalo na kung gumagamit ng mas mataas na multiplier sa pagkopya.</p>
+<h2>7. Disiplina sa pananalapi</h2>
+<p>Inirerekomendang gumamit sa pag-trade ng libreng kapital na hindi nakalaan sa mahahalagang pang-araw-araw na gastusin.</p>
+<p>Hindi inirerekomenda ang paggamit ng hiniram na pondo, ang pagpapabigat ng pag-trade dahil sa mga nakaraang resulta, at ang pagpapasya batay sa emosyon.</p>
+<p>Agresibo ang konpigurasyon ng FMB sa pag-trade. Ang layunin ng reserbang kapital ay magbigay ng karagdagang margin, ngunit hindi nito ginagarantiya ang kaligtasan ng pondo.</p>
+<figure class="fmb-article-figure" data-figure="rules-7"></figure>
+<p>Sa pagsunod sa mga rekomendasyong ito, magagamit ang Fast Money Bot ayon sa itinakdang modelong matematikal habang napapanatili ang sariling kontrol sa kapital.</p>
+</article>
+</main>
+</body>
+</html>

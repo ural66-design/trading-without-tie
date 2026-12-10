@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="fmb-timezone-endpoint" content="https://api.vladimir1.com/miniapp/timezone">
+<meta name="robots" content="noindex">
+<title>Peraturan berdagang dengan Fast Money Bot — Fast Money Bot</title>
+<link rel="icon" href="../../../../assets/tabs/fmb.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../../../src/site.css?v=45b18b501594">
+<link rel="stylesheet" href="../../../../src/fmb-articles.css">
+<script type="module" src="../../../../src/fmb-timezone.js?v=20261128miniapp"></script>
+<script type="module" src="../../../../src/fmb-articles.js"></script>
+</head>
+<body class="guide fmb fmb-guide telegram-guide fmb-articles" data-page="fmb-articles">
+<main class="panel">
+<nav aria-label="Artikel berguna"><a data-article-nav class="back" href="../">Kembali ke kandungan</a></nav>
+<article>
+<h1>Peraturan berdagang dengan Fast Money Bot</h1>
+<p>Fast Money Bot mengautomasikan urus niaga, manakala pengurusan modal kekal sebagai tanggungjawab peserta. Panduan penggunaan FMB mengambil kira ciri algoritma dagangan dan model matematiknya.</p>
+<h2>1. Agihan modal</h2>
+<p>Modal yang diperuntukkan untuk FMB disarankan dibahagikan kepada dua bahagian:</p>
+<p><strong>Modal dagangan</strong> ialah dana yang digunakan secara langsung dalam dagangan.</p>
+<p><strong>Modal rizab</strong> ialah dana tambahan untuk mengekalkan operasi algoritma ketika beban dagangan meningkat.</p>
+<p>Modal rizab bukan prasyarat untuk menyertai FMB, tetapi penyediaannya amat disarankan.</p>
+<p>Dengan tetapan piawai, agihan modal pada nisbah 50/50 disarankan.</p>
+<figure class="fmb-article-figure" data-figure="rules-1"></figure>
+<p>Rizab sebaik-baiknya disimpan dalam akaun berasingan dengan broker yang sama supaya dana boleh dipindahkan segera ke akaun dagangan apabila perlu.</p>
+<p>Kaedah penyimpanan lain juga boleh digunakan jika dana dapat dimasukkan ke dalam akaun dagangan tepat pada masanya.</p>
+<p>Jumlah modal rizab yang disarankan ditentukan berdasarkan model matematik dan keputusan ujian FMB. Sepanjang tempoh ujian, tiada dana tambahan diperlukan melebihi rizab yang diperuntukkan. Walau bagaimanapun, kemungkinan berlakunya keadaan pasaran luar biasa yang memerlukan sedikit penambahan rizab tidak dapat diketepikan sepenuhnya. Buat masa ini, senario tersebut semata-mata bersifat hipotesis.</p>
+<h2>2. Pengganda salinan</h2>
+<p>Pengganda salinan menentukan saiz dagangan yang disalin dan mempengaruhi beban dagangan secara langsung.</p>
+<p><strong>Pengganda yang disarankan ialah 1.</strong> Model matematik asas Fast Money Bot dikira untuk nilai ini.</p>
+<p>Pengganda yang lebih tinggi meningkatkan potensi hasil kewangan dan magnitud perubahan ekuiti akaun dagangan.</p>
+<p>Jumlah modal rizab yang disarankan dikira secara berkadar dengan pengganda yang dipilih.</p>
+<figure class="fmb-article-figure" data-figure="rules-2"></figure>
+<h3>Perkara yang perlu dipertimbangkan ketika menggunakan pengganda lebih tinggi</h3>
+<p>Dalam keadaan dagangan yang setara, akaun dengan pengganda melebihi 1 mencapai susut nilai 50% lebih awal daripada akaun robot dagangan.</p>
+<figure class="fmb-article-figure" data-figure="rules-3"></figure>
+<p class="fmb-article-caption">Contoh pengiraan bagi penyalinan berkadar dalam keadaan dagangan yang setara.</p>
+<p>Bot Telegram FMB menghantar makluman untuk menggunakan modal rizab hanya apabila akaun robot dagangan mencapai susut nilai 50%.</p>
+<p>FMB tidak mempunyai maklumat tentang parameter individu atau keadaan akaun dagangan peserta. Oleh itu, tiada makluman peribadi mengikut pengganda yang dipilih.</p>
+<p>Jika pengganda melebihi 1 digunakan, akaun perlu dipantau sendiri dan modal rizab perlu digunakan tepat pada masanya tanpa menunggu makluman FMB.</p>
+<p><strong>Pengganda yang lebih tinggi khusus untuk peserta berpengalaman</strong> yang memahami pasaran pertukaran asing, pengurusan modal dan kesan pertambahan saiz dagangan terhadap akaun.</p>
+<p>Pengganda 1 diutamakan kerana selaras dengan model matematik asas FMB.</p>
+<h2>3. Penggunaan modal rizab</h2>
+<p>Apabila susut nilai semasa mencapai 50%, penggunaan seluruh modal rizab yang diperuntukkan disarankan.</p>
+<p>Untuk memantau akaun secara bebas, dua angka pada terminal dagangan perlu dirujuk:</p>
+<p><strong>Balance (Baki)</strong> ialah jumlah dana dengan mengambil kira dagangan yang ditutup, deposit dan pengeluaran.</p>
+<p><strong>Equity (Ekuiti)</strong> ialah nilai semasa modal dengan mengambil kira posisi terbuka.</p>
+<p>Jika Equity bersamaan separuh daripada Balance, susut nilai semasa ialah 50%.</p>
+<figure class="fmb-article-figure" data-figure="rules-4"></figure>
+<p class="fmb-article-caption">Contoh dengan andaian hasil kewangan posisi terbuka tidak berubah semasa deposit dibuat.</p>
+<p>Deposit modal rizab meningkatkan margin bebas dan memberi ruang tambahan kepada algoritma untuk meneruskan dagangan.</p>
+<p>Selepas grid dagangan yang menyebabkan deposit diperlukan ditutup, rizab boleh dikembalikan ke akaun berasingan dengan mengambil kira keadaan akaun dagangan dan ketersediaan pengeluaran.</p>
+<h2>4. Perubahan modal dagangan</h2>
+<p>Peserta FMB menentukan sendiri jumlah modal dagangan dan boleh menambahnya sepanjang tempoh penyertaan.</p>
+<p>Apabila modal dagangan ditambah, skala penyalinan yang digunakan perlu diambil kira. Penskalaan automatik melaraskan saiz dagangan seterusnya mengikut nisbah baki baharu antara peserta dan robot.</p>
+<p>Pengiraan semula skala mungkin tidak berlaku sebaik sahaja deposit dibuat. Oleh itu, menukar pengganda salinan sendiri untuk mempercepat proses ini tidak disarankan.</p>
+<p>Jika modal dagangan ditambah, jumlah modal rizab disarankan ditambah secara berkadar.</p>
+<figure class="fmb-article-figure" data-figure="rules-5"></figure>
+<p class="fmb-article-caption">Pengganda salinan kekal sama.</p>
+<p>Peserta menentukan sendiri kekerapan pengeluaran keuntungan.</p>
+<p>Broker membuat penyelesaian dua kali sebulan. Selepas penyelesaian selesai dan sebelum minggu dagangan berikutnya bermula, keuntungan yang tersedia boleh dikeluarkan tanpa menghentikan penyalinan.</p>
+<h2>5. Campur tangan langsung dalam dagangan</h2>
+<p>Bakul dagangan FMB beroperasi secara saling berkait. Hasil kewangan satu-satu dagangan tidak mencerminkan hasil keseluruhan sistem dagangan.</p>
+<p>Untuk mengekalkan logik dagangan algoritma, perkara berikut disarankan:</p>
+<ul>
+<li>Jangan menutup dagangan individu secara manual tanpa menilai kesannya kepada posisi lain.</li>
+<li>Jangan membuka dagangan sendiri dalam akaun yang disambungkan kepada FMB.</li>
+<li>Jangan menukar pengganda salinan tanpa keperluan.</li>
+<li>Salin hanya posisi baharu apabila mula menyambung.</li>
+</ul>
+<p>Apabila penyalinan dihentikan, posisi salinan yang masih terbuka ditutup pada harga pasaran semasa. Oleh itu, keadaan akaun dagangan perlu dipertimbangkan sebelum penyalinan dihentikan.</p>
+<h2>6. Pemantauan akaun dagangan</h2>
+<p>Urus niaga disalin secara automatik oleh broker. Komputer atau terminal dagangan tidak perlu dihidupkan sepanjang masa.</p>
+<p>Akaun dagangan sendiri boleh dipantau melalui MetaTrader 4 atau portal pelanggan broker.</p>
+<p>Bot Telegram FMB memaklumkan apabila akaun robot dagangan mencapai ambang penggunaan modal rizab dan apabila bakul dagangan yang berkenaan kemudian ditutup.</p>
+<figure class="fmb-article-figure" data-figure="rules-6"></figure>
+<p>Untuk menerima maklumat tepat pada masanya, perlu melanggan <a href="https://t.me/FastMoneyBot_Robot"><u>bot Telegram FMB</u></a> dan memastikan pemberitahuan kekal diaktifkan.</p>
+<p>Makluman dijana berdasarkan keadaan akaun robot dagangan. Peserta memantau akaun sendiri secara bebas, khususnya jika menggunakan pengganda salinan yang lebih tinggi.</p>
+<h2>7. Disiplin kewangan</h2>
+<p>Disarankan supaya dagangan menggunakan lebihan modal yang tidak diperuntukkan untuk perbelanjaan harian asas.</p>
+<p>Penggunaan wang pinjaman, peningkatan beban dagangan akibat dipengaruhi hasil terdahulu dan keputusan mengikut emosi tidak disarankan.</p>
+<p>FMB menggunakan konfigurasi dagangan agresif. Modal rizab memberi perlindungan margin tambahan tetapi tidak menjamin keselamatan dana.</p>
+<figure class="fmb-article-figure" data-figure="rules-7"></figure>
+<p>Mengikuti panduan ini membolehkan Fast Money Bot digunakan mengikut model matematik yang ditetapkan sambil mengekalkan kawalan bebas terhadap modal sendiri.</p>
+</article>
+</main>
+</body>
+</html>

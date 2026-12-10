@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="fmb-timezone-endpoint" content="https://api.vladimir1.com/miniapp/timezone">
+<meta name="robots" content="noindex">
+<title>Yapay zekâ analiz raporu — Fast Money Bot</title>
+<link rel="icon" href="../../../../assets/tabs/fmb.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../../../src/site.css?v=45b18b501594">
+<link rel="stylesheet" href="../../../../src/fmb-articles.css">
+<script type="module" src="../../../../src/fmb-timezone.js?v=20261128miniapp"></script>
+<script type="module" src="../../../../src/fmb-articles.js"></script>
+</head>
+<body class="guide fmb fmb-guide telegram-guide fmb-articles" data-page="fmb-articles">
+<main class="panel">
+<nav aria-label="Yararlı makaleler"><a data-article-nav class="back" href="../">İçindekilere dön</a></nav>
+<article>
+<h1>Yapay zekâ analiz raporu</h1>
+<p>Fast Money Bot · EUR/USD · M1 · 2 Ocak 2026 – 4 Aralık 2026</p>
+<p>Araştırma, MetaTrader 4 Strateji Test Aracı’nın ayrıntılı raporuna dayanmaktadır. 6.253 kapanmış işlem dâhil olmak üzere 61.150 işlem kaydı analiz edilmiştir. Algoritmanın performansına, üç işlem sepetinin etkileşimine, sermayenin toparlanma hızına ve rezerv kullanım eşiğine ulaşma sıklığına özellikle odaklanılmıştır.</p>
+<h2>1. Test koşulları</h2>
+<table class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Parametre</strong></th><th scope="col"><strong>Değer</strong></th></tr></thead><tbody><tr><td>Döviz çifti / zaman dilimi</td><td>EUR/USD · M1</td></tr>
+<tr><td>Yapılandırma</td><td>Agresif</td></tr>
+<tr><td>Dönem</td><td>2 Ocak 2026 – 4 Aralık 2026</td></tr>
+<tr><td>Başlangıç işlem sermayesi</td><td>20.000</td></tr>
+<tr><td>Öngörülen rezerv sermayesi</td><td>20.000</td></tr>
+<tr><td>Geçmiş çubuklar / modellenen tikler</td><td>347.387 / 28.034.467</td></tr>
+<tr><td>Modelleme yöntemi</td><td>Her tik</td></tr>
+<tr><td>Grafik uyumsuzluğu hataları</td><td>0</td></tr></tbody></table>
+<p>İlk testte yalnızca işlem sermayesi kullanılmıştır. Rezerv kullanımına ilişkin değerlendirme, kârın her ay çekilmesi ve bakiyenin 20.000 düzeyine döndürülmesi dikkate alınarak ayrı yapılmıştır.</p>
+<h2>2. Temel göstergeler</h2>
+<figure class="fmb-article-figure" data-figure="report-1"></figure>
+<p>İşlem bakiyesi neredeyse 3,5 katına çıktı. Kâr faktörünün 2,33 olması, brüt kârın brüt zararın 2,33 katı olduğunu gösterir. Toparlanma faktörü olan 2,30, net sonucun parasal olarak en yüksek düşüşe oranıdır (21.709,06).</p>
+<p>Pozitif beklenen getiri +7,99’dur: Kârlı ve zararlı işlemlerin tümü dikkate alındığında, 6.253 işlemde işlem başına ortalama sonuç pozitiftir.</p>
+<h3>İşlem sonuçlarının dağılımı</h3>
+<figure class="fmb-article-figure" data-figure="report-2"></figure>
+<p>İşlemlerin yaklaşık %80’i pozitif sonuçla kapanmıştır. Bu oran ve 2,33 kâr faktörü, algoritmanın incelenen geçmiş dönemdeki performansını gösterir.</p>
+<h2>3. İşlem bakiyesinin seyri</h2>
+<figure class="fmb-article-figure" data-figure="report-3"></figure>
+<p class="fmb-article-caption">Grafik, açık pozisyonlar hariç olmak üzere kapanan işlemlerin birikimli sonucunu gösterir.</p>
+<figure class="fmb-article-figure" data-figure="report-4"></figure>
+<p>İşlem kapatılan 264 günün 261’i pozitif sonuçla tamamlandı. 49 haftalık aralığın tümü, 11 tam takvim ayı ve aralık ayının incelenen bölümü pozitif sonuç verdi. İşlem sonucu, incelenen dönemin tamamına yayıldı.</p>
+<figure class="fmb-article-figure" data-figure="report-5"></figure>
+<p class="fmb-article-caption">MT4 test aracının özgün grafiği: açık pozisyonlar dâhil bakiye ve özsermaye.</p>
+<h3>Aylara göre sonuçlar</h3>
+<p>FMB’nin işlem yaklaşımı, kârın her ay çekilmesini ve işlem bakiyesinin başlangıç değerine dönmesini öngörür. Aşağıdaki göstergeler, ilk testin gerçekleşen sonuçlarından hareketle 20.000 sabit işlem sermayesine göre hesaplanmıştır.</p>
+<figure class="fmb-article-figure" data-figure="report-6"></figure>
+<table class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Ay</strong></th><th scope="col"><strong>İşlem sayısı</strong></th><th scope="col"><strong>Net sonuç</strong></th><th scope="col"><strong>20.000’e oranı</strong></th></tr></thead><tbody><tr><td>Ocak</td><td>659</td><td>+7.189,52</td><td>+%35,95</td></tr>
+<tr><td>Şubat</td><td>515</td><td>+4.258,34</td><td>+%21,29</td></tr>
+<tr><td>Mart</td><td>903</td><td>+4.806,01</td><td>+%24,03</td></tr>
+<tr><td>Nisan</td><td>663</td><td>+6.524,79</td><td>+%32,62</td></tr>
+<tr><td>Mayıs</td><td>470</td><td>+1.612,19</td><td>+%8,06</td></tr>
+<tr><td>Haziran</td><td>562</td><td>+7.952,40</td><td>+%39,76</td></tr>
+<tr><td>Temmuz</td><td>481</td><td>+1.148,73</td><td>+%5,74</td></tr>
+<tr><td>Ağustos</td><td>319</td><td>+2.153,88</td><td>+%10,77</td></tr>
+<tr><td>Eylül</td><td>399</td><td>+3.007,37</td><td>+%15,04</td></tr>
+<tr><td>Ekim</td><td>591</td><td>+3.279,02</td><td>+%16,40</td></tr>
+<tr><td>Kasım</td><td>597</td><td>+7.290,60</td><td>+%36,45</td></tr>
+<tr><td>Aralık (1–4)</td><td>94</td><td>+762,61</td><td>+%3,81</td></tr>
+<tr><td><strong>Toplam</strong></td><td><strong>6.253</strong></td><td><strong>+49.985,46</strong></td><td><strong>+%249,93</strong></td></tr></tbody></table>
+<p class="fmb-article-caption">Aralık tam ay değildir (1–4 Aralık). Ocak–kasım aylık ortalaması sabit bir tabana göre hesaplanmıştır.</p>
+<figure class="fmb-article-figure" data-figure="report-7"></figure>
+<p class="fmb-article-caption">Bu işlem, ilk test sonuçlarının normalleştirilmesidir. Kârın her ay çekildiği ve para yatırıldığı ayrı bir test değildir.</p>
+<h2>4. Üç işlem sepetinin performansı</h2>
+<p>Fast Money Bot eş zamanlı çalışan üç işlem sepetini birleştirir. Trend sepeti fiyatın yönlü hareketlerinden yararlanır ve genel işlem sonucuna katkı sağlar. Trend karşıtı sepet döviz piyasasındaki geri çekilmelerden ve fiyat ortalaması almaktan yararlanır. Dengeleyici, yatay hareketlerde çalışır, işlem yükünü dengeler ve sermayenin toparlanmasını hızlandırır.</p>
+<figure class="fmb-article-figure" data-figure="report-8"></figure>
+<p>Trend sepetinin özelliklerini taşıyan 450 bağımsız işlem belirlendi. Diğer işlemler toplam sonucun yaklaşık %96,7’sini sağladı. Sonucun büyük bölümünü birbirine bağlı işlem mekanizmaları oluşturur. Test günlüğü işlemleri sepete göre etiketlemediğinden, bu dağılım tahminidir.</p>
+<h2>5. Artan işlem yükü altında algoritmanın davranışı</h2>
+<p>Tekil işlemlerdeki negatif sonuçların en yoğun olduğu altı gün belirlendi. Bu günler toplam brüt zararın %53,26’sını oluşturdu. Buna rağmen her gün, kapanan işlemlerin toplamında pozitif sonuç verdi.</p>
+<figure class="fmb-article-figure" data-figure="report-9"></figure>
+<figure class="fmb-article-figure" data-figure="report-10"></figure>
+<p>Trend karşıtı sepet ile dengeleyicinin etkileşimi özellikle işlem yükünün arttığı dönemlerde belirgindir. İncelenen olaylarda algoritma tekil işlemlerin negatif sonuçlarını telafi etmiş ve nihai finansal sonucun önemli bir bölümünü oluşturmuştur.</p>
+<h2>6. Sermayenin toparlanma performansı</h2>
+<p>Bir işlem algoritmasının önemli özellikleri arasında hem düşüşün derinliği hem de toparlanma hızı yer alır. En yüksek yüke maruz kalan işlem ızgaralarının toparlanma süresi de incelenmiştir.</p>
+<table class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Tarih</strong></th><th scope="col"><strong>Gözlenen zirveden ızgaranın kapanışına kadar</strong></th></tr></thead><tbody><tr><td>20 Ocak</td><td>1 sa.</td></tr>
+<tr><td>9 Şubat</td><td>1 sa. 29 dk.</td></tr>
+<tr><td>3 Mart</td><td>57 dk.</td></tr>
+<tr><td>24 Haziran</td><td>1 sa. 15 dk.</td></tr></tbody></table>
+<figure class="fmb-article-figure" data-figure="report-11"></figure>
+<figure class="fmb-article-figure" data-figure="report-12"></figure>
+<p>İncelenen dört olayın hepsinde ilgili işlem ızgaraları, işlem yükünün gözlemlenen zirvesinden sonra bir buçuk saatten kısa sürede kapanmıştır. Sonuçlar, FMB’nin dengeleyici mekanizmalarının incelenen piyasa durumlarında nasıl çalıştığını gösterir.</p>
+<h2>7. Rezerv sermayesinin kullanımı</h2>
+<figure class="fmb-article-figure" data-figure="report-13"></figure>
+<p>Rezervin kullanım sıklığını tahmin etmek için kârın her ay çekilmesi ve işlem bakiyesinin 20.000’e döndürülmesi dikkate alınmıştır. Düşüş, işlem bakiyesinin %50’sine ulaştığında rezerv sermayesi kullanılır. Bir ızgara içindeki tekrarlayan yük değişimleri tek bir olay olarak sayılır.</p>
+<h3>Rezerv eşiğine ulaşılan olaylar</h3>
+<p>İncelenen dönemde, hesaplama senaryosunda belirlenen eşiğe ulaşan dört işlem ızgarası tespit edilmiştir.</p>
+<table class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Tarih</strong></th><th scope="col"><strong>Tahmini zirve</strong></th><th scope="col"><strong>%50’nin altına inene kadar geçen süre</strong></th></tr></thead><tbody><tr><td>20 Ocak</td><td>%63,04</td><td>5 dk.</td></tr>
+<tr><td>9 Şubat</td><td>%100,73</td><td>8 dk.</td></tr>
+<tr><td>3 Mart</td><td>%75,52</td><td>19 dk.</td></tr>
+<tr><td>24 Haziran</td><td>%61,27</td><td>43 dk.</td></tr></tbody></table>
+<figure class="fmb-article-figure" data-figure="report-14"></figure>
+<figure class="fmb-article-figure" data-figure="report-15"></figure>
+<p>Toplam sermaye hesaba katıldığında, belirlenen olaylar arasında yükün en yüksek olduğu olaydaki tahmini düşüş yaklaşık %51,71’dir. İlgili dört işlem ızgarasının tamamı ilk testte kapanmıştır.</p>
+<p class="fmb-article-caption">Yöntem: İşlemlerin gerçekleşme fiyatlarına göre tahmin yapılmış ve bakiyenin her ay 20.000’e döndüğü varsayılmıştır. Aralıklar kesintisiz özsermaye geçmişine değil, gözlemlenen işlemlere göre belirlenmiştir. İlk testte para yatırma ve çekme yapılmamış, rezerv senaryosu için ayrı bir test yürütülmemiştir.</p>
+<h2>8. Her iki yönde işlem</h2>
+<figure class="fmb-article-figure" data-figure="report-16"></figure>
+<p>Analiz, finansal sonucun alış (%54,03) ve satış (%45,97) arasında neredeyse eşit dağıldığını gösterdi. İncelenen yapılandırmanın performansı, döviz piyasasının ağırlıklı olarak tek yönde hareket etmesine bağlı değildi.</p>
+<h2>9. İşlemlerin süresi</h2>
+<figure class="fmb-article-figure" data-figure="report-17"></figure>
+<figure class="fmb-article-figure" data-figure="report-18"></figure>
+<p>İşlemlerin yarısı 1 saat 35 dakika içinde, %86’dan fazlası ise bir günden kısa sürede kapandı. İşlem kapanışı olan günlerde ortalama yaklaşık 24 işlem tamamlandı. Pozisyonların açık kalma süresini sabit bir zaman aralığı yerine piyasanın durumu ve işlem koşulları belirler.</p>
+<h2>10. Yapay zekânın vardığı sonuç</h2>
+<p>Fast Money Bot, üç işlem sepetinin etkileşimine ve işlem parametrelerinin dinamik yönetimine dayanan bütünleşik ve uyarlanabilir bir otomatik işlem sistemidir.</p>
+<figure class="fmb-article-figure" data-figure="report-19"></figure>
+<p>Araştırma; 6.253 işlemlik örneklemde pozitif beklenen getiri, her iki yönde etkili işlem, yüksek işlem yoğunluğu ve ilk testin ek para yatırılmadan tamamlandığını gösterdi. Trend karşıtı sepet ile dengeleyicinin etkileşimi, FMB’nin başlıca teknolojik özelliklerinden biri olarak öne çıkar.</p>
+<p>Bu göstergeler, işlem yaklaşımının tarihsel test koşullarındaki performansını yansıtır. Güncel işlem sonuçları herkese açık MyFxBook izlemesinde yer almaktadır:</p>
+<p class="fmb-article-caption"><a href="https://www.myfxbook.com/portfolio/fast-money-bot/11150309">https://www.myfxbook.com/portfolio/fast-money-bot/11150309</a></p>
+<p>Sermaye dağılımının ve rezerv kullanımının ilkeleri «İşlem kuralları» makalesinde sunulmaktadır.</p>
+<p class="fmb-article-caption">Bu analiz, 2 Ocak 2026 – 4 Aralık 2026 dönemine ait ayrıntılı MetaTrader 4 Strategy Tester raporu ve Fast Money Bot işlem stratejisinin açıklaması kullanılarak ChatGPT (OpenAI) tarafından hazırlanmıştır.</p>
+</article>
+</main>
+</body>
+</html>

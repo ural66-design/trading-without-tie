@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="fmb-timezone-endpoint" content="https://api.vladimir1.com/miniapp/timezone">
+<meta name="robots" content="noindex">
+<title>Chiến lược giao dịch của Fast Money Bot — Fast Money Bot</title>
+<link rel="icon" href="../../../../assets/tabs/fmb.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../../../src/site.css?v=45b18b501594">
+<link rel="stylesheet" href="../../../../src/fmb-articles.css">
+<script type="module" src="../../../../src/fmb-timezone.js?v=20261128miniapp"></script>
+<script type="module" src="../../../../src/fmb-articles.js"></script>
+</head>
+<body class="guide fmb fmb-guide telegram-guide fmb-articles" data-page="fmb-articles">
+<main class="panel">
+<nav aria-label="Bài viết hữu ích"><a data-article-nav class="back" href="../">Quay lại mục lục</a></nav>
+<article>
+<h1>Chiến lược giao dịch của Fast Money Bot</h1>
+<p>Fast Money Bot (FMB) là hệ thống giao dịch tự động trên thị trường ngoại hối.</p>
+<h2>1. Chiến lược giao dịch</h2>
+<p>FMB dựa trên ba nhóm giao dịch, mỗi nhóm vận hành theo logic giao dịch riêng.</p>
+<p><strong>Nhóm giao dịch theo xu hướng</strong></p>
+<p>Nhóm này được thiết kế để giao dịch theo hướng biến động chính của giá: mua trong xu hướng tăng và bán trong xu hướng giảm.</p>
+<p><strong>Nhóm giao dịch</strong><strong> ngược xu hướng</strong></p>
+<p>Nhóm này dựa trên một đặc điểm quan trọng của thị trường ngoại hối: các nhịp điều chỉnh.</p>
+<p>Nhịp điều chỉnh là chuyển động tạm thời của giá ngược với xu hướng chính. Các nhà giao dịch lớn tận dụng các nhịp điều chỉnh để tích lũy vị thế, còn việc đóng giao dịch và khớp lệnh ngược chiều góp phần tạo ra những nhịp này.</p>
+<p>Ngay cả khi xu hướng mạnh, giá vẫn biến động theo từng đợt sóng. Các nhịp điều chỉnh là một phần tất yếu của thị trường ngoại hối. Chiến lược ngược xu hướng của FMB dựa trên đặc điểm này và áp dụng phương pháp bình quân giá.</p>
+<p><strong>Cơ chế bù trừ</strong></p>
+<p>Đây là phát triển riêng của FMB, được thiết kế để giao dịch khi thị trường đi ngang, bù đắp tải giao dịch và đẩy nhanh quá trình phục hồi vốn.</p>
+<figure class="fmb-article-figure" data-figure="strategy-1"></figure>
+<p>Cả ba nhóm hoạt động đồng thời và bổ trợ cho nhau, cho phép tận dụng các biến động khác nhau của thị trường trong cùng một hệ thống giao dịch.</p>
+<h2>2. Công nghệ giao dịch</h2>
+<p>Cả ba nhóm đều có thuật toán riêng để quản lý linh hoạt các thông số giao dịch.</p>
+<p>Nhờ đó có thể:</p>
+<ul>
+<li>Tận dụng hiệu quả hơn những biến động giá nhỏ khi thị trường yên ắng.</li>
+<li>Điều chỉnh cường độ giao dịch theo thay đổi trong hoạt động thị trường.</li>
+<li>Quản lý tải giao dịch trong các xu hướng kéo dài.</li>
+<li>Giảm độ lớn của nhịp điều chỉnh cần thiết để đóng một nhóm giao dịch.</li>
+</ul>
+<h2>3. Cấu hình giao dịch</h2>
+<ul>
+<li><strong>Cặp tiền tệ: </strong>EUR/USD.</li>
+<li><strong>Khung thời gian: </strong>M1 (1 phút).</li>
+<li><strong>Cấu hình: </strong>mạnh.</li>
+</ul>
+<p>EUR/USD được chọn nhờ tính thanh khoản cao và chi phí giao dịch tương đối thấp.</p>
+<p>Khung thời gian một phút cho phép tận dụng cả những biến động giá nhỏ, còn thiết lập mạnh làm tăng cường độ giao dịch.</p>
+<h2>4. Vốn giao dịch và vốn dự phòng</h2>
+<p>Trong các xu hướng kéo dài, tải giao dịch có thể tăng. Để duy trì hoạt động của thuật toán trong những giai đoạn đó, nên chuẩn bị và sử dụng vốn dự phòng.</p>
+<p><strong>Vốn giao dịch</strong> là khoản tiền được sử dụng trực tiếp để giao dịch.</p>
+<p><strong>Vốn dự phòng</strong> là khoản tiền được lưu giữ riêng và sử dụng khi cần.</p>
+<p>Nên giữ khoản dự phòng trong một tài khoản khác tại cùng nhà môi giới. Nhờ vậy, tiền có thể được chuyển nhanh vào tài khoản giao dịch.</p>
+<figure class="fmb-article-figure" data-figure="strategy-2"></figure>
+<p>Thông tin chi tiết về phân bổ vốn và sử dụng khoản dự phòng được trình bày trong bài «Quy tắc giao dịch».</p>
+<h2>5. Quản lý vốn giao dịch</h2>
+<p>Phương thức giao dịch của Fast Money Bot dự kiến rút lợi nhuận khỏi tài khoản robot giao dịch hằng tháng để đưa số dư trở về mức ban đầu.</p>
+<p>Mục đích chính của cách làm này là duy trì ngưỡng tham gia ở mức dễ tiếp cận cho người mới sử dụng FMB, bất kể thời gian thuật toán đã vận hành hay kết quả tài chính đã tích lũy.</p>
+<p>Người tham gia tự quyết định quy mô vốn giao dịch của mình và tần suất rút lợi nhuận.</p>
+</article>
+</main>
+</body>
+</html>

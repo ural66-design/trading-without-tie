@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="fmb-timezone-endpoint" content="https://api.vladimir1.com/miniapp/timezone">
+<meta name="robots" content="noindex">
+<title>Estratégia de trading do Fast Money Bot — Fast Money Bot</title>
+<link rel="icon" href="../../../../assets/tabs/fmb.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../../../src/site.css?v=45b18b501594">
+<link rel="stylesheet" href="../../../../src/fmb-articles.css">
+<script type="module" src="../../../../src/fmb-timezone.js?v=20261128miniapp"></script>
+<script type="module" src="../../../../src/fmb-articles.js"></script>
+</head>
+<body class="guide fmb fmb-guide telegram-guide fmb-articles" data-page="fmb-articles">
+<main class="panel">
+<nav aria-label="Artigos úteis"><a data-article-nav class="back" href="../">Voltar ao sumário</a></nav>
+<article>
+<h1>Estratégia de trading do Fast Money Bot</h1>
+<p>O Fast Money Bot (FMB) é um sistema automatizado de negociação no mercado de câmbio.</p>
+<h2>1. Estratégia de trading</h2>
+<p>O FMB se baseia em três cestas de operações, cada uma com sua própria lógica de negociação.</p>
+<p><strong>Cesta de tendência</strong></p>
+<p>Destina-se a operar na direção do movimento principal do preço: compras em uma tendência de alta e vendas em uma tendência de baixa.</p>
+<p><strong>Cesta</strong><strong> de contratendência</strong></p>
+<p>Baseia-se em uma característica importante do mercado de câmbio: as retrações.</p>
+<p>Uma retração é um movimento temporário do preço contra a tendência principal. Grandes participantes do mercado aproveitam as retrações para montar posições. O fechamento de operações e a execução de ordens em sentido contrário contribuem para que elas ocorram.</p>
+<p>Mesmo em uma tendência forte, o preço se move em ondas. As retrações são parte inerente do mercado de câmbio. Essa característica fundamenta a estratégia de contratendência do FMB, que utiliza o cálculo do preço médio.</p>
+<p><strong>Compensador</strong></p>
+<p>Desenvolvimento exclusivo do FMB, destinado a operar em movimentos laterais, compensar a carga operacional e acelerar a recuperação do capital.</p>
+<figure class="fmb-article-figure" data-figure="strategy-1"></figure>
+<p>As três cestas funcionam simultaneamente e se complementam, permitindo aproveitar diferentes movimentos do mercado em um único sistema de negociação.</p>
+<h2>2. Tecnologias de negociação</h2>
+<p>As três cestas usam algoritmos próprios para gerenciar dinamicamente os parâmetros de negociação.</p>
+<p>Isso permite:</p>
+<ul>
+<li>Aproveitar melhor pequenos movimentos de preço em um mercado calmo.</li>
+<li>Adaptar a intensidade de negociação às mudanças na atividade do mercado.</li>
+<li>Gerenciar a carga operacional durante tendências prolongadas.</li>
+<li>Reduzir o tamanho da retração necessária para fechar uma cesta de operações.</li>
+</ul>
+<h2>3. Configuração de negociação</h2>
+<ul>
+<li><strong>Par de moedas: </strong>EUR/USD.</li>
+<li><strong>Período gráfico: </strong>M1 (1 minuto).</li>
+<li><strong>Configuração: </strong>agressiva.</li>
+</ul>
+<p>O par EUR/USD foi escolhido pela alta liquidez e pelos custos de negociação relativamente baixos.</p>
+<p>O período gráfico de um minuto permite aproveitar até movimentos pequenos de preço, e os ajustes agressivos proporcionam maior intensidade de negociação.</p>
+<h2>4. Capital de negociação e de reserva</h2>
+<p>Durante tendências prolongadas, a carga operacional pode aumentar. Para manter o funcionamento do algoritmo nesses períodos, recomenda-se dispor de capital de reserva e utilizá-lo.</p>
+<p><strong>Capital de negociação</strong> é o conjunto de recursos usados diretamente nas operações.</p>
+<p><strong>Capital de reserva</strong> é o conjunto de recursos mantidos separadamente e usados quando necessário.</p>
+<p>A opção preferencial para manter a reserva é outra conta na mesma corretora. Isso permite transferir recursos rapidamente para a conta de negociação.</p>
+<figure class="fmb-article-figure" data-figure="strategy-2"></figure>
+<p>A distribuição do capital e o uso da reserva são detalhados no artigo “Regras de negociação”.</p>
+<h2>5. Gestão do capital de negociação</h2>
+<p>A abordagem de negociação do Fast Money Bot prevê a retirada mensal dos lucros da conta do robô, de modo que o saldo volte ao valor inicial.</p>
+<p>O objetivo principal dessa abordagem é manter acessível a entrada de novos participantes no FMB, independentemente do tempo de funcionamento do algoritmo e do resultado financeiro acumulado.</p>
+<p>Os participantes determinam por conta própria o valor de seu capital de negociação e a frequência de retirada dos lucros.</p>
+</article>
+</main>
+</body>
+</html>

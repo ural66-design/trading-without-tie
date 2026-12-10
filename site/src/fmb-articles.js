@@ -1,0 +1,174 @@
+const ru = {
+  'strategy-1': {
+    title: 'Основные движения валютного рынка',
+    labels: ['Восходящий тренд', 'Боковое движение', 'Нисходящий тренд'],
+    legend: ['Тренд', 'Откаты', 'Боковое движение'],
+    note: 'Схематическое изображение движения цены',
+  },
+  'strategy-2': {
+    title: 'Структура капитала',
+    cards: [
+      ['Торговый капитал', 'Используется в торговле', [['Торговый счёт', 'Активный капитал']]],
+      ['Резервный капитал', 'Хранится вне торговли', [
+        ['Соседний счёт у брокера', 'Предпочтительный вариант'],
+        ['Банковский счёт / карта', 'Альтернативный вариант'],
+      ]],
+    ],
+    note: 'Перевод средств при необходимости',
+  },
+  'rules-1': {
+    title: 'Рекомендуемая структура капитала',
+    labels: ['Торговый капитал', 'Резервный капитал'], note: 'Общий капитал — 40 000',
+  },
+  'rules-2': {
+    title: 'Распределение капитала при различных множителях',
+    note: 'Торговый капитал — 20 000',
+    columns: ['Множитель', 'Структура капитала', 'Резерв / Всего'],
+    labels: ['Торговый капитал', 'Резервный капитал'],
+  },
+  'rules-3': {
+    title: 'Достижение 50% просадки при разных множителях',
+    columns: ['Множитель', 'Счёт робота', 'Счёт участника'],
+    note: 'Уведомление FMB: при достижении 50% на счёте робота.',
+  },
+  'rules-4': {
+    title: 'Пример использования резервного капитала',
+    labels: ['До внесения резерва', 'После внесения резерва', 'Balance', 'Equity', 'Просадка'],
+    note: 'Внесение резерва при неизменном результате открытых позиций',
+  },
+  'rules-5': {
+    title: 'Увеличение капитала при множителе 1',
+    labels: ['Первоначальный капитал', 'Увеличенный капитал', 'Торговый', 'Резервный', 'Всего:'],
+  },
+  'rules-6': {
+    title: 'Система уведомлений FMB',
+    steps: [
+      ['Торговый робот', 'Контроль', 'лидерского счёта'],
+      ['Telegram-бот FMB', 'Автоматические', 'уведомления'],
+      ['Участник', '50% — резерв', 'Закрытие — возврат'],
+    ],
+  },
+  'rules-7': {
+    title: 'Основные рекомендации FMB',
+    steps: [
+      ['Распределение капитала', 'Формирование торгового и резервного капитала'],
+      ['Множитель 1', 'Соответствие базовой математической модели FMB'],
+      ['Использование резерва', 'Своевременное пополнение при необходимости'],
+      ['Управление капиталом', 'Пропорциональное увеличение резерва при росте торгового капитала'],
+      ['Автоматизированная торговля', 'Сохранение торговой логики алгоритма'],
+      ['Уведомления FMB', 'Подписка на Telegram-бот FMB и включённые уведомления'],
+      ['Финансовая дисциплина', 'Взвешенное управление собственным капиталом'],
+    ],
+  },
+};
+
+// Localize the labels separately from the geometry and shared numerical data.
+const locales = { ru };
+
+export function metric(label, value, tone = 'primary', extra = '') {
+  return `<div class="fmb-figure-metric ${tone}"><strong>${value}</strong>${extra}<span>${label}</span></div>`;
+}
+
+export function bar(segments, scale) {
+  return `<svg class="fmb-figure-bar" viewBox="0 0 ${scale} 12" preserveAspectRatio="none" aria-hidden="true">${segments.map(
+    ([start, length, tone]) => `<rect class="${tone}" x="${start}" y="0" width="${length}" height="12"/>`
+  ).join('')}</svg>`;
+}
+
+export function lineChart(label, lines) {
+  return `<div class="fmb-figure-card"><svg class="fmb-figure-line" viewBox="0 0 250 160" aria-hidden="true">
+    <path class="grid" d="M0 10h250 M0 47h250 M0 85h250 M0 123h250 M0 158h250"/>
+    ${lines.map(([points, tone]) => `<polyline class="${tone}" points="${points}"/>`).join('')}
+  </svg><strong>${label}</strong></div>`;
+}
+
+export function flow(cards, arrow = '→') {
+  return `<div class="fmb-figure-flow">${cards.map((card, i) =>
+    `${i ? `<div class="fmb-figure-arrow"><span>${arrow === '→' ? '' : arrow}</span><b aria-hidden="true">→</b></div>` : ''}${card}`
+  ).join('')}</div>`;
+}
+
+const card = (title, body) => `<div class="fmb-figure-card"><strong>${title}</strong>${body}</div>`;
+const note = text => `<p class="fmb-figure-note">${text}</p>`;
+const layout = content => `<div class="fmb-figure-grid">${content.join('')}</div>`;
+const legend = (labels, tones) => `<ul class="fmb-figure-legend">${labels.map((label, i) =>
+  `<li><i class="${tones[i]}" aria-hidden="true"></i>${label}</li>`
+).join('')}</ul>`;
+
+const series = [
+  [['6,156 47,112 78,128 121,64 153,83 193,15 246,33', 'neutral'],
+   ['47,112 78,128', 'primary'], ['121,64 153,83', 'primary'], ['193,15 246,33', 'primary']],
+  [['6,85 44,25 82,106 121,20 164,102 205,28 246,72', 'secondary']],
+  [['6,0 45,48 73,28 116,94 146,73 185,139 211,119 246,157', 'neutral'],
+   ['45,48 73,28', 'primary'], ['116,94 146,73', 'primary'], ['185,139 211,119', 'primary']],
+];
+
+const renderers = {
+  'strategy-1': d => layout(d.labels.map((label, i) => lineChart(label, series[i]))) +
+    legend(d.legend, ['neutral', 'primary', 'secondary']) + note(d.note),
+  'strategy-2': d => {
+    const cards = d.cards.map(([title, detail, entries]) => card(title,
+      note(detail) + `<div class="fmb-figure-account">${entries.map(([label, sub]) =>
+        `<div><strong>${label}</strong><small>${sub}</small></div>`).join('')}</div>`));
+    return `<div class="fmb-figure-capital">${cards[0]}<span class="mobile-arrow" aria-hidden="true">↑</span>${cards[1]}
+      <svg class="capital-arrow" viewBox="0 0 400 28" aria-hidden="true">
+        <path d="M300 0v24H100V5m-6 7 6-7 6 7" fill="none" stroke="currentColor" stroke-width="2"/>
+      </svg></div>${note(d.note)}`;
+  },
+  'rules-1': d => layout(d.labels.map((label, i) => metric(label, '50%', i ? 'secondary' : 'primary', '<b>20 000</b>'))) +
+    note(d.note),
+  'rules-2': d => note(d.note) + table(d.columns, [
+    ['0,5', 10, '10 000 / 30 000'], ['1', 20, '20 000 / 40 000'], ['1,5', 30, '30 000 / 50 000'],
+    ['2', 40, '40 000 / 60 000'], ['3', 60, '60 000 / 80 000'],
+  ].map(([factor, reserve, total]) => [factor, bar([[0, 20, 'primary'], [20, reserve, 'secondary']], 80), total])) +
+    legend(d.labels, ['primary', 'secondary']),
+  'rules-3': d => table(d.columns, [
+    ['1', '50%', 50], ['1,5', '33,3%', 33.3], ['2', '25%', 25], ['3', '16,7%', 16.7],
+  ].map(([factor, value, width]) => [factor, labeledBar(value, width, 'primary'), labeledBar('50%', 50, 'secondary')])) +
+    note(d.note),
+  'rules-4': d => flow([
+    reserveCard(d.labels, 0, '20 000', '10 000', '50%', 20, 10),
+    reserveCard(d.labels, 1, '40 000', '30 000', '25%', 40, 30),
+  ], '+20 000') + note(d.note),
+  'rules-5': d => flow(['20 000', '40 000'].map((value, i) => card(d.labels[i],
+    layout([metric(d.labels[2], value), metric(d.labels[3], value, 'secondary')]) +
+    note(`${d.labels[4]} ${i ? '80 000' : '40 000'}`)))),
+  'rules-6': d => flow(d.steps.map(([title, ...lines]) => card(title, note(lines.join('<br>'))))),
+  'rules-7': d => `<ol class="fmb-figure-steps">${d.steps.map(([title, detail], i) =>
+    `<li><span aria-hidden="true">0${i + 1}</span><div><strong>${title}</strong><small>${detail}</small></div></li>`
+  ).join('')}</ol>`,
+};
+
+function table(columns, rows) {
+  return `<table class="fmb-figure-table"><thead><tr>${columns.map(label => `<th scope="col">${label}</th>`).join('')}</tr></thead>
+  <tbody>${rows.map(([head, ...cells]) => `<tr><th scope="row">${head}</th>${cells.map(cell => `<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+}
+
+function labeledBar(value, width, tone) {
+  return `<div class="fmb-figure-labeled-bar">${bar([[0, width, tone]], 50)}<strong>${value}</strong></div>`;
+}
+
+function reserveCard(labels, phase, balance, equity, drawdown, balanceWidth, equityWidth) {
+  return card(labels[phase],
+    `<div class="fmb-figure-value"><span>${labels[2]}</span><b>${balance}</b></div>` +
+    bar([[0, balanceWidth, 'neutral']], 40) +
+    `<div class="fmb-figure-value"><span>${labels[3]}</span><b>${equity}</b></div>` +
+    bar([[0, balanceWidth, 'secondary'], [0, equityWidth, 'primary']], 40) +
+    note(`${labels[4]} ${drawdown}`));
+}
+
+const copy = locales[document.documentElement.lang] || locales.ru;
+for (const figure of document.querySelectorAll('[data-figure]')) {
+  const key = figure.dataset.figure;
+  const data = copy[key] || ru[key];
+  figure.innerHTML = `<figcaption>${data.title}</figcaption>${renderers[key](data)}`;
+}
+
+
+if (new URLSearchParams(location.search).get('view') === 'telegram') {
+  for (const link of document.querySelectorAll('[data-article-nav]')) {
+    const url = new URL(link.href);
+    url.searchParams.set('view', 'telegram');
+    link.href = url.href;
+  }
+}

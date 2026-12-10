@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="fmb-timezone-endpoint" content="https://api.vladimir1.com/miniapp/timezone">
+<meta name="robots" content="noindex">
+<title>Fast Money Bot trading strategy — Fast Money Bot</title>
+<link rel="icon" href="../../../../assets/tabs/fmb.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../../../src/site.css?v=45b18b501594">
+<link rel="stylesheet" href="../../../../src/fmb-articles.css">
+<script type="module" src="../../../../src/fmb-timezone.js?v=20261128miniapp"></script>
+<script type="module" src="../../../../src/fmb-articles.js"></script>
+</head>
+<body class="guide fmb fmb-guide telegram-guide fmb-articles" data-page="fmb-articles">
+<main class="panel">
+<nav aria-label="Articles"><a data-article-nav class="back" href="../">Back to contents</a></nav>
+<article>
+<h1>Fast Money Bot trading strategy</h1>
+<p>Fast Money Bot (FMB) is an automated trading system for the foreign exchange market.</p>
+<h2>1. Trading strategy</h2>
+<p>FMB is built around three trading baskets, each of which follows its own trading logic.</p>
+<p><strong>Trend-following basket</strong></p>
+<p>Designed to trade in the direction of the main price movement: buying in an uptrend and selling in a downtrend.</p>
+<p><strong>Countertrend</strong><strong> basket</strong></p>
+<p>It is based on an important feature of the foreign exchange market: pullbacks.</p>
+<p>A pullback is a temporary price movement against the main trend. Large market participants use pullbacks to build positions, while the closing of trades and execution of opposing orders contribute to their occurrence.</p>
+<p>Even in a strong trend, prices move in waves. Pullbacks are an integral part of the foreign exchange market. This is the feature behind FMB's countertrend strategy, which uses price averaging.</p>
+<p><strong>Compensator</strong></p>
+<p>A proprietary FMB development designed to trade in sideways markets, offset trading load, and accelerate capital recovery.</p>
+<figure class="fmb-article-figure" data-figure="strategy-1"></figure>
+<p>All three baskets operate simultaneously and complement each other, making it possible to use different market movements within a single trading system.</p>
+<h2>2. Trading technologies</h2>
+<p>All three baskets use proprietary algorithms to manage trading parameters dynamically.</p>
+<p>This makes it possible to:</p>
+<ul>
+<li>Make more effective use of small price movements in quiet markets.</li>
+<li>Adapt trading intensity to changes in market activity.</li>
+<li>Manage trading load during prolonged trends.</li>
+<li>Reduce the size of the pullback needed to close a trading basket.</li>
+</ul>
+<h2>3. Trading configuration</h2>
+<ul>
+<li><strong>Currency pair: </strong>EUR/USD.</li>
+<li><strong>Time frame: </strong>M1 (1 minute).</li>
+<li><strong>Configuration: </strong>aggressive.</li>
+</ul>
+<p>EUR/USD was chosen for its high liquidity and relatively low trading costs.</p>
+<p>The one-minute time frame makes it possible to use even small price movements, while the aggressive settings increase trading intensity.</p>
+<h2>4. Trading and reserve capital</h2>
+<p>Trading load can increase during prolonged trends. To keep the algorithm operating during such periods, it is advisable to have reserve capital available and use it.</p>
+<p><strong>Trading capital</strong> is the money used directly for trading.</p>
+<p><strong>Reserve capital</strong> is money kept separately and used as needed.</p>
+<p>The preferred place to hold the reserve is another account with the same broker. This allows funds to be transferred promptly to the trading account.</p>
+<figure class="fmb-article-figure" data-figure="strategy-2"></figure>
+<p>For more on capital allocation and using the reserve, see “Rules for trading with Fast Money Bot.”</p>
+<h2>5. Trading capital management</h2>
+<p>The Fast Money Bot trading concept calls for withdrawing profits from the trading bot's account each month, returning the balance to its initial level.</p>
+<p>The main purpose of this approach is to keep the entry threshold accessible to new FMB participants, regardless of how long the trading algorithm has been running or the financial result it has accumulated.</p>
+<p>Participants decide the amount of their own trading capital and how often to withdraw profits.</p>
+</article>
+</main>
+</body>
+</html>

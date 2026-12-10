@@ -1,70 +1,3 @@
-const ru = {
-  'strategy-1': {
-    title: 'Основные движения валютного рынка',
-    labels: ['Восходящий тренд', 'Боковое движение', 'Нисходящий тренд'],
-    legend: ['Тренд', 'Откаты', 'Боковое движение'],
-    note: 'Схематическое изображение движения цены',
-  },
-  'strategy-2': {
-    title: 'Структура капитала',
-    cards: [
-      ['Торговый капитал', 'Используется в торговле', [['Торговый счёт', 'Активный капитал']]],
-      ['Резервный капитал', 'Хранится вне торговли', [
-        ['Соседний счёт у брокера', 'Предпочтительный вариант'],
-        ['Банковский счёт / карта', 'Альтернативный вариант'],
-      ]],
-    ],
-    note: 'Перевод средств при необходимости',
-  },
-  'rules-1': {
-    title: 'Рекомендуемая структура капитала',
-    labels: ['Торговый капитал', 'Резервный капитал'], note: 'Общий капитал — 40 000',
-  },
-  'rules-2': {
-    title: 'Распределение капитала при различных множителях',
-    note: 'Торговый капитал — 20 000',
-    columns: ['Множитель', 'Структура капитала', 'Резерв / Всего'],
-    labels: ['Торговый капитал', 'Резервный капитал'],
-  },
-  'rules-3': {
-    title: 'Достижение 50% просадки при разных множителях',
-    columns: ['Множитель', 'Счёт робота', 'Счёт участника'],
-    note: 'Уведомление FMB: при достижении 50% на счёте робота.',
-  },
-  'rules-4': {
-    title: 'Пример использования резервного капитала',
-    labels: ['До внесения резерва', 'После внесения резерва', 'Balance', 'Equity', 'Просадка'],
-    note: 'Внесение резерва при неизменном результате открытых позиций',
-  },
-  'rules-5': {
-    title: 'Увеличение капитала при множителе 1',
-    labels: ['Первоначальный капитал', 'Увеличенный капитал', 'Торговый', 'Резервный', 'Всего:'],
-  },
-  'rules-6': {
-    title: 'Система уведомлений FMB',
-    steps: [
-      ['Торговый робот', 'Контроль', 'лидерского счёта'],
-      ['Telegram-бот FMB', 'Автоматические', 'уведомления'],
-      ['Участник', '50% — резерв', 'Закрытие — возврат'],
-    ],
-  },
-  'rules-7': {
-    title: 'Основные рекомендации FMB',
-    steps: [
-      ['Распределение капитала', 'Формирование торгового и резервного капитала'],
-      ['Множитель 1', 'Соответствие базовой математической модели FMB'],
-      ['Использование резерва', 'Своевременное пополнение при необходимости'],
-      ['Управление капиталом', 'Пропорциональное увеличение резерва при росте торгового капитала'],
-      ['Автоматизированная торговля', 'Сохранение торговой логики алгоритма'],
-      ['Уведомления FMB', 'Подписка на Telegram-бот FMB и включённые уведомления'],
-      ['Финансовая дисциплина', 'Взвешенное управление собственным капиталом'],
-    ],
-  },
-};
-
-// Localize the labels separately from the geometry and shared numerical data.
-const locales = { ru };
-
 export function metric(label, value, tone = 'primary', extra = '') {
   return `<div class="fmb-figure-metric ${tone}"><strong>${value}</strong>${extra}<span>${label}</span></div>`;
 }
@@ -157,14 +90,6 @@ function reserveCard(labels, phase, balance, equity, drawdown, balanceWidth, equ
     note(`${labels[4]} ${drawdown}`));
 }
 
-const copy = locales[document.documentElement.lang] || locales.ru;
-for (const figure of document.querySelectorAll('[data-figure]:not([data-figure^="report-"])')) {
-  const key = figure.dataset.figure;
-  const data = copy[key] || ru[key];
-  figure.innerHTML = `<figcaption>${data.title}</figcaption>${renderers[key](data)}`;
-}
-
-
 if (new URLSearchParams(location.search).get('view') === 'telegram') {
   for (const link of document.querySelectorAll('[data-article-nav]')) {
     const url = new URL(link.href);
@@ -173,10 +98,25 @@ if (new URLSearchParams(location.search).get('view') === 'telegram') {
   }
 }
 
+const loadLocale = {
+  ru: () => import('./fmb-articles-ru.js'),
+  en: () => import('./fmb-articles-en.js'),
+};
+const locale = await (loadLocale[document.documentElement.lang] || loadLocale.ru)();
+const copy = locale.articles;
+for (const figure of document.querySelectorAll('[data-figure]:not([data-figure^="report-"])')) {
+  const key = figure.dataset.figure;
+  const data = copy[key];
+  figure.innerHTML = `<figcaption>${data.title}</figcaption>${renderers[key](data)}`;
+}
+
+
 const report = document.querySelectorAll('[data-figure^="report-"]');
 if (report.length) {
   const { reportFigures } = await import('./fmb-report-figures.js');
-  const figures = reportFigures({ metric, layout, bar, lineChart, legend, note });
+  const text = (key, ...values) => locale.reportLabels[key].replace(/\{(\d+)\}/g,
+    (_, index) => values[index]);
+  const figures = reportFigures({ metric, layout, bar, lineChart, legend, note, text });
   for (const figure of report) {
     figure.innerHTML = figures[Number(figure.dataset.figure.slice(7)) - 1];
   }

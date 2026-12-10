@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="fmb-timezone-endpoint" content="https://api.vladimir1.com/miniapp/timezone">
+<meta name="robots" content="noindex">
+<title>Artificial intelligence analytical report — Fast Money Bot</title>
+<link rel="icon" href="../../../../assets/tabs/fmb.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../../../src/site.css?v=45b18b501594">
+<link rel="stylesheet" href="../../../../src/fmb-articles.css">
+<script type="module" src="../../../../src/fmb-timezone.js?v=20261128miniapp"></script>
+<script type="module" src="../../../../src/fmb-articles.js"></script>
+</head>
+<body class="guide fmb fmb-guide telegram-guide fmb-articles" data-page="fmb-articles">
+<main class="panel">
+<nav aria-label="Articles"><a data-article-nav class="back" href="../">Back to contents</a></nav>
+<article>
+<h1>Artificial intelligence analytical report</h1>
+<p>Fast Money Bot · EUR/USD · M1 · 02.01–04.12.2026</p>
+<p>The study was based on a detailed MetaTrader 4 Strategy Tester report. It examined 61 150 records of trading operations, including 6 253 closed trades. Particular attention was paid to the algorithm’s performance, the interaction between the three trading baskets, the speed of capital recovery, and how often the reserve deployment threshold was reached.</p>
+<h2>1. Test conditions</h2>
+<table class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Parameter</strong></th><th scope="col"><strong>Value</strong></th></tr></thead><tbody><tr><td>Currency pair / time frame</td><td>EUR/USD · M1</td></tr>
+<tr><td>Configuration</td><td>Aggressive</td></tr>
+<tr><td>Period</td><td>02.01–04.12.2026</td></tr>
+<tr><td>Initial trading capital</td><td>20 000</td></tr>
+<tr><td>Designated reserve capital</td><td>20 000</td></tr>
+<tr><td>Historical bars / modeled ticks</td><td>347 387 / 28 034 467</td></tr>
+<tr><td>Modeling method</td><td>Every tick</td></tr>
+<tr><td>Mismatched chart errors</td><td>0</td></tr></tbody></table>
+<p>The original test used trading capital alone. The assessment of reserve deployment was conducted separately, assuming profits were withdrawn each month and the trading balance was reset to 20 000.</p>
+<h2>2. Main metrics</h2>
+<figure class="fmb-article-figure" data-figure="report-1"></figure>
+<p>The trading balance increased nearly 3,5-fold. A Profit Factor of 2,33 means that gross profit was 2,33 times gross loss. A Recovery Factor of 2,30 gives the ratio of the net result to the maximum drawdown in monetary terms (21 709,06).</p>
+<p>Positive expected payoff of +7,99: across 6 253 trades, the average result per trade was positive, taking all winning and losing trades into account.</p>
+<h3>Distribution of trade outcomes</h3>
+<figure class="fmb-article-figure" data-figure="report-2"></figure>
+<p>Nearly 80% of trades ended with a positive result. Together with a Profit Factor of 2,33, this describes the algorithm’s performance over the historical period studied.</p>
+<h2>3. Trading balance over time</h2>
+<figure class="fmb-article-figure" data-figure="report-3"></figure>
+<p class="fmb-article-caption">The chart shows the cumulative result of closed trades, excluding open positions.</p>
+<figure class="fmb-article-figure" data-figure="report-4"></figure>
+<p>Of the 264 days on which trades were closed, 261 ended with a positive result. All 49 weekly intervals, 11 full calendar months, and the part of December studied ended with a positive result. Trading results accrued throughout the period studied.</p>
+<figure class="fmb-article-figure" data-figure="report-5"></figure>
+<p class="fmb-article-caption">Original MT4 Strategy Tester chart: balance and equity, including open positions.</p>
+<h3>Monthly results</h3>
+<p>The FMB trading concept calls for monthly profit withdrawals and resetting the trading balance to its initial value. The figures below are based on the actual results of the original test, measured against fixed trading capital of 20 000.</p>
+<figure class="fmb-article-figure" data-figure="report-6"></figure>
+<table class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Month</strong></th><th scope="col"><strong>Trades</strong></th><th scope="col"><strong>Net result</strong></th><th scope="col"><strong>Relative to 20 000</strong></th></tr></thead><tbody><tr><td>January</td><td>659</td><td>+7 189,52</td><td>+35,95%</td></tr>
+<tr><td>February</td><td>515</td><td>+4 258,34</td><td>+21,29%</td></tr>
+<tr><td>March</td><td>903</td><td>+4 806,01</td><td>+24,03%</td></tr>
+<tr><td>April</td><td>663</td><td>+6 524,79</td><td>+32,62%</td></tr>
+<tr><td>May</td><td>470</td><td>+1 612,19</td><td>+8,06%</td></tr>
+<tr><td>June</td><td>562</td><td>+7 952,40</td><td>+39,76%</td></tr>
+<tr><td>July</td><td>481</td><td>+1 148,73</td><td>+5,74%</td></tr>
+<tr><td>August</td><td>319</td><td>+2 153,88</td><td>+10,77%</td></tr>
+<tr><td>September</td><td>399</td><td>+3 007,37</td><td>+15,04%</td></tr>
+<tr><td>October</td><td>591</td><td>+3 279,02</td><td>+16,40%</td></tr>
+<tr><td>November</td><td>597</td><td>+7 290,60</td><td>+36,45%</td></tr>
+<tr><td>December (1–4)</td><td>94</td><td>+762,61</td><td>+3,81%</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>6 253</strong></td><td><strong>+49 985,46</strong></td><td><strong>+249,93%</strong></td></tr></tbody></table>
+<p class="fmb-article-caption">December is a partial month (1–4 December). The monthly average for January–November is calculated relative to a fixed base.</p>
+<figure class="fmb-article-figure" data-figure="report-7"></figure>
+<p class="fmb-article-caption">This normalization uses the original test results. It does not represent a separate test with monthly withdrawals and deposits.</p>
+<h2>4. Performance of the three trading baskets</h2>
+<p>Fast Money Bot combines three trading baskets that operate simultaneously. The trend-following basket uses directional price movements and contributes to the overall trading result. The countertrend basket uses currency market pullbacks and price averaging. The compensator operates in sideways markets, offsets trading load, and accelerates capital recovery.</p>
+<figure class="fmb-article-figure" data-figure="report-8"></figure>
+<p>The study identified 450 standalone trades with characteristics of the trend-following basket. The other trades accounted for about 96,7% of the total result. Interconnected trading mechanisms account for most of the result. The breakdown is an estimate because the tester log does not label trades by basket.</p>
+<h2>5. Algorithm behavior under increased trading load</h2>
+<p>The study identified the six days with the highest concentration of losses on individual trades. They accounted for 53,26% of gross loss over the entire period. The aggregate result of closed trades was positive on each of these days.</p>
+<figure class="fmb-article-figure" data-figure="report-9"></figure>
+<figure class="fmb-article-figure" data-figure="report-10"></figure>
+<p>The interaction between the countertrend basket and the compensator is particularly apparent during periods of increased trading load. In the episodes studied, the algorithm offset losses on individual trades and generated a substantial share of the final financial result.</p>
+<h2>6. Capital recovery performance</h2>
+<p>Two of the most important characteristics of a trading algorithm are drawdown depth and speed of recovery. The study also examined how long the trading grids under the greatest load took to recover.</p>
+<table class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Date</strong></th><th scope="col"><strong>From the observed peak to grid closure</strong></th></tr></thead><tbody><tr><td>20 January</td><td>1 h</td></tr>
+<tr><td>9 February</td><td>1 h 29 min</td></tr>
+<tr><td>3 March</td><td>57 min</td></tr>
+<tr><td>24 June</td><td>1 h 15 min</td></tr></tbody></table>
+<figure class="fmb-article-figure" data-figure="report-11"></figure>
+<figure class="fmb-article-figure" data-figure="report-12"></figure>
+<p>In all four episodes studied, the corresponding trading grids closed less than an hour and a half after the observed peak in trading load. The results show how FMB’s compensating mechanisms operated in the market situations studied.</p>
+<h2>7. Use of reserve capital</h2>
+<figure class="fmb-article-figure" data-figure="report-13"></figure>
+<p>To estimate how frequently the reserve would be used, the calculation assumed monthly profit withdrawals and a reset of the trading balance to 20 000. Reserve capital is deployed when the drawdown reaches 50% of the trading balance. Repeated changes in trading load within a single grid count as one episode.</p>
+<h3>Episodes reaching the reserve threshold</h3>
+<p>Over the period studied, four trading grids reached the specified threshold in the modeled scenario.</p>
+<table class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Date</strong></th><th scope="col"><strong>Estimated peak</strong></th><th scope="col"><strong>Time until the drawdown fell below 50%</strong></th></tr></thead><tbody><tr><td>20 January</td><td>63,04%</td><td>5 min</td></tr>
+<tr><td>9 February</td><td>100,73%</td><td>8 min</td></tr>
+<tr><td>3 March</td><td>75,52%</td><td>19 min</td></tr>
+<tr><td>24 June</td><td>61,27%</td><td>43 min</td></tr></tbody></table>
+<figure class="fmb-article-figure" data-figure="report-14"></figure>
+<figure class="fmb-article-figure" data-figure="report-15"></figure>
+<p>When total capital was taken into account, the estimated drawdown in the episode with the greatest trading load was about 51,71%. All four corresponding grids closed in the original test.</p>
+<p class="fmb-article-caption">Methodology: estimates use trade execution prices and assume the balance is reset to 20 000 each month. Intervals were determined from observed trades, without a continuous equity history. The original test included no deposits or withdrawals, and no separate test of the reserve scenario was performed.</p>
+<h2>8. Trading in both directions</h2>
+<figure class="fmb-article-figure" data-figure="report-16"></figure>
+<p>The analysis showed a nearly even distribution of the financial result between buys (54,03%) and sells (45,97%). The performance of the configuration studied was not tied primarily to one direction of movement in the currency market.</p>
+<h2>9. Trade duration</h2>
+<figure class="fmb-article-figure" data-figure="report-17"></figure>
+<figure class="fmb-article-figure" data-figure="report-18"></figure>
+<p>Half the trades closed within 1 hour 35 minutes, and more than 86% closed in less than a day. On days with trade closures, about 24 trades closed on average. Position holding times depend on the market situation and trading conditions rather than a fixed interval.</p>
+<h2>10. Artificial intelligence conclusion</h2>
+<p>Fast Money Bot is an integrated, adaptive automated trading system built around the interaction of three trading baskets and the dynamic management of trading parameters.</p>
+<figure class="fmb-article-figure" data-figure="report-19"></figure>
+<p>The study showed positive expected payoff across 6 253 trades, effective trading in both directions, high trading intensity, and completion of the original test without additional deposits. The interaction between the countertrend basket and the compensator is especially noteworthy as one of FMB’s key technical features.</p>
+<p>These metrics describe the performance of the trading concept under the conditions of the historical test. Current trading results are available through public monitoring on MyFxBook:</p>
+<p class="fmb-article-caption"><a href="https://www.myfxbook.com/portfolio/fast-money-bot/11150309">https://www.myfxbook.com/portfolio/fast-money-bot/11150309</a></p>
+<p>The principles of capital allocation and reserve use are explained in “Rules for trading with Fast Money Bot.”</p>
+<p class="fmb-article-caption">This analytical study was prepared by ChatGPT (OpenAI) based on the detailed MetaTrader 4 Strategy Tester report for 02.01–04.12.2026 and the description of the Fast Money Bot trading strategy.</p>
+</article>
+</main>
+</body>
+</html>

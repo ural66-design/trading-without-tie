@@ -17,12 +17,6 @@ body.fmb-articles {
 .fmb-articles article p { margin: 0 0 12px; }
 .fmb-article-links { display: grid; gap: 12px; }
 .fmb-article-links .button { justify-content: flex-start; }
-.fmb-article-pending {
-  display: grid;
-  padding: 12px 20px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-}
 .fmb-articles .fmb-article-caption { color: #48596d; font-size: .9rem; }
 
 .fmb-article-figure {
@@ -96,3 +90,12 @@ body.fmb-articles {
   .fmb-figure-capital .capital-arrow { display: block; grid-column: 1 / -1; width: 100%; height: 28px; }
   .fmb-figure-capital .mobile-arrow { display: none; }
 }
+
+.fmb-report-table { font-size: clamp(.82rem, 2.4vw, 1rem); }
+.fmb-report-table th:first-child { width: auto; }
+.fmb-report-plot { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px; align-items: stretch; }
+.fmb-report-plot .fmb-figure-card { padding: 0; }
+.fmb-report-plot .fmb-figure-line { margin: 0; }
+.fmb-report-axis { display: flex; gap: 4px; font-size: .75rem; }
+.fmb-report-axis.vertical { flex-direction: column; justify-content: space-between; text-align: end; }
+.fmb-report-axis.horizontal { flex-wrap: wrap; justify-content: space-between; }

@@ -158,7 +158,7 @@ function reserveCard(labels, phase, balance, equity, drawdown, balanceWidth, equ
 }
 
 const copy = locales[document.documentElement.lang] || locales.ru;
-for (const figure of document.querySelectorAll('[data-figure]')) {
+for (const figure of document.querySelectorAll('[data-figure]:not([data-figure^="report-"])')) {
   const key = figure.dataset.figure;
   const data = copy[key] || ru[key];
   figure.innerHTML = `<figcaption>${data.title}</figcaption>${renderers[key](data)}`;
@@ -170,5 +170,14 @@ if (new URLSearchParams(location.search).get('view') === 'telegram') {
     const url = new URL(link.href);
     url.searchParams.set('view', 'telegram');
     link.href = url.href;
+  }
+}
+
+const report = document.querySelectorAll('[data-figure^="report-"]');
+if (report.length) {
+  const { reportFigures } = await import('./fmb-report-figures.js');
+  const figures = reportFigures({ metric, layout, bar, lineChart, legend, note });
+  for (const figure of report) {
+    figure.innerHTML = figures[Number(figure.dataset.figure.slice(7)) - 1];
   }
 }

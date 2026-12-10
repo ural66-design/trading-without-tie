@@ -121,3 +121,27 @@ if (report.length) {
     figure.innerHTML = figures[Number(figure.dataset.figure.slice(7)) - 1];
   }
 }
+
+// The source notation is shared by every figure. Localize text only, leaving SVG coordinates intact.
+const language = document.documentElement.lang;
+if (language !== 'ru') {
+  const formatDate = new Intl.DateTimeFormat(language, { day: 'numeric', month: 'short', timeZone: 'UTC' });
+  const localeNumber = (_, value, percent) => {
+    const fraction = (value.split(',')[1] || '').length;
+    const number = Number(value.replaceAll(' ', '').replace(',', '.'));
+    return new Intl.NumberFormat(language, {
+      style: percent ? 'percent' : 'decimal',
+      minimumFractionDigits: fraction,
+      maximumFractionDigits: fraction,
+    }).format(percent ? number / 100 : number);
+  };
+  for (const figure of document.querySelectorAll('[data-figure]')) {
+    const walker = document.createTreeWalker(figure, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      node.data = node.data.replace(/^(\d{2})\.(\d{2})$/, (_, day, month) =>
+        formatDate.format(new Date(Date.UTC(2026, Number(month) - 1, Number(day)))))
+        .replace(/(?<![\d.])(\d{1,3}(?: \d{3})+(?:,\d+)?|\d+,\d+|\d{5,}|\d+(?=%))(%?)(?![\d.])/g, localeNumber);
+    }
+  }
+}

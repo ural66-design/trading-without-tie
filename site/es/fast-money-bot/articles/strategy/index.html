@@ -9,11 +9,11 @@
 <link rel="icon" href="../../../../assets/tabs/fmb.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../../../assets/fonts/fonts.css">
 <link rel="stylesheet" href="../../../../src/site.css?v=45b18b501594">
-<link rel="stylesheet" href="../../../../src/fmb-articles.css">
+<link rel="stylesheet" href="../../../../src/fmb-articles.css?v=strategy-layout">
 <script type="module" src="../../../../src/fmb-timezone.js?v=20261128miniapp"></script>
-<script type="module" src="../../../../src/fmb-articles.js"></script>
+<script type="module" src="../../../../src/fmb-articles.js?v=strategy-layout"></script>
 </head>
-<body class="guide fmb fmb-guide telegram-guide fmb-articles" data-page="fmb-articles">
+<body class="guide fmb fmb-guide telegram-guide fmb-articles fmb-strategy" data-page="fmb-articles">
 <main class="panel">
 <nav aria-label="Artículos útiles"><a data-article-nav class="back" href="../">Volver al índice</a></nav>
 <article>
@@ -21,13 +21,13 @@
 <p>Fast Money Bot (FMB) es un sistema de trading automatizado en el mercado de divisas.</p>
 <h2>1. Estrategia de trading</h2>
 <p>FMB se basa en tres cestas de operaciones, cada una de las cuales sigue su propia lógica de trading.</p>
-<p><strong>Cesta tendencial</strong></p>
+<h3><strong>Cesta tendencial</strong></h3>
 <p>Está destinada a operar en la dirección del movimiento principal del precio: comprar en una tendencia alcista y vender en una tendencia bajista.</p>
-<p><strong>Cesta</strong><strong> contratendencial</strong></p>
+<h3><strong>Cesta</strong><strong> contratendencial</strong></h3>
 <p>Se basa en una característica importante del mercado de divisas: los retrocesos.</p>
 <p>Un retroceso es un movimiento temporal del precio en contra de la tendencia principal. Los grandes participantes del mercado aprovechan los retrocesos para acumular posiciones, mientras que el cierre de operaciones y la ejecución de órdenes en sentido contrario contribuyen a que se produzcan.</p>
 <p>Incluso en una tendencia fuerte, el precio se mueve en ondas. Los retrocesos son parte inherente del mercado de divisas. En esta característica se basa la estrategia contratendencial de FMB, que aplica el promediado del precio.</p>
-<p><strong>Compensador</strong></p>
+<h3><strong>Compensador</strong></h3>
 <p>Desarrollo exclusivo de FMB destinado a operar en movimientos laterales, compensar la carga operativa y acelerar la recuperación del capital.</p>
 <figure class="fmb-article-figure" data-figure="strategy-1"></figure>
 <p>Las tres cestas funcionan simultáneamente y se complementan, lo que permite aprovechar distintos movimientos del mercado dentro de un único sistema de trading.</p>

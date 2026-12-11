@@ -9,11 +9,11 @@
 <link rel="icon" href="../../../../assets/tabs/fmb.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../../../assets/fonts/fonts.css">
 <link rel="stylesheet" href="../../../../src/site.css?v=45b18b501594">
-<link rel="stylesheet" href="../../../../src/fmb-articles.css">
+<link rel="stylesheet" href="../../../../src/fmb-articles.css?v=strategy-layout">
 <script type="module" src="../../../../src/fmb-timezone.js?v=20261128miniapp"></script>
-<script type="module" src="../../../../src/fmb-articles.js"></script>
+<script type="module" src="../../../../src/fmb-articles.js?v=strategy-layout"></script>
 </head>
-<body class="guide fmb fmb-guide telegram-guide fmb-articles" data-page="fmb-articles">
+<body class="guide fmb fmb-guide telegram-guide fmb-articles fmb-strategy" data-page="fmb-articles">
 <main class="panel">
 <nav aria-label="Статьи"><a data-article-nav class="back" href="../">К оглавлению</a></nav>
 <article>
@@ -21,13 +21,13 @@
 <p>Fast Money Bot (FMB) — система автоматизированной торговли на валютном рынке.</p>
 <h2>1. Торговая стратегия</h2>
 <p>В основе FMB лежат три торговые корзины, каждая из которых работает по собственной торговой логике.</p>
-<p><strong>Трендовая корзина</strong></p>
+<h3><strong>Трендовая корзина</strong></h3>
 <p>Предназначена для торговли в направлении основного движения цены: покупки при восходящем тренде и продажи при нисходящем.</p>
-<p><strong>Контртрендовая</strong><strong> корзина</strong></p>
+<h3><strong>Контртрендовая</strong><strong> корзина</strong></h3>
 <p>В её основе лежит важная особенность валютного рынка — откаты.</p>
 <p>Откат — временное движение цены против основного тренда. Крупные участники рынка используют откаты для набора позиций, а закрытие сделок и исполнение встречных ордеров способствуют их возникновению.</p>
 <p>Даже при сильном тренде цена движется волнообразно. Откаты являются неотъемлемой частью валютного рынка. Именно на этой особенности построена контртрендовая стратегия FMB, в которой применяется усреднение цены.</p>
-<p><strong>Компенсатор</strong></p>
+<h3><strong>Компенсатор</strong></h3>
 <p>Уникальная разработка FMB, предназначенная для торговли в боковом движении, компенсации торговой нагрузки и ускорения восстановления капитала.</p>
 <figure class="fmb-article-figure" data-figure="strategy-1"></figure>
 <p>Все три корзины работают одновременно, дополняя друг друга и позволяя использовать различные рыночные движения в рамках единой торговой системы.</p>

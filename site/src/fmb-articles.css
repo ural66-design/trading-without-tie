@@ -1,4 +1,5 @@
-body.fmb-articles {
+body.fmb-articles,
+body.fmb-strategy.fmb-guide.telegram-guide {
   padding-top: max(8px, env(safe-area-inset-top),
     calc(var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px)));
 }
@@ -99,14 +100,88 @@ body.fmb-articles {
   .fmb-figure-arrow b { transform: none; }
 }
 
-.fmb-figure-capital { display: grid; gap: 6px; }
-.fmb-figure-capital .capital-arrow { display: none; }
-.fmb-figure-capital .mobile-arrow { text-align: center; font-weight: 750; }
-@media (min-width: 500px) {
-  .fmb-figure-capital { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .fmb-figure-capital .capital-arrow { display: block; grid-column: 1 / -1; width: 100%; height: 28px; }
-  .fmb-figure-capital .mobile-arrow { display: none; }
+body.fmb-strategy.fmb-guide.telegram-guide {
+  padding-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right));
 }
+
+.fmb-strategy.fmb-guide.telegram-guide main.panel {
+  padding-inline: 0;
+  border: 0;
+  background: transparent;
+}
+
+.fmb-strategy article {
+  color: #0B1F3A;
+  font-size: 16px;
+  line-height: 1.55;
+  text-align: left;
+}
+
+.fmb-strategy .panel article h1 { font-size: 22px; font-weight: 700; }
+.fmb-strategy article h2 { font-size: 19px; font-weight: 700; }
+.fmb-strategy article h3 { margin: 0 0 8px; font-size: 16px; font-weight: 700; }
+.fmb-strategy article h3 strong { font-weight: inherit; }
+.fmb-strategy article ul { padding-inline-start: 20px; }
+
+.fmb-strategy .fmb-article-figure {
+  background: #0B1F3A;
+  border: 0;
+  color: #fff;
+  padding: clamp(8px, 2.5vw, 16px);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.fmb-strategy .fmb-article-figure figcaption { font-size: 14px; }
+.fmb-strategy .fmb-article-figure .fmb-figure-note { font-size: 12px; color: #E6EEF5; }
+
+.fmb-strategy [data-figure="strategy-1"] {
+  --trend: #B7E600;
+  --pullback: #FF4D4F;
+  --sideways: #56A8FF;
+}
+
+.strategy-market-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  text-align: center;
+}
+
+.strategy-market-grid svg { display: block; width: 100%; margin-bottom: 4px; fill: none; }
+.strategy-market-grid :is(polyline, path) { vector-effect: non-scaling-stroke; }
+.strategy-market-grid polyline { stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.strategy-market-grid .strategy-gridlines { stroke: #E6EEF5; opacity: .16; }
+.strategy-market-grid .trend { stroke: var(--trend); }
+.strategy-market-grid .pullback { stroke: var(--pullback); stroke-width: 3; }
+.strategy-market-grid .sideways { stroke: var(--sideways); }
+.fmb-strategy [data-figure="strategy-1"] .fmb-figure-legend { padding-inline-start: 0; font-size: 12px; }
+.fmb-strategy [data-figure="strategy-1"] .fmb-figure-legend .trend { background: var(--trend); }
+.fmb-strategy [data-figure="strategy-1"] .fmb-figure-legend .pullback { background: var(--pullback); }
+.fmb-strategy [data-figure="strategy-1"] .fmb-figure-legend .sideways { background: var(--sideways); }
+
+.strategy-capital-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  text-align: center;
+}
+
+.strategy-capital-grid > div { padding: 4px 6px 6px; border-bottom: 1px solid #E6EEF54D; }
+.strategy-capital-grid > div + div { border-inline-start: 1px solid #E6EEF54D; }
+.strategy-capital-grid :is(.strategy-capital-icon, .strategy-capital-arrow) {
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.strategy-capital-grid .strategy-capital-icon { width: 26px; height: 26px; margin: 0 auto 6px; color: #E6EEF5; }
+.fmb-strategy .strategy-capital-grid :is(p, small) { margin: 4px 0 0; color: #E6EEF5; font-size: 12px; }
+.strategy-account { border-top: 1px solid #E6EEF54D; margin-top: 6px; padding-top: 6px; }
+.strategy-account small { display: block; }
+.strategy-capital-grid .strategy-capital-arrow { grid-column: 1 / -1; width: 100%; height: 27px; color: #B7E600; }
 
 .fmb-report-table { font-size: clamp(.82rem, 2.4vw, 1rem); }
 .fmb-report-table th:first-child { width: auto; }

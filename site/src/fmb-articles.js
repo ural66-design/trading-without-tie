@@ -36,18 +36,34 @@ const series = [
    ['45,48 73,28', 'primary'], ['116,94 146,73', 'primary'], ['185,139 211,119', 'primary']],
 ];
 
+const marketTones = { neutral: 'trend', primary: 'pullback', secondary: 'sideways' };
+const capitalIcons = [
+  '<path d="M3 3v18h18M6 15l4-5 4 3 6-7"/>',
+  '<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18m-7 4h3"/>',
+];
+
 const renderers = {
-  'strategy-1': d => layout(d.labels.map((label, i) => lineChart(label, series[i]))) +
-    legend(d.legend, ['neutral', 'primary', 'secondary']) + note(d.note),
-  'strategy-2': d => {
-    const cards = d.cards.map(([title, detail, entries]) => card(title,
-      note(detail) + `<div class="fmb-figure-account">${entries.map(([label, sub]) =>
-        `<div><strong>${label}</strong><small>${sub}</small></div>`).join('')}</div>`));
-    return `<div class="fmb-figure-capital">${cards[0]}<span class="mobile-arrow" aria-hidden="true">↑</span>${cards[1]}
-      <svg class="capital-arrow" viewBox="0 0 400 28" aria-hidden="true">
-        <path d="M300 0v24H100V5m-6 7 6-7 6 7" fill="none" stroke="currentColor" stroke-width="2"/>
-      </svg></div>${note(d.note)}`;
-  },
+  'strategy-1': d => `<div class="strategy-market-grid">${d.labels.map((label, i) =>
+    `<div><svg viewBox="-8 -8 266 176" aria-hidden="true">
+      <path class="strategy-gridlines" d="M0 10h250 M0 47h250 M0 85h250 M0 123h250 M0 158h250"/>
+      ${series[i].map(([points, tone]) =>
+        `<polyline class="${marketTones[tone]}" points="${points}"/>`
+      ).join('')}
+    </svg><strong>${label}</strong></div>`
+  ).join('')}</div>` + legend(d.legend, Object.values(marketTones)) + note(d.note),
+  'strategy-2': d => `<div class="strategy-capital-grid">${d.cards.map(([title, detail, entries], i) =>
+    `<div><svg class="strategy-capital-icon" viewBox="0 0 24 24" aria-hidden="true">${capitalIcons[i]}</svg>
+      <strong>${title}</strong><p>${detail}</p>
+      ${entries.map(([label, sub]) => `<div class="strategy-account"><strong>${label}</strong><small>${sub}</small></div>`).join('')}
+    </div>`
+  ).join('')}
+    <svg class="strategy-capital-arrow" aria-hidden="true">
+      <line x1="75%" y1="0" x2="75%" y2="23"/>
+      <line x1="75%" y1="23" x2="25%" y2="23"/>
+      <line x1="25%" y1="23" x2="25%" y2="2"/>
+      <svg x="25%" width="12" height="12" overflow="visible"><path d="M-5 7 0 2 5 7"/></svg>
+    </svg>
+  </div>` + note(d.note),
   'rules-1': d => layout(d.labels.map((label, i) => metric(label, '50%', i ? 'secondary' : 'primary', '<b>20 000</b>'))) +
     note(d.note),
   'rules-2': d => note(d.note) + table(d.columns, [

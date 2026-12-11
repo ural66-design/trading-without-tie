@@ -9,11 +9,11 @@
 <link rel="icon" href="../../../../assets/tabs/fmb.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../../../assets/fonts/fonts.css">
 <link rel="stylesheet" href="../../../../src/site.css?v=45b18b501594">
-<link rel="stylesheet" href="../../../../src/fmb-articles.css">
+<link rel="stylesheet" href="../../../../src/fmb-articles.css?v=strategy-layout">
 <script type="module" src="../../../../src/fmb-timezone.js?v=20261128miniapp"></script>
-<script type="module" src="../../../../src/fmb-articles.js"></script>
+<script type="module" src="../../../../src/fmb-articles.js?v=strategy-layout"></script>
 </head>
-<body class="guide fmb fmb-guide telegram-guide fmb-articles" data-page="fmb-articles">
+<body class="guide fmb fmb-guide telegram-guide fmb-articles fmb-strategy" data-page="fmb-articles">
 <main class="panel">
 <nav aria-label="Yararlı makaleler"><a data-article-nav class="back" href="../">İçindekilere dön</a></nav>
 <article>
@@ -21,13 +21,13 @@
 <p>Fast Money Bot (FMB), döviz piyasasında otomatik işlem yapan bir sistemdir.</p>
 <h2>1. İşlem stratejisi</h2>
 <p>FMB, her biri kendi işlem mantığına göre çalışan üç işlem sepetine dayanır.</p>
-<p><strong>Trend sepeti</strong></p>
+<h3><strong>Trend sepeti</strong></h3>
 <p>Fiyatın ana hareket yönünde işlem yapmak üzere tasarlanmıştır: yükseliş trendinde alış, düşüş trendinde satış yapılır.</p>
-<p><strong>Trend karşıtı</strong><strong> sepet</strong></p>
+<h3><strong>Trend karşıtı</strong><strong> sepet</strong></h3>
 <p>Döviz piyasasının önemli bir özelliği olan geri çekilmelere dayanır.</p>
 <p>Geri çekilme, fiyatın ana trendin tersine geçici olarak hareket etmesidir. Büyük piyasa katılımcıları pozisyon oluşturmak için geri çekilmelerden yararlanır. İşlemlerin kapatılması ve karşı yöndeki emirlerin gerçekleşmesi geri çekilmelerin oluşmasına katkıda bulunur.</p>
 <p>Güçlü bir trendde bile fiyat dalgalar hâlinde hareket eder. Geri çekilmeler döviz piyasasının ayrılmaz bir parçasıdır. FMB’nin fiyat ortalaması alma yöntemini kullanan trend karşıtı stratejisi bu özelliğe dayanır.</p>
-<p><strong>Dengeleyici</strong></p>
+<h3><strong>Dengeleyici</strong></h3>
 <p>Yatay hareketlerde işlem yapmak, işlem yükünü dengelemek ve sermayenin toparlanmasını hızlandırmak için FMB tarafından geliştirilmiştir.</p>
 <figure class="fmb-article-figure" data-figure="strategy-1"></figure>
 <p>Üç sepet eş zamanlı çalışarak birbirini tamamlar ve tek bir işlem sistemi içinde farklı piyasa hareketlerinden yararlanılmasını sağlar.</p>

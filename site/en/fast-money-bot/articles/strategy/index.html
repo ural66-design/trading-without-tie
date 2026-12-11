@@ -9,11 +9,11 @@
 <link rel="icon" href="../../../../assets/tabs/fmb.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../../../assets/fonts/fonts.css">
 <link rel="stylesheet" href="../../../../src/site.css?v=45b18b501594">
-<link rel="stylesheet" href="../../../../src/fmb-articles.css">
+<link rel="stylesheet" href="../../../../src/fmb-articles.css?v=strategy-layout">
 <script type="module" src="../../../../src/fmb-timezone.js?v=20261128miniapp"></script>
-<script type="module" src="../../../../src/fmb-articles.js"></script>
+<script type="module" src="../../../../src/fmb-articles.js?v=strategy-layout"></script>
 </head>
-<body class="guide fmb fmb-guide telegram-guide fmb-articles" data-page="fmb-articles">
+<body class="guide fmb fmb-guide telegram-guide fmb-articles fmb-strategy" data-page="fmb-articles">
 <main class="panel">
 <nav aria-label="Articles"><a data-article-nav class="back" href="../">Back to contents</a></nav>
 <article>
@@ -21,13 +21,13 @@
 <p>Fast Money Bot (FMB) is an automated trading system for the foreign exchange market.</p>
 <h2>1. Trading strategy</h2>
 <p>FMB is built around three trading baskets, each of which follows its own trading logic.</p>
-<p><strong>Trend-following basket</strong></p>
+<h3><strong>Trend-following basket</strong></h3>
 <p>Designed to trade in the direction of the main price movement: buying in an uptrend and selling in a downtrend.</p>
-<p><strong>Countertrend</strong><strong> basket</strong></p>
+<h3><strong>Countertrend</strong><strong> basket</strong></h3>
 <p>It is based on an important feature of the foreign exchange market: pullbacks.</p>
 <p>A pullback is a temporary price movement against the main trend. Large market participants use pullbacks to build positions, while the closing of trades and execution of opposing orders contribute to their occurrence.</p>
 <p>Even in a strong trend, prices move in waves. Pullbacks are an integral part of the foreign exchange market. This is the feature behind FMB's countertrend strategy, which uses price averaging.</p>
-<p><strong>Compensator</strong></p>
+<h3><strong>Compensator</strong></h3>
 <p>A proprietary FMB development designed to trade in sideways markets, offset trading load, and accelerate capital recovery.</p>
 <figure class="fmb-article-figure" data-figure="strategy-1"></figure>
 <p>All three baskets operate simultaneously and complement each other, making it possible to use different market movements within a single trading system.</p>

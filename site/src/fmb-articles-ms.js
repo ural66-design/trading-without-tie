@@ -18,11 +18,11 @@ export const articles = {
   },
   'rules-1': {
     title: "Struktur modal yang disarankan",
-    labels: ["Modal dagangan", "Modal rizab"], note: "Jumlah modal — 40 000",
+    labels: ["Modal dagangan", "Modal rizab"], note: "Jumlah modal — $400",
   },
   'rules-2': {
     title: "Agihan modal mengikut pengganda berbeza",
-    note: "Modal dagangan — 20 000",
+    note: "Modal dagangan — $200",
     columns: ["Pengganda", "Struktur modal", "Rizab / Jumlah"],
     labels: ["Modal dagangan", "Modal rizab"],
   },

@@ -18,11 +18,11 @@ export const articles = {
   },
   'rules-1': {
     title: "Struktur modal yang disarankan",
-    labels: ["Modal perdagangan", "Modal cadangan"], note: "Total modal — 40 000",
+    labels: ["Modal perdagangan", "Modal cadangan"], note: "Total modal — $400",
   },
   'rules-2': {
     title: "Pembagian modal dengan berbagai pengali",
-    note: "Modal perdagangan — 20 000",
+    note: "Modal perdagangan — $200",
     columns: ["Pengali", "Struktur modal", "Cadangan / Total"],
     labels: ["Modal perdagangan", "Modal cadangan"],
   },

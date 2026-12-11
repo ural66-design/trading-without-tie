@@ -18,11 +18,11 @@ export const articles = {
   },
   'rules-1': {
     title: "Cơ cấu vốn được khuyến nghị",
-    labels: ["Vốn giao dịch", "Vốn dự phòng"], note: "Tổng vốn — 40 000",
+    labels: ["Vốn giao dịch", "Vốn dự phòng"], note: "Tổng vốn — $400",
   },
   'rules-2': {
     title: "Phân bổ vốn theo các hệ số khác nhau",
-    note: "Vốn giao dịch — 20 000",
+    note: "Vốn giao dịch — $200",
     columns: ["Hệ số", "Cơ cấu vốn", "Dự phòng / Tổng"],
     labels: ["Vốn giao dịch", "Vốn dự phòng"],
   },

@@ -1,5 +1,5 @@
 body.fmb-articles,
-body.fmb-strategy.fmb-guide.telegram-guide {
+body:is(.fmb-strategy,.fmb-rules).fmb-guide.telegram-guide {
   padding-top: max(8px, env(safe-area-inset-top),
     calc(var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px)));
 }
@@ -103,30 +103,30 @@ body.fmb-strategy.fmb-guide.telegram-guide {
   .fmb-figure-arrow b { transform: none; }
 }
 
-body.fmb-strategy.fmb-guide.telegram-guide {
+body:is(.fmb-strategy,.fmb-rules).fmb-guide.telegram-guide {
   padding-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right));
 }
 
-.fmb-strategy.fmb-guide.telegram-guide main.panel {
+:is(.fmb-strategy,.fmb-rules).fmb-guide.telegram-guide main.panel {
   padding-inline: 0;
   border: 0;
   background: transparent;
 }
 
-.fmb-strategy article {
+:is(.fmb-strategy,.fmb-rules) article {
   color: #0B1F3A;
   font-size: 16px;
   line-height: 1.55;
   text-align: left;
 }
 
-.fmb-strategy .panel article h1 { font-size: 22px; font-weight: 700; }
-.fmb-strategy article h2 { font-size: 19px; font-weight: 700; }
-.fmb-strategy article h3 { margin: 0 0 8px; font-size: 16px; font-weight: 700; }
-.fmb-strategy article h3 strong { font-weight: inherit; }
-.fmb-strategy article ul { padding-inline-start: 20px; }
+:is(.fmb-strategy,.fmb-rules) .panel article h1 { font-size: 22px; font-weight: 700; }
+:is(.fmb-strategy,.fmb-rules) article h2 { font-size: 19px; font-weight: 700; }
+:is(.fmb-strategy,.fmb-rules) article h3 { margin: 0 0 8px; font-size: 16px; font-weight: 700; }
+:is(.fmb-strategy,.fmb-rules) article h3 strong { font-weight: inherit; }
+:is(.fmb-strategy,.fmb-rules) article > ul { padding-inline-start: 20px; }
 
-.fmb-strategy .fmb-article-figure {
+:is(.fmb-strategy .fmb-article-figure,.fmb-rules .fmb-article-figure:not([data-figure="rules-4"],[data-figure="rules-5"])) {
   background: #0B1F3A;
   border: 0;
   color: #fff;
@@ -135,8 +135,8 @@ body.fmb-strategy.fmb-guide.telegram-guide {
   line-height: 1.4;
 }
 
-.fmb-strategy .fmb-article-figure figcaption { font-size: 14px; }
-.fmb-strategy .fmb-article-figure .fmb-figure-note { font-size: 12px; color: #E6EEF5; }
+:is(.fmb-strategy .fmb-article-figure,.fmb-rules .fmb-article-figure:not([data-figure="rules-4"],[data-figure="rules-5"])) figcaption { font-size: 14px; }
+:is(.fmb-strategy .fmb-article-figure,.fmb-rules .fmb-article-figure:not([data-figure="rules-4"],[data-figure="rules-5"])) .fmb-figure-note { font-size: 12px; color: #E6EEF5; }
 
 .fmb-strategy [data-figure="strategy-1"] {
   --trend: #B7E600;
@@ -201,3 +201,40 @@ body.fmb-strategy.fmb-guide.telegram-guide {
   .fmb-report-table th:nth-child(3):nth-last-child(2) { width: 32%; }
   .fmb-report-table th:nth-child(4) { width: 28%; }
 }
+
+.fmb-rules :is([data-figure="rules-1"],[data-figure="rules-2"],[data-figure="rules-3"]) {
+  --primary-chart: #B7E600;
+  --secondary-chart: #B6A1DA;
+}
+
+.fmb-rules [data-figure="rules-1"] .fmb-figure-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.fmb-rules [data-figure="rules-1"] .fmb-figure-metric {
+  padding: 6px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+.fmb-rules [data-figure="rules-1"] .fmb-figure-metric + .fmb-figure-metric {
+  border-inline-start: 1px solid #E6EEF54D;
+}
+
+.fmb-rules [data-figure="rules-1"] .primary :is(strong,b) { color: var(--primary-chart); }
+.fmb-rules [data-figure="rules-1"] .secondary :is(strong,b) { color: var(--secondary-chart); }
+.fmb-rules :is([data-figure="rules-2"],[data-figure="rules-3"]) .fmb-figure-table { table-layout: fixed; }
+.fmb-rules :is([data-figure="rules-2"],[data-figure="rules-3"]) .fmb-figure-table th:first-child { width: 27%; }
+.fmb-rules [data-figure="rules-2"] .fmb-figure-table th:last-child { width: 36%; }
+.fmb-rules :is([data-figure="rules-2"],[data-figure="rules-3"]) .fmb-figure-table :is(th,td) {
+  padding: 6px 4px;
+  border-color: #E6EEF54D;
+}
+
+.fmb-rules [data-figure="rules-2"] .recommended-factor { background: #E6EEF522; }
+.fmb-rules [data-figure="rules-2"] .recommended-factor th { color: var(--primary-chart); }
+.fmb-rules :is([data-figure="rules-2"],[data-figure="rules-3"]) .fmb-figure-bar { background: #E6EEF522; }
+.fmb-rules [data-figure="rules-6"] .fmb-figure-card { background: transparent; border-color: #E6EEF54D; }
+.fmb-rules [data-figure="rules-7"] li > span { background: transparent; border-color: #E6EEF54D; }
+.fmb-rules [data-figure="rules-7"] small { color: #E6EEF5; font-size: 12px; }

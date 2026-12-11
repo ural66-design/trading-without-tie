@@ -18,11 +18,11 @@ export const articles = {
   },
   'rules-1': {
     title: "Inirerekomendang estruktura ng kapital",
-    labels: ["Kapital sa pag-trade", "Reserbang kapital"], note: "Kabuuang kapital — 40 000",
+    labels: ["Kapital sa pag-trade", "Reserbang kapital"], note: "Kabuuang kapital — $400",
   },
   'rules-2': {
     title: "Paghahati ng kapital sa iba’t ibang multiplier",
-    note: "Kapital sa pag-trade — 20 000",
+    note: "Kapital sa pag-trade — $200",
     columns: ["Multiplier", "Estruktura ng kapital", "Reserba / Kabuuan"],
     labels: ["Kapital sa pag-trade", "Reserbang kapital"],
   },

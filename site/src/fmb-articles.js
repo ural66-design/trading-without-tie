@@ -64,33 +64,35 @@ const renderers = {
       <svg x="25%" width="12" height="12" overflow="visible"><path d="M-5 7 0 2 5 7"/></svg>
     </svg>
   </div>` + note(d.note),
-  'rules-1': d => layout(d.labels.map((label, i) => metric(label, '50%', i ? 'secondary' : 'primary', '<b>20 000</b>'))) +
+  'rules-1': d => layout(d.labels.map((label, i) => metric(label, '50%', i ? 'secondary' : 'primary', '<b>$200</b>'))) +
     note(d.note),
   'rules-2': d => note(d.note) + table(d.columns, [
-    ['0,5', 10, '10 000 / 30 000'], ['1', 20, '20 000 / 40 000'], ['1,5', 30, '30 000 / 50 000'],
-    ['2', 40, '40 000 / 60 000'], ['3', 60, '60 000 / 80 000'],
-  ].map(([factor, reserve, total]) => [factor, bar([[0, 20, 'primary'], [20, reserve, 'secondary']], 80), total])) +
-    legend(d.labels, ['primary', 'secondary']),
+    ['0,5', 100], ['1', 200], ['1,5', 300], ['2', 400], ['3', 600],
+  ].map(([factor, reserve]) => [
+    factor,
+    bar([[0, 200, 'primary'], [200, reserve, 'secondary']], 800),
+    `$${reserve} / $${200 + reserve}`,
+  ]), '1') + legend(d.labels, ['primary', 'secondary']),
   'rules-3': d => table(d.columns, [
     ['1', '50%', 50], ['1,5', '33,3%', 33.3], ['2', '25%', 25], ['3', '16,7%', 16.7],
   ].map(([factor, value, width]) => [factor, labeledBar(value, width, 'primary'), labeledBar('50%', 50, 'secondary')])) +
     note(d.note),
   'rules-4': d => flow([
-    reserveCard(d.labels, 0, '20 000', '10 000', '50%', 20, 10),
-    reserveCard(d.labels, 1, '40 000', '30 000', '25%', 40, 30),
-  ], '+20 000') + note(d.note),
-  'rules-5': d => flow(['20 000', '40 000'].map((value, i) => card(d.labels[i],
+    reserveCard(d.labels, 0, '$200', '$100', '50%', 20, 10),
+    reserveCard(d.labels, 1, '$400', '$300', '25%', 40, 30),
+  ], '+$200') + note(d.note),
+  'rules-5': d => flow(['$200', '$400'].map((value, i) => card(d.labels[i],
     layout([metric(d.labels[2], value), metric(d.labels[3], value, 'secondary')]) +
-    note(`${d.labels[4]} ${i ? '80 000' : '40 000'}`)))),
+    note(`${d.labels[4]} ${i ? '$800' : '$400'}`)))),
   'rules-6': d => flow(d.steps.map(([title, ...lines]) => card(title, note(lines.join('<br>'))))),
   'rules-7': d => `<ol class="fmb-figure-steps">${d.steps.map(([title, detail], i) =>
     `<li><span aria-hidden="true">0${i + 1}</span><div><strong>${title}</strong><small>${detail}</small></div></li>`
   ).join('')}</ol>`,
 };
 
-function table(columns, rows) {
+function table(columns, rows, recommendedFactor) {
   return `<table class="fmb-figure-table"><thead><tr>${columns.map(label => `<th scope="col">${label}</th>`).join('')}</tr></thead>
-  <tbody>${rows.map(([head, ...cells]) => `<tr><th scope="row">${head}</th>${cells.map(cell => `<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  <tbody>${rows.map(([head, ...cells]) => `<tr${head === recommendedFactor ? ' class="recommended-factor"' : ''}><th scope="row">${head}</th>${cells.map(cell => `<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 }
 
 function labeledBar(value, width, tone) {
@@ -115,17 +117,17 @@ if (new URLSearchParams(location.search).get('view') === 'telegram') {
 }
 
 const loadLocale = {
-  ru: () => import('./fmb-articles-ru.js'),
-  en: () => import('./fmb-articles-en.js'),
-  hi: () => import('./fmb-articles-hi.js'),
-  th: () => import('./fmb-articles-th.js'),
-  fil: () => import('./fmb-articles-fil.js'),
-  ms: () => import('./fmb-articles-ms.js'),
-  id: () => import('./fmb-articles-id.js'),
-  vi: () => import('./fmb-articles-vi.js'),
-  tr: () => import('./fmb-articles-tr.js'),
-  'pt-BR': () => import('./fmb-articles-pt-BR.js'),
-  es: () => import('./fmb-articles-es.js'),
+  ru: () => import('./fmb-articles-ru.js?v=rules-capital'),
+  en: () => import('./fmb-articles-en.js?v=rules-capital'),
+  hi: () => import('./fmb-articles-hi.js?v=rules-capital'),
+  th: () => import('./fmb-articles-th.js?v=rules-capital'),
+  fil: () => import('./fmb-articles-fil.js?v=rules-capital'),
+  ms: () => import('./fmb-articles-ms.js?v=rules-capital'),
+  id: () => import('./fmb-articles-id.js?v=rules-capital'),
+  vi: () => import('./fmb-articles-vi.js?v=rules-capital'),
+  tr: () => import('./fmb-articles-tr.js?v=rules-capital'),
+  'pt-BR': () => import('./fmb-articles-pt-BR.js?v=rules-capital'),
+  es: () => import('./fmb-articles-es.js?v=rules-capital'),
 };
 const locale = await (loadLocale[document.documentElement.lang] || loadLocale.ru)();
 const copy = locale.articles;

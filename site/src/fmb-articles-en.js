@@ -18,11 +18,11 @@ export const articles = {
   },
   'rules-1': {
     title: "Recommended capital structure",
-    labels: ["Trading capital", "Reserve capital"], note: "Total capital — 40 000",
+    labels: ["Trading capital", "Reserve capital"], note: "Total capital — $400",
   },
   'rules-2': {
     title: "Capital allocation at different multipliers",
-    note: "Trading capital — 20 000",
+    note: "Trading capital — $200",
     columns: ["Multiplier", "Capital structure", "Reserve / Total"],
     labels: ["Trading capital", "Reserve capital"],
   },

@@ -18,11 +18,11 @@ export const articles = {
   },
   'rules-1': {
     title: "Önerilen sermaye yapısı",
-    labels: ["İşlem sermayesi", "Rezerv sermayesi"], note: "Toplam sermaye — 40 000",
+    labels: ["İşlem sermayesi", "Rezerv sermayesi"], note: "Toplam sermaye — $400",
   },
   'rules-2': {
     title: "Farklı çarpanlarda sermaye dağılımı",
-    note: "İşlem sermayesi — 20 000",
+    note: "İşlem sermayesi — $200",
     columns: ["Çarpan", "Sermaye yapısı", "Rezerv / Toplam"],
     labels: ["İşlem sermayesi", "Rezerv sermayesi"],
   },

@@ -18,11 +18,11 @@ export const articles = {
   },
   'rules-1': {
     title: "Estrutura recomendada do capital",
-    labels: ["Capital de negociação", "Capital de reserva"], note: "Capital total — 40 000",
+    labels: ["Capital de negociação", "Capital de reserva"], note: "Capital total — $400",
   },
   'rules-2': {
     title: "Distribuição do capital com diferentes multiplicadores",
-    note: "Capital de negociação — 20 000",
+    note: "Capital de negociação — $200",
     columns: ["Multiplicador", "Estrutura do capital", "Reserva / Total"],
     labels: ["Capital de negociação", "Capital de reserva"],
   },

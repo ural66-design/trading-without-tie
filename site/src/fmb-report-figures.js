@@ -1,4 +1,4 @@
-import traces from './fmb-report-traces.js';
+import traces from './fmb-report-traces.js?v=mt4-equity';
 
 const ticks = values => values.map(([label, position]) =>
   `<span style="--position:${position}%"><span>${label}</span></span>`

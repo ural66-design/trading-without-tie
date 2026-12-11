@@ -143,7 +143,7 @@ for (const figure of document.querySelectorAll('[data-figure]:not([data-figure^=
 
 const report = document.querySelectorAll('[data-figure^="report-"]');
 if (report.length) {
-  const { reportFigures } = await import('./fmb-report-figures.js?v=article-geometry');
+  const { reportFigures } = await import('./fmb-report-figures.js?v=mt4-equity');
   const text = (key, ...values) => locale.reportLabels[key].replace(/\{(\d+)\}/g,
     (_, index) => values[index]);
   const figures = reportFigures({ metric, layout, capitalSplit, bar, legend, note, text });

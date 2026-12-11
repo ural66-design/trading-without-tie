@@ -15,8 +15,25 @@ body.fmb-articles {
 .fmb-articles article h1 { margin-top: 16px; }
 .fmb-articles article :is(h2, h3) { color: var(--accent); margin: 24px 0 10px; }
 .fmb-articles article p { margin: 0 0 12px; }
-.fmb-article-links { display: grid; gap: 12px; }
-.fmb-article-links .button { justify-content: flex-start; }
+.fmb-article-links {
+  display: grid;
+  grid-auto-rows: 1fr;
+  gap: 16px;
+}
+
+.fmb-article-links > a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+  border-radius: 16px;
+  color: #0B1F3A;
+  text-align: left;
+  text-decoration: none;
+}
+
+.fmb-article-links > a > .faq-arrow { flex: none; }
 .fmb-articles .fmb-article-caption { color: #48596d; font-size: .9rem; }
 
 .fmb-article-figure {

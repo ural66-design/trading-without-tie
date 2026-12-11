@@ -426,7 +426,8 @@ body.fmb-guide.telegram-guide {
   border-radius: 16px;
 }
 .fmb-guide #faq > .faq-topic:last-child { margin-block-end: 0; }
-.fmb-guide #faq > .faq-topic > summary {
+.fmb-guide #faq > .faq-topic > summary,
+.fmb-guide .fmb-article-links > a {
   padding: 15px 14px;
   border: 1px solid #0B1F3A33;
   border-inline-start: 4px solid #B7E600;
@@ -446,7 +447,8 @@ body.fmb-guide.telegram-guide {
 }
 .fmb-guide #faq summary > span:first-child { min-width: 0; }
 .fmb-guide #faq summary > .faq-arrow { flex: none; font-size: 10px; opacity: .7; }
-.fmb-guide #faq > .faq-topic > summary > .faq-arrow { font-size: 14px; opacity: 1; }
+.fmb-guide #faq > .faq-topic > summary > .faq-arrow,
+.fmb-guide .fmb-article-links > a > .faq-arrow { font-size: 14px; opacity: 1; }
 .fmb-guide #faq .answer { padding: 12px 10px; background: #fff; }
 
 :is(.fmb-guide,.tc-guide)[data-page="guide"] {

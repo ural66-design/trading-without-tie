@@ -11,9 +11,18 @@ export const protectionRegistry = {
   terms: /стоп[-‑]лосс(?:ов|а|ом|е|ы)?|stop[-‑]loss(?:es|[-‑]nya)?|स्टॉप[-‑]लॉस|proof[-‑]of[-‑]address|e-mail|ID[-‑]карт[ауые]|IP[-‑]адрес(?:а|ов|е|ом)?/iu,
   values: new RegExp('[$€£]'+nameSeparator+number+'|'+number+nameSeparator+'(?:[%$€£]|руб\\.|'+units+')|'+number+'\\s*[:–—−-]\\s*'+number, 'iu')
 };
+// Article tables and charts also display standalone and locale-grouped numbers.
+const grouped = '(?:\\d{1,3}(?:[ .,  ]\\d{2,3})*[ .,  ]\\d{3}(?:[.,]\\d+)?|'+number+')';
+const sign = '[+−-]?[≈~]?';
+const signed = sign+grouped;
+const articleUnits = '(?:'+units+'|ч|мин|сек|h|min|sec|seg|s|oras|detik|giây|sekund[ae]?|सेकंड|वินาที|(?:sa|dk|sn|ชม)\\.)';
+const articleValues = sign+'(?:[%$€£]'+nameSeparator+')?'+grouped+
+  '(?:\\s*[:–—−-]\\s*'+signed+'|'+nameSeparator+'(?:[%$€£]|руб\\.|'+articleUnits+'))?';
 const homeAtoms = new RegExp(names.source+'|'+values,'giu');
 const wordEdge = '[\\p{L}\\p{M}\\p{N}_]';
 const guideAtoms = new RegExp('(?<!'+wordEdge+')('+Object.values(protectionRegistry).map(r=>r.source).join('|')+')(?!'+wordEdge+')','giu');
+const articleAtoms = new RegExp('(?<!'+wordEdge+')('+protectionRegistry.brands.source+'|'+
+  protectionRegistry.terms.source+'|'+articleValues+')(?!'+wordEdge+')','giu');
 const quotedText = /«[^»]+»|“[^”]+”|„[^“]+“|"[^"\n]+"/gu;
 const compoundWord = /[\p{L}\p{M}\p{N}]+(?:[-‐‑][\p{L}\p{M}\p{N}]+)+/gu;
 
@@ -21,7 +30,9 @@ const language = document.documentElement.lang;
 const segmenter = new Intl.Segmenter(language,{granularity:'word'});
 const sentenceSegmenter = new Intl.Segmenter(language,{granularity:'sentence'});
 const prose = 'main:not(.placeholder), dialog .legal-copy, dialog [data-panel=leader]';
-const textBlocks = 'p,li,blockquote,figcaption,dd,td,h1,h2,h3,h4,h5,h6,summary,.button,.step-toggle';
+const articleMenuLabel = '.fmb-article-links > a > span:first-child';
+const textBlocks = 'p,li,blockquote,figcaption,dd,td,h1,h2,h3,h4,h5,h6,summary,.button,.step-toggle,'+
+  '.fmb-articles :is(th,[data-prose-block]),'+articleMenuLabel;
 const blocks = [...new Set([...document.querySelectorAll(prose)].flatMap(e=>[...e.querySelectorAll(textBlocks)]))].filter(e=>!e.closest(controls));
 const technicalLinks = 'a[href^="mailto:"],a[href^="tel:"]';
 const noHyphens = 'h1,h2,h3,h4,h5,h6,strong,b,button,.button';
@@ -154,13 +165,15 @@ function prepare(block) {
   const clean=textMap(nodesOf(block));
   const quotes=[...clean.text.matchAll(quotedText)].map(m=>[m.index,m.index+m[0].length]);
   const home=block.closest('.home');
-  const hits=[...clean.text.matchAll(home?homeAtoms:guideAtoms)].map(m=>[m.index,m.index+m[0].length]);
+  const matcher=block.closest('.fmb-articles')?articleAtoms:home?homeAtoms:guideAtoms;
+  const hits=[...clean.text.matchAll(matcher)].map(m=>[m.index,m.index+m[0].length]);
   for (const [from,to] of quotes) {
     for (const word of segmenter.segment(clean.text.slice(from,to))) {
       if (word.isWordLike) hits.push([from+word.index, from+word.index+word.segment.length]);
     }
   }
-  const sentences=block.matches('p,li,blockquote,figcaption,dd,td,summary,h1,h2,h3,h4,h5,h6')?sentencePairs(clean.text,home,block.matches('summary,button,.button')):[];
+  const sentences=block.matches('p,li,blockquote,figcaption,dd,td,summary,h1,h2,h3,h4,h5,h6,'+articleMenuLabel)
+    ?sentencePairs(clean.text,home,block.matches('summary,button,.button,'+articleMenuLabel)):[];
   // The approved home layout already forbids hyphenation within all words.
   if(home)hits.push(...sentences.map(({from,to})=>[from,to]));
   for(const m of clean.text.matchAll(compoundWord)){

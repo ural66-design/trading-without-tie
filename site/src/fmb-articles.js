@@ -170,3 +170,9 @@ if (language !== 'ru') {
     }
   }
 }
+
+// Register figure labels after translation and numeric formatting have finished.
+for (const label of document.querySelectorAll('figure :is(strong,b,span,small):not(:is(p,th,td,figcaption) *)')) {
+  label.setAttribute('data-prose-block', '');
+}
+await import('./prose-spacing.js?v=fmb-typography');

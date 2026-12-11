@@ -10,7 +10,7 @@ body.fmb-strategy.fmb-guide.telegram-guide {
   padding: clamp(12px, 3vw, 24px);
   backdrop-filter: none;
   box-shadow: none;
-  overflow-wrap: anywhere;
+  overflow-wrap: normal;
 }
 
 .fmb-articles article h1 { margin-top: 16px; }
@@ -34,10 +34,13 @@ body.fmb-strategy.fmb-guide.telegram-guide {
   text-decoration: none;
 }
 
+.fmb-article-links > a > span:first-child { min-inline-size: 0; }
 .fmb-article-links > a > .faq-arrow { flex: none; }
+.fmb-article-caption > a { overflow-wrap: break-word; }
 .fmb-articles .fmb-article-caption { color: #48596d; font-size: .9rem; }
 
 .fmb-article-figure {
+  overflow-wrap: break-word;
   --primary-chart: var(--positive);
   --secondary-chart: #42638a;
   --neutral-chart: #8297af;
@@ -59,7 +62,7 @@ body.fmb-strategy.fmb-guide.telegram-guide {
   border: 1px solid var(--line);
   border-radius: 12px;
 }
-.fmb-figure-metric { display: grid; gap: 2px; }
+.fmb-figure-metric { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; }
 .fmb-figure-metric strong { font-size: 1.15rem; }
 .fmb-figure-metric.primary strong { color: var(--accent); }
 .fmb-figure-metric.secondary strong { color: var(--secondary-chart); }
@@ -86,14 +89,14 @@ body.fmb-strategy.fmb-guide.telegram-guide {
 .fmb-figure-line .neutral { stroke: var(--neutral-chart); }
 .fmb-figure-line .primary { stroke: var(--primary-chart); }
 .fmb-figure-line .secondary { stroke: var(--secondary-chart); }
-.fmb-figure-table { width: 100%; table-layout: fixed; border-collapse: collapse; margin-block: 8px; text-align: start; }
+.fmb-figure-table { width: 100%; table-layout: auto; border-collapse: collapse; margin-block: 8px; text-align: start; }
 .fmb-figure-table :is(th, td) { padding: 6px; border-bottom: 1px solid var(--line); text-align: start; }
 .fmb-figure-table th:first-child { width: 29%; }
 .fmb-figure-labeled-bar { display: grid; gap: 2px; }
 .fmb-figure-value { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px; margin-block: 6px 2px; }
 .fmb-figure-steps { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .fmb-figure-steps li { display: flex; align-items: flex-start; gap: 8px; }
-.fmb-figure-steps li > span { padding: 3px 6px; border: 1px solid var(--line); border-radius: 6px; background: white; font-weight: 750; }
+.fmb-figure-steps li > span { flex: 0 0 2.25em; text-align: center; white-space: nowrap; padding: 3px 6px; border: 1px solid var(--line); border-radius: 6px; background: white; font-weight: 750; }
 
 @media (min-width: 600px) {
   .fmb-figure-flow { grid-auto-flow: column; grid-auto-columns: minmax(0, auto); }
@@ -191,3 +194,10 @@ body.fmb-strategy.fmb-guide.telegram-guide {
 .fmb-report-axis { display: flex; gap: 4px; font-size: .75rem; }
 .fmb-report-axis.vertical { flex-direction: column; justify-content: space-between; text-align: end; }
 .fmb-report-axis.horizontal { flex-wrap: wrap; justify-content: space-between; }
+
+.fmb-articles .fmb-report-table { table-layout: fixed; }
+.fmb-report-table :is(th,td) { overflow-wrap: break-word; }
+@media (max-width: 430px) {
+  .fmb-report-table th:nth-child(3):nth-last-child(2) { width: 32%; }
+  .fmb-report-table th:nth-child(4) { width: 28%; }
+}

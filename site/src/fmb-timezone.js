@@ -1,6 +1,19 @@
+import {initBackButton, setBackAction} from './fmb-back-button.js?v=1';
+
 // The shared module skips normal browser visits and pages without an endpoint.
 const endpoint = document.querySelector('meta[name="fmb-timezone-endpoint"]')?.content;
 if (endpoint && new URLSearchParams(location.search).get('view') === 'telegram') {
+  if (document.body.classList.contains('fmb-articles')) {
+    const backLink = document.querySelector('main > nav a[data-article-nav].back');
+    setBackAction(() => {
+      if (!backLink) return false;
+      const contents = new URL(backLink.href);
+      contents.searchParams.set('view', 'telegram');
+      location.replace(contents.href);
+      return true;
+    });
+  }
+
   const sync = async () => {
     try {
       const initData = globalThis.Telegram?.WebApp?.initData;
@@ -32,6 +45,7 @@ if (endpoint && new URLSearchParams(location.search).get('view') === 'telegram')
       webApp.expand?.();
       if (webApp.isVersionAtLeast?.('7.7') !== false) webApp.disableVerticalSwipes?.();
     }
+    initBackButton(webApp);
     void sync();
   };
   if (globalThis.Telegram?.WebApp) {

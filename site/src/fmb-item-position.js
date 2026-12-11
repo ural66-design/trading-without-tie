@@ -127,5 +127,15 @@ export function bindFaq(faq, positioner, {closeOutside = false} = {}) {
     const changes = close();
     if (changes.length) apply(changes, null);
   });
+  function closeDeepest() {
+    // Use the animation's target state, including during rapid successive presses.
+    const open = questions.filter(isOpen);
+    const depth = box => open.filter(parent => parent.contains(box)).length;
+    const target = open.reduce((deepest, box) => !deepest || depth(box) >= depth(deepest) ? box : deepest, null);
+    if (!target) return false;
+    apply(open.filter(box => target.contains(box)).map(box => change(box, false)), null);
+    return true;
+  }
+  close.closeDeepest = closeDeepest;
   return close;
 }

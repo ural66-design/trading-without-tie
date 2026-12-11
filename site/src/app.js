@@ -1,6 +1,7 @@
+import {setBackAction} from './fmb-back-button.js?v=1';
 import {loadLegalCopy} from './legal-copy.js';
 import {normalise,checkStep,toggleStep,progressSticky} from './state.js?v=20261120fmb';
-import {bindFaq, createItemPositioner} from './fmb-item-position.js?v=6';
+import {bindFaq, createItemPositioner} from './fmb-item-position.js?v=telegram-back';
 const body=document.body, page=body.dataset.page,lang=document.documentElement.lang;
 const tcGuide=page==='guide'&&body.classList.contains('tc-guide');
 const fmbGuide=page==='guide'&&body.classList.contains('fmb-guide');
@@ -302,6 +303,24 @@ if(page==='guide'){
       try{localStorage.setItem(leaderAck,'1');}catch{}
       window.open(leader.href,'_blank','noopener,noreferrer');
       closeModal();
+    });
+  }
+  if (fmbGuide) {
+    let closingModal=false;
+    dialog?.addEventListener('close',()=>{closingModal=false;});
+    setBackAction(()=>{
+      if (picker.open) {picker.open=false;return true;}
+      if (dialog?.open) {
+        if (!closingModal) {
+          closingModal=true;
+          closeModal();
+        }
+        return true;
+      }
+      if (closeGuideFaq?.closeDeepest()) return true;
+      if (state.open===null) return false;
+      changeStep(toggleStep(state,state.open,total));
+      return true;
     });
   }
   save();render();

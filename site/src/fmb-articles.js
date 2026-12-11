@@ -8,13 +8,6 @@ export function bar(segments, scale) {
   ).join('')}</svg>`;
 }
 
-export function lineChart(label, lines) {
-  return `<div class="fmb-figure-card"><svg class="fmb-figure-line" viewBox="0 0 250 160" aria-hidden="true">
-    <path class="grid" d="M0 10h250 M0 47h250 M0 85h250 M0 123h250 M0 158h250"/>
-    ${lines.map(([points, tone]) => `<polyline class="${tone}" points="${points}"/>`).join('')}
-  </svg><strong>${label}</strong></div>`;
-}
-
 export function flow(cards, arrow = '→') {
   return `<div class="fmb-figure-flow">${cards.map((card, i) =>
     `${i ? `<div class="fmb-figure-arrow"><span>${arrow === '→' ? '' : arrow}</span><b aria-hidden="true">→</b></div>` : ''}${card}`
@@ -142,10 +135,10 @@ for (const figure of document.querySelectorAll('[data-figure]:not([data-figure^=
 
 const report = document.querySelectorAll('[data-figure^="report-"]');
 if (report.length) {
-  const { reportFigures } = await import('./fmb-report-figures.js');
+  const { reportFigures } = await import('./fmb-report-figures.js?v=report-charts');
   const text = (key, ...values) => locale.reportLabels[key].replace(/\{(\d+)\}/g,
     (_, index) => values[index]);
-  const figures = reportFigures({ metric, layout, bar, lineChart, legend, note, text });
+  const figures = reportFigures({ metric, layout, bar, legend, note, text });
   for (const figure of report) {
     figure.innerHTML = figures[Number(figure.dataset.figure.slice(7)) - 1];
   }

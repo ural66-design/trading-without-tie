@@ -1,9 +1,17 @@
 import traces from './fmb-report-traces.js';
 
-const axes = (values, className) => `<div class="fmb-report-axis ${className}">${values.map(value =>
-  `<span>${value}</span>`).join('')}</div>`;
+const ticks = values => values.map(([label, position]) =>
+  `<span style="--position:${position}%"><span>${label}</span></span>`
+).join('');
+const scale = values => `<div class="fmb-report-scale">${ticks(values)}</div>`;
+const axis = values => `<div class="fmb-report-timeline">${ticks(values)}</div>`;
+const tracesPlot = (lines, top, height) =>
+  `<svg class="fmb-report-traces" viewBox="0 ${top} 250 ${height}" preserveAspectRatio="none" aria-hidden="true">${lines.map(
+    ([points, tone]) => `<polyline class="${tone}" points="${points}"/>`
+  ).join('')}</svg>`;
+const range = (labels, position) => labels.map((label, index) => [label, position(index)]);
 
-export function reportFigures({ metric, layout, bar, lineChart, legend, note, text }) {
+export function reportFigures({ metric, layout, bar, legend, note, text }) {
   const months = [text("jan"), text("feb"), text("mar"), text("apr"), text("may"), text("jun"), text("jul"), text("aug"), text("sep"), text("oct"), text("nov"), text("dec")];
   const dates = [text("january", "20"), text("february", "9"), text("march", "3"), text("june", "24")];
   const minutes = values => dates.map((date, i) => [date, text("minutes", values[i]), values[i]]);
@@ -11,9 +19,16 @@ export function reportFigures({ metric, layout, bar, lineChart, legend, note, te
   const tiles = entries => layout(entries.map(([label, value, tone]) => metric(label, value, tone)));
   const bars = (rows, max, defaultTone = 'primary') => rows.map(([label, display, value, tone = defaultTone]) =>
     `<div class="fmb-figure-value"><span>${label}</span><b>${display}</b></div>${bar([[0, value, tone]], max)}`).join('');
-  const plot = (ticks, lines, scaleLabels, bottom = '') =>
-    `<div class="fmb-report-plot">${axes(scaleLabels, 'vertical')}${lineChart('', lines)}</div>` +
-    axes(ticks, 'horizontal') + bottom;
+  const growthScale = range(['250%', '200%', '150%', '100%', '50%', '0%'], i => i * 20);
+  // Align the traced endpoints with the labeled 0% and +249.93% values.
+  const growthHeight = (155.76 - 7.28) * 250 / 249.93;
+  // The bottom gridline is two pixels below the sampled balance and equity traces.
+  const balanceHeight = 158 * 127 / 125;
+  const balanceScale = range(['66610', '46421', '26231', '6041'], i => (7 + i * 40) / 127 * 100);
+  const tradeTicks = ['0', '362', '690', '1019', '1348', '1676', '2005', '2334', '2662', '2991', '3320', '3648',
+    '3977', '4306', '4634', '4963', '5292', '5620', '5949', '6278'];
+  // The trace was cropped to x=5…780. The source tick grid starts at x=4 with a 40 px step.
+  const tradeAxis = range(tradeTicks, i => Math.max(0, i * 40 - 1) / 775 * 100);
   const monthly = ['35,9', '21,3', '24,0', '32,6', '8,1', '39,8', '5,7', '10,8', '15,0', '16,4', '36,5', '3,8'];
 
   const figures = [
@@ -28,21 +43,43 @@ export function reportFigures({ metric, layout, bar, lineChart, legend, note, te
       legend([text("winning", "4 990", "79,80"), text("losing", "1 263", "20,20")], ['primary', 'secondary']) +
       bars([[text("gross-profit"), '87 706,56', 87706.56], [text("gross-loss"), '37 721,10', 37721.1, 'secondary']], 87706.56)],
     [text("change-in-balance-since-the-start-of", "2026"), () =>
-      plot([text("start"), ...months], [[traces.growth, 'primary']],
-        ['250%', '200%', '150%', '100%', '50%', '0%'], note('+249,93%'))],
+      `<div class="fmb-report-chart fmb-report-growth">
+        <div class="fmb-report-panel">
+          ${scale(growthScale)}
+          ${tracesPlot([[traces.growth, 'primary']], 155.76 - growthHeight, growthHeight)}
+          <strong class="fmb-report-result">+249,93%</strong>
+        </div>
+        ${axis(range([text("start"), ...months], i => i / 12 * 100))}
+      </div>`],
     [text("periods-with-a-positive-result-on-closed-trades"), () => tiles([
       [text("days", "98,86"), '261 / 264'], [text("weeks", "100"), '49 / 49'], [text("full-months", "100"), '11 / 11'],
     ])],
     [text("balance-equity-every-tick"), () =>
-      legend([text("balance"), text("equity")], ['secondary', 'primary']) +
-      plot([], [[traces.equity, 'primary'], [traces.balance, 'secondary']],
-        ['66610', '46421', '26231', '6041']) +
-      lineChart(text("volume"), [[traces.volume, 'primary']]) +
-      axes(['0', '362', '690', '1019', '1348', '1676', '2005', '2334', '2662', '2991', '3320', '3648',
-        '3977', '4306', '4634', '4963', '5292', '5620', '5949', '6278'], 'horizontal') +
+      legend([text("balance"), text("equity")], ['neutral', 'primary']) +
+      `<div class="fmb-report-chart fmb-report-tester">
+        <div class="fmb-report-panel">
+          ${scale(balanceScale)}
+          ${tracesPlot([[traces.equity, 'primary'], [traces.balance, 'neutral']], 0, balanceHeight)}
+        </div>
+        <div class="fmb-report-volume">
+          <strong>${text("volume")}</strong>
+          ${tracesPlot([[traces.volume, 'primary']], 0, 160)}
+        </div>
+        ${axis(tradeAxis)}
+      </div>` +
       note(text("visual-reconstruction-from-the-original-mt-strategy-tester-chart-image", "4"))],
     [text("monthly-result-relative-to", "20 000"), () =>
-      bars(monthly.map((value, i) => [months[i], `${value}%`, Number(value.replace(',', '.'))]), 40)],
+      `<div class="fmb-report-chart fmb-report-monthly">
+        <div class="fmb-report-panel">
+          ${scale(range(['40%', '30%', '20%', '10%', '0%'], i => i * 25))}
+          <div class="fmb-report-columns">${monthly.map(value =>
+            `<div class="fmb-report-column" style="--height:${Number(value.replace(',', '.')) / 40 * 100}%">
+              <strong>${value}%</strong>
+            </div>`
+          ).join('')}</div>
+        </div>
+        ${axis(range(months, i => (i + 0.5) / 12 * 100))}
+      </div>`],
     [text("performance-relative-to-capital-structure"), () => tiles([
       [text("relative-to-trading-capital-of-over-the-full-period", "20 000"), '+249,93%'],
       [text("relative-to-total-capital-of-over-the-full-period", "40 000"), '+124,96%'],

@@ -36,6 +36,14 @@ body.fmb-articles.fmb-guide.telegram-guide {
 .fmb-article-links > a > span:first-child { min-inline-size: 0; text-wrap: balance; }
 .fmb-article-links > a > .faq-arrow { flex: none; }
 .fmb-article-caption > a { overflow-wrap: break-word; }
+.fmb-articles .fmb-prose-keep {
+  display: inline-block;
+  max-inline-size: 100%;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+[data-figure="report-7"] .fmb-prose-keep { text-wrap: balance; }
 .fmb-articles .fmb-article-caption { color: var(--accent); font-size: .9rem; }
 
 .fmb-article-figure {
@@ -454,10 +462,12 @@ body:is(.fmb-strategy,.fmb-rules,.fmb-report).fmb-guide.telegram-guide {
   margin-top: 0;
   padding-block-start: 6px;
 }
-[data-figure="rules-1"] .fmb-figure-capital .fmb-figure-metric { grid-row: span 3; }
-[data-figure="rules-1"] .fmb-figure-metric > strong {
+[data-figure="rules-1"] .fmb-figure-capital .fmb-figure-metric { grid-row: 1 / span 3; }
+[data-figure="rules-1"] .fmb-figure-metric > * {
   align-self: stretch;
   align-content: center;
+}
+[data-figure="rules-1"] .fmb-figure-metric > strong {
   border-block-end: 1px solid #E6EEF54D;
   padding-block-end: 4px;
 }
@@ -497,7 +507,7 @@ body:is(.fmb-strategy,.fmb-rules,.fmb-report).fmb-guide.telegram-guide {
   margin-block: 0;
 }
 .fmb-rules .fmb-figure-flow .fmb-figure-note { margin: 0; }
-:is([data-figure="rules-5"], [data-figure="rules-6"]) .fmb-figure-card > strong {
+:is([data-figure="rules-4"], [data-figure="rules-5"], [data-figure="rules-6"]) .fmb-figure-card > strong {
   align-self: stretch;
   align-content: center;
   border-block-end: 1px solid #E6EEF54D;
@@ -533,4 +543,5 @@ body:is(.fmb-strategy,.fmb-rules,.fmb-report).fmb-guide.telegram-guide {
   font-variant-numeric: tabular-nums;
 }
 
+[data-figure="rules-7"] .fmb-figure-steps strong { color: #B7E600; }
 .fmb-rules [data-figure="rules-7"] small { color: #E6EEF5; font-size: 12px; }

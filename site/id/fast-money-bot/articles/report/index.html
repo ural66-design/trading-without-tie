@@ -7,23 +7,37 @@
 <meta name="robots" content="noindex">
 <title>Laporan analisis kecerdasan buatan — Fast Money Bot</title>
 <link rel="icon" href="../../../../assets/tabs/fmb.svg" type="image/svg+xml">
+<link rel="preload" href="../../../../assets/fonts/font-6.woff2" as="font" type="font/woff2" crossorigin>
+<style>html[data-fmb-article-loading] main.panel { visibility: hidden; }</style>
+<script>
+document.documentElement.setAttribute('data-fmb-article-loading', '');
+setTimeout(() => {
+  if (!document.documentElement.hasAttribute('data-fmb-article-loading')) return;
+  for (const link of document.querySelectorAll('link[rel="stylesheet"]')) {
+    if (link.sheet) continue;
+    link.addEventListener('load', () => link.removeAttribute('media'), { once: true });
+    link.media = 'not all';
+  }
+  document.documentElement.removeAttribute('data-fmb-article-loading');
+}, 8000);
+</script>
 <link rel="stylesheet" href="../../../../assets/fonts/fonts.css">
 <link rel="stylesheet" href="../../../../src/site.css?v=45b18b501594">
-<link rel="stylesheet" href="../../../../src/fmb-articles.css?v=article-finishing">
+<link rel="stylesheet" href="../../../../src/fmb-articles.css?v=article-ready">
 <script type="module" src="../../../../src/fmb-timezone.js?v=20261128miniapp"></script>
-<script type="module" src="../../../../src/fmb-articles.js?v=mt4-equity"></script>
+<script type="module" src="../../../../src/fmb-articles.js?v=article-ready" onerror="document.documentElement.removeAttribute('data-fmb-article-loading')"></script>
 </head>
 <body class="guide fmb fmb-guide telegram-guide fmb-articles fmb-report" data-page="fmb-articles">
 <main class="panel">
 <nav aria-label="Artikel bermanfaat"><a data-article-nav class="back" href="../">Kembali ke daftar isi</a></nav>
 <article>
 <h1>Laporan analisis kecerdasan buatan</h1>
-<p>Fast Money Bot · EUR/USD · M1 · 2 Januari 2026 – 4 Desember 2026</p>
+<p>Fast Money Bot · EUR/USD · M1 · <span class="protected-name fmb-prose-keep"><span class="protected-name">2 Januari 2026</span><wbr><span class="protected-name"> – 4 Desember 2026</span></span></p>
 <p>Kajian ini didasarkan pada laporan terperinci Penguji Strategi MetaTrader 4. Sebanyak 61.150 catatan transaksi dianalisis, termasuk 6.253 transaksi yang sudah ditutup. Kajian berfokus pada kinerja algoritme, interaksi ketiga keranjang perdagangan, kecepatan pemulihan modal, dan frekuensi tercapainya ambang penggunaan cadangan.</p>
 <h2>1. Kondisi pengujian</h2>
 <table class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Parameter</strong></th><th scope="col"><strong>Nilai</strong></th></tr></thead><tbody><tr><td>Pasangan mata uang / kerangka waktu</td><td>EUR/USD · M1</td></tr>
 <tr><td>Konfigurasi</td><td>Agresif</td></tr>
-<tr><td>Periode</td><td>2 Januari 2026 – 4 Desember 2026</td></tr>
+<tr><td>Periode</td><td><span class="protected-name fmb-prose-keep"><span class="protected-name">2 Januari 2026</span><wbr><span class="protected-name"> – 4 Desember 2026</span></span></td></tr>
 <tr><td>Modal perdagangan awal</td><td>20.000</td></tr>
 <tr><td>Modal cadangan yang disiapkan</td><td>20.000</td></tr>
 <tr><td>Batang historis / tick yang disimulasikan</td><td>347.387 / 28.034.467</td></tr>
@@ -108,7 +122,7 @@
 <p>Indikator ini mencerminkan kinerja konsep perdagangan pada kondisi pengujian historis yang dijalankan. Hasil perdagangan saat ini tersedia dalam pemantauan publik MyFxBook:</p>
 <p><a class="button secondary button-icon" href="https://www.myfxbook.com/portfolio/fast-money-bot/11150309"><span class="button-icon-content"><img src="../../../../assets/fmb-myfxbook.svg?v=20261119b" width="20" height="20" alt=""><span>Myfxbook</span></span></a></p>
 <p>Prinsip pembagian modal dan penggunaan cadangan dijelaskan dalam artikel “Aturan perdagangan”.</p>
-<p class="fmb-article-caption">Kajian analitis ini disusun oleh ChatGPT (OpenAI) berdasarkan laporan terperinci Strategy Tester MetaTrader 4 untuk periode 2 Januari 2026 – 4 Desember 2026 dan deskripsi strategi perdagangan Fast Money Bot.</p>
+<p class="fmb-article-caption">Kajian analitis ini disusun oleh ChatGPT (OpenAI) berdasarkan laporan terperinci Strategy Tester MetaTrader 4 untuk periode <span class="protected-name fmb-prose-keep"><span class="protected-name">2 Januari 2026</span><wbr><span class="protected-name"> – 4 Desember 2026</span></span> dan deskripsi strategi perdagangan Fast Money Bot.</p>
 <nav aria-label="Artikel bermanfaat"><a data-article-nav class="back" href="../">Kembali ke daftar isi</a></nav>
 </article>
 </main>

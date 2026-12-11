@@ -7,23 +7,38 @@
 <meta name="robots" content="noindex">
 <title>รายงานการวิเคราะห์โดยปัญญาประดิษฐ์ — Fast Money Bot</title>
 <link rel="icon" href="../../../../assets/tabs/fmb.svg" type="image/svg+xml">
+<link rel="preload" href="../../../../assets/fonts/font-10.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../assets/fonts/font-12.woff2" as="font" type="font/woff2" crossorigin>
+<style>html[data-fmb-article-loading] main.panel { visibility: hidden; }</style>
+<script>
+document.documentElement.setAttribute('data-fmb-article-loading', '');
+setTimeout(() => {
+  if (!document.documentElement.hasAttribute('data-fmb-article-loading')) return;
+  for (const link of document.querySelectorAll('link[rel="stylesheet"]')) {
+    if (link.sheet) continue;
+    link.addEventListener('load', () => link.removeAttribute('media'), { once: true });
+    link.media = 'not all';
+  }
+  document.documentElement.removeAttribute('data-fmb-article-loading');
+}, 8000);
+</script>
 <link rel="stylesheet" href="../../../../assets/fonts/fonts.css">
 <link rel="stylesheet" href="../../../../src/site.css?v=45b18b501594">
-<link rel="stylesheet" href="../../../../src/fmb-articles.css?v=article-finishing">
+<link rel="stylesheet" href="../../../../src/fmb-articles.css?v=article-ready">
 <script type="module" src="../../../../src/fmb-timezone.js?v=20261128miniapp"></script>
-<script type="module" src="../../../../src/fmb-articles.js?v=mt4-equity"></script>
+<script type="module" src="../../../../src/fmb-articles.js?v=article-ready" onerror="document.documentElement.removeAttribute('data-fmb-article-loading')"></script>
 </head>
 <body class="guide fmb fmb-guide telegram-guide fmb-articles fmb-report" data-page="fmb-articles">
 <main class="panel">
 <nav aria-label="บทความที่มีประโยชน์"><a data-article-nav class="back" href="../">กลับไปที่สารบัญ</a></nav>
 <article>
 <h1>รายงานการวิเคราะห์โดยปัญญาประดิษฐ์</h1>
-<p>Fast Money Bot · EUR/USD · M1 · 2 มกราคม ค.ศ. 2026 – 4 ธันวาคม ค.ศ. 2026</p>
+<p>Fast Money Bot · EUR/USD · M1 · <span class="protected-name fmb-prose-keep"><span class="protected-name">2 มกราคม ค.ศ. 2026</span><wbr><span class="protected-name"> – 4 ธันวาคม ค.ศ. 2026</span></span></p>
 <p>การศึกษานี้อ้างอิงรายงานโดยละเอียดของเครื่องมือทดสอบกลยุทธ์ MetaTrader 4 โดยวิเคราะห์บันทึกการเทรด 61,150 รายการ รวมถึงรายการที่ปิดแล้ว 6,253 รายการ การศึกษามุ่งเน้นประสิทธิภาพของอัลกอริทึม การทำงานร่วมกันของกลุ่มการเทรดทั้งสาม ความเร็วในการฟื้นตัวของเงินทุน และความถี่ที่แตะเกณฑ์การใช้เงินสำรอง</p>
 <h2>1. เงื่อนไขการทดสอบ</h2>
 <table class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>พารามิเตอร์</strong></th><th scope="col"><strong>ค่า</strong></th></tr></thead><tbody><tr><td>คู่สกุลเงิน / กรอบเวลา</td><td>EUR/USD · M1</td></tr>
 <tr><td>การตั้งค่า</td><td>เชิงรุก</td></tr>
-<tr><td>ช่วงเวลา</td><td>2 มกราคม ค.ศ. 2026 – 4 ธันวาคม ค.ศ. 2026</td></tr>
+<tr><td>ช่วงเวลา</td><td><span class="protected-name fmb-prose-keep"><span class="protected-name">2 มกราคม ค.ศ. 2026</span><wbr><span class="protected-name"> – 4 ธันวาคม ค.ศ. 2026</span></span></td></tr>
 <tr><td>เงินทุนเทรดเริ่มต้น</td><td>20,000</td></tr>
 <tr><td>เงินทุนสำรองที่เตรียมไว้</td><td>20,000</td></tr>
 <tr><td>แท่งราคาย้อนหลัง / ทิกจำลอง</td><td>347,387 / 28,034,467</td></tr>
@@ -108,7 +123,7 @@
 <p>ตัวชี้วัดเหล่านี้สะท้อนประสิทธิภาพของแนวทางการเทรดภายใต้เงื่อนไขการทดสอบย้อนหลังที่ดำเนินการ ผลการเทรดปัจจุบันดูได้จากหน้าติดตามสาธารณะ MyFxBook:</p>
 <p><a class="button secondary button-icon" href="https://www.myfxbook.com/portfolio/fast-money-bot/11150309"><span class="button-icon-content"><img src="../../../../assets/fmb-myfxbook.svg?v=20261119b" width="20" height="20" alt=""><span>Myfxbook</span></span></a></p>
 <p>หลักการจัดสรรเงินทุนและการใช้เงินสำรองอธิบายไว้ในบทความ «กฎการเทรด»</p>
-<p class="fmb-article-caption">งานวิเคราะห์จัดทำโดย ChatGPT (OpenAI) โดยอ้างอิงรายงาน Strategy Tester ของ MetaTrader 4 สำหรับช่วง 2 มกราคม ค.ศ. 2026 – 4 ธันวาคม ค.ศ. 2026 และคำอธิบายกลยุทธ์การเทรดของ Fast Money Bot</p>
+<p class="fmb-article-caption">งานวิเคราะห์จัดทำโดย ChatGPT (OpenAI) โดยอ้างอิงรายงาน Strategy Tester ของ MetaTrader 4 สำหรับช่วง <span class="protected-name fmb-prose-keep"><span class="protected-name">2 มกราคม ค.ศ. 2026</span><wbr><span class="protected-name"> – 4 ธันวาคม ค.ศ. 2026</span></span> และคำอธิบายกลยุทธ์การเทรดของ Fast Money Bot</p>
 <nav aria-label="บทความที่มีประโยชน์"><a data-article-nav class="back" href="../">กลับไปที่สารบัญ</a></nav>
 </article>
 </main>

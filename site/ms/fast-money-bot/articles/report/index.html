@@ -7,23 +7,37 @@
 <meta name="robots" content="noindex">
 <title>Laporan analisis kecerdasan buatan — Fast Money Bot</title>
 <link rel="icon" href="../../../../assets/tabs/fmb.svg" type="image/svg+xml">
+<link rel="preload" href="../../../../assets/fonts/font-6.woff2" as="font" type="font/woff2" crossorigin>
+<style>html[data-fmb-article-loading] main.panel { visibility: hidden; }</style>
+<script>
+document.documentElement.setAttribute('data-fmb-article-loading', '');
+setTimeout(() => {
+  if (!document.documentElement.hasAttribute('data-fmb-article-loading')) return;
+  for (const link of document.querySelectorAll('link[rel="stylesheet"]')) {
+    if (link.sheet) continue;
+    link.addEventListener('load', () => link.removeAttribute('media'), { once: true });
+    link.media = 'not all';
+  }
+  document.documentElement.removeAttribute('data-fmb-article-loading');
+}, 8000);
+</script>
 <link rel="stylesheet" href="../../../../assets/fonts/fonts.css">
 <link rel="stylesheet" href="../../../../src/site.css?v=45b18b501594">
-<link rel="stylesheet" href="../../../../src/fmb-articles.css?v=article-finishing">
+<link rel="stylesheet" href="../../../../src/fmb-articles.css?v=article-ready">
 <script type="module" src="../../../../src/fmb-timezone.js?v=20261128miniapp"></script>
-<script type="module" src="../../../../src/fmb-articles.js?v=mt4-equity"></script>
+<script type="module" src="../../../../src/fmb-articles.js?v=article-ready" onerror="document.documentElement.removeAttribute('data-fmb-article-loading')"></script>
 </head>
 <body class="guide fmb fmb-guide telegram-guide fmb-articles fmb-report" data-page="fmb-articles">
 <main class="panel">
 <nav aria-label="Artikel berguna"><a data-article-nav class="back" href="../">Kembali ke kandungan</a></nav>
 <article>
 <h1>Laporan analisis kecerdasan buatan</h1>
-<p>Fast Money Bot · EUR/USD · M1 · 2 Januari 2026 – 4 Disember 2026</p>
+<p>Fast Money Bot · EUR/USD · M1 · <span class="protected-name fmb-prose-keep"><span class="protected-name">2 Januari 2026</span><wbr><span class="protected-name"> – 4 Disember 2026</span></span></p>
 <p>Kajian ini berasaskan laporan terperinci Penguji Strategi MetaTrader 4. Sebanyak 61,150 rekod urus niaga dianalisis, termasuk 6,253 dagangan yang telah ditutup. Tumpuan diberikan pada prestasi algoritma, interaksi antara tiga bakul dagangan, kelajuan pemulihan modal dan kekerapan ambang penggunaan rizab dicapai.</p>
 <h2>1. Keadaan ujian</h2>
 <table class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Parameter</strong></th><th scope="col"><strong>Nilai</strong></th></tr></thead><tbody><tr><td>Pasangan mata wang / rangka masa</td><td>EUR/USD · M1</td></tr>
 <tr><td>Konfigurasi</td><td>Agresif</td></tr>
-<tr><td>Tempoh</td><td>2 Januari 2026 – 4 Disember 2026</td></tr>
+<tr><td>Tempoh</td><td><span class="protected-name fmb-prose-keep"><span class="protected-name">2 Januari 2026</span><wbr><span class="protected-name"> – 4 Disember 2026</span></span></td></tr>
 <tr><td>Modal dagangan awal</td><td>20,000</td></tr>
 <tr><td>Modal rizab yang diperuntukkan</td><td>20,000</td></tr>
 <tr><td>Bar sejarah / tik simulasi</td><td>347,387 / 28,034,467</td></tr>
@@ -108,7 +122,7 @@
 <p>Penunjuk ini menggambarkan prestasi konsep dagangan dalam keadaan ujian sejarah yang dijalankan. Hasil dagangan semasa tersedia dalam pemantauan awam MyFxBook:</p>
 <p><a class="button secondary button-icon" href="https://www.myfxbook.com/portfolio/fast-money-bot/11150309"><span class="button-icon-content"><img src="../../../../assets/fmb-myfxbook.svg?v=20261119b" width="20" height="20" alt=""><span>Myfxbook</span></span></a></p>
 <p>Prinsip agihan modal dan penggunaan rizab dibentangkan dalam artikel “Peraturan dagangan”.</p>
-<p class="fmb-article-caption">Kajian analisis ini disediakan oleh ChatGPT (OpenAI) berdasarkan laporan terperinci Strategy Tester MetaTrader 4 bagi tempoh 2 Januari 2026 – 4 Disember 2026 dan penerangan strategi dagangan Fast Money Bot.</p>
+<p class="fmb-article-caption">Kajian analisis ini disediakan oleh ChatGPT (OpenAI) berdasarkan laporan terperinci Strategy Tester MetaTrader 4 bagi tempoh <span class="protected-name fmb-prose-keep"><span class="protected-name">2 Januari 2026</span><wbr><span class="protected-name"> – 4 Disember 2026</span></span> dan penerangan strategi dagangan Fast Money Bot.</p>
 <nav aria-label="Artikel berguna"><a data-article-nav class="back" href="../">Kembali ke kandungan</a></nav>
 </article>
 </main>

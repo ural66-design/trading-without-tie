@@ -7,23 +7,38 @@
 <meta name="robots" content="noindex">
 <title>कृत्रिम बुद्धिमत्ता की विश्लेषणात्मक रिपोर्ट — Fast Money Bot</title>
 <link rel="icon" href="../../../../assets/tabs/fmb.svg" type="image/svg+xml">
+<link rel="preload" href="../../../../assets/fonts/font-7.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../assets/fonts/font-9.woff2" as="font" type="font/woff2" crossorigin>
+<style>html[data-fmb-article-loading] main.panel { visibility: hidden; }</style>
+<script>
+document.documentElement.setAttribute('data-fmb-article-loading', '');
+setTimeout(() => {
+  if (!document.documentElement.hasAttribute('data-fmb-article-loading')) return;
+  for (const link of document.querySelectorAll('link[rel="stylesheet"]')) {
+    if (link.sheet) continue;
+    link.addEventListener('load', () => link.removeAttribute('media'), { once: true });
+    link.media = 'not all';
+  }
+  document.documentElement.removeAttribute('data-fmb-article-loading');
+}, 8000);
+</script>
 <link rel="stylesheet" href="../../../../assets/fonts/fonts.css">
 <link rel="stylesheet" href="../../../../src/site.css?v=45b18b501594">
-<link rel="stylesheet" href="../../../../src/fmb-articles.css?v=article-finishing">
+<link rel="stylesheet" href="../../../../src/fmb-articles.css?v=article-ready">
 <script type="module" src="../../../../src/fmb-timezone.js?v=20261128miniapp"></script>
-<script type="module" src="../../../../src/fmb-articles.js?v=mt4-equity"></script>
+<script type="module" src="../../../../src/fmb-articles.js?v=article-ready" onerror="document.documentElement.removeAttribute('data-fmb-article-loading')"></script>
 </head>
 <body class="guide fmb fmb-guide telegram-guide fmb-articles fmb-report" data-page="fmb-articles">
 <main class="panel">
 <nav aria-label="उपयोगी लेख"><a data-article-nav class="back" href="../">विषय-सूची पर वापस जाएँ</a></nav>
 <article>
 <h1>कृत्रिम बुद्धिमत्ता की विश्लेषणात्मक रिपोर्ट</h1>
-<p>Fast Money Bot · EUR/USD · M1 · 2 जनवरी 2026 – 4 दिसंबर 2026</p>
+<p>Fast Money Bot · EUR/USD · M1 · <span class="protected-name fmb-prose-keep"><span class="protected-name">2 जनवरी 2026</span><wbr><span class="protected-name"> – 4 दिसंबर 2026</span></span></p>
 <p>यह अध्ययन MetaTrader 4 के रणनीति परीक्षक की विस्तृत रिपोर्ट पर आधारित है। ट्रेडिंग के 61,150 रिकॉर्ड का विश्लेषण किया गया, जिनमें 6,253 बंद ट्रेड शामिल थे। एल्गोरिदम के प्रदर्शन, तीन ट्रेडिंग समूहों के बीच तालमेल, पूँजी की रिकवरी की गति और आरक्षित धन इस्तेमाल करने की सीमा तक पहुँचने की आवृत्ति पर विशेष ध्यान दिया गया।</p>
 <h2>1. परीक्षण की शर्तें</h2>
 <table class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>पैरामीटर</strong></th><th scope="col"><strong>मान</strong></th></tr></thead><tbody><tr><td>मुद्रा जोड़ी / समयावधि</td><td>EUR/USD · M1</td></tr>
 <tr><td>कॉन्फ़िगरेशन</td><td>आक्रामक</td></tr>
-<tr><td>अवधि</td><td>2 जनवरी 2026 – 4 दिसंबर 2026</td></tr>
+<tr><td>अवधि</td><td><span class="protected-name fmb-prose-keep"><span class="protected-name">2 जनवरी 2026</span><wbr><span class="protected-name"> – 4 दिसंबर 2026</span></span></td></tr>
 <tr><td>शुरुआती ट्रेडिंग पूँजी</td><td>20,000</td></tr>
 <tr><td>निर्धारित आरक्षित पूँजी</td><td>20,000</td></tr>
 <tr><td>ऐतिहासिक बार / सिम्युलेट किए गए टिक</td><td>3,47,387 / 2,80,34,467</td></tr>
@@ -108,7 +123,7 @@
 <p>ये संकेतक ऐतिहासिक परीक्षण की परिस्थितियों में ट्रेडिंग पद्धति का प्रदर्शन दर्शाते हैं। मौजूदा ट्रेडिंग परिणाम MyFxBook की सार्वजनिक निगरानी में उपलब्ध हैं:</p>
 <p><a class="button secondary button-icon" href="https://www.myfxbook.com/portfolio/fast-money-bot/11150309"><span class="button-icon-content"><img src="../../../../assets/fmb-myfxbook.svg?v=20261119b" width="20" height="20" alt=""><span>Myfxbook</span></span></a></p>
 <p>पूँजी आवंटन और आरक्षित पूँजी के इस्तेमाल के सिद्धांत “ट्रेडिंग के नियम” लेख में बताए गए हैं।</p>
-<p class="fmb-article-caption">यह विश्लेषण ChatGPT (OpenAI) ने 2 जनवरी 2026 – 4 दिसंबर 2026 की विस्तृत MetaTrader 4 Strategy Tester रिपोर्ट और Fast Money Bot की ट्रेडिंग रणनीति के विवरण के आधार पर तैयार किया है।</p>
+<p class="fmb-article-caption">यह विश्लेषण ChatGPT (OpenAI) ने <span class="protected-name fmb-prose-keep"><span class="protected-name">2 जनवरी 2026</span><wbr><span class="protected-name"> – 4 दिसंबर 2026</span></span> की विस्तृत MetaTrader 4 Strategy Tester रिपोर्ट और Fast Money Bot की ट्रेडिंग रणनीति के विवरण के आधार पर तैयार किया है।</p>
 <nav aria-label="उपयोगी लेख"><a data-article-nav class="back" href="../">विषय-सूची पर वापस जाएँ</a></nav>
 </article>
 </main>

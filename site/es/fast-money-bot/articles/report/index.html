@@ -7,23 +7,37 @@
 <meta name="robots" content="noindex">
 <title>Informe analítico de inteligencia artificial — Fast Money Bot</title>
 <link rel="icon" href="../../../../assets/tabs/fmb.svg" type="image/svg+xml">
+<link rel="preload" href="../../../../assets/fonts/font-6.woff2" as="font" type="font/woff2" crossorigin>
+<style>html[data-fmb-article-loading] main.panel { visibility: hidden; }</style>
+<script>
+document.documentElement.setAttribute('data-fmb-article-loading', '');
+setTimeout(() => {
+  if (!document.documentElement.hasAttribute('data-fmb-article-loading')) return;
+  for (const link of document.querySelectorAll('link[rel="stylesheet"]')) {
+    if (link.sheet) continue;
+    link.addEventListener('load', () => link.removeAttribute('media'), { once: true });
+    link.media = 'not all';
+  }
+  document.documentElement.removeAttribute('data-fmb-article-loading');
+}, 8000);
+</script>
 <link rel="stylesheet" href="../../../../assets/fonts/fonts.css">
 <link rel="stylesheet" href="../../../../src/site.css?v=45b18b501594">
-<link rel="stylesheet" href="../../../../src/fmb-articles.css?v=article-finishing">
+<link rel="stylesheet" href="../../../../src/fmb-articles.css?v=article-ready">
 <script type="module" src="../../../../src/fmb-timezone.js?v=20261128miniapp"></script>
-<script type="module" src="../../../../src/fmb-articles.js?v=mt4-equity"></script>
+<script type="module" src="../../../../src/fmb-articles.js?v=article-ready" onerror="document.documentElement.removeAttribute('data-fmb-article-loading')"></script>
 </head>
 <body class="guide fmb fmb-guide telegram-guide fmb-articles fmb-report" data-page="fmb-articles">
 <main class="panel">
 <nav aria-label="Artículos útiles"><a data-article-nav class="back" href="../">Volver al índice</a></nav>
 <article>
 <h1>Informe analítico de inteligencia artificial</h1>
-<p>Fast Money Bot · EUR/USD · M1 · 2 de enero de 2026 – 4 de diciembre de 2026</p>
+<p>Fast Money Bot · EUR/USD · M1 · <span class="protected-name fmb-prose-keep"><span class="protected-name">2 de enero de 2026</span><wbr><span class="protected-name"> – 4 de diciembre de 2026</span></span></p>
 <p>El estudio se realizó a partir de un informe detallado del probador de estrategias de MetaTrader 4. Se analizaron 61.150 registros de operaciones, incluidas 6.253 operaciones cerradas. Se prestó especial atención al rendimiento del algoritmo, la interacción de las tres cestas de operaciones, la velocidad de recuperación del capital y la frecuencia con que se alcanzó el umbral para usar la reserva.</p>
 <h2>1. Condiciones de las pruebas</h2>
 <table class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Parámetro</strong></th><th scope="col"><strong>Valor</strong></th></tr></thead><tbody><tr><td>Par de divisas / marco temporal</td><td>EUR/USD · M1</td></tr>
 <tr><td>Configuración</td><td>Agresiva</td></tr>
-<tr><td>Periodo</td><td>2 de enero de 2026 – 4 de diciembre de 2026</td></tr>
+<tr><td>Periodo</td><td><span class="protected-name fmb-prose-keep"><span class="protected-name">2 de enero de 2026</span><wbr><span class="protected-name"> – 4 de diciembre de 2026</span></span></td></tr>
 <tr><td>Capital de trading inicial</td><td>20.000</td></tr>
 <tr><td>Capital de reserva previsto</td><td>20.000</td></tr>
 <tr><td>Barras históricas / ticks simulados</td><td>347.387 / 28.034.467</td></tr>
@@ -108,7 +122,7 @@
 <p>Los indicadores obtenidos caracterizan el rendimiento del planteamiento de trading en las condiciones de las pruebas históricas realizadas. Los resultados de la operativa actual están disponibles en el seguimiento público de MyFxBook:</p>
 <p><a class="button secondary button-icon" href="https://www.myfxbook.com/portfolio/fast-money-bot/11150309"><span class="button-icon-content"><img src="../../../../assets/fmb-myfxbook.svg?v=20261119b" width="20" height="20" alt=""><span>Myfxbook</span></span></a></p>
 <p>Los principios de distribución del capital y de uso de la reserva se exponen en el artículo «Reglas de trading».</p>
-<p class="fmb-article-caption">El estudio analítico fue preparado por ChatGPT (OpenAI) a partir del informe detallado del probador de estrategias de MetaTrader 4 para el periodo 2 de enero de 2026 – 4 de diciembre de 2026 y de la descripción de la estrategia de trading de Fast Money Bot.</p>
+<p class="fmb-article-caption">El estudio analítico fue preparado por ChatGPT (OpenAI) a partir del informe detallado del probador de estrategias de MetaTrader 4 para el periodo <span class="protected-name fmb-prose-keep"><span class="protected-name">2 de enero de 2026</span><wbr><span class="protected-name"> – 4 de diciembre de 2026</span></span> y de la descripción de la estrategia de trading de Fast Money Bot.</p>
 <nav aria-label="Artículos útiles"><a data-article-nav class="back" href="../">Volver al índice</a></nav>
 </article>
 </main>

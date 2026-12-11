@@ -7,23 +7,38 @@
 <meta name="robots" content="noindex">
 <title>Аналитический отчёт искусственного интеллекта — Fast Money Bot</title>
 <link rel="icon" href="../../../../assets/tabs/fmb.svg" type="image/svg+xml">
+<link rel="preload" href="../../../../assets/fonts/font-1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../assets/fonts/font-6.woff2" as="font" type="font/woff2" crossorigin>
+<style>html[data-fmb-article-loading] main.panel { visibility: hidden; }</style>
+<script>
+document.documentElement.setAttribute('data-fmb-article-loading', '');
+setTimeout(() => {
+  if (!document.documentElement.hasAttribute('data-fmb-article-loading')) return;
+  for (const link of document.querySelectorAll('link[rel="stylesheet"]')) {
+    if (link.sheet) continue;
+    link.addEventListener('load', () => link.removeAttribute('media'), { once: true });
+    link.media = 'not all';
+  }
+  document.documentElement.removeAttribute('data-fmb-article-loading');
+}, 8000);
+</script>
 <link rel="stylesheet" href="../../../../assets/fonts/fonts.css">
 <link rel="stylesheet" href="../../../../src/site.css?v=45b18b501594">
-<link rel="stylesheet" href="../../../../src/fmb-articles.css?v=article-finishing">
+<link rel="stylesheet" href="../../../../src/fmb-articles.css?v=article-ready">
 <script type="module" src="../../../../src/fmb-timezone.js?v=20261128miniapp"></script>
-<script type="module" src="../../../../src/fmb-articles.js?v=mt4-equity"></script>
+<script type="module" src="../../../../src/fmb-articles.js?v=article-ready" onerror="document.documentElement.removeAttribute('data-fmb-article-loading')"></script>
 </head>
 <body class="guide fmb fmb-guide telegram-guide fmb-articles fmb-report" data-page="fmb-articles">
 <main class="panel">
 <nav aria-label="Статьи"><a data-article-nav class="back" href="../">К оглавлению</a></nav>
 <article>
 <h1>Аналитический отчёт искусственного интеллекта</h1>
-<p>Fast Money Bot · EUR/USD · M1 · 02.01–04.12.2026</p>
+<p>Fast Money Bot · EUR/USD · M1 · <span class="protected-name fmb-prose-keep"><span class="protected-name">02.01</span><wbr><span class="protected-name">–04.12.2026</span></span></p>
 <p>Исследование проведено на основании детализированного отчёта тестера стратегий MetaTrader 4. Проанализированы 61 150 записей торговых операций, включая 6 253 закрытые сделки. Особое внимание уделено результативности алгоритма, взаимодействию трёх торговых корзин, скорости восстановления капитала и частоте достижения порога задействования резерва.</p>
 <h2>1. Условия тестирования</h2>
 <table class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Параметр</strong></th><th scope="col"><strong>Значение</strong></th></tr></thead><tbody><tr><td>Валютная пара / таймфрейм</td><td>EUR/USD · M1</td></tr>
 <tr><td>Конфигурация</td><td>Агрессивная</td></tr>
-<tr><td>Период</td><td><span class="protected-name">02.01–04.12.2026</span></td></tr>
+<tr><td>Период</td><td><span class="protected-name fmb-prose-keep"><span class="protected-name">02.01</span><wbr><span class="protected-name">–04.12.2026</span></span></td></tr>
 <tr><td>Начальный торговый капитал</td><td>20 000</td></tr>
 <tr><td>Предусмотренный резервный капитал</td><td>20 000</td></tr>
 <tr><td>Исторические бары / смоделированные тики</td><td>347 387 / 28 034 467</td></tr>
@@ -108,7 +123,7 @@
 <p>Полученные показатели характеризуют результативность торговой концепции в условиях проведённого исторического тестирования. Результаты текущей торговли доступны в публичном мониторинге MyFxBook:</p>
 <p><a class="button secondary button-icon" href="https://www.myfxbook.com/portfolio/fast-money-bot/11150309"><span class="button-icon-content"><img src="../../../../assets/fmb-myfxbook.svg?v=20261119b" width="20" height="20" alt=""><span>Myfxbook</span></span></a></p>
 <p>Принципы распределения капитала и использования резерва представлены в статье «Правила торговли».</p>
-<p class="fmb-article-caption">Аналитическое исследование подготовлено ChatGPT (OpenAI) на основании детализированного отчёта Strategy Tester MetaTrader 4 за период 02.01–04.12.2026 и описания торговой стратегии Fast Money Bot.</p>
+<p class="fmb-article-caption">Аналитическое исследование подготовлено ChatGPT (OpenAI) на основании детализированного отчёта Strategy Tester MetaTrader 4 за период <span class="protected-name fmb-prose-keep"><span class="protected-name">02.01</span><wbr><span class="protected-name">–04.12.2026</span></span> и описания торговой стратегии Fast Money Bot.</p>
 <nav aria-label="Статьи"><a data-article-nav class="back" href="../">К оглавлению</a></nav>
 </article>
 </main>

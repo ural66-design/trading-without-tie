@@ -7,23 +7,38 @@
 <meta name="robots" content="noindex">
 <title>Báo cáo phân tích của trí tuệ nhân tạo — Fast Money Bot</title>
 <link rel="icon" href="../../../../assets/tabs/fmb.svg" type="image/svg+xml">
+<link rel="preload" href="../../../../assets/fonts/font-4.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../assets/fonts/font-6.woff2" as="font" type="font/woff2" crossorigin>
+<style>html[data-fmb-article-loading] main.panel { visibility: hidden; }</style>
+<script>
+document.documentElement.setAttribute('data-fmb-article-loading', '');
+setTimeout(() => {
+  if (!document.documentElement.hasAttribute('data-fmb-article-loading')) return;
+  for (const link of document.querySelectorAll('link[rel="stylesheet"]')) {
+    if (link.sheet) continue;
+    link.addEventListener('load', () => link.removeAttribute('media'), { once: true });
+    link.media = 'not all';
+  }
+  document.documentElement.removeAttribute('data-fmb-article-loading');
+}, 8000);
+</script>
 <link rel="stylesheet" href="../../../../assets/fonts/fonts.css">
 <link rel="stylesheet" href="../../../../src/site.css?v=45b18b501594">
-<link rel="stylesheet" href="../../../../src/fmb-articles.css?v=article-finishing">
+<link rel="stylesheet" href="../../../../src/fmb-articles.css?v=article-ready">
 <script type="module" src="../../../../src/fmb-timezone.js?v=20261128miniapp"></script>
-<script type="module" src="../../../../src/fmb-articles.js?v=mt4-equity"></script>
+<script type="module" src="../../../../src/fmb-articles.js?v=article-ready" onerror="document.documentElement.removeAttribute('data-fmb-article-loading')"></script>
 </head>
 <body class="guide fmb fmb-guide telegram-guide fmb-articles fmb-report" data-page="fmb-articles">
 <main class="panel">
 <nav aria-label="Bài viết hữu ích"><a data-article-nav class="back" href="../">Quay lại mục lục</a></nav>
 <article>
 <h1>Báo cáo phân tích của trí tuệ nhân tạo</h1>
-<p>Fast Money Bot · EUR/USD · M1 · 2 tháng 1, 2026 – 4 tháng 12, 2026</p>
+<p>Fast Money Bot · EUR/USD · M1 · <span class="protected-name fmb-prose-keep"><span class="protected-name">2 tháng 1, 2026</span><wbr><span class="protected-name"> – 4 tháng 12, 2026</span></span></p>
 <p>Nghiên cứu dựa trên báo cáo chi tiết của công cụ kiểm thử chiến lược MetaTrader 4. Tổng cộng 61.150 bản ghi giao dịch được phân tích, trong đó có 6.253 giao dịch đã đóng. Nghiên cứu tập trung vào hiệu quả của thuật toán, sự tương tác giữa ba nhóm giao dịch, tốc độ phục hồi vốn và tần suất chạm ngưỡng sử dụng khoản dự phòng.</p>
 <h2>1. Điều kiện kiểm thử</h2>
 <table class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Thông số</strong></th><th scope="col"><strong>Giá trị</strong></th></tr></thead><tbody><tr><td>Cặp tiền tệ / khung thời gian</td><td>EUR/USD · M1</td></tr>
 <tr><td>Cấu hình</td><td>Mạnh</td></tr>
-<tr><td>Giai đoạn</td><td>2 tháng 1, 2026 – 4 tháng 12, 2026</td></tr>
+<tr><td>Giai đoạn</td><td><span class="protected-name fmb-prose-keep"><span class="protected-name">2 tháng 1, 2026</span><wbr><span class="protected-name"> – 4 tháng 12, 2026</span></span></td></tr>
 <tr><td>Vốn giao dịch ban đầu</td><td>20.000</td></tr>
 <tr><td>Vốn dự phòng dự kiến</td><td>20.000</td></tr>
 <tr><td>Thanh giá lịch sử / tick mô phỏng</td><td>347.387 / 28.034.467</td></tr>
@@ -108,7 +123,7 @@
 <p>Các chỉ số phản ánh hiệu quả của phương thức giao dịch trong điều kiện kiểm thử lịch sử đã thực hiện. Kết quả giao dịch hiện tại được công bố trên trang theo dõi công khai của MyFxBook:</p>
 <p><a class="button secondary button-icon" href="https://www.myfxbook.com/portfolio/fast-money-bot/11150309"><span class="button-icon-content"><img src="../../../../assets/fmb-myfxbook.svg?v=20261119b" width="20" height="20" alt=""><span>Myfxbook</span></span></a></p>
 <p>Nguyên tắc phân bổ vốn và sử dụng dự phòng được trình bày trong bài «Quy tắc giao dịch».</p>
-<p class="fmb-article-caption">Nghiên cứu phân tích do ChatGPT (OpenAI) thực hiện dựa trên báo cáo chi tiết của Strategy Tester MetaTrader 4 cho giai đoạn 2 tháng 1, 2026 – 4 tháng 12, 2026 và phần mô tả chiến lược giao dịch của Fast Money Bot.</p>
+<p class="fmb-article-caption">Nghiên cứu phân tích do ChatGPT (OpenAI) thực hiện dựa trên báo cáo chi tiết của Strategy Tester MetaTrader 4 cho giai đoạn <span class="protected-name fmb-prose-keep"><span class="protected-name">2 tháng 1, 2026</span><wbr><span class="protected-name"> – 4 tháng 12, 2026</span></span> và phần mô tả chiến lược giao dịch của Fast Money Bot.</p>
 <nav aria-label="Bài viết hữu ích"><a data-article-nav class="back" href="../">Quay lại mục lục</a></nav>
 </article>
 </main>

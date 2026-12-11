@@ -132,52 +132,94 @@ const loadLocale = {
   'pt-BR': () => import('./fmb-articles-pt-BR.js?v=rules-capital'),
   es: () => import('./fmb-articles-es.js?v=rules-capital'),
 };
-const locale = await (loadLocale[document.documentElement.lang] || loadLocale.ru)();
-const copy = locale.articles;
-for (const figure of document.querySelectorAll('[data-figure]:not([data-figure^="report-"])')) {
-  const key = figure.dataset.figure;
-  const data = copy[key];
-  figure.innerHTML = `<figcaption>${data.title}</figcaption>${renderers[key](data)}`;
-}
-
-
-const report = document.querySelectorAll('[data-figure^="report-"]');
-if (report.length) {
-  const { reportFigures } = await import('./fmb-report-figures.js?v=mt4-equity');
-  const text = (key, ...values) => locale.reportLabels[key].replace(/\{(\d+)\}/g,
-    (_, index) => values[index]);
-  const figures = reportFigures({ metric, layout, capitalSplit, bar, legend, note, text });
-  for (const figure of report) {
-    figure.innerHTML = figures[Number(figure.dataset.figure.slice(7)) - 1];
+try {
+  const locale = await (loadLocale[document.documentElement.lang] || loadLocale.ru)();
+  const copy = locale.articles;
+  for (const figure of document.querySelectorAll('[data-figure]:not([data-figure^="report-"])')) {
+    const key = figure.dataset.figure;
+    const data = copy[key];
+    figure.innerHTML = `<figcaption>${data.title}</figcaption>${renderers[key](data)}`;
   }
-}
 
-// The source notation is shared by every figure. Localize text only, leaving SVG coordinates intact.
-const language = document.documentElement.lang;
-if (language !== 'ru') {
-  const formatDate = new Intl.DateTimeFormat(language, { day: 'numeric', month: 'short', timeZone: 'UTC' });
-  const localeNumber = (_, value, percent) => {
-    const fraction = (value.split(',')[1] || '').length;
-    const number = Number(value.replaceAll(' ', '').replace(',', '.'));
-    return new Intl.NumberFormat(language, {
-      style: percent ? 'percent' : 'decimal',
-      minimumFractionDigits: fraction,
-      maximumFractionDigits: fraction,
-    }).format(percent ? number / 100 : number);
-  };
-  for (const figure of document.querySelectorAll('[data-figure]')) {
-    const walker = document.createTreeWalker(figure, NodeFilter.SHOW_TEXT);
-    while (walker.nextNode()) {
-      const node = walker.currentNode;
-      node.data = node.data.replace(/^(\d{2})\.(\d{2})$/, (_, day, month) =>
-        formatDate.format(new Date(Date.UTC(2026, Number(month) - 1, Number(day)))))
-        .replace(/(?<![\d.])(\d{1,3}(?: \d{3})+(?:,\d+)?|\d+,\d+|\d{5,}|\d+(?=%))(%?)(?![\d.])/g, localeNumber);
+
+  const report = document.querySelectorAll('[data-figure^="report-"]');
+  if (report.length) {
+    const { reportFigures } = await import('./fmb-report-figures.js?v=mt4-equity');
+    const text = (key, ...values) => locale.reportLabels[key].replace(/\{(\d+)\}/g,
+      (_, index) => values[index]);
+    const figures = reportFigures({ metric, layout, capitalSplit, bar, legend, note, text });
+    for (const figure of report) {
+      figure.innerHTML = figures[Number(figure.dataset.figure.slice(7)) - 1];
     }
   }
-}
 
-// Register figure labels after translation and numeric formatting have finished.
-for (const label of document.querySelectorAll('figure :is(strong,b,span,small):not(:is(p,th,td,figcaption) *)')) {
-  label.setAttribute('data-prose-block', '');
+  // The source notation is shared by every figure. Localize text only, leaving SVG coordinates intact.
+  const language = document.documentElement.lang;
+  if (language !== 'ru') {
+    const formatDate = new Intl.DateTimeFormat(language, { day: 'numeric', month: 'short', timeZone: 'UTC' });
+    const localeNumber = (_, value, percent) => {
+      const fraction = (value.split(',')[1] || '').length;
+      const number = Number(value.replaceAll(' ', '').replace(',', '.'));
+      return new Intl.NumberFormat(language, {
+        style: percent ? 'percent' : 'decimal',
+        minimumFractionDigits: fraction,
+        maximumFractionDigits: fraction,
+      }).format(percent ? number / 100 : number);
+    };
+    for (const figure of document.querySelectorAll('[data-figure]')) {
+      const walker = document.createTreeWalker(figure, NodeFilter.SHOW_TEXT);
+      while (walker.nextNode()) {
+        const node = walker.currentNode;
+        node.data = node.data.replace(/^(\d{2})\.(\d{2})$/, (_, day, month) =>
+          formatDate.format(new Date(Date.UTC(2026, Number(month) - 1, Number(day)))))
+          .replace(/(?<![\d.])(\d{1,3}(?: \d{3})+(?:,\d+)?|\d+,\d+|\d{5,}|\d+(?=%))(%?)(?![\d.])/g, localeNumber);
+      }
+    }
+  }
+
+  const phrases = {
+    ru: ['за весь период', 'открытых позиций', 'Telegram-бот'],
+    en: ['over the full period', 'open positions', 'Telegram bot'],
+    es: ['durante todo el periodo', 'posiciones abiertas', 'Bot de Telegram'],
+    'pt-BR': ['em todo o período', 'posições abertas', 'Bot do FMB no Telegram'],
+    tr: ['Tüm dönem için', 'Açık pozisyonların', 'Telegram botu'],
+    vi: ['trong toàn giai đoạn', 'vị thế mở', 'Bot Telegram'],
+    th: ['ตลอดช่วงเวลา', 'สถานะเปิด', 'บอท Telegram'],
+    ms: ['sepanjang tempoh', 'posisi terbuka', 'Bot Telegram'],
+    id: ['selama seluruh periode', 'posisi terbuka', 'Bot Telegram'],
+    fil: ['sa buong panahon', 'bukas na posisyon', 'Telegram bot'],
+    hi: ['पूरी अवधि में', 'खुली पोज़िशन', 'Telegram बॉट'],
+  };
+  const phraseTargets = [
+    '[data-figure="report-7"] .fmb-figure-metric > span',
+    '[data-figure="rules-4"] > .fmb-figure-note',
+    '[data-figure="rules-6"] .fmb-figure-card > strong',
+  ];
+  (phrases[language] || phrases.ru).forEach((phrase, index) => {
+    for (const label of document.querySelectorAll(phraseTargets[index])) {
+      for (const node of label.childNodes) {
+        if (node.nodeType !== Node.TEXT_NODE) continue;
+        const start = node.data.indexOf(phrase);
+        if (start < 0) continue;
+        const match = node.splitText(start);
+        match.splitText(phrase.length);
+        const keep = document.createElement('span');
+        keep.className = 'protected-name fmb-prose-keep';
+        match.replaceWith(keep);
+        keep.append(match);
+        break;
+      }
+    }
+  });
+
+  // Register figure labels after translation and numeric formatting have finished.
+  for (const label of document.querySelectorAll('figure :is(strong,b,span,small):not(:is(p,th,td,figcaption) *)')) {
+    if (!label.matches('.fmb-prose-keep')) label.setAttribute('data-prose-block', '');
+  }
+  // Request the fonts used by the localized figures before applying typography.
+  document.querySelector('main').getBoundingClientRect();
+  await document.fonts.ready;
+  await import('./prose-spacing.js?v=article-ready');
+} finally {
+  document.documentElement.removeAttribute('data-fmb-article-loading');
 }
-await import('./prose-spacing.js?v=fmb-typography');

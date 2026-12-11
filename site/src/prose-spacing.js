@@ -111,6 +111,8 @@ function edgeThroughInline(block,node,offset,start) {
 function protect(block,map,from,to) {
   const first=map.point(from),last=map.point(to-1);
   if(!first||!last||first.node.parentElement.closest(technicalLinks)||last.node.parentElement.closest(technicalLinks))return;
+  // Keep the explicit internal breakpoints of responsive article phrases and dates.
+  if(first.node.parentElement.closest('.fmb-prose-keep')||last.node.parentElement.closest('.fmb-prose-keep'))return;
   if(first.node.parentElement.closest(atomic)?.contains(last.node))return;
   const a=edgeThroughInline(block,first.node,first.offset,true);
   const b=edgeThroughInline(block,last.node,last.offset+1,false);

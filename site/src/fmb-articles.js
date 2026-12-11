@@ -2,9 +2,16 @@ export function metric(label, value, tone = 'primary', extra = '') {
   return `<div class="fmb-figure-metric ${tone}"><strong>${value}</strong>${extra}<span>${label}</span></div>`;
 }
 
+let nextBarPatternId = 0;
+
 export function bar(segments, scale) {
-  return `<svg class="fmb-figure-bar" viewBox="0 0 ${scale} 12" preserveAspectRatio="none" aria-hidden="true">${segments.map(
-    ([start, length, tone]) => `<rect class="${tone}" x="${start}" y="0" width="${length}" height="12"/>`
+  const patternId = segments.some(([, , tone]) => tone === 'secondary') ? `fmb-bar-hatch-${++nextBarPatternId}` : null;
+  const pattern = patternId ? `<defs><pattern id="${patternId}" patternUnits="userSpaceOnUse"
+    width="${scale / 40}" height="6" viewBox="0 0 6 6" preserveAspectRatio="none">
+    <path d="M-1 1 1-1 M0 6 6 0 M5 7 7 5"/>
+  </pattern></defs>` : '';
+  return `<svg class="fmb-figure-bar" viewBox="0 0 ${scale} 12" preserveAspectRatio="none" aria-hidden="true">${pattern}${segments.map(
+    ([start, length, tone]) => `<rect class="${tone}" x="${start}" y="0" width="${length}" height="12"${tone === 'secondary' ? ` fill="url(#${patternId})"` : ''}/>`
   ).join('')}</svg>`;
 }
 
@@ -16,7 +23,8 @@ export function flow(cards, arrow = '→') {
 
 const card = (title, body) => `<div class="fmb-figure-card"><strong>${title}</strong>${body}</div>`;
 const note = text => `<p class="fmb-figure-note">${text}</p>`;
-const layout = content => `<div class="fmb-figure-grid">${content.join('')}</div>`;
+const layout = (content, className) => `<div class="fmb-figure-grid ${className}">${content.join('')}</div>`;
+const capitalSplit = (entries, total) => layout(entries, 'fmb-figure-capital') + note(total);
 const legend = (labels, tones) => `<ul class="fmb-figure-legend">${labels.map((label, i) =>
   `<li><i class="${tones[i]}" aria-hidden="true"></i>${label}</li>`
 ).join('')}</ul>`;
@@ -57,8 +65,8 @@ const renderers = {
       <svg x="25%" width="12" height="12" overflow="visible"><path d="M-5 7 0 2 5 7"/></svg>
     </svg>
   </div>` + note(d.note),
-  'rules-1': d => layout(d.labels.map((label, i) => metric(label, '50%', i ? 'secondary' : 'primary', '<b>$200</b>'))) +
-    note(d.note),
+  'rules-1': d => capitalSplit(
+    d.labels.map((label, i) => metric(label, '50%', i ? 'secondary' : 'primary', '<b>$200</b>')), d.note),
   'rules-2': d => note(d.note) + table(d.columns, [
     ['0,5', 100], ['1', 200], ['1,5', 300], ['2', 400], ['3', 600],
   ].map(([factor, reserve]) => [
@@ -135,10 +143,10 @@ for (const figure of document.querySelectorAll('[data-figure]:not([data-figure^=
 
 const report = document.querySelectorAll('[data-figure^="report-"]');
 if (report.length) {
-  const { reportFigures } = await import('./fmb-report-figures.js?v=report-charts');
+  const { reportFigures } = await import('./fmb-report-figures.js?v=report-palette');
   const text = (key, ...values) => locale.reportLabels[key].replace(/\{(\d+)\}/g,
     (_, index) => values[index]);
-  const figures = reportFigures({ metric, layout, bar, legend, note, text });
+  const figures = reportFigures({ metric, layout, capitalSplit, bar, legend, note, text });
   for (const figure of report) {
     figure.innerHTML = figures[Number(figure.dataset.figure.slice(7)) - 1];
   }

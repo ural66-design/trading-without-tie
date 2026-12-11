@@ -1,5 +1,4 @@
-body.fmb-articles,
-body:is(.fmb-strategy,.fmb-rules,.fmb-report).fmb-guide.telegram-guide {
+body.fmb-articles.fmb-guide.telegram-guide {
   padding-top: max(8px, env(safe-area-inset-top),
     calc(var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px)));
 }
@@ -189,8 +188,27 @@ body:is(.fmb-strategy,.fmb-rules,.fmb-report).fmb-guide.telegram-guide {
 .strategy-account small { display: block; }
 .strategy-capital-grid .strategy-capital-arrow { grid-column: 1 / -1; width: 100%; height: 27px; color: #B7E600; }
 
-.fmb-report-table { font-size: clamp(.82rem, 2.4vw, 1rem); }
+.fmb-report-table {
+  background: #fff;
+  color: #0B1F3A;
+  font-size: clamp(.82rem, 2.4vw, 1rem);
+}
+.fmb-report-table :is(th, td) {
+  padding: 6px clamp(4px, 1.5vw, 8px);
+  border-bottom-color: #E6EEF5;
+  overflow-wrap: anywhere;
+  vertical-align: middle;
+}
+.fmb-report-table thead {
+  background: #0B1F3A;
+  color: #fff;
+}
 .fmb-report-table th:first-child { width: auto; }
+.fmb-report-table :is(th, td):not(:first-child) {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
 :is(.fmb-report-metrics, .fmb-figure-capital) .fmb-figure-metric {
   padding: 6px;
   background: transparent;
@@ -373,13 +391,6 @@ body:is(.fmb-strategy,.fmb-rules,.fmb-report).fmb-guide.telegram-guide {
 @container (490px <= width < 640px) {
   .fmb-report-tester .fmb-report-timeline > :not(:nth-child(2n + 1), :last-child),
   .fmb-report-tester .fmb-report-timeline > :nth-last-child(2) { display: none; }
-}
-
-.fmb-articles .fmb-report-table { table-layout: fixed; }
-.fmb-report-table :is(th,td) { overflow-wrap: break-word; }
-@media (max-width: 430px) {
-  .fmb-report-table th:nth-child(3):nth-last-child(2) { width: 32%; }
-  .fmb-report-table th:nth-child(4) { width: 28%; }
 }
 
 .fmb-figure-capital {

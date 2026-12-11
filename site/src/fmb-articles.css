@@ -462,14 +462,18 @@ body:is(.fmb-strategy,.fmb-rules,.fmb-report).fmb-guide.telegram-guide {
   margin-top: 0;
   padding-block-start: 6px;
 }
-[data-figure="rules-1"] .fmb-figure-capital .fmb-figure-metric { grid-row: 1 / span 3; }
+[data-figure="rules-1"] .fmb-figure-capital .fmb-figure-metric {
+  grid-row: 1 / span 3;
+  padding-block-start: 1px;
+}
 [data-figure="rules-1"] .fmb-figure-metric > * {
   align-self: stretch;
   align-content: center;
 }
 [data-figure="rules-1"] .fmb-figure-metric > strong {
   border-block-end: 1px solid #E6EEF54D;
-  padding-block-end: 4px;
+  /* Match the 8px caption gap and 1px card padding above the percentage. */
+  padding-block-end: 9px;
 }
 
 .fmb-rules [data-figure="rules-2"] .recommended-factor { background: #E6EEF522; }

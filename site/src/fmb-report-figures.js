@@ -16,8 +16,8 @@ export function reportFigures({ metric, layout, capitalSplit, bar, legend, note,
   const dates = [text("january", "20"), text("february", "9"), text("march", "3"), text("june", "24")];
   const minutes = values => dates.map((date, i) => [date, text("minutes", values[i]), values[i]]);
 
-  const metrics = (entries, paired = false) => layout(entries.map(([label, value, tone]) =>
-    metric(label, value, tone)), paired ? 'fmb-report-metrics paired' : 'fmb-report-metrics');
+  const metrics = entries => layout(entries.map(([label, value, tone]) =>
+    metric(label, value, tone)), 'fmb-report-metrics');
   const bars = (rows, max, defaultTone = 'primary') =>
     `<div class="fmb-report-comparison">${rows.map(([label, display, value, tone = defaultTone]) =>
       `<div><div class="fmb-figure-value"><span>${label}</span><b>${display}</b></div>
@@ -116,7 +116,7 @@ export function reportFigures({ metric, layout, capitalSplit, bar, legend, note,
       [text("buy-closed-trades"), '3 236'], [text("sell-closed-trades"), '3 017', 'secondary'],
       [text("buy-winning-trades"), '77,87%'], [text("sell-winning-trades"), '81,87%', 'secondary'],
       [text("buy-of-result", "54,03"), '+27 009,21'], [text("sell-of-result", "45,97"), '+22 976,25', 'secondary'],
-    ], true)],
+    ])],
     [text("position-holding-times"), () => bars([
       [text("under-one-hour"), '44,20% · 2 764', 44.2], [text("from-one-hour-to-one-day"), '41,98% · 2 625', 41.98, 'neutral'],
       [text("one-day-or-more"), '13,82% · 864', 13.82, 'secondary'],

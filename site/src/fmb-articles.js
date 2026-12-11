@@ -66,7 +66,7 @@ const renderers = {
     </svg>
   </div>` + note(d.note),
   'rules-1': d => capitalSplit(
-    d.labels.map((label, i) => metric(label, '50%', i ? 'secondary' : 'primary', '<b>$200</b>')), d.note),
+    d.labels.map((label, i) => metric(label, '50%', i ? 'secondary' : 'primary', '<b>$200</b>')), d.note.replace('$400', '<strong>$400</strong>')),
   'rules-2': d => note(d.note) + table(d.columns, [
     ['0,5', 100], ['1', 200], ['1,5', 300], ['2', 400], ['3', 600],
   ].map(([factor, reserve]) => [
@@ -85,11 +85,11 @@ const renderers = {
   'rules-5': d => flow([200, 400].map((value, i) => card(d.labels[i],
     `<div class="fmb-figure-value primary"><span>${d.labels[2]}</span> <b>$${value}</b></div>
      <div class="fmb-figure-value secondary"><span>${d.labels[3]}</span> <b>$${value}</b></div>` +
-    note(`${d.labels[4]} $${value * 2}`)))),
+    note(`${d.labels[4]} <strong>$${value * 2}</strong>`)))),
   'rules-6': d => flow(d.steps.map(([title, ...lines], i) =>
     card(title, note(lines.join(i === 2 ? '<br>' : ' '))))),
   'rules-7': d => `<ol class="fmb-figure-steps">${d.steps.map(([title, detail], i) =>
-    `<li><span aria-hidden="true">0${i + 1}</span><div><strong>${title}</strong><small>${detail}</small></div></li>`
+    `<li><span aria-hidden="true">${i + 1}</span><div><strong>${title}</strong><small>${detail}</small></div></li>`
   ).join('')}</ol>`,
 };
 
@@ -108,7 +108,7 @@ function reserveCard(labels, phase, balance, equity, drawdown) {
     bar([[0, balance, 'neutral']], 400) +
     `<div class="fmb-figure-value"><span>${labels[3]}</span> <b>$${equity}</b></div>` +
     bar([[0, equity, 'primary'], [equity, balance - equity, 'secondary']], 400) +
-    note(`${labels[4]} <span class="rules-drawdown">${drawdown}</span>`));
+    note(`${labels[4]} <strong class="rules-drawdown">${drawdown}</strong>`));
 }
 
 if (new URLSearchParams(location.search).get('view') === 'telegram') {
@@ -143,7 +143,7 @@ for (const figure of document.querySelectorAll('[data-figure]:not([data-figure^=
 
 const report = document.querySelectorAll('[data-figure^="report-"]');
 if (report.length) {
-  const { reportFigures } = await import('./fmb-report-figures.js?v=report-palette');
+  const { reportFigures } = await import('./fmb-report-figures.js?v=article-geometry');
   const text = (key, ...values) => locale.reportLabels[key].replace(/\{(\d+)\}/g,
     (_, index) => values[index]);
   const figures = reportFigures({ metric, layout, capitalSplit, bar, legend, note, text });

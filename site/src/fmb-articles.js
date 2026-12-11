@@ -78,13 +78,15 @@ const renderers = {
   ].map(([factor, value, width]) => [factor, labeledBar(value, width, 'primary'), labeledBar('50%', 50, 'secondary')])) +
     note(d.note),
   'rules-4': d => flow([
-    reserveCard(d.labels, 0, '$200', '$100', '50%', 20, 10),
-    reserveCard(d.labels, 1, '$400', '$300', '25%', 40, 30),
+    reserveCard(d.labels, 0, 200, 100, '50%'),
+    reserveCard(d.labels, 1, 400, 300, '25%'),
   ], '+$200') + note(d.note),
-  'rules-5': d => flow(['$200', '$400'].map((value, i) => card(d.labels[i],
-    layout([metric(d.labels[2], value), metric(d.labels[3], value, 'secondary')]) +
-    note(`${d.labels[4]} ${i ? '$800' : '$400'}`)))),
-  'rules-6': d => flow(d.steps.map(([title, ...lines]) => card(title, note(lines.join('<br>'))))),
+  'rules-5': d => flow([200, 400].map((value, i) => card(d.labels[i],
+    `<div class="fmb-figure-value primary"><span>${d.labels[2]}</span> <b>$${value}</b></div>
+     <div class="fmb-figure-value secondary"><span>${d.labels[3]}</span> <b>$${value}</b></div>` +
+    note(`${d.labels[4]} $${value * 2}`)))),
+  'rules-6': d => flow(d.steps.map(([title, ...lines], i) =>
+    card(title, note(lines.join(i === 2 ? '<br>' : ' '))))),
   'rules-7': d => `<ol class="fmb-figure-steps">${d.steps.map(([title, detail], i) =>
     `<li><span aria-hidden="true">0${i + 1}</span><div><strong>${title}</strong><small>${detail}</small></div></li>`
   ).join('')}</ol>`,
@@ -99,13 +101,13 @@ function labeledBar(value, width, tone) {
   return `<div class="fmb-figure-labeled-bar">${bar([[0, width, tone]], 50)}<strong>${value}</strong></div>`;
 }
 
-function reserveCard(labels, phase, balance, equity, drawdown, balanceWidth, equityWidth) {
+function reserveCard(labels, phase, balance, equity, drawdown) {
   return card(labels[phase],
-    `<div class="fmb-figure-value"><span>${labels[2]}</span><b>${balance}</b></div>` +
-    bar([[0, balanceWidth, 'neutral']], 40) +
-    `<div class="fmb-figure-value"><span>${labels[3]}</span><b>${equity}</b></div>` +
-    bar([[0, balanceWidth, 'secondary'], [0, equityWidth, 'primary']], 40) +
-    note(`${labels[4]} ${drawdown}`));
+    `<div class="fmb-figure-value"><span>${labels[2]}</span> <b>$${balance}</b></div>` +
+    bar([[0, balance, 'neutral']], 400) +
+    `<div class="fmb-figure-value"><span>${labels[3]}</span> <b>$${equity}</b></div>` +
+    bar([[0, equity, 'primary'], [equity, balance - equity, 'secondary']], 400) +
+    note(`${labels[4]} <span class="rules-drawdown">${drawdown}</span>`));
 }
 
 if (new URLSearchParams(location.search).get('view') === 'telegram') {

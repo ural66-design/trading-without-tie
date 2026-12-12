@@ -1,0 +1,13 @@
+.tc-guide .faq-brand {
+  display: block;
+  width: 48px;
+  height: 48px;
+  margin: 0 9px 12px;
+}
+
+.tc-guide #faq > .faq-topic > summary {
+  border-color: #10131533;
+  border-inline-start-color: var(--positive);
+  background: #10131508;
+  color: var(--accent);
+}

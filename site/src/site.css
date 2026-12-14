@@ -478,11 +478,10 @@ body.tc-guide.telegram-guide[data-page="guide"] {
 
   /* Use the wide navigation breakpoint and the portrait tablet range. */
   @media (max-width: 999px), (max-width: 1024px) and (orientation: portrait) {
-    body[data-page][class] {
+    body[data-page]:not(.home) {
       padding-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right));
     }
-    .home main.panel > :is(h1,h2,p) { text-shadow: 0 1px 3px var(--home-background); }
-    body[data-page][class] > main.panel {
+    body[data-page]:not(.home) > main.panel {
       padding-inline: 0;
       border: 0;
       border-radius: 0;

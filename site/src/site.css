@@ -383,13 +383,15 @@ a[href^="mailto:"],a[href^="mailto:"] .protected-name { white-space: normal; ove
 
 .guide-inline-scroll { display: inline-block; max-inline-size: 100%; overflow-x: auto; vertical-align: bottom; }
 
-body.fmb-guide.telegram-guide {
+body.fmb-guide.telegram-guide,
+body.tc-guide.telegram-guide[data-page="guide"] {
   padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right))
     max(20px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
 }
 .fmb-guide:is([data-page="guide"],[data-page="fmb-faq"]) :is(main.panel,.progress) { backdrop-filter: none; box-shadow: none; }
 .fmb-guide.telegram-guide :is(.guide-nav,.language-picker,.legal-language-slot),
-.fmb-guide.telegram-guide[data-page="guide"] .guide-footer > .support-card { display: none; }
+.tc-guide.telegram-guide[data-page="guide"] :is(.guide-nav,.language-picker,.legal-language-slot),
+:is(.fmb-guide,.tc-guide).telegram-guide[data-page="guide"] .guide-footer > .support-card { display: none; }
 
 @media (min-width: 601px) {
   /* Keep the existing mobile guide measurements in wider Telegram windows. */
@@ -415,6 +417,12 @@ body.fmb-guide.telegram-guide {
   overflow-anchor: none;
 }
 .fmb-guide[data-page="fmb-faq"] main.panel { padding-block: 16px 4px; }
+.faq-page > main.panel {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
 .fmb-guide[data-page="fmb-faq"] h1 { padding-inline: 9px; }
 .fmb-guide[data-page="fmb-faq"] #faq { margin-top: 0; }
 #faq .faq-topic:last-child, #faq .faq-questions > details:last-child { margin-bottom: 0; }
@@ -455,7 +463,7 @@ body.fmb-guide.telegram-guide {
   --fmb-guide-scroll-top: max(8px, env(safe-area-inset-top));
   overflow-anchor: none;
 }
-.fmb-guide[data-page="guide"].telegram-guide {
+:is(.fmb-guide,.tc-guide)[data-page="guide"].telegram-guide {
   --fmb-guide-scroll-top: max(8px, env(safe-area-inset-top),
     calc(var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px)));
 }

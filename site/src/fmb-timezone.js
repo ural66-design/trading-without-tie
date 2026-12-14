@@ -1,8 +1,9 @@
 import {initBackButton, setBackAction} from './fmb-back-button.js?v=1';
 
-// The shared module skips normal browser visits and pages without an endpoint.
+// T-Capital uses Telegram navigation without syncing to the FMB endpoint.
 const endpoint = document.querySelector('meta[name="fmb-timezone-endpoint"]')?.content;
-if (endpoint && new URLSearchParams(location.search).get('view') === 'telegram') {
+const tcGuide = document.body.matches('.tc-guide[data-page="guide"]');
+if ((endpoint || tcGuide) && new URLSearchParams(location.search).get('view') === 'telegram') {
   if (document.body.classList.contains('fmb-articles')) {
     const backLink = document.querySelector('main > nav a[data-article-nav].back');
     setBackAction(() => {
@@ -40,13 +41,13 @@ if (endpoint && new URLSearchParams(location.search).get('view') === 'telegram')
   };
   const onSdkReady = () => {
     const webApp = globalThis.Telegram?.WebApp;
-    if (document.body.matches('.fmb-guide[data-page="guide"]') && (webApp?.initData || (webApp?.platform && webApp.platform !== 'unknown'))) {
+    if (document.body.matches(':is(.fmb-guide,.tc-guide)[data-page="guide"]') && (webApp?.initData || (webApp?.platform && webApp.platform !== 'unknown'))) {
       webApp.ready?.();
       webApp.expand?.();
       if (webApp.isVersionAtLeast?.('7.7') !== false) webApp.disableVerticalSwipes?.();
     }
     initBackButton(webApp);
-    void sync();
+    if (endpoint) void sync();
   };
   if (globalThis.Telegram?.WebApp) {
     onSdkReady();

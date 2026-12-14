@@ -5,8 +5,10 @@ import {bindFaq, createItemPositioner} from './fmb-item-position.js?v=telegram-b
 const body=document.body, page=body.dataset.page,lang=document.documentElement.lang;
 const tcGuide=page==='guide'&&body.classList.contains('tc-guide');
 const fmbGuide=page==='guide'&&body.classList.contains('fmb-guide');
-if(page==='guide'&&body.classList.contains('fmb-guide')&&new URLSearchParams(location.search).get('view')==='telegram'){
+const telegramGuide=(fmbGuide||tcGuide)&&new URLSearchParams(location.search).get('view')==='telegram';
+if(telegramGuide){
   body.classList.add('telegram-guide');
+  if(tcGuide)import('./fmb-timezone.js?v=tc-guide-telegram');
 }
 const viewport=document.documentElement;
 const stackedViewport=matchMedia('(vertical-viewport-segments > 1)');
@@ -305,7 +307,7 @@ if(page==='guide'){
       closeModal();
     });
   }
-  if (fmbGuide) {
+  if (fmbGuide || (tcGuide && telegramGuide)) {
     let closingModal=false;
     dialog?.addEventListener('close',()=>{closingModal=false;});
     setBackAction(()=>{

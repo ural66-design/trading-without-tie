@@ -417,12 +417,6 @@ body.tc-guide.telegram-guide[data-page="guide"] {
   overflow-anchor: none;
 }
 .fmb-guide[data-page="fmb-faq"] main.panel { padding-block: 16px 4px; }
-.faq-page > main.panel {
-  background: transparent;
-  border-color: transparent;
-  box-shadow: none;
-  backdrop-filter: none;
-}
 .fmb-guide[data-page="fmb-faq"] h1 { padding-inline: 9px; }
 .fmb-guide[data-page="fmb-faq"] #faq { margin-top: 0; }
 #faq .faq-topic:last-child, #faq .faq-questions > details:last-child { margin-bottom: 0; }
@@ -470,4 +464,43 @@ body.tc-guide.telegram-guide[data-page="guide"] {
 :is(.fmb-guide,.tc-guide)[data-page="guide"] .progress.sticky { top: var(--fmb-guide-scroll-top); }
 :is(.fmb-guide,.tc-guide)[data-page="guide"] :is(.step-head, #completion, #faq summary) {
   scroll-margin-top: var(--fmb-guide-scroll-top);
+}
+
+/* Edge layout: replace "all" with "not all" to restore the original panels, including FAQ. */
+@media all {
+  /* Keep the existing desktop FAQ treatment. */
+  .faq-page > main.panel {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+
+  /* Use the wide navigation breakpoint and the portrait tablet range. */
+  @media (max-width: 999px), (max-width: 1024px) and (orientation: portrait) {
+    body[data-page][class] {
+      padding-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right));
+    }
+    .home main.panel > :is(h1,h2,p) { text-shadow: 0 1px 3px var(--home-background); }
+    body[data-page][class] > main.panel {
+      padding-inline: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      backdrop-filter: none;
+    }
+  }
+
+  body.guide:is(.telegram-view,.telegram-guide[data-page="guide"],.tc-guide.telegram-guide) {
+    padding-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right));
+  }
+  body.guide:is(.telegram-view,.telegram-guide[data-page="guide"],.tc-guide.telegram-guide) > main.panel {
+    padding-inline: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
 }

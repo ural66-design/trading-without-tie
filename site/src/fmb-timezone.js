@@ -4,6 +4,7 @@ import {initBackButton, setBackAction} from './fmb-back-button.js?v=1';
 const endpoint = document.querySelector('meta[name="fmb-timezone-endpoint"]')?.content;
 const tcGuide = document.body.matches('.tc-guide[data-page="guide"]');
 if ((endpoint || tcGuide) && new URLSearchParams(location.search).get('view') === 'telegram') {
+  document.body.classList.add('telegram-view');
   if (document.body.classList.contains('fmb-articles')) {
     const backLink = document.querySelector('main > nav a[data-article-nav].back');
     setBackAction(() => {

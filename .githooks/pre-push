@@ -1,0 +1,90 @@
+#!/usr/bin/env python3
+"""Check newly published commits without printing matched content."""
+import fnmatch
+import re
+import subprocess
+import sys
+from pathlib import PurePosixPath
+
+
+SIGNATURES = {
+    "Telegram token": rb"(?<!\d)\d{6,14}:[A-Za-z0-9_-]{35}(?![A-Za-z0-9_-])",
+    "OpenAI key": rb"\bsk-(?:(?:proj|svcacct|admin)-)?[A-Za-z0-9_-]{20,}",
+    "GitHub token": rb"\b(?:gh[pousr]_|github_pat_)[A-Za-z0-9_]{20,}",
+    "AWS access key ID": rb"\b(?:AKIA|ASIA)[A-Z0-9]{16}\b",
+    "private key": rb"-----BEGIN (?:[A-Z0-9 ]+ )?PRIVATE KEY-----|PuTTY-User-Key-File-[23]:",
+    "credential URL": rb"(?i)(?:postgres(?:ql)?(?:\+\w+)?|rediss?|https?)://[^\s/@:\"']+:[^\s/@\"']+@",
+    "literal credential": rb"""(?im)^\s*(?:export\s+)?(?:[A-Z0-9_]*_)?(?:TOKEN|API_KEY|PASSWORD|PASSWD|CLIENT_SECRET)\s*=\s*["']?([A-Za-z0-9_./+!@#%=-]{8,})\s*["']?\s*(?:#.*)?$""",
+}
+TEMPLATES = {b"changeme", b"change_me", b"placeholder", b"your_token", b"your_api_key", b"your_password"}
+SENSITIVE_FILES = (
+    ".env", ".env.*", ".envrc", ".pgpass", ".netrc", "id_rsa", "id_dsa", "id_ecdsa",
+    "id_ed25519", "*.pem", "*.key", "*.ppk", "*.p12", "*.pfx", "*.bundle", "*.dump",
+    "*.backup", "*.bak", "*.sql", "*.sql.*", "*.db", "*.sqlite*", "*.rdb", "*.aof",
+    "*.tar", "*.tgz", "*.gz", "*.zip", "*.7z", "*.rar", "*.bz2", "*.xz", "*.zst",
+)
+
+
+def git(*args):
+    return subprocess.check_output(["git", *args], stderr=subprocess.DEVNULL)
+
+
+def check_commit(commit):
+    options = ("--root", "-r", "--no-commit-id", "--no-renames")
+    parents = git("rev-list", "--parents", "-n", "1", commit).decode().split()
+    trees = (parents[1], commit) if len(parents) > 1 else (commit,)
+    paths = git("diff-tree", *options, "--name-only", "--diff-filter=AMT", "-z", *trees)
+    for path in paths.decode(errors="surrogateescape").split("\0"):
+        name = PurePosixPath(path).name.lower()
+        if name != ".env.example" and any(fnmatch.fnmatchcase(name, pattern) for pattern in SENSITIVE_FILES):
+            return "sensitive file or archive"
+
+    diff = git("diff-tree", *options, "-p", "--no-ext-diff", "--no-textconv", *trees)
+    for line in diff.splitlines():
+        if line.startswith(b"+") and not line.startswith(b"+++ "):
+            for label, pattern in SIGNATURES.items():
+                for match in re.finditer(pattern, line[1:]):
+                    if label != "literal credential" or match[1].lower() not in TEMPLATES:
+                        return label
+    return None
+
+
+def main():
+    remote, url = sys.argv[1:3]
+    advertised = None
+    checked = set()
+    for entry in sys.stdin:
+        _, new, _, old = entry.split()
+        if not new.strip("0"):
+            continue
+        if not old.strip("0"):
+            if advertised is None:
+                advertised = []
+                for line in git("ls-remote", "--refs", url).splitlines():
+                    oid = line.split()[0].decode()
+                    result = subprocess.run(
+                        ["git", "rev-parse", "--verify", f"{oid}^{{commit}}"],
+                        capture_output=True,
+                    )
+                    if result.returncode == 0:
+                        advertised.append(result.stdout.decode().strip())
+            exclude = advertised
+        else:
+            exclude = [old]
+        tip = git("rev-parse", "--verify", f"{new}^{{commit}}").decode().strip()
+        for commit in git("rev-list", tip, "--not", *exclude).decode().splitlines():
+            if commit in checked:
+                continue
+            checked.add(commit)
+            finding = check_commit(commit)
+            if finding:
+                print(f"Push to {remote} blocked by {finding} in commit {commit}.", file=sys.stderr)
+                return 1
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except (OSError, ValueError, subprocess.CalledProcessError):
+        sys.exit("Secret check could not verify the outgoing history. Fetch remote refs and retry.")

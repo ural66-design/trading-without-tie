@@ -1,0 +1,5 @@
+/* Match the list inset used by the legal Mini App on ordinary site pages. */
+body.legal-page main.legal-copy :is(ul, ol),
+dialog.legal-dialog[open] [data-legal-doc]:not([hidden]) :is(ul, ol) {
+  padding-inline-start: 20px;
+}

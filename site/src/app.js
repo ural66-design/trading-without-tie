@@ -327,7 +327,7 @@ if(page==='guide'){
   save();render();
   body.setAttribute('data-guide-ready', '');
   document.documentElement.removeAttribute('data-guide-loading');
-  if(!requestedDoc&&returning&&state.count<total&&!isTransfer&&!isHistoryReturn)openModal('restore',null,Boolean(history.state?.vladimirModal));
+  if(!requestedDoc&&returning&&state.count>0&&state.count<total&&!isTransfer&&!isHistoryReturn)openModal('restore',null,Boolean(history.state?.vladimirModal));
 }
 if(requestedDoc){
   const replaceOnClose=history.state?.vladimirModal?.replaceOnClose??true;

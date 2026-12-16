@@ -42,8 +42,11 @@ if ((endpoint || tcGuide) && new URLSearchParams(location.search).get('view') ==
   };
   const onSdkReady = () => {
     const webApp = globalThis.Telegram?.WebApp;
-    if (document.body.matches(':is(.fmb-guide,.tc-guide)[data-page="guide"]') && (webApp?.initData || (webApp?.platform && webApp.platform !== 'unknown'))) {
-      webApp.ready?.();
+    const connectionGuide = document.body.matches(':is(.fmb-guide,.tc-guide)[data-page="guide"]');
+    const articleDetail = document.body.matches('.fmb-articles') && document.querySelector('main > nav a[data-article-nav].back');
+    if ((connectionGuide || articleDetail) && (webApp?.initData || (webApp?.platform && webApp.platform !== 'unknown'))) {
+      if (connectionGuide) webApp.ready?.();
+      // Keep the first vertical gesture inside article content, not the Telegram sheet.
       webApp.expand?.();
       if (webApp.isVersionAtLeast?.('7.7') !== false) webApp.disableVerticalSwipes?.();
     }

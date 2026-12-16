@@ -1,21 +1,10 @@
-import {initBackButton, setBackAction} from './fmb-back-button.js?v=visual-262';
+import {initBackButton} from './fmb-back-button.js?v=articles-nav';
 
 // T-Capital uses Telegram navigation without syncing to the FMB endpoint.
 const endpoint = document.querySelector('meta[name="fmb-timezone-endpoint"]')?.content;
 const tcGuide = document.body.matches('.tc-guide[data-page="guide"]');
 if ((endpoint || tcGuide) && new URLSearchParams(location.search).get('view') === 'telegram') {
   document.body.classList.add('telegram-view');
-  if (document.body.classList.contains('fmb-articles')) {
-    const backLink = document.querySelector('main > nav a[data-article-nav].back');
-    setBackAction(() => {
-      if (!backLink) return false;
-      const contents = new URL(backLink.href);
-      contents.searchParams.set('view', 'telegram');
-      location.replace(contents.href);
-      return true;
-    });
-  }
-
   const sync = async () => {
     try {
       const initData = globalThis.Telegram?.WebApp?.initData;
@@ -50,7 +39,19 @@ if ((endpoint || tcGuide) && new URLSearchParams(location.search).get('view') ==
       webApp.expand?.();
       if (webApp.isVersionAtLeast?.('7.7') !== false) webApp.disableVerticalSwipes?.();
     }
-    initBackButton(webApp);
+    let articleContents;
+    if (articleDetail && typeof webApp?.close === 'function' &&
+        (webApp.initData || (webApp.platform && webApp.platform !== 'unknown'))) {
+      articleContents = new URL(articleDetail.href);
+      articleContents.searchParams.set('view', 'telegram');
+    }
+    initBackButton(webApp, articleContents ? () => location.replace(articleContents.href) : undefined);
+    if (articleContents) {
+      // Only detail pages need the footer; do not make other Mini Apps download it.
+      void import('./fmb-article-navigation.js?v=articles-nav')
+        .then(({initArticleNavigation}) => initArticleNavigation(webApp, articleContents))
+        .catch(() => { /* Header Back is already available if the footer fails to load. */ });
+    }
     if (endpoint) void sync();
   };
   if (globalThis.Telegram?.WebApp) {

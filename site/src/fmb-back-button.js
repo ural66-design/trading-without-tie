@@ -1,9 +1,11 @@
 let webApp;
 let active = false;
 let pageActive = true;
+let exitAction;
 
 function onBack() {
-  webApp.close();
+  if (exitAction) exitAction();
+  else webApp.close();
 }
 
 function attach() {
@@ -20,15 +22,16 @@ function attach() {
   document.documentElement.dataset.nativeBack = '';
 }
 
-// Compatibility for already-cached Mini App modules. Header Back never consumes inline state.
+// Compatibility for Mini Apps that previously registered inline Back actions.
 export function setBackAction() {}
 
-export function initBackButton(sdk) {
+export function initBackButton(sdk, articleBack) {
   const button = sdk?.BackButton;
   if (webApp || !(sdk?.initData || (sdk?.platform && sdk.platform !== 'unknown')) ||
       typeof sdk.close !== 'function') return;
 
   webApp = sdk;
+  exitAction = articleBack;
   // Only the leading header arrow is a fallback for Telegram's Back button.
   document.addEventListener('click', event => {
     if (!event.target.closest?.('.mini-app-nav > a.back:first-child')) return;

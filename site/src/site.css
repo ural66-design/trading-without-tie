@@ -604,12 +604,13 @@ body:not(.home) .button.secondary {
   border-color: var(--accent);
   color: var(--accent);
 }
-body:not(.home) .text-button {
+body:not(.home) .text-button,
+body:not(.home) .internal-nav > .back {
   background: transparent;
   border-color: transparent;
   color: var(--accent);
 }
-body:not(.home) .text-button:is(:hover, :focus-visible) {
+body:not(.home) :is(.text-button, .internal-nav > .back):is(:hover, :focus-visible) {
   border-color: currentColor;
 }
 :is(.fmb,.fmb-guide) .button.positive {
@@ -622,61 +623,3 @@ body:is(.fmb-guide,.tc-guide) .storage-status {
   display: none;
 }
 .guide .locked .step-number { color: var(--accent); }
-
-/* Keep both navigation icons framed identically to the language selector. */
-body:not(.home) .internal-nav > .back,
-body:not(.home) .internal-nav > .language-picker > summary {
-  border: 1px solid currentColor;
-  border-radius: 12px;
-  background: #fff;
-}
-
-/* Instruction controls use the same frame and spacing as the legal button. */
-body[data-page="guide"]:is(.fmb-guide,.tc-guide) :is(
-  .button, .text-button, .step-toggle, .dialog-close, .legal-tabs > button,
-  .support-telegram, .support-copy, #faq > details, .support-card
-) {
-  border: 1px solid var(--accent);
-  border-radius: 12px;
-}
-body[data-page="guide"]:is(.fmb-guide,.tc-guide) :is(
-  .button, .text-button, .step-toggle, .support-telegram, .support-copy, #faq > details > summary
-) {
-  min-height: 44px;
-  padding: 10px 16px;
-  line-height: 1.4;
-}
-body[data-page="guide"]:is(.fmb-guide,.tc-guide) :is(
-  .text-button, .step-toggle, .dialog-close, .support-telegram, .support-copy, #faq > details > summary
-) {
-  background: #fff;
-  color: var(--accent);
-}
-body[data-page="guide"]:is(.fmb-guide,.tc-guide) .support-copy {
-  justify-content: center;
-  width: 240px;
-}
-body[data-page="guide"]:is(.fmb-guide,.tc-guide) .support-telegram {
-  height: auto;
-}
-body[data-page="guide"]:is(.fmb-guide,.tc-guide) .step-toggle:disabled {
-  background: #f7f8fa;
-}
-
-/* The section button keeps its existing treatment. Only each question owns a card. */
-.faq-page #faq > .faq-topic,
-.faq-page #faq .faq-questions {
-  background: transparent;
-  box-shadow: none;
-}
-.faq-page #faq .faq-questions {
-  border: 0;
-  padding: 10px 0 0;
-}
-.faq-page #faq .faq-questions > details {
-  border: 1px solid var(--accent);
-  border-radius: 12px;
-}
-.faq-page #faq .faq-questions > details[open] > .answer {
-  border-block-start: 1px solid var(--accent);
-}

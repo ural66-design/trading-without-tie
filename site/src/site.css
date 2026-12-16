@@ -530,6 +530,10 @@ body:has(> main > .internal-nav):not(.telegram-view,.telegram-guide[data-page="g
   margin: 0;
 }
 .internal-nav > .back > svg { width: 20px; height: 20px; }
+.internal-nav > .back:is(:hover,:focus-visible,:active) {
+  background: #fff;
+  border-color: currentColor;
+}
 body:not(.home) .internal-nav > .language-picker {
   display: block;
   position: relative;
@@ -604,13 +608,12 @@ body:not(.home) .button.secondary {
   border-color: var(--accent);
   color: var(--accent);
 }
-body:not(.home) .text-button,
-body:not(.home) .internal-nav > .back {
+body:not(.home) .text-button {
   background: transparent;
   border-color: transparent;
   color: var(--accent);
 }
-body:not(.home) :is(.text-button, .internal-nav > .back):is(:hover, :focus-visible) {
+body:not(.home) .text-button:is(:hover, :focus-visible) {
   border-color: currentColor;
 }
 :is(.fmb,.fmb-guide) .button.positive {
@@ -623,3 +626,29 @@ body:is(.fmb-guide,.tc-guide) .storage-status {
   display: none;
 }
 .guide .locked .step-number { color: var(--accent); }
+
+/* Subtle card edges without changing the existing spacing or accent stripes. */
+:is(.fmb,.trading,.fmb-guide,.tc-guide) {
+  --card-edge: color-mix(in srgb, var(--accent) 54%, #fff);
+}
+:is(.fmb-guide,.tc-guide) :is(.guide-intro,.howto,.risk,.step-note,.completion,.support-card),
+.fmb .fmb-copy-info,
+.trading .tc-info {
+  box-shadow: inset 0 0 0 1px var(--card-edge);
+}
+
+.faq-page #faq > .faq-topic,
+.faq-page #faq .faq-questions {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.faq-page #faq .faq-questions { padding-inline: 0; }
+
+:is(.fmb-guide,.tc-guide) #faq > details:not(.faq-topic),
+:is(.fmb-guide,.tc-guide) #faq .faq-questions > details {
+  border-color: var(--card-edge);
+}
+:is(.fmb-guide,.tc-guide) #faq details > .answer {
+  border-block-start-color: color-mix(in srgb, var(--card-edge) 70%, #fff);
+}

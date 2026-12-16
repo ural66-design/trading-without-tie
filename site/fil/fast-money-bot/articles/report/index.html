@@ -23,7 +23,7 @@ setTimeout(() => {
 </script>
 <link rel="stylesheet" href="../../../../assets/fonts/fonts.css">
 <link rel="stylesheet" href="../../../../src/site.css?v=faq-edges">
-<link rel="stylesheet" href="../../../../src/fmb-articles.css?v=table-centers">
+<link rel="stylesheet" href="../../../../src/fmb-articles.css?v=fmb-table-a11y">
 <script type="module" src="../../../../src/fmb-timezone.js?v=visual-262"></script>
 <script type="module" src="../../../../src/fmb-articles.js?v=article-ready" onerror="document.documentElement.removeAttribute('data-fmb-article-loading')"></script>
 </head>
@@ -34,15 +34,15 @@ setTimeout(() => {
 <h1>Ulat ng pagsusuri ng artificial intelligence</h1>
 <p>Fast Money Bot · EUR/USD · M1 · <span class="protected-name fmb-prose-keep"><span class="protected-name">Enero 2, 2026</span><wbr><span class="protected-name"> – Disyembre 4, 2026</span></span></p>
 <p>Ibinatay ang pag-aaral sa detalyadong ulat ng Strategy Tester ng MetaTrader 4. Sinuri ang 61,150 tala ng transaksiyon, kabilang ang 6,253 saradong trade. Binigyang-pansin ang pagganap ng algorithm, ang pagtutulungan ng tatlong pangkat, ang bilis ng pagbangon ng kapital, at ang dalas ng pag-abot sa antas ng paggamit ng reserba.</p>
-<h2>1. Mga kondisyon ng pagsubok</h2>
-<table class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Parameter</strong></th><th scope="col"><strong>Halaga</strong></th></tr></thead><tbody><tr><td>Pares ng pera / time frame</td><td>EUR/USD · M1</td></tr>
-<tr><td>Konpigurasyon</td><td>Agresibo</td></tr>
-<tr><td>Panahon</td><td><span class="protected-name fmb-prose-keep"><span class="protected-name">Enero 2, 2026</span><wbr><span class="protected-name"> – Disyembre 4, 2026</span></span></td></tr>
-<tr><td>Panimulang kapital sa pag-trade</td><td>20,000</td></tr>
-<tr><td>Inilaang reserbang kapital</td><td>20,000</td></tr>
-<tr><td>Mga makasaysayang bar / mga tinularang tick</td><td>347,387 / 28,034,467</td></tr>
-<tr><td>Paraan ng simulation</td><td>Bawat tick</td></tr>
-<tr><td>Mga error sa pagtutugma ng chart</td><td>0</td></tr></tbody></table>
+<h2 id="fmb-report-table-title-1">1. Mga kondisyon ng pagsubok</h2>
+<table aria-labelledby="fmb-report-table-title-1" class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Parameter</strong></th><th scope="col"><strong>Halaga</strong></th></tr></thead><tbody><tr><th scope="row">Pares ng pera / time frame</th><td>EUR/USD · M1</td></tr>
+<tr><th scope="row">Konpigurasyon</th><td>Agresibo</td></tr>
+<tr><th scope="row">Panahon</th><td><span class="protected-name fmb-prose-keep"><span class="protected-name">Enero 2, 2026</span><wbr><span class="protected-name"> – Disyembre 4, 2026</span></span></td></tr>
+<tr><th scope="row">Panimulang kapital sa pag-trade</th><td>20,000</td></tr>
+<tr><th scope="row">Inilaang reserbang kapital</th><td>20,000</td></tr>
+<tr><th scope="row">Mga makasaysayang bar / mga tinularang tick</th><td>347,387 / 28,034,467</td></tr>
+<tr><th scope="row">Paraan ng simulation</th><td>Bawat tick</td></tr>
+<tr><th scope="row">Mga error sa pagtutugma ng chart</th><td>0</td></tr></tbody></table>
 <p>Kapital sa pag-trade lamang ang ginamit sa orihinal na pagsubok. Tinatasa nang hiwalay ang paggamit ng reserba, habang isinasaalang-alang ang buwanang pag-withdraw ng tubo at pagbabalik ng balanse sa 20,000.</p>
 <h2>2. Pangunahing sukatan</h2>
 <figure class="fmb-article-figure" data-figure="report-1"></figure>
@@ -58,22 +58,22 @@ setTimeout(() => {
 <p>Sa 264 na araw na may mga trade na isinara, 261 ang nagtapos na may positibong resulta. Positibo rin ang resulta sa lahat ng 49 na lingguhang agwat, 11 buong buwan sa kalendaryo, at sa sinuring bahagi ng Disyembre. Nabuo ang resulta sa pag-trade sa kabuuan ng panahong pinag-aralan.</p>
 <figure class="fmb-article-figure" data-figure="report-5"></figure>
 <p class="fmb-article-caption">Orihinal na chart ng tester ng MT4: balanse at equity, kasama ang mga bukas na posisyon.</p>
-<h3>Mga buwanang resulta</h3>
+<h3 id="fmb-report-table-title-2">Mga buwanang resulta</h3>
 <p>Sa konsepto ng pag-trade ng FMB, buwanang inaalis ang tubo upang maibalik ang balanse sa orihinal na halaga. Kinalkula ang mga sumusunod na sukatan batay sa aktuwal na resulta ng orihinal na pagsubok, kaugnay ng nakapirming kapital sa pag-trade na 20,000.</p>
 <figure class="fmb-article-figure" data-figure="report-6"></figure>
-<table class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Buwan</strong></th><th scope="col"><strong>Mga trade</strong></th><th scope="col"><strong>Netong resulta</strong></th><th scope="col"><strong>Kaugnay ng 20,000</strong></th></tr></thead><tbody><tr><td>Enero</td><td>659</td><td>+7,189.52</td><td>+35.95%</td></tr>
-<tr><td>Pebrero</td><td>515</td><td>+4,258.34</td><td>+21.29%</td></tr>
-<tr><td>Marso</td><td>903</td><td>+4,806.01</td><td>+24.03%</td></tr>
-<tr><td>Abril</td><td>663</td><td>+6,524.79</td><td>+32.62%</td></tr>
-<tr><td>Mayo</td><td>470</td><td>+1,612.19</td><td>+8.06%</td></tr>
-<tr><td>Hunyo</td><td>562</td><td>+7,952.40</td><td>+39.76%</td></tr>
-<tr><td>Hulyo</td><td>481</td><td>+1,148.73</td><td>+5.74%</td></tr>
-<tr><td>Agosto</td><td>319</td><td>+2,153.88</td><td>+10.77%</td></tr>
-<tr><td>Setyembre</td><td>399</td><td>+3,007.37</td><td>+15.04%</td></tr>
-<tr><td>Oktubre</td><td>591</td><td>+3,279.02</td><td>+16.40%</td></tr>
-<tr><td>Nobyembre</td><td>597</td><td>+7,290.60</td><td>+36.45%</td></tr>
-<tr><td>Disyembre (1–4)</td><td>94</td><td>+762.61</td><td>+3.81%</td></tr>
-<tr><td><strong>Kabuuan</strong></td><td><strong>6,253</strong></td><td><strong>+49,985.46</strong></td><td><strong>+249.93%</strong></td></tr></tbody></table>
+<table aria-labelledby="fmb-report-table-title-2" class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Buwan</strong></th><th scope="col"><strong>Mga trade</strong></th><th scope="col"><strong>Netong resulta</strong></th><th scope="col"><strong>% ng paunang kapital ($20,000)</strong></th></tr></thead><tbody><tr><th scope="row">Enero</th><td>659</td><td>+7,189.52</td><td>+35.95%</td></tr>
+<tr><th scope="row">Pebrero</th><td>515</td><td>+4,258.34</td><td>+21.29%</td></tr>
+<tr><th scope="row">Marso</th><td>903</td><td>+4,806.01</td><td>+24.03%</td></tr>
+<tr><th scope="row">Abril</th><td>663</td><td>+6,524.79</td><td>+32.62%</td></tr>
+<tr><th scope="row">Mayo</th><td>470</td><td>+1,612.19</td><td>+8.06%</td></tr>
+<tr><th scope="row">Hunyo</th><td>562</td><td>+7,952.40</td><td>+39.76%</td></tr>
+<tr><th scope="row">Hulyo</th><td>481</td><td>+1,148.73</td><td>+5.74%</td></tr>
+<tr><th scope="row">Agosto</th><td>319</td><td>+2,153.88</td><td>+10.77%</td></tr>
+<tr><th scope="row">Setyembre</th><td>399</td><td>+3,007.37</td><td>+15.04%</td></tr>
+<tr><th scope="row">Oktubre</th><td>591</td><td>+3,279.02</td><td>+16.40%</td></tr>
+<tr><th scope="row">Nobyembre</th><td>597</td><td>+7,290.60</td><td>+36.45%</td></tr>
+<tr><th scope="row">Disyembre (1–4)</th><td>94</td><td>+762.61</td><td>+3.81%</td></tr>
+<tr><th scope="row"><strong>Kabuuan</strong></th><td><strong>6,253</strong></td><td><strong>+49,985.46</strong></td><td><strong>+249.93%</strong></td></tr></tbody></table>
 <p class="fmb-article-caption">Bahagi lamang ng Disyembre ang saklaw (1–4 Disyembre). Kinalkula ang average bawat buwan para sa Enero–Nobyembre kaugnay ng nakapirming base.</p>
 <figure class="fmb-article-figure" data-figure="report-7"></figure>
 <p class="fmb-article-caption">Normalisasyon ito ng resulta ng orihinal na pagsubok, hindi isang hiwalay na pagsubok na may buwanang withdrawal at deposito.</p>
@@ -86,24 +86,24 @@ setTimeout(() => {
 <figure class="fmb-article-figure" data-figure="report-9"></figure>
 <figure class="fmb-article-figure" data-figure="report-10"></figure>
 <p>Lalong kapansin-pansin ang pagtutulungan ng pangkat na sumasalungat sa trend at ng pambalanse kapag mabigat ang pag-trade. Sa mga sinuring pagkakataon, nabawi ng algorithm ang negatibong resulta ng mga indibidwal na trade at nakagawa ng malaking bahagi ng huling resulta sa pananalapi.</p>
-<h2>6. Pagganap sa pagbangon ng kapital</h2>
+<h2 id="fmb-report-table-title-3">6. Pagganap sa pagbangon ng kapital</h2>
 <p>Kapwa mahalagang katangian ng algorithm ang lalim ng drawdown at ang bilis ng pagbangon. Sinuri rin ang haba ng panahong kinailangan upang makabawi ang mga grid ng mga trade na pinakabigat ang pasanin.</p>
-<table class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Petsa</strong></th><th scope="col"><strong>Mula sa naobserbahang rurok hanggang magsara ang grid</strong></th></tr></thead><tbody><tr><td><span class="protected-name">20 Enero</span></td><td>1 oras</td></tr>
-<tr><td><span class="protected-name">9 Pebrero</span></td><td>1 oras 29 minuto</td></tr>
-<tr><td><span class="protected-name">3 Marso</span></td><td>57 minuto</td></tr>
-<tr><td><span class="protected-name">24 Hunyo</span></td><td>1 oras 15 minuto</td></tr></tbody></table>
+<table aria-labelledby="fmb-report-table-title-3" class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Petsa</strong></th><th scope="col"><strong>Mula sa naobserbahang rurok hanggang magsara ang grid</strong></th></tr></thead><tbody><tr><th scope="row"><span class="protected-name">20 Enero</span></th><td>1 oras</td></tr>
+<tr><th scope="row"><span class="protected-name">9 Pebrero</span></th><td>1 oras 29 minuto</td></tr>
+<tr><th scope="row"><span class="protected-name">3 Marso</span></th><td>57 minuto</td></tr>
+<tr><th scope="row"><span class="protected-name">24 Hunyo</span></th><td>1 oras 15 minuto</td></tr></tbody></table>
 <figure class="fmb-article-figure" data-figure="report-11"></figure>
 <figure class="fmb-article-figure" data-figure="report-12"></figure>
 <p>Sa lahat ng apat na pagkakataong sinuri, nagsara ang kaukulang mga grid wala pang isa at kalahating oras matapos ang naobserbahang rurok ng bigat ng pag-trade. Ipinakikita ng mga resulta kung paano umaandar ang mga mekanismo ng pagbabalanse ng FMB sa mga sinuring kondisyon ng merkado.</p>
 <h2>7. Paggamit ng reserbang kapital</h2>
 <figure class="fmb-article-figure" data-figure="report-13"></figure>
 <p>Upang tantiyahin ang dalas ng paggamit ng reserba, isinama sa kalkulasyon ang buwanang pag-withdraw ng tubo at pagbabalik ng balanse sa pag-trade sa 20,000. Ginagamit ang reserbang kapital kapag ang drawdown ay umabot sa 50% ng balanse. Binibilang na isang pagkakataon ang paulit-ulit na pagbabago ng bigat ng pag-trade sa loob ng iisang grid.</p>
-<h3>Mga pagkakataong naabot ang antas ng paggamit ng reserba</h3>
+<h3 id="fmb-report-table-title-4">Mga pagkakataong naabot ang antas ng paggamit ng reserba</h3>
 <p>Sa panahong pinag-aralan, apat na grid ang natukoy na umabot sa antas na itinakda sa kinalkulang senaryo.</p>
-<table class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Petsa</strong></th><th scope="col"><strong>Tinatayang rurok</strong></th><th scope="col"><strong>Oras bago bumaba ang drawdown sa mas mababa sa 50%</strong></th></tr></thead><tbody><tr><td><span class="protected-name">20 Enero</span></td><td>63.04%</td><td>5 minuto</td></tr>
-<tr><td><span class="protected-name">9 Pebrero</span></td><td>100.73%</td><td>8 minuto</td></tr>
-<tr><td><span class="protected-name">3 Marso</span></td><td>75.52%</td><td>19 minuto</td></tr>
-<tr><td><span class="protected-name">24 Hunyo</span></td><td>61.27%</td><td>43 minuto</td></tr></tbody></table>
+<table aria-labelledby="fmb-report-table-title-4" class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Petsa</strong></th><th scope="col"><strong>Tinatayang rurok</strong></th><th scope="col"><strong>Oras bago bumaba ang drawdown sa mas mababa sa 50%</strong></th></tr></thead><tbody><tr><th scope="row"><span class="protected-name">20 Enero</span></th><td>63.04%</td><td>5 minuto</td></tr>
+<tr><th scope="row"><span class="protected-name">9 Pebrero</span></th><td>100.73%</td><td>8 minuto</td></tr>
+<tr><th scope="row"><span class="protected-name">3 Marso</span></th><td>75.52%</td><td>19 minuto</td></tr>
+<tr><th scope="row"><span class="protected-name">24 Hunyo</span></th><td>61.27%</td><td>43 minuto</td></tr></tbody></table>
 <figure class="fmb-article-figure" data-figure="report-14"></figure>
 <figure class="fmb-article-figure" data-figure="report-15"></figure>
 <p>Kapag isinaalang-alang ang pinagsamang kapital, ang tinatayang lalim ng drawdown sa pagkakataong may pinakamabigat na pag-trade ay humigit-kumulang 51.71%. Nagsara ang lahat ng apat na kaukulang grid sa orihinal na pagsubok.</p>

@@ -27,9 +27,9 @@ export const articles = {
     labels: ["Modal perdagangan", "Modal cadangan"],
   },
   'rules-3': {
-    title: "Mencapai penurunan 50% dengan berbagai pengali",
+    title: "Penurunan pada rekening robot saat penurunan pada rekening peserta mencapai 50%",
     columns: ["Pengali", "Rekening robot", "Rekening peserta"],
-    note: "Pemberitahuan FMB saat rekening robot mencapai 50%.",
+    note: "FMB mengirimkan pemberitahuan saat penurunan pada rekening robot mencapai 50%.",
   },
   'rules-4': {
     title: "Contoh penggunaan modal cadangan",

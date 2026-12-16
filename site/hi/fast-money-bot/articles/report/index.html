@@ -24,7 +24,7 @@ setTimeout(() => {
 </script>
 <link rel="stylesheet" href="../../../../assets/fonts/fonts.css">
 <link rel="stylesheet" href="../../../../src/site.css?v=faq-edges">
-<link rel="stylesheet" href="../../../../src/fmb-articles.css?v=table-centers">
+<link rel="stylesheet" href="../../../../src/fmb-articles.css?v=fmb-table-a11y">
 <script type="module" src="../../../../src/fmb-timezone.js?v=visual-262"></script>
 <script type="module" src="../../../../src/fmb-articles.js?v=article-ready" onerror="document.documentElement.removeAttribute('data-fmb-article-loading')"></script>
 </head>
@@ -35,15 +35,15 @@ setTimeout(() => {
 <h1>कृत्रिम बुद्धिमत्ता की विश्लेषणात्मक रिपोर्ट</h1>
 <p>Fast Money Bot · EUR/USD · M1 · <span class="protected-name fmb-prose-keep"><span class="protected-name">2 जनवरी 2026</span><wbr><span class="protected-name"> – 4 दिसंबर 2026</span></span></p>
 <p>यह अध्ययन MetaTrader 4 के रणनीति परीक्षक की विस्तृत रिपोर्ट पर आधारित है। ट्रेडिंग के 61,150 रिकॉर्ड का विश्लेषण किया गया, जिनमें 6,253 बंद ट्रेड शामिल थे। एल्गोरिदम के प्रदर्शन, तीन ट्रेडिंग समूहों के बीच तालमेल, पूँजी की रिकवरी की गति और आरक्षित धन इस्तेमाल करने की सीमा तक पहुँचने की आवृत्ति पर विशेष ध्यान दिया गया।</p>
-<h2>1. परीक्षण की शर्तें</h2>
-<table class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>पैरामीटर</strong></th><th scope="col"><strong>मान</strong></th></tr></thead><tbody><tr><td>मुद्रा जोड़ी / समयावधि</td><td>EUR/USD · M1</td></tr>
-<tr><td>कॉन्फ़िगरेशन</td><td>आक्रामक</td></tr>
-<tr><td>अवधि</td><td><span class="protected-name fmb-prose-keep"><span class="protected-name">2 जनवरी 2026</span><wbr><span class="protected-name"> – 4 दिसंबर 2026</span></span></td></tr>
-<tr><td>शुरुआती ट्रेडिंग पूँजी</td><td>20,000</td></tr>
-<tr><td>निर्धारित आरक्षित पूँजी</td><td>20,000</td></tr>
-<tr><td>ऐतिहासिक बार / सिम्युलेट किए गए टिक</td><td>3,47,387 / 2,80,34,467</td></tr>
-<tr><td>सिम्युलेशन की विधि</td><td>सभी टिक</td></tr>
-<tr><td>चार्ट में बेमेल की त्रुटियाँ</td><td>0</td></tr></tbody></table>
+<h2 id="fmb-report-table-title-1">1. परीक्षण की शर्तें</h2>
+<table aria-labelledby="fmb-report-table-title-1" class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>पैरामीटर</strong></th><th scope="col"><strong>मान</strong></th></tr></thead><tbody><tr><th scope="row">मुद्रा जोड़ी / समयावधि</th><td>EUR/USD · M1</td></tr>
+<tr><th scope="row">कॉन्फ़िगरेशन</th><td>आक्रामक</td></tr>
+<tr><th scope="row">अवधि</th><td><span class="protected-name fmb-prose-keep"><span class="protected-name">2 जनवरी 2026</span><wbr><span class="protected-name"> – 4 दिसंबर 2026</span></span></td></tr>
+<tr><th scope="row">शुरुआती ट्रेडिंग पूँजी</th><td>20,000</td></tr>
+<tr><th scope="row">निर्धारित आरक्षित पूँजी</th><td>20,000</td></tr>
+<tr><th scope="row">ऐतिहासिक बार / सिम्युलेट किए गए टिक</th><td>3,47,387 / 2,80,34,467</td></tr>
+<tr><th scope="row">सिम्युलेशन की विधि</th><td>सभी टिक</td></tr>
+<tr><th scope="row">चार्ट में बेमेल की त्रुटियाँ</th><td>0</td></tr></tbody></table>
 <p>मूल परीक्षण में सिर्फ़ ट्रेडिंग पूँजी का इस्तेमाल किया गया। आरक्षित पूँजी का इस्तेमाल अलग से आँका गया। इसके लिए मासिक लाभ निकासी और ट्रेडिंग शेष राशि को वापस 20,000 पर लाना ध्यान में रखा गया।</p>
 <h2>2. मुख्य संकेतक</h2>
 <figure class="fmb-article-figure" data-figure="report-1"></figure>
@@ -59,22 +59,22 @@ setTimeout(() => {
 <p>जिन 264 दिनों में ट्रेड बंद हुए, उनमें से 261 दिन सकारात्मक परिणाम के साथ समाप्त हुए। सभी 49 साप्ताहिक अंतराल, पूरे 11 कैलेंडर महीने और दिसंबर का अध्ययन किया गया हिस्सा सकारात्मक रहे। ट्रेडिंग परिणाम पूरी अध्ययन अवधि के दौरान बना।</p>
 <figure class="fmb-article-figure" data-figure="report-5"></figure>
 <p class="fmb-article-caption">MT4 परीक्षक का मूल चार्ट: शेष राशि और इक्विटी, खुली पोज़िशन समेत।</p>
-<h3>महीनेवार परिणाम</h3>
+<h3 id="fmb-report-table-title-2">महीनेवार परिणाम</h3>
 <p>FMB की ट्रेडिंग पद्धति में हर महीने लाभ निकालकर ट्रेडिंग शेष राशि को शुरुआती स्तर पर लाया जाता है। नीचे के संकेतक मूल परीक्षण के वास्तविक परिणामों से 20,000 की निश्चित ट्रेडिंग पूँजी के सापेक्ष निकाले गए हैं।</p>
 <figure class="fmb-article-figure" data-figure="report-6"></figure>
-<table class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>महीना</strong></th><th scope="col"><strong>ट्रेड</strong></th><th scope="col"><strong>शुद्ध परिणाम</strong></th><th scope="col"><strong>20,000 के सापेक्ष</strong></th></tr></thead><tbody><tr><td>जनवरी</td><td>659</td><td>+7,189.52</td><td>+35.95%</td></tr>
-<tr><td>फ़रवरी</td><td>515</td><td>+4,258.34</td><td>+21.29%</td></tr>
-<tr><td>मार्च</td><td>903</td><td>+4,806.01</td><td>+24.03%</td></tr>
-<tr><td>अप्रैल</td><td>663</td><td>+6,524.79</td><td>+32.62%</td></tr>
-<tr><td>मई</td><td>470</td><td>+1,612.19</td><td>+8.06%</td></tr>
-<tr><td>जून</td><td>562</td><td>+7,952.40</td><td>+39.76%</td></tr>
-<tr><td>जुलाई</td><td>481</td><td>+1,148.73</td><td>+5.74%</td></tr>
-<tr><td>अगस्त</td><td>319</td><td>+2,153.88</td><td>+10.77%</td></tr>
-<tr><td>सितंबर</td><td>399</td><td>+3,007.37</td><td>+15.04%</td></tr>
-<tr><td>अक्टूबर</td><td>591</td><td>+3,279.02</td><td>+16.40%</td></tr>
-<tr><td>नवंबर</td><td>597</td><td>+7,290.60</td><td>+36.45%</td></tr>
-<tr><td>दिसंबर (1–4)</td><td>94</td><td>+762.61</td><td>+3.81%</td></tr>
-<tr><td><strong>कुल</strong></td><td><strong>6,253</strong></td><td><strong>+49,985.46</strong></td><td><strong>+249.93%</strong></td></tr></tbody></table>
+<table aria-labelledby="fmb-report-table-title-2" class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>महीना</strong></th><th scope="col"><strong>ट्रेड</strong></th><th scope="col"><strong>शुद्ध परिणाम</strong></th><th scope="col"><strong>शुरुआती पूँजी का % ($20,000)</strong></th></tr></thead><tbody><tr><th scope="row">जनवरी</th><td>659</td><td>+7,189.52</td><td>+35.95%</td></tr>
+<tr><th scope="row">फ़रवरी</th><td>515</td><td>+4,258.34</td><td>+21.29%</td></tr>
+<tr><th scope="row">मार्च</th><td>903</td><td>+4,806.01</td><td>+24.03%</td></tr>
+<tr><th scope="row">अप्रैल</th><td>663</td><td>+6,524.79</td><td>+32.62%</td></tr>
+<tr><th scope="row">मई</th><td>470</td><td>+1,612.19</td><td>+8.06%</td></tr>
+<tr><th scope="row">जून</th><td>562</td><td>+7,952.40</td><td>+39.76%</td></tr>
+<tr><th scope="row">जुलाई</th><td>481</td><td>+1,148.73</td><td>+5.74%</td></tr>
+<tr><th scope="row">अगस्त</th><td>319</td><td>+2,153.88</td><td>+10.77%</td></tr>
+<tr><th scope="row">सितंबर</th><td>399</td><td>+3,007.37</td><td>+15.04%</td></tr>
+<tr><th scope="row">अक्टूबर</th><td>591</td><td>+3,279.02</td><td>+16.40%</td></tr>
+<tr><th scope="row">नवंबर</th><td>597</td><td>+7,290.60</td><td>+36.45%</td></tr>
+<tr><th scope="row">दिसंबर (1–4)</th><td>94</td><td>+762.61</td><td>+3.81%</td></tr>
+<tr><th scope="row"><strong>कुल</strong></th><td><strong>6,253</strong></td><td><strong>+49,985.46</strong></td><td><strong>+249.93%</strong></td></tr></tbody></table>
 <p class="fmb-article-caption">दिसंबर का पूरा महीना शामिल नहीं है (1–4 दिसंबर)। जनवरी–नवंबर का मासिक औसत एक निश्चित आधार के सापेक्ष निकाला गया है।</p>
 <figure class="fmb-article-figure" data-figure="report-7"></figure>
 <p class="fmb-article-caption">यह मूल परीक्षण के परिणामों का सामान्यीकरण है, मासिक निकासी और जमा के साथ किया गया अलग परीक्षण नहीं।</p>
@@ -87,24 +87,24 @@ setTimeout(() => {
 <figure class="fmb-article-figure" data-figure="report-9"></figure>
 <figure class="fmb-article-figure" data-figure="report-10"></figure>
 <p>अधिक ट्रेडिंग भार के समय रुझान-विरोधी समूह और संतुलन तंत्र के तालमेल का असर विशेष रूप से दिखाई देता है। अध्ययन किए गए प्रसंगों में एल्गोरिदम ने अलग-अलग ट्रेडों के नकारात्मक परिणामों की भरपाई की और अंतिम वित्तीय परिणाम का महत्वपूर्ण हिस्सा बनाया।</p>
-<h2>6. पूँजी की रिकवरी का प्रदर्शन</h2>
+<h2 id="fmb-report-table-title-3">6. पूँजी की रिकवरी का प्रदर्शन</h2>
 <p>ट्रेडिंग एल्गोरिदम की महत्वपूर्ण विशेषताओं में गिरावट की गहराई और उससे उबरने की गति, दोनों शामिल हैं। सबसे अधिक भार वाले ट्रेडिंग ग्रिड की रिकवरी में लगे समय का भी विश्लेषण किया गया।</p>
-<table class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>तारीख</strong></th><th scope="col"><strong>देखे गए शिखर से ग्रिड बंद होने तक</strong></th></tr></thead><tbody><tr><td><span class="protected-name">20 जनवरी</span></td><td>1 घंटा</td></tr>
-<tr><td><span class="protected-name">9 फ़रवरी</span></td><td>1 घंटा 29 मिनट</td></tr>
-<tr><td><span class="protected-name">3 मार्च</span></td><td>57 मिनट</td></tr>
-<tr><td><span class="protected-name">24 जून</span></td><td>1 घंटा 15 मिनट</td></tr></tbody></table>
+<table aria-labelledby="fmb-report-table-title-3" class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>तारीख</strong></th><th scope="col"><strong>देखे गए शिखर से ग्रिड बंद होने तक</strong></th></tr></thead><tbody><tr><th scope="row"><span class="protected-name">20 जनवरी</span></th><td>1 घंटा</td></tr>
+<tr><th scope="row"><span class="protected-name">9 फ़रवरी</span></th><td>1 घंटा 29 मिनट</td></tr>
+<tr><th scope="row"><span class="protected-name">3 मार्च</span></th><td>57 मिनट</td></tr>
+<tr><th scope="row"><span class="protected-name">24 जून</span></th><td>1 घंटा 15 मिनट</td></tr></tbody></table>
 <figure class="fmb-article-figure" data-figure="report-11"></figure>
 <figure class="fmb-article-figure" data-figure="report-12"></figure>
 <p>चारों अध्ययन किए गए प्रसंगों में संबंधित ग्रिड, ट्रेडिंग भार के देखे गए शिखर के बाद डेढ़ घंटे से कम समय में बंद हो गए। परिणाम दिखाते हैं कि अध्ययन की गई बाज़ार परिस्थितियों में FMB के संतुलन तंत्र कैसे काम करते हैं।</p>
 <h2>7. आरक्षित पूँजी का इस्तेमाल</h2>
 <figure class="fmb-article-figure" data-figure="report-13"></figure>
 <p>आरक्षित पूँजी की ज़रूरत कितनी बार पड़ती, इसका अनुमान लगाते समय मासिक लाभ निकासी और ट्रेडिंग शेष राशि को 20,000 पर लौटाना ध्यान में रखा गया। आरक्षित पूँजी का इस्तेमाल तब किया जाता है जब गिरावट ट्रेडिंग शेष राशि के 50% तक पहुँचती है। एक ग्रिड के भीतर भार में बार-बार हुए बदलाव एक ही प्रसंग के रूप में गिने जाते हैं।</p>
-<h3>आरक्षित पूँजी की सीमा तक पहुँचने वाले प्रसंग</h3>
+<h3 id="fmb-report-table-title-4">आरक्षित पूँजी की सीमा तक पहुँचने वाले प्रसंग</h3>
 <p>अध्ययन अवधि में चार ट्रेडिंग ग्रिड पहचाने गए जो गणना के परिदृश्य में निर्धारित सीमा तक पहुँचे।</p>
-<table class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>तारीख</strong></th><th scope="col"><strong>अनुमानित शिखर</strong></th><th scope="col"><strong>गिरावट 50% से कम होने तक का समय</strong></th></tr></thead><tbody><tr><td><span class="protected-name">20 जनवरी</span></td><td>63.04%</td><td>5 मिनट</td></tr>
-<tr><td><span class="protected-name">9 फ़रवरी</span></td><td>100.73%</td><td>8 मिनट</td></tr>
-<tr><td><span class="protected-name">3 मार्च</span></td><td>75.52%</td><td>19 मिनट</td></tr>
-<tr><td><span class="protected-name">24 जून</span></td><td>61.27%</td><td>43 मिनट</td></tr></tbody></table>
+<table aria-labelledby="fmb-report-table-title-4" class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>तारीख</strong></th><th scope="col"><strong>अनुमानित शिखर</strong></th><th scope="col"><strong>गिरावट 50% से कम होने तक का समय</strong></th></tr></thead><tbody><tr><th scope="row"><span class="protected-name">20 जनवरी</span></th><td>63.04%</td><td>5 मिनट</td></tr>
+<tr><th scope="row"><span class="protected-name">9 फ़रवरी</span></th><td>100.73%</td><td>8 मिनट</td></tr>
+<tr><th scope="row"><span class="protected-name">3 मार्च</span></th><td>75.52%</td><td>19 मिनट</td></tr>
+<tr><th scope="row"><span class="protected-name">24 जून</span></th><td>61.27%</td><td>43 मिनट</td></tr></tbody></table>
 <figure class="fmb-article-figure" data-figure="report-14"></figure>
 <figure class="fmb-article-figure" data-figure="report-15"></figure>
 <p>कुल पूँजी को ध्यान में रखने पर सबसे अधिक भार वाले पहचाने गए प्रसंग में गिरावट की अनुमानित गहराई लगभग 51.71% रही। संबंधित चारों ग्रिड मूल परीक्षण में बंद हुए।</p>

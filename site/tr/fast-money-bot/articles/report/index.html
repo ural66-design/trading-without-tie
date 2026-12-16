@@ -24,7 +24,7 @@ setTimeout(() => {
 </script>
 <link rel="stylesheet" href="../../../../assets/fonts/fonts.css">
 <link rel="stylesheet" href="../../../../src/site.css?v=faq-edges">
-<link rel="stylesheet" href="../../../../src/fmb-articles.css?v=table-centers">
+<link rel="stylesheet" href="../../../../src/fmb-articles.css?v=fmb-table-a11y">
 <script type="module" src="../../../../src/fmb-timezone.js?v=visual-262"></script>
 <script type="module" src="../../../../src/fmb-articles.js?v=article-ready" onerror="document.documentElement.removeAttribute('data-fmb-article-loading')"></script>
 </head>
@@ -35,15 +35,15 @@ setTimeout(() => {
 <h1>Yapay zekâ analiz raporu</h1>
 <p>Fast Money Bot · EUR/USD · M1 · <span class="protected-name fmb-prose-keep"><span class="protected-name">2 Ocak 2026</span><wbr><span class="protected-name"> – 4 Aralık 2026</span></span></p>
 <p>Araştırma, MetaTrader 4 Strateji Test Aracı’nın ayrıntılı raporuna dayanmaktadır. 6.253 kapanmış işlem dâhil olmak üzere 61.150 işlem kaydı analiz edilmiştir. Algoritmanın performansına, üç işlem sepetinin etkileşimine, sermayenin toparlanma hızına ve rezerv kullanım eşiğine ulaşma sıklığına özellikle odaklanılmıştır.</p>
-<h2>1. Test koşulları</h2>
-<table class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Parametre</strong></th><th scope="col"><strong>Değer</strong></th></tr></thead><tbody><tr><td>Döviz çifti / zaman dilimi</td><td>EUR/USD · M1</td></tr>
-<tr><td>Yapılandırma</td><td>Agresif</td></tr>
-<tr><td>Dönem</td><td><span class="protected-name fmb-prose-keep"><span class="protected-name">2 Ocak 2026</span><wbr><span class="protected-name"> – 4 Aralık 2026</span></span></td></tr>
-<tr><td>Başlangıç işlem sermayesi</td><td>20.000</td></tr>
-<tr><td>Öngörülen rezerv sermayesi</td><td>20.000</td></tr>
-<tr><td>Geçmiş çubuklar / modellenen tikler</td><td>347.387 / 28.034.467</td></tr>
-<tr><td>Modelleme yöntemi</td><td>Her tik</td></tr>
-<tr><td>Grafik uyumsuzluğu hataları</td><td>0</td></tr></tbody></table>
+<h2 id="fmb-report-table-title-1">1. Test koşulları</h2>
+<table aria-labelledby="fmb-report-table-title-1" class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Parametre</strong></th><th scope="col"><strong>Değer</strong></th></tr></thead><tbody><tr><th scope="row">Döviz çifti / zaman dilimi</th><td>EUR/USD · M1</td></tr>
+<tr><th scope="row">Yapılandırma</th><td>Agresif</td></tr>
+<tr><th scope="row">Dönem</th><td><span class="protected-name fmb-prose-keep"><span class="protected-name">2 Ocak 2026</span><wbr><span class="protected-name"> – 4 Aralık 2026</span></span></td></tr>
+<tr><th scope="row">Başlangıç işlem sermayesi</th><td>20.000</td></tr>
+<tr><th scope="row">Öngörülen rezerv sermayesi</th><td>20.000</td></tr>
+<tr><th scope="row">Geçmiş çubuklar / modellenen tikler</th><td>347.387 / 28.034.467</td></tr>
+<tr><th scope="row">Modelleme yöntemi</th><td>Her tik</td></tr>
+<tr><th scope="row">Grafik uyumsuzluğu hataları</th><td>0</td></tr></tbody></table>
 <p>İlk testte yalnızca işlem sermayesi kullanılmıştır. Rezerv kullanımına ilişkin değerlendirme, kârın her ay çekilmesi ve bakiyenin 20.000 düzeyine döndürülmesi dikkate alınarak ayrı yapılmıştır.</p>
 <h2>2. Temel göstergeler</h2>
 <figure class="fmb-article-figure" data-figure="report-1"></figure>
@@ -59,22 +59,22 @@ setTimeout(() => {
 <p>İşlem kapatılan 264 günün 261’i pozitif sonuçla tamamlandı. 49 haftalık aralığın tümü, 11 tam takvim ayı ve aralık ayının incelenen bölümü pozitif sonuç verdi. İşlem sonucu, incelenen dönemin tamamına yayıldı.</p>
 <figure class="fmb-article-figure" data-figure="report-5"></figure>
 <p class="fmb-article-caption">MT4 test aracının özgün grafiği: açık pozisyonlar dâhil bakiye ve özsermaye.</p>
-<h3>Aylara göre sonuçlar</h3>
+<h3 id="fmb-report-table-title-2">Aylara göre sonuçlar</h3>
 <p>FMB’nin işlem yaklaşımı, kârın her ay çekilmesini ve işlem bakiyesinin başlangıç değerine dönmesini öngörür. Aşağıdaki göstergeler, ilk testin gerçekleşen sonuçlarından hareketle 20.000 sabit işlem sermayesine göre hesaplanmıştır.</p>
 <figure class="fmb-article-figure" data-figure="report-6"></figure>
-<table class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Ay</strong></th><th scope="col"><strong>İşlem sayısı</strong></th><th scope="col"><strong>Net sonuç</strong></th><th scope="col"><strong>20.000’e oranı</strong></th></tr></thead><tbody><tr><td>Ocak</td><td>659</td><td>+7.189,52</td><td>+%35,95</td></tr>
-<tr><td>Şubat</td><td>515</td><td>+4.258,34</td><td>+%21,29</td></tr>
-<tr><td>Mart</td><td>903</td><td>+4.806,01</td><td>+%24,03</td></tr>
-<tr><td>Nisan</td><td>663</td><td>+6.524,79</td><td>+%32,62</td></tr>
-<tr><td>Mayıs</td><td>470</td><td>+1.612,19</td><td>+%8,06</td></tr>
-<tr><td>Haziran</td><td>562</td><td>+7.952,40</td><td>+%39,76</td></tr>
-<tr><td>Temmuz</td><td>481</td><td>+1.148,73</td><td>+%5,74</td></tr>
-<tr><td>Ağustos</td><td>319</td><td>+2.153,88</td><td>+%10,77</td></tr>
-<tr><td>Eylül</td><td>399</td><td>+3.007,37</td><td>+%15,04</td></tr>
-<tr><td>Ekim</td><td>591</td><td>+3.279,02</td><td>+%16,40</td></tr>
-<tr><td>Kasım</td><td>597</td><td>+7.290,60</td><td>+%36,45</td></tr>
-<tr><td>Aralık (1–4)</td><td>94</td><td>+762,61</td><td>+%3,81</td></tr>
-<tr><td><strong>Toplam</strong></td><td><strong>6.253</strong></td><td><strong>+49.985,46</strong></td><td><strong>+%249,93</strong></td></tr></tbody></table>
+<table aria-labelledby="fmb-report-table-title-2" class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Ay</strong></th><th scope="col"><strong>İşlem sayısı</strong></th><th scope="col"><strong>Net sonuç</strong></th><th scope="col"><strong>Başlangıç sermayesinin yüzdesi (20.000 $)</strong></th></tr></thead><tbody><tr><th scope="row">Ocak</th><td>659</td><td>+7.189,52</td><td>+%35,95</td></tr>
+<tr><th scope="row">Şubat</th><td>515</td><td>+4.258,34</td><td>+%21,29</td></tr>
+<tr><th scope="row">Mart</th><td>903</td><td>+4.806,01</td><td>+%24,03</td></tr>
+<tr><th scope="row">Nisan</th><td>663</td><td>+6.524,79</td><td>+%32,62</td></tr>
+<tr><th scope="row">Mayıs</th><td>470</td><td>+1.612,19</td><td>+%8,06</td></tr>
+<tr><th scope="row">Haziran</th><td>562</td><td>+7.952,40</td><td>+%39,76</td></tr>
+<tr><th scope="row">Temmuz</th><td>481</td><td>+1.148,73</td><td>+%5,74</td></tr>
+<tr><th scope="row">Ağustos</th><td>319</td><td>+2.153,88</td><td>+%10,77</td></tr>
+<tr><th scope="row">Eylül</th><td>399</td><td>+3.007,37</td><td>+%15,04</td></tr>
+<tr><th scope="row">Ekim</th><td>591</td><td>+3.279,02</td><td>+%16,40</td></tr>
+<tr><th scope="row">Kasım</th><td>597</td><td>+7.290,60</td><td>+%36,45</td></tr>
+<tr><th scope="row">Aralık (1–4)</th><td>94</td><td>+762,61</td><td>+%3,81</td></tr>
+<tr><th scope="row"><strong>Toplam</strong></th><td><strong>6.253</strong></td><td><strong>+49.985,46</strong></td><td><strong>+%249,93</strong></td></tr></tbody></table>
 <p class="fmb-article-caption">Aralık tam ay değildir (1–4 Aralık). Ocak–kasım aylık ortalaması sabit bir tabana göre hesaplanmıştır.</p>
 <figure class="fmb-article-figure" data-figure="report-7"></figure>
 <p class="fmb-article-caption">Bu işlem, ilk test sonuçlarının normalleştirilmesidir. Kârın her ay çekildiği ve para yatırıldığı ayrı bir test değildir.</p>
@@ -87,24 +87,24 @@ setTimeout(() => {
 <figure class="fmb-article-figure" data-figure="report-9"></figure>
 <figure class="fmb-article-figure" data-figure="report-10"></figure>
 <p>Trend karşıtı sepet ile dengeleyicinin etkileşimi özellikle işlem yükünün arttığı dönemlerde belirgindir. İncelenen olaylarda algoritma tekil işlemlerin negatif sonuçlarını telafi etmiş ve nihai finansal sonucun önemli bir bölümünü oluşturmuştur.</p>
-<h2>6. Sermayenin toparlanma performansı</h2>
+<h2 id="fmb-report-table-title-3">6. Sermayenin toparlanma performansı</h2>
 <p>Bir işlem algoritmasının önemli özellikleri arasında hem düşüşün derinliği hem de toparlanma hızı yer alır. En yüksek yüke maruz kalan işlem ızgaralarının toparlanma süresi de incelenmiştir.</p>
-<table class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Tarih</strong></th><th scope="col"><strong>Gözlenen zirveden ızgaranın kapanışına kadar</strong></th></tr></thead><tbody><tr><td><span class="protected-name">20 Ocak</span></td><td>1 sa.</td></tr>
-<tr><td><span class="protected-name">9 Şubat</span></td><td>1 sa. 29 dk.</td></tr>
-<tr><td><span class="protected-name">3 Mart</span></td><td>57 dk.</td></tr>
-<tr><td><span class="protected-name">24 Haziran</span></td><td>1 sa. 15 dk.</td></tr></tbody></table>
+<table aria-labelledby="fmb-report-table-title-3" class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Tarih</strong></th><th scope="col"><strong>Gözlenen zirveden ızgaranın kapanışına kadar</strong></th></tr></thead><tbody><tr><th scope="row"><span class="protected-name">20 Ocak</span></th><td>1 sa.</td></tr>
+<tr><th scope="row"><span class="protected-name">9 Şubat</span></th><td>1 sa. 29 dk.</td></tr>
+<tr><th scope="row"><span class="protected-name">3 Mart</span></th><td>57 dk.</td></tr>
+<tr><th scope="row"><span class="protected-name">24 Haziran</span></th><td>1 sa. 15 dk.</td></tr></tbody></table>
 <figure class="fmb-article-figure" data-figure="report-11"></figure>
 <figure class="fmb-article-figure" data-figure="report-12"></figure>
 <p>İncelenen dört olayın hepsinde ilgili işlem ızgaraları, işlem yükünün gözlemlenen zirvesinden sonra bir buçuk saatten kısa sürede kapanmıştır. Sonuçlar, FMB’nin dengeleyici mekanizmalarının incelenen piyasa durumlarında nasıl çalıştığını gösterir.</p>
 <h2>7. Rezerv sermayesinin kullanımı</h2>
 <figure class="fmb-article-figure" data-figure="report-13"></figure>
 <p>Rezervin kullanım sıklığını tahmin etmek için kârın her ay çekilmesi ve işlem bakiyesinin 20.000’e döndürülmesi dikkate alınmıştır. Düşüş, işlem bakiyesinin %50’sine ulaştığında rezerv sermayesi kullanılır. Bir ızgara içindeki tekrarlayan yük değişimleri tek bir olay olarak sayılır.</p>
-<h3>Rezerv eşiğine ulaşılan olaylar</h3>
+<h3 id="fmb-report-table-title-4">Rezerv eşiğine ulaşılan olaylar</h3>
 <p>İncelenen dönemde, hesaplama senaryosunda belirlenen eşiğe ulaşan dört işlem ızgarası tespit edilmiştir.</p>
-<table class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Tarih</strong></th><th scope="col"><strong>Tahmini zirve</strong></th><th scope="col"><strong>%50’nin altına inene kadar geçen süre</strong></th></tr></thead><tbody><tr><td><span class="protected-name">20 Ocak</span></td><td>%63,04</td><td>5 dk.</td></tr>
-<tr><td><span class="protected-name">9 Şubat</span></td><td>%100,73</td><td>8 dk.</td></tr>
-<tr><td><span class="protected-name">3 Mart</span></td><td>%75,52</td><td>19 dk.</td></tr>
-<tr><td><span class="protected-name">24 Haziran</span></td><td>%61,27</td><td>43 dk.</td></tr></tbody></table>
+<table aria-labelledby="fmb-report-table-title-4" class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Tarih</strong></th><th scope="col"><strong>Tahmini zirve</strong></th><th scope="col"><strong>%50’nin altına inene kadar geçen süre</strong></th></tr></thead><tbody><tr><th scope="row"><span class="protected-name">20 Ocak</span></th><td>%63,04</td><td>5 dk.</td></tr>
+<tr><th scope="row"><span class="protected-name">9 Şubat</span></th><td>%100,73</td><td>8 dk.</td></tr>
+<tr><th scope="row"><span class="protected-name">3 Mart</span></th><td>%75,52</td><td>19 dk.</td></tr>
+<tr><th scope="row"><span class="protected-name">24 Haziran</span></th><td>%61,27</td><td>43 dk.</td></tr></tbody></table>
 <figure class="fmb-article-figure" data-figure="report-14"></figure>
 <figure class="fmb-article-figure" data-figure="report-15"></figure>
 <p>Toplam sermaye hesaba katıldığında, belirlenen olaylar arasında yükün en yüksek olduğu olaydaki tahmini düşüş yaklaşık %51,71’dir. İlgili dört işlem ızgarasının tamamı ilk testte kapanmıştır.</p>

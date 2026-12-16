@@ -27,9 +27,9 @@ export const articles = {
     labels: ["Capital de negociação", "Capital de reserva"],
   },
   'rules-3': {
-    title: "Queda de 50% com diferentes multiplicadores",
+    title: "Queda na conta do robô quando a conta do participante atinge uma queda de 50%",
     columns: ["Multiplicador", "Conta do robô", "Conta do participante"],
-    note: "Aviso do FMB ao atingir 50% na conta do robô.",
+    note: "O FMB envia um aviso quando a queda na conta do robô atinge 50%.",
   },
   'rules-4': {
     title: "Exemplo de uso do capital de reserva",

@@ -121,17 +121,17 @@ if (new URLSearchParams(location.search).get('view') === 'telegram') {
 }
 
 const loadLocale = {
-  ru: () => import('./fmb-articles-ru.js?v=rules-capital'),
-  en: () => import('./fmb-articles-en.js?v=rules-capital'),
-  hi: () => import('./fmb-articles-hi.js?v=rules-capital'),
-  th: () => import('./fmb-articles-th.js?v=rules-capital'),
-  fil: () => import('./fmb-articles-fil.js?v=rules-capital'),
-  ms: () => import('./fmb-articles-ms.js?v=rules-capital'),
-  id: () => import('./fmb-articles-id.js?v=rules-capital'),
-  vi: () => import('./fmb-articles-vi.js?v=rules-capital'),
-  tr: () => import('./fmb-articles-tr.js?v=rules-capital'),
-  'pt-BR': () => import('./fmb-articles-pt-BR.js?v=rules-capital'),
-  es: () => import('./fmb-articles-es.js?v=rules-capital'),
+  ru: () => import('./fmb-articles-ru.js?v=fmb-table-a11y'),
+  en: () => import('./fmb-articles-en.js?v=fmb-table-a11y'),
+  hi: () => import('./fmb-articles-hi.js?v=fmb-table-a11y'),
+  th: () => import('./fmb-articles-th.js?v=fmb-table-a11y'),
+  fil: () => import('./fmb-articles-fil.js?v=fmb-table-a11y'),
+  ms: () => import('./fmb-articles-ms.js?v=fmb-table-a11y'),
+  id: () => import('./fmb-articles-id.js?v=fmb-table-a11y'),
+  vi: () => import('./fmb-articles-vi.js?v=fmb-table-a11y'),
+  tr: () => import('./fmb-articles-tr.js?v=fmb-table-a11y'),
+  'pt-BR': () => import('./fmb-articles-pt-BR.js?v=fmb-table-a11y'),
+  es: () => import('./fmb-articles-es.js?v=fmb-table-a11y'),
 };
 try {
   const locale = await (loadLocale[document.documentElement.lang] || loadLocale.ru)();
@@ -140,6 +140,12 @@ try {
     const key = figure.dataset.figure;
     const data = copy[key];
     figure.innerHTML = `<figcaption>${data.title}</figcaption>${renderers[key](data)}`;
+    const figureTable = figure.querySelector(':scope > table.fmb-figure-table');
+    if (figureTable) {
+      const caption = figure.querySelector(':scope > figcaption');
+      caption.id = `fmb-${key}-caption`;
+      figureTable.setAttribute('aria-labelledby', caption.id);
+    }
   }
 
 

@@ -24,7 +24,7 @@ setTimeout(() => {
 </script>
 <link rel="stylesheet" href="../../../../assets/fonts/fonts.css">
 <link rel="stylesheet" href="../../../../src/site.css?v=faq-edges">
-<link rel="stylesheet" href="../../../../src/fmb-articles.css?v=table-centers">
+<link rel="stylesheet" href="../../../../src/fmb-articles.css?v=fmb-table-a11y">
 <script type="module" src="../../../../src/fmb-timezone.js?v=visual-262"></script>
 <script type="module" src="../../../../src/fmb-articles.js?v=article-ready" onerror="document.documentElement.removeAttribute('data-fmb-article-loading')"></script>
 </head>
@@ -35,15 +35,15 @@ setTimeout(() => {
 <h1>Аналитический отчёт искусственного интеллекта</h1>
 <p>Fast Money Bot · EUR/USD · M1 · <span class="protected-name fmb-prose-keep"><span class="protected-name">02.01</span><wbr><span class="protected-name">–04.12.2026</span></span></p>
 <p>Исследование проведено на основании детализированного отчёта тестера стратегий MetaTrader 4. Проанализированы 61 150 записей торговых операций, включая 6 253 закрытые сделки. Особое внимание уделено результативности алгоритма, взаимодействию трёх торговых корзин, скорости восстановления капитала и частоте достижения порога задействования резерва.</p>
-<h2>1. Условия тестирования</h2>
-<table class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Параметр</strong></th><th scope="col"><strong>Значение</strong></th></tr></thead><tbody><tr><td>Валютная пара / таймфрейм</td><td>EUR/USD · M1</td></tr>
-<tr><td>Конфигурация</td><td>Агрессивная</td></tr>
-<tr><td>Период</td><td><span class="protected-name fmb-prose-keep"><span class="protected-name">02.01</span><wbr><span class="protected-name">–04.12.2026</span></span></td></tr>
-<tr><td>Начальный торговый капитал</td><td>20 000</td></tr>
-<tr><td>Предусмотренный резервный капитал</td><td>20 000</td></tr>
-<tr><td>Исторические бары / смоделированные тики</td><td>347 387 / 28 034 467</td></tr>
-<tr><td>Метод моделирования</td><td>Все тики</td></tr>
-<tr><td>Ошибки рассогласования графиков</td><td>0</td></tr></tbody></table>
+<h2 id="fmb-report-table-title-1">1. Условия тестирования</h2>
+<table aria-labelledby="fmb-report-table-title-1" class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Параметр</strong></th><th scope="col"><strong>Значение</strong></th></tr></thead><tbody><tr><th scope="row">Валютная пара / таймфрейм</th><td>EUR/USD · M1</td></tr>
+<tr><th scope="row">Конфигурация</th><td>Агрессивная</td></tr>
+<tr><th scope="row">Период</th><td><span class="protected-name fmb-prose-keep"><span class="protected-name">02.01</span><wbr><span class="protected-name">–04.12.2026</span></span></td></tr>
+<tr><th scope="row">Начальный торговый капитал</th><td>20 000</td></tr>
+<tr><th scope="row">Предусмотренный резервный капитал</th><td>20 000</td></tr>
+<tr><th scope="row">Исторические бары / смоделированные тики</th><td>347 387 / 28 034 467</td></tr>
+<tr><th scope="row">Метод моделирования</th><td>Все тики</td></tr>
+<tr><th scope="row">Ошибки рассогласования графиков</th><td>0</td></tr></tbody></table>
 <p>В исходном тестировании использовался исключительно торговый капитал. Оценка задействования резерва выполнена отдельно с учётом ежемесячного вывода прибыли и возврата торгового баланса к 20 000.</p>
 <h2>2. Основные показатели</h2>
 <figure class="fmb-article-figure" data-figure="report-1"></figure>
@@ -59,22 +59,22 @@ setTimeout(() => {
 <p>Из 264 дней, в которые закрывались торговые операции, 261 завершился положительным результатом. Все 49 недельных интервалов, 11 полных календарных месяцев и исследованная часть декабря завершились положительным результатом. Торговый результат формировался на протяжении всего исследуемого периода.</p>
 <figure class="fmb-article-figure" data-figure="report-5"></figure>
 <p class="fmb-article-caption">Исходный график тестера MT4: баланс и средства, включая открытые позиции.</p>
-<h3>Результаты по месяцам</h3>
+<h3 id="fmb-report-table-title-2">Результаты по месяцам</h3>
 <p>Торговая концепция FMB предусматривает ежемесячный вывод прибыли с возвратом торгового баланса к первоначальному значению. Показатели ниже рассчитаны относительно фиксированного торгового капитала 20 000 по фактическим результатам исходного теста.</p>
 <figure class="fmb-article-figure" data-figure="report-6"></figure>
-<table class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Месяц</strong></th><th scope="col"><strong>Сделок</strong></th><th scope="col"><strong>Чистый результат</strong></th><th scope="col"><strong>От 20 000</strong></th></tr></thead><tbody><tr><td>Январь</td><td>659</td><td>+7 189,52</td><td>+35,95%</td></tr>
-<tr><td>Февраль</td><td>515</td><td>+4 258,34</td><td>+21,29%</td></tr>
-<tr><td>Март</td><td>903</td><td>+4 806,01</td><td>+24,03%</td></tr>
-<tr><td>Апрель</td><td>663</td><td>+6 524,79</td><td>+32,62%</td></tr>
-<tr><td>Май</td><td>470</td><td>+1 612,19</td><td>+8,06%</td></tr>
-<tr><td>Июнь</td><td>562</td><td>+7 952,40</td><td>+39,76%</td></tr>
-<tr><td>Июль</td><td>481</td><td>+1 148,73</td><td>+5,74%</td></tr>
-<tr><td>Август</td><td>319</td><td>+2 153,88</td><td>+10,77%</td></tr>
-<tr><td>Сентябрь</td><td>399</td><td>+3 007,37</td><td>+15,04%</td></tr>
-<tr><td>Октябрь</td><td>591</td><td>+3 279,02</td><td>+16,40%</td></tr>
-<tr><td>Ноябрь</td><td>597</td><td>+7 290,60</td><td>+36,45%</td></tr>
-<tr><td>Декабрь (1–4)</td><td>94</td><td>+762,61</td><td>+3,81%</td></tr>
-<tr><td><strong>Итого</strong></td><td><strong>6 253</strong></td><td><strong>+49 985,46</strong></td><td><strong>+249,93%</strong></td></tr></tbody></table>
+<table aria-labelledby="fmb-report-table-title-2" class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Месяц</strong></th><th scope="col"><strong>Сделок</strong></th><th scope="col"><strong>Чистый результат</strong></th><th scope="col"><strong>% от начального капитала ($20 000)</strong></th></tr></thead><tbody><tr><th scope="row">Январь</th><td>659</td><td>+7 189,52</td><td>+35,95%</td></tr>
+<tr><th scope="row">Февраль</th><td>515</td><td>+4 258,34</td><td>+21,29%</td></tr>
+<tr><th scope="row">Март</th><td>903</td><td>+4 806,01</td><td>+24,03%</td></tr>
+<tr><th scope="row">Апрель</th><td>663</td><td>+6 524,79</td><td>+32,62%</td></tr>
+<tr><th scope="row">Май</th><td>470</td><td>+1 612,19</td><td>+8,06%</td></tr>
+<tr><th scope="row">Июнь</th><td>562</td><td>+7 952,40</td><td>+39,76%</td></tr>
+<tr><th scope="row">Июль</th><td>481</td><td>+1 148,73</td><td>+5,74%</td></tr>
+<tr><th scope="row">Август</th><td>319</td><td>+2 153,88</td><td>+10,77%</td></tr>
+<tr><th scope="row">Сентябрь</th><td>399</td><td>+3 007,37</td><td>+15,04%</td></tr>
+<tr><th scope="row">Октябрь</th><td>591</td><td>+3 279,02</td><td>+16,40%</td></tr>
+<tr><th scope="row">Ноябрь</th><td>597</td><td>+7 290,60</td><td>+36,45%</td></tr>
+<tr><th scope="row">Декабрь (1–4)</th><td>94</td><td>+762,61</td><td>+3,81%</td></tr>
+<tr><th scope="row"><strong>Итого</strong></th><td><strong>6 253</strong></td><td><strong>+49 985,46</strong></td><td><strong>+249,93%</strong></td></tr></tbody></table>
 <p class="fmb-article-caption">Декабрь — неполный месяц (1–4 декабря). Среднемесячный показатель за январь–ноябрь рассчитан относительно фиксированной базы.</p>
 <figure class="fmb-article-figure" data-figure="report-7"></figure>
 <p class="fmb-article-caption">Это нормирование результатов исходного тестирования, а не отдельный тест с ежемесячными выводами и пополнениями.</p>
@@ -87,24 +87,24 @@ setTimeout(() => {
 <figure class="fmb-article-figure" data-figure="report-9"></figure>
 <figure class="fmb-article-figure" data-figure="report-10"></figure>
 <p>Именно в периоды повышенной торговой нагрузки особенно заметен эффект взаимодействия контртрендовой корзины и компенсатора. В исследованных эпизодах алгоритм компенсировал отрицательные результаты отдельных операций и сформировал значительную часть итогового финансового результата.</p>
-<h2>6. Эффективность восстановления капитала</h2>
+<h2 id="fmb-report-table-title-3">6. Эффективность восстановления капитала</h2>
 <p>Одной из важнейших характеристик торгового алгоритма является не только глубина просадки, но и скорость выхода из неё. Дополнительно проанализирована продолжительность восстановления наиболее нагруженных торговых сеток.</p>
-<table class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Дата</strong></th><th scope="col"><strong>От наблюдаемого максимума до закрытия сетки</strong></th></tr></thead><tbody><tr><td><span class="protected-name">20 января</span></td><td>1 ч</td></tr>
-<tr><td><span class="protected-name">9 февраля</span></td><td>1 ч 29 мин</td></tr>
-<tr><td><span class="protected-name">3 марта</span></td><td>57 мин</td></tr>
-<tr><td><span class="protected-name">24 июня</span></td><td>1 ч 15 мин</td></tr></tbody></table>
+<table aria-labelledby="fmb-report-table-title-3" class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Дата</strong></th><th scope="col"><strong>От наблюдаемого максимума до закрытия сетки</strong></th></tr></thead><tbody><tr><th scope="row"><span class="protected-name">20 января</span></th><td>1 ч</td></tr>
+<tr><th scope="row"><span class="protected-name">9 февраля</span></th><td>1 ч 29 мин</td></tr>
+<tr><th scope="row"><span class="protected-name">3 марта</span></th><td>57 мин</td></tr>
+<tr><th scope="row"><span class="protected-name">24 июня</span></th><td>1 ч 15 мин</td></tr></tbody></table>
 <figure class="fmb-article-figure" data-figure="report-11"></figure>
 <figure class="fmb-article-figure" data-figure="report-12"></figure>
 <p>Во всех четырёх исследованных эпизодах соответствующие торговые сетки завершились менее чем за полтора часа после наблюдаемого максимума торговой нагрузки. Результаты демонстрируют работу компенсирующих механизмов FMB в исследованных рыночных ситуациях.</p>
 <h2>7. Использование резервного капитала</h2>
 <figure class="fmb-article-figure" data-figure="report-13"></figure>
 <p>Для оценки частоты использования резерва произведён расчёт с учётом ежемесячного вывода прибыли и возврата торгового баланса к 20 000. Резервный капитал задействуется при достижении просадки 50% от торгового баланса. Повторные изменения нагрузки в рамках одной сетки учитываются как единый эпизод.</p>
-<h3>Эпизоды достижения порога резерва</h3>
+<h3 id="fmb-report-table-title-4">Эпизоды достижения порога резерва</h3>
 <p>За исследуемый период выявлены четыре торговые сетки, достигшие установленного порога при расчётном сценарии.</p>
-<table class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Дата</strong></th><th scope="col"><strong>Расчётный максимум</strong></th><th scope="col"><strong>Интервал до снижения ниже 50%</strong></th></tr></thead><tbody><tr><td><span class="protected-name">20 января</span></td><td>63,04%</td><td>5 мин</td></tr>
-<tr><td><span class="protected-name">9 февраля</span></td><td>100,73%</td><td>8 мин</td></tr>
-<tr><td><span class="protected-name">3 марта</span></td><td>75,52%</td><td>19 мин</td></tr>
-<tr><td><span class="protected-name">24 июня</span></td><td>61,27%</td><td>43 мин</td></tr></tbody></table>
+<table aria-labelledby="fmb-report-table-title-4" class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Дата</strong></th><th scope="col"><strong>Расчётный максимум</strong></th><th scope="col"><strong>Интервал до снижения ниже 50%</strong></th></tr></thead><tbody><tr><th scope="row"><span class="protected-name">20 января</span></th><td>63,04%</td><td>5 мин</td></tr>
+<tr><th scope="row"><span class="protected-name">9 февраля</span></th><td>100,73%</td><td>8 мин</td></tr>
+<tr><th scope="row"><span class="protected-name">3 марта</span></th><td>75,52%</td><td>19 мин</td></tr>
+<tr><th scope="row"><span class="protected-name">24 июня</span></th><td>61,27%</td><td>43 мин</td></tr></tbody></table>
 <figure class="fmb-article-figure" data-figure="report-14"></figure>
 <figure class="fmb-article-figure" data-figure="report-15"></figure>
 <p>При учёте совокупного капитала расчётная глубина просадки в наиболее нагруженном из выявленных эпизодов составила около 51,71%. Все четыре соответствующие торговые сетки были завершены в исходном тестировании.</p>

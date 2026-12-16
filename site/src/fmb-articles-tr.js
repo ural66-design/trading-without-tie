@@ -27,9 +27,9 @@ export const articles = {
     labels: ["İşlem sermayesi", "Rezerv sermayesi"],
   },
   'rules-3': {
-    title: "Farklı çarpanlarda %50 düşüşe ulaşılması",
+    title: "Katılımcı hesabındaki düşüş %50’ye ulaştığında robot hesabındaki düşüş",
     columns: ["Çarpan", "Robot hesabı", "Katılımcı hesabı"],
-    note: "FMB bildirimi: Robot hesabında %50’ye ulaşıldığında.",
+    note: "Robot hesabındaki düşüş %50’ye ulaştığında FMB bildirim gönderir.",
   },
   'rules-4': {
     title: "Rezerv sermayesi kullanımına örnek",

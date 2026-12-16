@@ -251,6 +251,7 @@ body:is(.fmb-strategy,.fmb-rules,.fmb-report).fmb-guide.telegram-guide {
   background: #fff;
   color: #0B1F3A;
 }
+.fmb-report-table tbody th[scope="row"] { font-weight: inherit; }
 .fmb-report-table thead {
   --table-rule: #E6EEF54D;
   background: #0B1F3A;

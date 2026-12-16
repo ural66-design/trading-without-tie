@@ -27,9 +27,9 @@ export const articles = {
     labels: ["Modal dagangan", "Modal rizab"],
   },
   'rules-3': {
-    title: "Mencapai susut nilai 50% dengan pengganda berbeza",
+    title: "Susut nilai pada akaun robot apabila susut nilai pada akaun peserta mencapai 50%",
     columns: ["Pengganda", "Akaun robot", "Akaun peserta"],
-    note: "Makluman FMB apabila 50% dicapai pada akaun robot.",
+    note: "FMB menghantar makluman apabila susut nilai pada akaun robot mencapai 50%.",
   },
   'rules-4': {
     title: "Contoh penggunaan modal rizab",

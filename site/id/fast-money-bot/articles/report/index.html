@@ -23,7 +23,7 @@ setTimeout(() => {
 </script>
 <link rel="stylesheet" href="../../../../assets/fonts/fonts.css">
 <link rel="stylesheet" href="../../../../src/site.css?v=faq-edges">
-<link rel="stylesheet" href="../../../../src/fmb-articles.css?v=table-centers">
+<link rel="stylesheet" href="../../../../src/fmb-articles.css?v=fmb-table-a11y">
 <script type="module" src="../../../../src/fmb-timezone.js?v=visual-262"></script>
 <script type="module" src="../../../../src/fmb-articles.js?v=article-ready" onerror="document.documentElement.removeAttribute('data-fmb-article-loading')"></script>
 </head>
@@ -34,15 +34,15 @@ setTimeout(() => {
 <h1>Laporan analisis kecerdasan buatan</h1>
 <p>Fast Money Bot · EUR/USD · M1 · <span class="protected-name fmb-prose-keep"><span class="protected-name">2 Januari 2026</span><wbr><span class="protected-name"> – 4 Desember 2026</span></span></p>
 <p>Kajian ini didasarkan pada laporan terperinci Penguji Strategi MetaTrader 4. Sebanyak 61.150 catatan transaksi dianalisis, termasuk 6.253 transaksi yang sudah ditutup. Kajian berfokus pada kinerja algoritme, interaksi ketiga keranjang perdagangan, kecepatan pemulihan modal, dan frekuensi tercapainya ambang penggunaan cadangan.</p>
-<h2>1. Kondisi pengujian</h2>
-<table class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Parameter</strong></th><th scope="col"><strong>Nilai</strong></th></tr></thead><tbody><tr><td>Pasangan mata uang / kerangka waktu</td><td>EUR/USD · M1</td></tr>
-<tr><td>Konfigurasi</td><td>Agresif</td></tr>
-<tr><td>Periode</td><td><span class="protected-name fmb-prose-keep"><span class="protected-name">2 Januari 2026</span><wbr><span class="protected-name"> – 4 Desember 2026</span></span></td></tr>
-<tr><td>Modal perdagangan awal</td><td>20.000</td></tr>
-<tr><td>Modal cadangan yang disiapkan</td><td>20.000</td></tr>
-<tr><td>Batang historis / tick yang disimulasikan</td><td>347.387 / 28.034.467</td></tr>
-<tr><td>Metode simulasi</td><td>Setiap tick</td></tr>
-<tr><td>Kesalahan ketidaksesuaian grafik</td><td>0</td></tr></tbody></table>
+<h2 id="fmb-report-table-title-1">1. Kondisi pengujian</h2>
+<table aria-labelledby="fmb-report-table-title-1" class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Parameter</strong></th><th scope="col"><strong>Nilai</strong></th></tr></thead><tbody><tr><th scope="row">Pasangan mata uang / kerangka waktu</th><td>EUR/USD · M1</td></tr>
+<tr><th scope="row">Konfigurasi</th><td>Agresif</td></tr>
+<tr><th scope="row">Periode</th><td><span class="protected-name fmb-prose-keep"><span class="protected-name">2 Januari 2026</span><wbr><span class="protected-name"> – 4 Desember 2026</span></span></td></tr>
+<tr><th scope="row">Modal perdagangan awal</th><td>20.000</td></tr>
+<tr><th scope="row">Modal cadangan yang disiapkan</th><td>20.000</td></tr>
+<tr><th scope="row">Batang historis / tick yang disimulasikan</th><td>347.387 / 28.034.467</td></tr>
+<tr><th scope="row">Metode simulasi</th><td>Setiap tick</td></tr>
+<tr><th scope="row">Kesalahan ketidaksesuaian grafik</th><td>0</td></tr></tbody></table>
 <p>Pengujian awal hanya menggunakan modal perdagangan. Penggunaan cadangan dinilai secara terpisah dengan memperhitungkan penarikan laba bulanan dan pengembalian saldo perdagangan ke 20.000.</p>
 <h2>2. Indikator utama</h2>
 <figure class="fmb-article-figure" data-figure="report-1"></figure>
@@ -58,22 +58,22 @@ setTimeout(() => {
 <p>Dari 264 hari dengan transaksi yang ditutup, 261 berakhir dengan hasil positif. Semua 49 interval mingguan, 11 bulan kalender penuh, dan bagian Desember yang diteliti berakhir positif. Hasil perdagangan terbentuk sepanjang periode kajian.</p>
 <figure class="fmb-article-figure" data-figure="report-5"></figure>
 <p class="fmb-article-caption">Grafik asli penguji MT4: saldo dan ekuitas, termasuk posisi terbuka.</p>
-<h3>Hasil bulanan</h3>
+<h3 id="fmb-report-table-title-2">Hasil bulanan</h3>
 <p>Konsep perdagangan FMB mencakup penarikan laba setiap bulan dan pengembalian saldo perdagangan ke nilai awal. Indikator di bawah ini dihitung terhadap modal perdagangan tetap sebesar 20.000 berdasarkan hasil aktual pengujian awal.</p>
 <figure class="fmb-article-figure" data-figure="report-6"></figure>
-<table class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Bulan</strong></th><th scope="col"><strong>Transaksi</strong></th><th scope="col"><strong>Hasil bersih</strong></th><th scope="col"><strong>Terhadap 20.000</strong></th></tr></thead><tbody><tr><td>Januari</td><td>659</td><td>+7.189,52</td><td>+35,95%</td></tr>
-<tr><td>Februari</td><td>515</td><td>+4.258,34</td><td>+21,29%</td></tr>
-<tr><td>Maret</td><td>903</td><td>+4.806,01</td><td>+24,03%</td></tr>
-<tr><td>April</td><td>663</td><td>+6.524,79</td><td>+32,62%</td></tr>
-<tr><td>Mei</td><td>470</td><td>+1.612,19</td><td>+8,06%</td></tr>
-<tr><td>Juni</td><td>562</td><td>+7.952,40</td><td>+39,76%</td></tr>
-<tr><td>Juli</td><td>481</td><td>+1.148,73</td><td>+5,74%</td></tr>
-<tr><td>Agustus</td><td>319</td><td>+2.153,88</td><td>+10,77%</td></tr>
-<tr><td>September</td><td>399</td><td>+3.007,37</td><td>+15,04%</td></tr>
-<tr><td>Oktober</td><td>591</td><td>+3.279,02</td><td>+16,40%</td></tr>
-<tr><td>November</td><td>597</td><td>+7.290,60</td><td>+36,45%</td></tr>
-<tr><td>Desember (1–4)</td><td>94</td><td>+762,61</td><td>+3,81%</td></tr>
-<tr><td><strong>Total</strong></td><td><strong>6.253</strong></td><td><strong>+49.985,46</strong></td><td><strong>+249,93%</strong></td></tr></tbody></table>
+<table aria-labelledby="fmb-report-table-title-2" class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Bulan</strong></th><th scope="col"><strong>Transaksi</strong></th><th scope="col"><strong>Hasil bersih</strong></th><th scope="col"><strong>% dari modal awal ($20.000)</strong></th></tr></thead><tbody><tr><th scope="row">Januari</th><td>659</td><td>+7.189,52</td><td>+35,95%</td></tr>
+<tr><th scope="row">Februari</th><td>515</td><td>+4.258,34</td><td>+21,29%</td></tr>
+<tr><th scope="row">Maret</th><td>903</td><td>+4.806,01</td><td>+24,03%</td></tr>
+<tr><th scope="row">April</th><td>663</td><td>+6.524,79</td><td>+32,62%</td></tr>
+<tr><th scope="row">Mei</th><td>470</td><td>+1.612,19</td><td>+8,06%</td></tr>
+<tr><th scope="row">Juni</th><td>562</td><td>+7.952,40</td><td>+39,76%</td></tr>
+<tr><th scope="row">Juli</th><td>481</td><td>+1.148,73</td><td>+5,74%</td></tr>
+<tr><th scope="row">Agustus</th><td>319</td><td>+2.153,88</td><td>+10,77%</td></tr>
+<tr><th scope="row">September</th><td>399</td><td>+3.007,37</td><td>+15,04%</td></tr>
+<tr><th scope="row">Oktober</th><td>591</td><td>+3.279,02</td><td>+16,40%</td></tr>
+<tr><th scope="row">November</th><td>597</td><td>+7.290,60</td><td>+36,45%</td></tr>
+<tr><th scope="row">Desember (1–4)</th><td>94</td><td>+762,61</td><td>+3,81%</td></tr>
+<tr><th scope="row"><strong>Total</strong></th><td><strong>6.253</strong></td><td><strong>+49.985,46</strong></td><td><strong>+249,93%</strong></td></tr></tbody></table>
 <p class="fmb-article-caption">Desember bukan bulan penuh (1–4 Desember). Indikator rata-rata bulanan Januari–November dihitung terhadap dasar yang tetap.</p>
 <figure class="fmb-article-figure" data-figure="report-7"></figure>
 <p class="fmb-article-caption">Angka ini merupakan normalisasi hasil pengujian awal, bukan pengujian terpisah yang melibatkan penarikan dan setoran bulanan.</p>
@@ -86,24 +86,24 @@ setTimeout(() => {
 <figure class="fmb-article-figure" data-figure="report-9"></figure>
 <figure class="fmb-article-figure" data-figure="report-10"></figure>
 <p>Dampak interaksi keranjang melawan tren dan kompensator terlihat jelas saat beban perdagangan meningkat. Pada kasus yang dikaji, algoritme mengimbangi hasil negatif transaksi individual dan menghasilkan bagian yang signifikan dari hasil keuangan akhir.</p>
-<h2>6. Efektivitas pemulihan modal</h2>
+<h2 id="fmb-report-table-title-3">6. Efektivitas pemulihan modal</h2>
 <p>Kedalaman penurunan dan kecepatan pemulihan sama-sama merupakan karakteristik penting algoritme perdagangan. Durasi pemulihan grid dengan beban paling tinggi juga dianalisis.</p>
-<table class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Tanggal</strong></th><th scope="col"><strong>Dari puncak yang teramati hingga grid ditutup</strong></th></tr></thead><tbody><tr><td><span class="protected-name">20 Januari</span></td><td>1 jam</td></tr>
-<tr><td><span class="protected-name">9 Februari</span></td><td>1 jam 29 menit</td></tr>
-<tr><td><span class="protected-name">3 Maret</span></td><td>57 menit</td></tr>
-<tr><td><span class="protected-name">24 Juni</span></td><td>1 jam 15 menit</td></tr></tbody></table>
+<table aria-labelledby="fmb-report-table-title-3" class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Tanggal</strong></th><th scope="col"><strong>Dari puncak yang teramati hingga grid ditutup</strong></th></tr></thead><tbody><tr><th scope="row"><span class="protected-name">20 Januari</span></th><td>1 jam</td></tr>
+<tr><th scope="row"><span class="protected-name">9 Februari</span></th><td>1 jam 29 menit</td></tr>
+<tr><th scope="row"><span class="protected-name">3 Maret</span></th><td>57 menit</td></tr>
+<tr><th scope="row"><span class="protected-name">24 Juni</span></th><td>1 jam 15 menit</td></tr></tbody></table>
 <figure class="fmb-article-figure" data-figure="report-11"></figure>
 <figure class="fmb-article-figure" data-figure="report-12"></figure>
 <p>Dalam keempat kasus yang dikaji, grid perdagangan terkait selesai dalam waktu kurang dari satu setengah jam sejak puncak beban perdagangan yang teramati. Hasil tersebut menunjukkan cara kerja mekanisme kompensasi FMB dalam situasi pasar yang diteliti.</p>
 <h2>7. Penggunaan modal cadangan</h2>
 <figure class="fmb-article-figure" data-figure="report-13"></figure>
 <p>Untuk memperkirakan frekuensi penggunaan cadangan, perhitungan mempertimbangkan penarikan laba bulanan dan pengembalian saldo perdagangan ke 20.000. Modal cadangan digunakan ketika penurunan mencapai 50% dari saldo perdagangan. Perubahan beban yang berulang dalam satu grid dihitung sebagai satu kejadian.</p>
-<h3>Kejadian yang mencapai ambang cadangan</h3>
+<h3 id="fmb-report-table-title-4">Kejadian yang mencapai ambang cadangan</h3>
 <p>Selama periode yang diteliti, empat grid perdagangan mencapai ambang yang ditetapkan pada skenario perhitungan.</p>
-<table class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Tanggal</strong></th><th scope="col"><strong>Puncak perkiraan</strong></th><th scope="col"><strong>Waktu hingga penurunan berada di bawah 50%</strong></th></tr></thead><tbody><tr><td><span class="protected-name">20 Januari</span></td><td>63,04%</td><td>5 menit</td></tr>
-<tr><td><span class="protected-name">9 Februari</span></td><td>100,73%</td><td>8 menit</td></tr>
-<tr><td><span class="protected-name">3 Maret</span></td><td>75,52%</td><td>19 menit</td></tr>
-<tr><td><span class="protected-name">24 Juni</span></td><td>61,27%</td><td>43 menit</td></tr></tbody></table>
+<table aria-labelledby="fmb-report-table-title-4" class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Tanggal</strong></th><th scope="col"><strong>Puncak perkiraan</strong></th><th scope="col"><strong>Waktu hingga penurunan berada di bawah 50%</strong></th></tr></thead><tbody><tr><th scope="row"><span class="protected-name">20 Januari</span></th><td>63,04%</td><td>5 menit</td></tr>
+<tr><th scope="row"><span class="protected-name">9 Februari</span></th><td>100,73%</td><td>8 menit</td></tr>
+<tr><th scope="row"><span class="protected-name">3 Maret</span></th><td>75,52%</td><td>19 menit</td></tr>
+<tr><th scope="row"><span class="protected-name">24 Juni</span></th><td>61,27%</td><td>43 menit</td></tr></tbody></table>
 <figure class="fmb-article-figure" data-figure="report-14"></figure>
 <figure class="fmb-article-figure" data-figure="report-15"></figure>
 <p>Jika total modal diperhitungkan, perkiraan kedalaman penurunan pada kejadian dengan beban tertinggi adalah sekitar 51,71%. Keempat grid yang bersangkutan ditutup pada pengujian awal.</p>

@@ -27,9 +27,9 @@ export const articles = {
     labels: ["Vốn giao dịch", "Vốn dự phòng"],
   },
   'rules-3': {
-    title: "Chạm mức sụt giảm 50% với các hệ số khác nhau",
+    title: "Mức sụt giảm trên tài khoản robot khi tài khoản người tham gia sụt giảm 50%",
     columns: ["Hệ số", "Tài khoản của robot", "Tài khoản của người tham gia"],
-    note: "Thông báo của FMB khi tài khoản robot chạm mức 50%.",
+    note: "FMB gửi thông báo khi mức sụt giảm trên tài khoản robot đạt 50%.",
   },
   'rules-4': {
     title: "Ví dụ sử dụng vốn dự phòng",

@@ -27,9 +27,9 @@ export const articles = {
     labels: ["Trading capital", "Reserve capital"],
   },
   'rules-3': {
-    title: "Reaching a 50% drawdown at different multipliers",
+    title: "Drawdown on the bot account when the participant’s account reaches a 50% drawdown",
     columns: ["Multiplier", "Bot account", "Participant account"],
-    note: "FMB alert: triggered at 50% on the bot account.",
+    note: "FMB sends an alert when the drawdown on the bot account reaches 50%.",
   },
   'rules-4': {
     title: "Example of using reserve capital",

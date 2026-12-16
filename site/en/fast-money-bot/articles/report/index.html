@@ -23,7 +23,7 @@ setTimeout(() => {
 </script>
 <link rel="stylesheet" href="../../../../assets/fonts/fonts.css">
 <link rel="stylesheet" href="../../../../src/site.css?v=faq-edges">
-<link rel="stylesheet" href="../../../../src/fmb-articles.css?v=table-centers">
+<link rel="stylesheet" href="../../../../src/fmb-articles.css?v=fmb-table-a11y">
 <script type="module" src="../../../../src/fmb-timezone.js?v=visual-262"></script>
 <script type="module" src="../../../../src/fmb-articles.js?v=article-ready" onerror="document.documentElement.removeAttribute('data-fmb-article-loading')"></script>
 </head>
@@ -34,15 +34,15 @@ setTimeout(() => {
 <h1>Artificial intelligence analytical report</h1>
 <p>Fast Money Bot · EUR/USD · M1 · <span class="protected-name fmb-prose-keep"><span class="protected-name">2 January</span><wbr><span class="protected-name">–4 December 2026</span></span></p>
 <p>The study was based on a detailed MetaTrader 4 Strategy Tester report. It examined 61,150 records of trading operations, including 6,253 closed trades. Particular attention was paid to the algorithm’s performance, the interaction between the three trading baskets, the speed of capital recovery, and how often the reserve deployment threshold was reached.</p>
-<h2>1. Test conditions</h2>
-<table class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Parameter</strong></th><th scope="col"><strong>Value</strong></th></tr></thead><tbody><tr><td>Currency pair / time frame</td><td>EUR/USD · M1</td></tr>
-<tr><td>Configuration</td><td>Aggressive</td></tr>
-<tr><td>Period</td><td><span class="protected-name fmb-prose-keep"><span class="protected-name">2 January</span><wbr><span class="protected-name">–4 December 2026</span></span></td></tr>
-<tr><td>Initial trading capital</td><td>20,000</td></tr>
-<tr><td>Designated reserve capital</td><td>20,000</td></tr>
-<tr><td>Historical bars / modeled ticks</td><td>347,387 / 28,034,467</td></tr>
-<tr><td>Modeling method</td><td>Every tick</td></tr>
-<tr><td>Mismatched chart errors</td><td>0</td></tr></tbody></table>
+<h2 id="fmb-report-table-title-1">1. Test conditions</h2>
+<table aria-labelledby="fmb-report-table-title-1" class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Parameter</strong></th><th scope="col"><strong>Value</strong></th></tr></thead><tbody><tr><th scope="row">Currency pair / time frame</th><td>EUR/USD · M1</td></tr>
+<tr><th scope="row">Configuration</th><td>Aggressive</td></tr>
+<tr><th scope="row">Period</th><td><span class="protected-name fmb-prose-keep"><span class="protected-name">2 January</span><wbr><span class="protected-name">–4 December 2026</span></span></td></tr>
+<tr><th scope="row">Initial trading capital</th><td>20,000</td></tr>
+<tr><th scope="row">Designated reserve capital</th><td>20,000</td></tr>
+<tr><th scope="row">Historical bars / modeled ticks</th><td>347,387 / 28,034,467</td></tr>
+<tr><th scope="row">Modeling method</th><td>Every tick</td></tr>
+<tr><th scope="row">Mismatched chart errors</th><td>0</td></tr></tbody></table>
 <p>The original test used trading capital alone. The assessment of reserve deployment was conducted separately, assuming profits were withdrawn each month and the trading balance was reset to 20,000.</p>
 <h2>2. Main metrics</h2>
 <figure class="fmb-article-figure" data-figure="report-1"></figure>
@@ -58,22 +58,22 @@ setTimeout(() => {
 <p>Of the 264 days on which trades were closed, 261 ended with a positive result. All 49 weekly intervals, 11 full calendar months, and the part of December studied ended with a positive result. Trading results accrued throughout the period studied.</p>
 <figure class="fmb-article-figure" data-figure="report-5"></figure>
 <p class="fmb-article-caption">Original MT4 Strategy Tester chart: balance and equity, including open positions.</p>
-<h3>Monthly results</h3>
+<h3 id="fmb-report-table-title-2">Monthly results</h3>
 <p>The FMB trading concept calls for monthly profit withdrawals and resetting the trading balance to its initial value. The figures below are based on the actual results of the original test, measured against fixed trading capital of 20,000.</p>
 <figure class="fmb-article-figure" data-figure="report-6"></figure>
-<table class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Month</strong></th><th scope="col"><strong>Trades</strong></th><th scope="col"><strong>Net result</strong></th><th scope="col"><strong>Relative to 20,000</strong></th></tr></thead><tbody><tr><td>January</td><td>659</td><td>+7,189.52</td><td>+35.95%</td></tr>
-<tr><td>February</td><td>515</td><td>+4,258.34</td><td>+21.29%</td></tr>
-<tr><td>March</td><td>903</td><td>+4,806.01</td><td>+24.03%</td></tr>
-<tr><td>April</td><td>663</td><td>+6,524.79</td><td>+32.62%</td></tr>
-<tr><td>May</td><td>470</td><td>+1,612.19</td><td>+8.06%</td></tr>
-<tr><td>June</td><td>562</td><td>+7,952.40</td><td>+39.76%</td></tr>
-<tr><td>July</td><td>481</td><td>+1,148.73</td><td>+5.74%</td></tr>
-<tr><td>August</td><td>319</td><td>+2,153.88</td><td>+10.77%</td></tr>
-<tr><td>September</td><td>399</td><td>+3,007.37</td><td>+15.04%</td></tr>
-<tr><td>October</td><td>591</td><td>+3,279.02</td><td>+16.40%</td></tr>
-<tr><td>November</td><td>597</td><td>+7,290.60</td><td>+36.45%</td></tr>
-<tr><td>December (1–4)</td><td>94</td><td>+762.61</td><td>+3.81%</td></tr>
-<tr><td><strong>Total</strong></td><td><strong>6,253</strong></td><td><strong>+49,985.46</strong></td><td><strong>+249.93%</strong></td></tr></tbody></table>
+<table aria-labelledby="fmb-report-table-title-2" class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Month</strong></th><th scope="col"><strong>Trades</strong></th><th scope="col"><strong>Net result</strong></th><th scope="col"><strong>% of initial capital ($20,000)</strong></th></tr></thead><tbody><tr><th scope="row">January</th><td>659</td><td>+7,189.52</td><td>+35.95%</td></tr>
+<tr><th scope="row">February</th><td>515</td><td>+4,258.34</td><td>+21.29%</td></tr>
+<tr><th scope="row">March</th><td>903</td><td>+4,806.01</td><td>+24.03%</td></tr>
+<tr><th scope="row">April</th><td>663</td><td>+6,524.79</td><td>+32.62%</td></tr>
+<tr><th scope="row">May</th><td>470</td><td>+1,612.19</td><td>+8.06%</td></tr>
+<tr><th scope="row">June</th><td>562</td><td>+7,952.40</td><td>+39.76%</td></tr>
+<tr><th scope="row">July</th><td>481</td><td>+1,148.73</td><td>+5.74%</td></tr>
+<tr><th scope="row">August</th><td>319</td><td>+2,153.88</td><td>+10.77%</td></tr>
+<tr><th scope="row">September</th><td>399</td><td>+3,007.37</td><td>+15.04%</td></tr>
+<tr><th scope="row">October</th><td>591</td><td>+3,279.02</td><td>+16.40%</td></tr>
+<tr><th scope="row">November</th><td>597</td><td>+7,290.60</td><td>+36.45%</td></tr>
+<tr><th scope="row">December (1–4)</th><td>94</td><td>+762.61</td><td>+3.81%</td></tr>
+<tr><th scope="row"><strong>Total</strong></th><td><strong>6,253</strong></td><td><strong>+49,985.46</strong></td><td><strong>+249.93%</strong></td></tr></tbody></table>
 <p class="fmb-article-caption">December is a partial month (1–4 December). The monthly average for January–November is calculated relative to a fixed base.</p>
 <figure class="fmb-article-figure" data-figure="report-7"></figure>
 <p class="fmb-article-caption">This normalization uses the original test results. It does not represent a separate test with monthly withdrawals and deposits.</p>
@@ -86,24 +86,24 @@ setTimeout(() => {
 <figure class="fmb-article-figure" data-figure="report-9"></figure>
 <figure class="fmb-article-figure" data-figure="report-10"></figure>
 <p>The interaction between the countertrend basket and the compensator is particularly apparent during periods of increased trading load. In the episodes studied, the algorithm offset losses on individual trades and generated a substantial share of the final financial result.</p>
-<h2>6. Capital recovery performance</h2>
+<h2 id="fmb-report-table-title-3">6. Capital recovery performance</h2>
 <p>Two of the most important characteristics of a trading algorithm are drawdown depth and speed of recovery. The study also examined how long the trading grids under the greatest load took to recover.</p>
-<table class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Date</strong></th><th scope="col"><strong>From the observed peak to grid closure</strong></th></tr></thead><tbody><tr><td><span class="protected-name">20 January</span></td><td>1 h</td></tr>
-<tr><td><span class="protected-name">9 February</span></td><td>1 h 29 min</td></tr>
-<tr><td><span class="protected-name">3 March</span></td><td>57 min</td></tr>
-<tr><td><span class="protected-name">24 June</span></td><td>1 h 15 min</td></tr></tbody></table>
+<table aria-labelledby="fmb-report-table-title-3" class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Date</strong></th><th scope="col"><strong>From the observed peak to grid closure</strong></th></tr></thead><tbody><tr><th scope="row"><span class="protected-name">20 January</span></th><td>1 h</td></tr>
+<tr><th scope="row"><span class="protected-name">9 February</span></th><td>1 h 29 min</td></tr>
+<tr><th scope="row"><span class="protected-name">3 March</span></th><td>57 min</td></tr>
+<tr><th scope="row"><span class="protected-name">24 June</span></th><td>1 h 15 min</td></tr></tbody></table>
 <figure class="fmb-article-figure" data-figure="report-11"></figure>
 <figure class="fmb-article-figure" data-figure="report-12"></figure>
 <p>In all four episodes studied, the corresponding trading grids closed less than an hour and a half after the observed peak in trading load. The results show how FMB’s compensating mechanisms operated in the market situations studied.</p>
 <h2>7. Use of reserve capital</h2>
 <figure class="fmb-article-figure" data-figure="report-13"></figure>
 <p>To estimate how frequently the reserve would be used, the calculation assumed monthly profit withdrawals and a reset of the trading balance to 20,000. Reserve capital is deployed when the drawdown reaches 50% of the trading balance. Repeated changes in trading load within a single grid count as one episode.</p>
-<h3>Episodes reaching the reserve threshold</h3>
+<h3 id="fmb-report-table-title-4">Episodes reaching the reserve threshold</h3>
 <p>Over the period studied, four trading grids reached the specified threshold in the modeled scenario.</p>
-<table class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Date</strong></th><th scope="col"><strong>Estimated peak</strong></th><th scope="col"><strong>Time until the drawdown fell below 50%</strong></th></tr></thead><tbody><tr><td><span class="protected-name">20 January</span></td><td>63.04%</td><td>5 min</td></tr>
-<tr><td><span class="protected-name">9 February</span></td><td>100.73%</td><td>8 min</td></tr>
-<tr><td><span class="protected-name">3 March</span></td><td>75.52%</td><td>19 min</td></tr>
-<tr><td><span class="protected-name">24 June</span></td><td>61.27%</td><td>43 min</td></tr></tbody></table>
+<table aria-labelledby="fmb-report-table-title-4" class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Date</strong></th><th scope="col"><strong>Estimated peak</strong></th><th scope="col"><strong>Time until the drawdown fell below 50%</strong></th></tr></thead><tbody><tr><th scope="row"><span class="protected-name">20 January</span></th><td>63.04%</td><td>5 min</td></tr>
+<tr><th scope="row"><span class="protected-name">9 February</span></th><td>100.73%</td><td>8 min</td></tr>
+<tr><th scope="row"><span class="protected-name">3 March</span></th><td>75.52%</td><td>19 min</td></tr>
+<tr><th scope="row"><span class="protected-name">24 June</span></th><td>61.27%</td><td>43 min</td></tr></tbody></table>
 <figure class="fmb-article-figure" data-figure="report-14"></figure>
 <figure class="fmb-article-figure" data-figure="report-15"></figure>
 <p>When total capital was taken into account, the estimated drawdown in the episode with the greatest trading load was about 51.71%. All four corresponding grids closed in the original test.</p>

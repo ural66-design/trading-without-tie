@@ -24,7 +24,7 @@ setTimeout(() => {
 </script>
 <link rel="stylesheet" href="../../../../assets/fonts/fonts.css">
 <link rel="stylesheet" href="../../../../src/site.css?v=faq-edges">
-<link rel="stylesheet" href="../../../../src/fmb-articles.css?v=table-centers">
+<link rel="stylesheet" href="../../../../src/fmb-articles.css?v=fmb-table-a11y">
 <script type="module" src="../../../../src/fmb-timezone.js?v=visual-262"></script>
 <script type="module" src="../../../../src/fmb-articles.js?v=article-ready" onerror="document.documentElement.removeAttribute('data-fmb-article-loading')"></script>
 </head>
@@ -35,15 +35,15 @@ setTimeout(() => {
 <h1>Báo cáo phân tích của trí tuệ nhân tạo</h1>
 <p>Fast Money Bot · EUR/USD · M1 · <span class="protected-name fmb-prose-keep"><span class="protected-name">2 tháng 1, 2026</span><wbr><span class="protected-name"> – 4 tháng 12, 2026</span></span></p>
 <p>Nghiên cứu dựa trên báo cáo chi tiết của công cụ kiểm thử chiến lược MetaTrader 4. Tổng cộng 61.150 bản ghi giao dịch được phân tích, trong đó có 6.253 giao dịch đã đóng. Nghiên cứu tập trung vào hiệu quả của thuật toán, sự tương tác giữa ba nhóm giao dịch, tốc độ phục hồi vốn và tần suất chạm ngưỡng sử dụng khoản dự phòng.</p>
-<h2>1. Điều kiện kiểm thử</h2>
-<table class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Thông số</strong></th><th scope="col"><strong>Giá trị</strong></th></tr></thead><tbody><tr><td>Cặp tiền tệ / khung thời gian</td><td>EUR/USD · M1</td></tr>
-<tr><td>Cấu hình</td><td>Mạnh</td></tr>
-<tr><td>Giai đoạn</td><td><span class="protected-name fmb-prose-keep"><span class="protected-name">2 tháng 1, 2026</span><wbr><span class="protected-name"> – 4 tháng 12, 2026</span></span></td></tr>
-<tr><td>Vốn giao dịch ban đầu</td><td>20.000</td></tr>
-<tr><td>Vốn dự phòng dự kiến</td><td>20.000</td></tr>
-<tr><td>Thanh giá lịch sử / tick mô phỏng</td><td>347.387 / 28.034.467</td></tr>
-<tr><td>Phương pháp mô phỏng</td><td>Mọi tick</td></tr>
-<tr><td>Lỗi sai lệch biểu đồ</td><td>0</td></tr></tbody></table>
+<h2 id="fmb-report-table-title-1">1. Điều kiện kiểm thử</h2>
+<table aria-labelledby="fmb-report-table-title-1" class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Thông số</strong></th><th scope="col"><strong>Giá trị</strong></th></tr></thead><tbody><tr><th scope="row">Cặp tiền tệ / khung thời gian</th><td>EUR/USD · M1</td></tr>
+<tr><th scope="row">Cấu hình</th><td>Mạnh</td></tr>
+<tr><th scope="row">Giai đoạn</th><td><span class="protected-name fmb-prose-keep"><span class="protected-name">2 tháng 1, 2026</span><wbr><span class="protected-name"> – 4 tháng 12, 2026</span></span></td></tr>
+<tr><th scope="row">Vốn giao dịch ban đầu</th><td>20.000</td></tr>
+<tr><th scope="row">Vốn dự phòng dự kiến</th><td>20.000</td></tr>
+<tr><th scope="row">Thanh giá lịch sử / tick mô phỏng</th><td>347.387 / 28.034.467</td></tr>
+<tr><th scope="row">Phương pháp mô phỏng</th><td>Mọi tick</td></tr>
+<tr><th scope="row">Lỗi sai lệch biểu đồ</th><td>0</td></tr></tbody></table>
 <p>Kiểm thử ban đầu chỉ sử dụng vốn giao dịch. Việc sử dụng khoản dự phòng được đánh giá riêng, có tính đến việc rút lợi nhuận hằng tháng và đưa số dư giao dịch về 20.000.</p>
 <h2>2. Các chỉ số chính</h2>
 <figure class="fmb-article-figure" data-figure="report-1"></figure>
@@ -59,22 +59,22 @@ setTimeout(() => {
 <p>Trong 264 ngày có giao dịch đóng, 261 ngày kết thúc với kết quả dương. Cả 49 khoảng thời gian theo tuần, 11 tháng dương lịch đầy đủ và phần tháng mười hai được nghiên cứu đều có kết quả dương. Kết quả giao dịch được hình thành trong suốt giai đoạn nghiên cứu.</p>
 <figure class="fmb-article-figure" data-figure="report-5"></figure>
 <p class="fmb-article-caption">Biểu đồ gốc của công cụ kiểm thử MT4: số dư và vốn chủ sở hữu, bao gồm cả vị thế mở.</p>
-<h3>Kết quả theo tháng</h3>
+<h3 id="fmb-report-table-title-2">Kết quả theo tháng</h3>
 <p>Phương thức giao dịch của FMB dự kiến rút lợi nhuận hằng tháng và đưa số dư giao dịch về mức ban đầu. Chỉ số dưới đây được tính theo mức vốn cố định 20.000, dựa trên kết quả thực tế của kiểm thử gốc.</p>
 <figure class="fmb-article-figure" data-figure="report-6"></figure>
-<table class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Tháng</strong></th><th scope="col"><strong>Giao dịch</strong></th><th scope="col"><strong>Kết quả ròng</strong></th><th scope="col"><strong>So với 20.000</strong></th></tr></thead><tbody><tr><td>Tháng một</td><td>659</td><td>+7.189,52</td><td>+35,95%</td></tr>
-<tr><td>Tháng hai</td><td>515</td><td>+4.258,34</td><td>+21,29%</td></tr>
-<tr><td>Tháng ba</td><td>903</td><td>+4.806,01</td><td>+24,03%</td></tr>
-<tr><td>Tháng tư</td><td>663</td><td>+6.524,79</td><td>+32,62%</td></tr>
-<tr><td>Tháng năm</td><td>470</td><td>+1.612,19</td><td>+8,06%</td></tr>
-<tr><td>Tháng sáu</td><td>562</td><td>+7.952,40</td><td>+39,76%</td></tr>
-<tr><td>Tháng bảy</td><td>481</td><td>+1.148,73</td><td>+5,74%</td></tr>
-<tr><td>Tháng tám</td><td>319</td><td>+2.153,88</td><td>+10,77%</td></tr>
-<tr><td>Tháng chín</td><td>399</td><td>+3.007,37</td><td>+15,04%</td></tr>
-<tr><td>Tháng mười</td><td>591</td><td>+3.279,02</td><td>+16,40%</td></tr>
-<tr><td>Tháng mười một</td><td>597</td><td>+7.290,60</td><td>+36,45%</td></tr>
-<tr><td>Tháng mười hai (1–4)</td><td>94</td><td>+762,61</td><td>+3,81%</td></tr>
-<tr><td><strong>Tổng cộng</strong></td><td><strong>6.253</strong></td><td><strong>+49.985,46</strong></td><td><strong>+249,93%</strong></td></tr></tbody></table>
+<table aria-labelledby="fmb-report-table-title-2" class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Tháng</strong></th><th scope="col"><strong>Giao dịch</strong></th><th scope="col"><strong>Kết quả ròng</strong></th><th scope="col"><strong>% vốn ban đầu (20.000 USD)</strong></th></tr></thead><tbody><tr><th scope="row">Tháng một</th><td>659</td><td>+7.189,52</td><td>+35,95%</td></tr>
+<tr><th scope="row">Tháng hai</th><td>515</td><td>+4.258,34</td><td>+21,29%</td></tr>
+<tr><th scope="row">Tháng ba</th><td>903</td><td>+4.806,01</td><td>+24,03%</td></tr>
+<tr><th scope="row">Tháng tư</th><td>663</td><td>+6.524,79</td><td>+32,62%</td></tr>
+<tr><th scope="row">Tháng năm</th><td>470</td><td>+1.612,19</td><td>+8,06%</td></tr>
+<tr><th scope="row">Tháng sáu</th><td>562</td><td>+7.952,40</td><td>+39,76%</td></tr>
+<tr><th scope="row">Tháng bảy</th><td>481</td><td>+1.148,73</td><td>+5,74%</td></tr>
+<tr><th scope="row">Tháng tám</th><td>319</td><td>+2.153,88</td><td>+10,77%</td></tr>
+<tr><th scope="row">Tháng chín</th><td>399</td><td>+3.007,37</td><td>+15,04%</td></tr>
+<tr><th scope="row">Tháng mười</th><td>591</td><td>+3.279,02</td><td>+16,40%</td></tr>
+<tr><th scope="row">Tháng mười một</th><td>597</td><td>+7.290,60</td><td>+36,45%</td></tr>
+<tr><th scope="row">Tháng mười hai (1–4)</th><td>94</td><td>+762,61</td><td>+3,81%</td></tr>
+<tr><th scope="row"><strong>Tổng cộng</strong></th><td><strong>6.253</strong></td><td><strong>+49.985,46</strong></td><td><strong>+249,93%</strong></td></tr></tbody></table>
 <p class="fmb-article-caption">Tháng mười hai không được tính trọn tháng (từ ngày 1 đến ngày 4 tháng mười hai). Chỉ số bình quân tháng từ tháng một đến tháng mười một được tính trên một mức cơ sở cố định.</p>
 <figure class="fmb-article-figure" data-figure="report-7"></figure>
 <p class="fmb-article-caption">Đây là cách chuẩn hóa kết quả kiểm thử ban đầu, không phải một kiểm thử riêng trong đó có rút và nạp tiền hằng tháng.</p>
@@ -87,24 +87,24 @@ setTimeout(() => {
 <figure class="fmb-article-figure" data-figure="report-9"></figure>
 <figure class="fmb-article-figure" data-figure="report-10"></figure>
 <p>Tác dụng của sự phối hợp giữa nhóm ngược xu hướng và cơ chế bù trừ thể hiện rõ nhất khi tải giao dịch tăng cao. Trong các trường hợp được nghiên cứu, thuật toán bù đắp các kết quả âm của từng giao dịch và tạo ra một phần đáng kể của kết quả tài chính cuối cùng.</p>
-<h2>6. Hiệu quả phục hồi vốn</h2>
+<h2 id="fmb-report-table-title-3">6. Hiệu quả phục hồi vốn</h2>
 <p>Độ sâu sụt giảm và tốc độ phục hồi đều là những đặc điểm quan trọng của thuật toán giao dịch. Nghiên cứu cũng phân tích thời gian phục hồi của các lưới giao dịch chịu tải cao nhất.</p>
-<table class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Ngày</strong></th><th scope="col"><strong>Từ đỉnh quan sát được đến khi đóng lưới</strong></th></tr></thead><tbody><tr><td><span class="protected-name">20 tháng một</span></td><td>1 giờ</td></tr>
-<tr><td><span class="protected-name">9 tháng hai</span></td><td>1 giờ 29 phút</td></tr>
-<tr><td><span class="protected-name">3 tháng ba</span></td><td>57 phút</td></tr>
-<tr><td><span class="protected-name">24 tháng sáu</span></td><td>1 giờ 15 phút</td></tr></tbody></table>
+<table aria-labelledby="fmb-report-table-title-3" class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Ngày</strong></th><th scope="col"><strong>Từ đỉnh quan sát được đến khi đóng lưới</strong></th></tr></thead><tbody><tr><th scope="row"><span class="protected-name">20 tháng một</span></th><td>1 giờ</td></tr>
+<tr><th scope="row"><span class="protected-name">9 tháng hai</span></th><td>1 giờ 29 phút</td></tr>
+<tr><th scope="row"><span class="protected-name">3 tháng ba</span></th><td>57 phút</td></tr>
+<tr><th scope="row"><span class="protected-name">24 tháng sáu</span></th><td>1 giờ 15 phút</td></tr></tbody></table>
 <figure class="fmb-article-figure" data-figure="report-11"></figure>
 <figure class="fmb-article-figure" data-figure="report-12"></figure>
 <p>Trong cả bốn trường hợp nghiên cứu, các lưới giao dịch tương ứng đã đóng trong chưa đầy một tiếng rưỡi kể từ đỉnh tải giao dịch quan sát được. Các kết quả cho thấy cơ chế bù trừ của FMB vận hành ra sao trong những tình huống thị trường được khảo sát.</p>
 <h2>7. Sử dụng vốn dự phòng</h2>
 <figure class="fmb-article-figure" data-figure="report-13"></figure>
 <p>Để ước tính tần suất sử dụng khoản dự phòng, phép tính xét đến việc rút lợi nhuận hằng tháng và đưa số dư giao dịch trở về 20.000. Vốn dự phòng được sử dụng khi mức sụt giảm chạm 50% số dư giao dịch. Các lần thay đổi tải trong cùng một lưới được tính là một trường hợp.</p>
-<h3>Các trường hợp chạm ngưỡng sử dụng khoản dự phòng</h3>
+<h3 id="fmb-report-table-title-4">Các trường hợp chạm ngưỡng sử dụng khoản dự phòng</h3>
 <p>Trong giai đoạn nghiên cứu, có bốn lưới giao dịch chạm ngưỡng đã đặt trong kịch bản tính toán.</p>
-<table class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Ngày</strong></th><th scope="col"><strong>Đỉnh ước tính</strong></th><th scope="col"><strong>Thời gian đến khi giảm xuống dưới 50%</strong></th></tr></thead><tbody><tr><td><span class="protected-name">20 tháng một</span></td><td>63,04%</td><td>5 phút</td></tr>
-<tr><td><span class="protected-name">9 tháng hai</span></td><td>100,73%</td><td>8 phút</td></tr>
-<tr><td><span class="protected-name">3 tháng ba</span></td><td>75,52%</td><td>19 phút</td></tr>
-<tr><td><span class="protected-name">24 tháng sáu</span></td><td>61,27%</td><td>43 phút</td></tr></tbody></table>
+<table aria-labelledby="fmb-report-table-title-4" class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Ngày</strong></th><th scope="col"><strong>Đỉnh ước tính</strong></th><th scope="col"><strong>Thời gian đến khi giảm xuống dưới 50%</strong></th></tr></thead><tbody><tr><th scope="row"><span class="protected-name">20 tháng một</span></th><td>63,04%</td><td>5 phút</td></tr>
+<tr><th scope="row"><span class="protected-name">9 tháng hai</span></th><td>100,73%</td><td>8 phút</td></tr>
+<tr><th scope="row"><span class="protected-name">3 tháng ba</span></th><td>75,52%</td><td>19 phút</td></tr>
+<tr><th scope="row"><span class="protected-name">24 tháng sáu</span></th><td>61,27%</td><td>43 phút</td></tr></tbody></table>
 <figure class="fmb-article-figure" data-figure="report-14"></figure>
 <figure class="fmb-article-figure" data-figure="report-15"></figure>
 <p>Khi tính trên tổng vốn, mức sụt giảm ước tính ở trường hợp tải cao nhất trong số các trường hợp được xác định là khoảng 51,71%. Cả bốn lưới tương ứng đều đã đóng trong kiểm thử ban đầu.</p>

@@ -27,9 +27,9 @@ export const articles = {
     labels: ["Kapital sa pag-trade", "Reserbang kapital"],
   },
   'rules-3': {
-    title: "Pag-abot sa 50% na drawdown sa iba’t ibang multiplier",
+    title: "Drawdown sa account ng robot kapag umabot sa 50% ang drawdown sa account ng kalahok",
     columns: ["Multiplier", "Account ng robot", "Account ng kalahok"],
-    note: "Abiso ng FMB kapag umabot sa 50% ang account ng robot.",
+    note: "Nagpapadala ng abiso ang FMB kapag umabot sa 50% ang drawdown sa account ng robot.",
   },
   'rules-4': {
     title: "Halimbawa ng paggamit ng reserbang kapital",

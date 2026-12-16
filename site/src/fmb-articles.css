@@ -234,17 +234,16 @@ body:is(.fmb-strategy,.fmb-rules,.fmb-report).fmb-guide.telegram-guide {
 .strategy-account {
   display: grid;
   grid-row: span 2;
-  grid-template-rows: subgrid;
-  align-items: center;
+  grid-template-rows: auto auto;
+  align-content: center;
+  gap: 4px;
   border-top: 1px solid #E6EEF54D;
   margin-top: 6px;
   padding-top: 6px;
 }
 .strategy-account:first-of-type { margin-block-start: 9px; }
-.strategy-capital-grid > div > p,
-.strategy-account small { align-self: end; }
-.strategy-account > strong { align-self: start; }
-.strategy-account small { display: block; }
+.strategy-capital-grid > div > p { align-self: center; }
+.fmb-strategy .strategy-account small { display: block; margin: 0; }
 .strategy-capital-grid .strategy-capital-arrow { grid-column: 1 / -1; grid-row: 8; width: 100%; height: 27px; color: #B7E600; }
 
 .fmb-report-table {
@@ -293,31 +292,15 @@ body:is(.fmb-strategy,.fmb-rules,.fmb-report).fmb-guide.telegram-guide {
   align-items: center;
   text-align: center;
 }
-/* Anchor values and labels to the shared row edges when their line counts differ. */
-.fmb-report-metrics .fmb-figure-metric > strong { align-self: start; }
-:is(.fmb-report-metrics, .fmb-figure-capital) .fmb-figure-metric > span {
-  align-self: end;
+/* Align short and wrapped labels to the center of their shared tracks. */
+.fmb-report-metrics .fmb-figure-metric { padding-block: 6px; }
+.fmb-figure-metric > span { text-wrap: balance; }
+
+.fmb-figure-capital .fmb-capital-ratio { white-space: nowrap; }
+@media (max-width: 480px) {
+  .fmb-figure-capital .fmb-capital-ratio { display: block; }
 }
-/* The last metric row ends at the figure edge, including its bottom padding. */
-.fmb-article-figure:has(> .fmb-report-metrics) {
-  --last-metric-shift: calc(var(--figure-padding) / 2);
-  --last-metric-transfer: max(0px, calc(var(--last-metric-shift) - 6px));
-  padding-block-end: calc(var(--figure-padding) - var(--last-metric-transfer));
-}
-.fmb-report-metrics .fmb-figure-metric {
-  --metric-start: 6px;
-  --metric-end: 6px;
-  padding-block: var(--metric-start) var(--metric-end);
-}
-.fmb-report-metrics .fmb-figure-metric:nth-child(-n + 2) {
-  --metric-start: 2px;
-  --metric-end: 10px;
-}
-.fmb-report-metrics .fmb-figure-metric:is(:last-child, :nth-last-child(2):nth-child(odd)) {
-  padding-block: calc(var(--metric-start) + var(--last-metric-shift))
-    calc(var(--metric-end) - var(--last-metric-shift) + var(--last-metric-transfer));
-}
-[data-figure="report-13"] .fmb-figure-metric { padding-block: 2px 10px; }
+
 .fmb-report-metrics .fmb-figure-metric:nth-child(n + 3) { border-block-start: 1px solid #E6EEF54D; }
 .fmb-report-metrics .fmb-figure-metric:not(:last-child):nth-child(odd) { border-inline-end: 1px solid #E6EEF54D; }
 .fmb-report-metrics .fmb-figure-metric:last-child:nth-child(odd) { grid-column: 1 / -1; }

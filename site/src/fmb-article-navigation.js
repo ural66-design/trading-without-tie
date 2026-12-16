@@ -131,7 +131,6 @@ export function initArticleNavigation(webApp, contents) {
     href.searchParams.set('view', 'telegram');
     addLink(titles[slug], href);
   }
-  addLink(allLabel, contents);
 
   const close = document.createElement('button');
   close.type = 'button';

@@ -48,7 +48,7 @@ if ((endpoint || tcGuide) && new URLSearchParams(location.search).get('view') ==
     initBackButton(webApp, articleContents ? () => location.replace(articleContents.href) : undefined);
     if (articleContents) {
       // Only detail pages need the footer; do not make other Mini Apps download it.
-      void import('./fmb-article-navigation.js?v=articles-nav')
+      void import('./fmb-article-navigation.js?v=articles-nav-2')
         .then(({initArticleNavigation}) => initArticleNavigation(webApp, articleContents))
         .catch(() => { /* Header Back is already available if the footer fails to load. */ });
     }

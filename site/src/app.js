@@ -9,20 +9,6 @@ if(telegramGuide){
   body.classList.add('telegram-guide');
   if(tcGuide)import('./fmb-timezone.js?v=visual-262');
 }
-const viewport=document.documentElement;
-const stackedViewport=matchMedia('(vertical-viewport-segments > 1)');
-function centerPanels(){
-  const gutter=stackedViewport.matches
-    ? body.offsetWidth-body.clientWidth
-    : innerWidth-viewport.getBoundingClientRect().width;
-  viewport.style.setProperty('--panel-center-offset',Math.max(0,gutter)/2+'px');
-}
-const viewportObserver=new ResizeObserver(centerPanels);
-viewportObserver.observe(viewport);
-viewportObserver.observe(body);
-window.addEventListener('resize',centerPanels);
-stackedViewport.addEventListener('change',centerPanels);
-centerPanels();
 const DATA=JSON.parse(document.querySelector('#page-data').textContent);
 const originalURL=location.href;
 for(const key in DATA.legalURLs)DATA.legalURLs[key]=new URL(DATA.legalURLs[key],originalURL).href;
@@ -52,7 +38,6 @@ document.addEventListener('pointerdown',e=>{if(!picker.contains(e.target))picker
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&picker.open){picker.open=false;picker.querySelector('summary').focus();}});
 let modal=firstFrame?{kind:'legal',doc:firstFrame.doc}:null;
 let lastFocus=firstFrame?.previousFocus??null,scrollTop=firstFrame?.scrollTop??0,modalRequest=0;
-let legalGutter=firstFrame?.gutter??null;
 const dialog=document.querySelector('#dialog');
 const standaloneCopy=document.querySelector('main.legal-copy');
 const guideURL=new URL(location.href);
@@ -120,12 +105,6 @@ function displayModal(kind,doc) {
   if(!dialog.open){
     scrollTop=scrollY;
     const root=document.documentElement;
-    // Keep the same viewport width with the legal dialog open. Adding a
-    // stable gutter when there was no classic scrollbar narrows the page.
-    if(kind==='legal'&&innerWidth-root.clientWidth<1){
-      legalGutter=[root.style.getPropertyValue('scrollbar-gutter'),root.style.getPropertyPriority('scrollbar-gutter')];
-      root.style.setProperty('scrollbar-gutter','auto');
-    }
     root.classList.add('modal-open');dialog.showModal();
   }
   const compactControl=kind==='legal'?document[Symbol.for('vladimir1.compact-legal-header')]?.(dialog):null;
@@ -167,10 +146,6 @@ function hideModal(){
   ++modalRequest;
   if(!dialog?.open)return;
   dialog.close();modal=null;document.documentElement.classList.remove('modal-open');
-  if(legalGutter){
-    const [value,priority]=legalGutter;legalGutter=null;
-    document.documentElement.style.setProperty('scrollbar-gutter',value,priority);
-  }
   pickerAnchor.after(picker);picker.open=false;
   picker.querySelectorAll('a').forEach((a,i)=>a.href=originalLanguageLinks[i]);
   scrollTo(0,scrollTop);lastFocus?.focus({preventScroll:true});lastFocus=null;

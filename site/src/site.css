@@ -188,8 +188,11 @@ body:not(.home) :is(main:not(.placeholder), .legal-copy) :is(p:not([role="status
   padding: 10px 16px;
   line-height: 1.4;
 }
-/* Keep panels centered when a classic scrollbar consumes part of the viewport. */
-main.panel, dialog { translate: var(--panel-center-offset,0px) 0; }
+/* Reserve even space before the first frame, on project pages only.
+   The same gutters stay in place when a top-layer dialog locks scrolling. */
+html:has(body:is(.trading,.fmb,.guide,.legal-page):not(.home)) {
+  scrollbar-gutter: stable both-edges;
+}
 .home main.panel { translate: none; }
 
 /* Keep the page and top-layer dialogs in one unobstructed viewport segment. */

@@ -54,11 +54,6 @@
       a.href = url.href;
     });
 
-    let gutter = null;
-    if (innerWidth - root.clientWidth < 1) {
-      gutter = [root.style.getPropertyValue('scrollbar-gutter'), root.style.getPropertyPriority('scrollbar-gutter')];
-      root.style.setProperty('scrollbar-gutter', 'auto');
-    }
     root.classList.add('modal-open');
     dialog.classList.add('legal-dialog');
     dialog.setAttribute('aria-labelledby', 'legal-dialog-title');
@@ -85,7 +80,7 @@
         location.replace(url.href);
       }, options);
     });
-    document.legalFirstFrame = {doc, anchor, originalLanguageLinks, previousFocus, scrollTop, gutter, fallback};
+    document.legalFirstFrame = {doc, anchor, originalLanguageLinks, previousFocus, scrollTop, fallback};
   } finally {
     delete root.dataset.legalPreparing;
   }

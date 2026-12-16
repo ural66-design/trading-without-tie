@@ -76,9 +76,9 @@ def generate(check):
             new = replace_generated(old, css + '<script>\n' + script + '\n</script>',
                                     (templates if modal else '') + '<script>\n' + body_script + '\n</script>')
             if dest.endswith('/instruction/'):
-                revision = 'legal-compact-resume-1'
+                revision = 'static-center-guide-1'
             else:
-                revision = 'legal-compact-1' if modal else 'legal-first-frame-1'
+                revision = 'static-center-legal-1' if modal else 'static-center-doc-1'
             new = re.sub(r'(/src/app\.js\?v=)[^"]+', r'\g<1>' + revision, new)
             if new != old:
                 changed.append(str(file.relative_to(SITE)))

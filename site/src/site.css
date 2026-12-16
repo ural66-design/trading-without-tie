@@ -652,3 +652,11 @@ body:is(.fmb-guide,.tc-guide) .storage-status {
 :is(.fmb-guide,.tc-guide) #faq details > .answer {
   border-block-start-color: color-mix(in srgb, var(--card-edge) 70%, #fff);
 }
+
+:is(.fmb-guide,.tc-guide)[data-page="guide"] :is(.progress, .step:not(.complete):has(.step-toggle[aria-expanded="true"])) {
+  border-color: var(--card-edge);
+}
+:is(.fmb-guide,.tc-guide)[data-page="guide"] .progress-track {
+  outline: 1px solid var(--card-edge);
+  outline-offset: -1px;
+}

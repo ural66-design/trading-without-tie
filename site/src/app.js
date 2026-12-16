@@ -1,4 +1,3 @@
-import {setBackAction} from './fmb-back-button.js?v=visual-262';
 import {loadLegalCopy} from './legal-copy.js?v=stable-document';
 import {normalise,checkStep,toggleStep,progressSticky} from './state.js?v=20261120fmb';
 import {bindFaq, createItemPositioner} from './fmb-item-position.js?v=telegram-back';
@@ -322,24 +321,6 @@ if(page==='guide'){
       try{localStorage.setItem(leaderAck,'1');}catch{}
       window.open(leader.href,'_blank','noopener,noreferrer');
       closeModal();
-    });
-  }
-  if (fmbGuide || (tcGuide && telegramGuide)) {
-    let closingModal=false;
-    dialog?.addEventListener('close',()=>{closingModal=false;});
-    setBackAction(()=>{
-      if (picker.open) {picker.open=false;return true;}
-      if (dialog?.open) {
-        if (!closingModal) {
-          closingModal=true;
-          closeModal();
-        }
-        return true;
-      }
-      if (closeGuideFaq?.closeDeepest()) return true;
-      if (state.open===null) return false;
-      changeStep(toggleStep(state,state.open,total));
-      return true;
     });
   }
   save();render();

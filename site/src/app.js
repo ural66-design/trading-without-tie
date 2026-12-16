@@ -128,8 +128,9 @@ function displayModal(kind,doc) {
     }
     root.classList.add('modal-open');dialog.showModal();
   }
+  const compactControl=kind==='legal'?document[Symbol.for('vladimir1.compact-legal-header')]?.(dialog):null;
   if(kind==='legal'&&documentChanged)dialog.scrollTop=0;
-  dialog.querySelector(`[data-panel="${kind}"] button:not([hidden])`)?.focus({preventScroll:true});
+  (compactControl??dialog.querySelector(`[data-panel="${kind}"] button:not([hidden])`))?.focus({preventScroll:true});
 }
 function showReadyModal(kind,doc,commitNavigation=()=>{}) {
   const request=++modalRequest;

@@ -13,6 +13,8 @@ DOCS = ('legal', 'privacy', 'risks')
 MODAL_PATHS = ('fast-money-bot/', 'fast-money-bot/instruction/', 't-capital/', 't-capital/instruction/')
 HEAD_JS = (HERE / 'legal-first-frame-head.js').read_text(encoding='utf-8').strip()
 BODY_JS = (HERE / 'legal-first-frame-body.js').read_text(encoding='utf-8').strip()
+COMPACT_JS = (HERE / 'legal-compact-header.js').read_text(encoding='utf-8').strip()
+COMPACT_CSS = (HERE / 'legal-compact-header.css').read_text(encoding='utf-8').strip()
 HEAD_START, HEAD_END = '<!-- legal-first-frame-head -->', '<!-- /legal-first-frame-head -->'
 BODY_START, BODY_END = '<!-- legal-first-frame-body -->', '<!-- /legal-first-frame-body -->'
 
@@ -60,11 +62,21 @@ def generate(check):
             modal = dest in MODAL_PATHS
             file = SITE / lang / dest / 'index.html'
             old = raw(file)
-            css = '<style>html[data-legal-preparing] body{visibility:hidden}</style>'
+            css = '<style>html[data-legal-preparing] body{visibility:hidden}' + ('\n' + COMPACT_CSS if modal else '') + '</style>'
             script = HEAD_JS.replace("root.dataset.legalFirstFrame === 'dialog'", 'true' if modal else 'false')
+            body_script = BODY_JS
+            if modal:
+                anchor = '''    dialog.showModal();\n    dialog.querySelector('[data-legal-tab][aria-selected="true"]')?.focus({preventScroll: true});'''
+                boot = ('    dialog.showModal();\n'
+                        "    const compact = document[Symbol.for('vladimir1.compact-legal-header')]?.(dialog);\n"
+                        '''    (compact ?? dialog.querySelector('[data-legal-tab][aria-selected="true"]'))?.focus({preventScroll: true});''')
+                if body_script.count(anchor) != 1:
+                    raise RuntimeError('Expected exactly one direct legal modal focus anchor')
+                body_script = COMPACT_JS + '\n' + body_script.replace(anchor, boot)
             new = replace_generated(old, css + '<script>\n' + script + '\n</script>',
-                                    (templates if modal else '') + '<script>\n' + BODY_JS + '\n</script>')
-            new = re.sub(r'(/src/app\.js\?v=)[^"]+', r'\g<1>legal-first-frame-1', new)
+                                    (templates if modal else '') + '<script>\n' + body_script + '\n</script>')
+            revision = 'legal-compact-1' if modal else 'legal-first-frame-1'
+            new = re.sub(r'(/src/app\.js\?v=)[^"]+', r'\g<1>' + revision, new)
             if new != old:
                 changed.append(str(file.relative_to(SITE)))
                 if not check:

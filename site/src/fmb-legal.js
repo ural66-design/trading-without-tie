@@ -1,6 +1,6 @@
 import {closeDeepest} from './fmb-faq.js?v=telegram-back';
 import {setBackAction} from './fmb-back-button.js?v=1';
-import {loadLegalCopy} from './legal-copy.js';
+import {loadLegalCopy} from './legal-copy.js?v=visual-26';
 
 const documents = document.querySelector('#faq');
 let request = 0;

@@ -1,5 +1,5 @@
 import {setBackAction} from './fmb-back-button.js?v=1';
-import {loadLegalCopy} from './legal-copy.js';
+import {loadLegalCopy} from './legal-copy.js?v=visual-26';
 import {normalise,checkStep,toggleStep,progressSticky} from './state.js?v=20261120fmb';
 import {bindFaq, createItemPositioner} from './fmb-item-position.js?v=telegram-back';
 const body=document.body, page=body.dataset.page,lang=document.documentElement.lang;

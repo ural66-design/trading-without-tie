@@ -8,9 +8,9 @@ export function loadLegalCopy(copy,url){
     return response.text();
   }).then(html=>{
     const source=new DOMParser().parseFromString(html,'text/html').querySelector('main.legal-copy');
+    source?.querySelector(':scope > :is(.internal-nav, a.back)')?.remove();
     if(!source?.firstElementChild?.matches('h1')||!source.querySelector('h2'))throw Error('Missing legal document');
     source.firstElementChild.remove();
-    source.querySelector(':scope > a.back')?.remove();
     for(const link of source.querySelectorAll('a[href]')){
       link.href=new URL(link.getAttribute('href'),url).href;
     }

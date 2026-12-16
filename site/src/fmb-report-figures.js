@@ -12,6 +12,8 @@ const tracesPlot = (lines, top, height) =>
 const range = (labels, position) => labels.map((label, index) => [label, position(index)]);
 
 export function reportFigures({ metric, layout, capitalSplit, bar, legend, note, text }) {
+  // All supported translations use the middle dot before the terminal ratio.
+  const capitalLabel = key => text(key, '50').replace(/^(.*?) · (\S+)$/, '<span class="fmb-capital-title">$1</span> <span class="fmb-capital-ratio">· $2</span>');
   const months = [text("jan"), text("feb"), text("mar"), text("apr"), text("may"), text("jun"), text("jul"), text("aug"), text("sep"), text("oct"), text("nov"), text("dec")];
   const dates = [text("january", "20"), text("february", "9"), text("march", "3"), text("june", "24")];
   const minutes = values => dates.map((date, i) => [date, text("minutes", values[i]), values[i]]);
@@ -104,8 +106,8 @@ export function reportFigures({ metric, layout, capitalSplit, bar, legend, note,
       [text("average-time-from-the-observed-peak-to-closure"), text("h-min", "1", "10")], [text("completed-trading-grids"), text("of", "4", "4")],
     ])],
     [text("fmb-capital-structure"), () => capitalSplit([
-      metric(text("trading-capital", "50"), '20 000'),
-      metric(text("reserve-capital", "50"), '20 000', 'secondary'),
+      metric(capitalLabel("trading-capital"), '20 000'),
+      metric(capitalLabel("reserve-capital"), '20 000', 'secondary'),
     ], `${text("total-capital")} <strong>40 000</strong>`)],
     [text("estimated-duration-of-reserve-deployment"), () => bars(minutes([5, 8, 19, 43]), 43, 'secondary')],
     [text("reserve-deployment-estimated-intervals"), () => metrics([

@@ -1,5 +1,4 @@
-import {closeDeepest} from './fmb-faq.js?v=visual-262';
-import {setBackAction} from './fmb-back-button.js?v=visual-262';
+import './fmb-faq.js?v=visual-262';
 import {loadLegalCopy} from './legal-copy.js?v=visual-26';
 
 const params = new URLSearchParams(location.search);
@@ -14,33 +13,64 @@ if (params.get('view') === 'telegram' && params.get('project') === 't-capital') 
 }
 
 const documents = document.querySelector('#faq');
+const inMiniApp = params.get('view') === 'telegram';
+const cards = [...documents.querySelectorAll(':scope > details.faq-topic')];
+let selected = null;
+let loading = null;
+
+function showHub() {
+  const prior = selected || loading;
+  if (!prior) return false;
+  ++request;
+  selected = loading = null;
+  documents.removeAttribute('data-document-open');
+  for (const card of cards) {
+    card.hidden = false;
+    card.open = false;
+  }
+  prior.querySelector('summary').focus({preventScroll: true});
+  window.scrollTo({top: 0, behavior: 'instant'});
+  return true;
+}
+
+if (inMiniApp) {
+  document.body.classList.add('legal-miniapp');
+  document.addEventListener('vladimir1:telegram-header-back', event => {
+    if (showHub()) event.preventDefault();
+  });
+}
+
 let request = 0;
 let resuming = false;
-let waiting = false;
-
-setBackAction(() => {
-  const cancelled = waiting;
-  if (cancelled) {
-    ++request;
-    waiting = false;
-  }
-  return closeDeepest() || cancelled;
-});
-
 documents.addEventListener('click', async event => {
   const heading = event.target.closest('summary');
   if (!heading || resuming) return;
   const current = ++request;
-  waiting = false;
   const detail = heading.parentElement;
   const copy = heading.nextElementSibling;
+  if (inMiniApp) {
+    if (!cards.includes(detail)) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    if (selected === detail) { showHub(); return; }
+    loading = detail;
+    if (copy.dataset.loaded !== 'true') await loadLegalCopy(copy, copy.querySelector('a').href);
+    if (current !== request) return;
+    selected = detail;
+    loading = null;
+    documents.setAttribute('data-document-open', '');
+    for (const card of cards) {
+      card.hidden = card !== detail;
+      card.open = card === detail;
+    }
+    window.scrollTo({top: 0, behavior: 'instant'});
+    return;
+  }
   if (detail.open || copy.dataset.loaded === 'true') return;
   event.preventDefault();
   event.stopImmediatePropagation();
-  waiting = true;
   await loadLegalCopy(copy, copy.querySelector('a').href);
   if (current !== request) return;
-  waiting = false;
   resuming = true;
   try {
     heading.click();

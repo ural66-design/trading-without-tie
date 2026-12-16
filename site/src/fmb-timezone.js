@@ -1,4 +1,4 @@
-import {initBackButton} from './fmb-back-button.js?v=articles-nav';
+import {initBackButton} from './fmb-back-button.js?v=legal-hub';
 
 // T-Capital uses Telegram navigation without syncing to the FMB endpoint.
 const endpoint = document.querySelector('meta[name="fmb-timezone-endpoint"]')?.content;

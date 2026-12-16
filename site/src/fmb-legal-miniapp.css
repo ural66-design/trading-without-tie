@@ -1,0 +1,9 @@
+/* The legal document is a single screen, not three expanded cards. */
+body.legal-miniapp #faq > .faq-topic[hidden] { display: none; }
+body.legal-miniapp #faq[data-document-open] > .faq-topic[open] > .legal-copy {
+  border-block-start: 0;
+  padding: 14px 0 0;
+}
+body.legal-miniapp #faq[data-document-open] .legal-copy :is(ul,ol) {
+  padding-inline-start: 20px;
+}

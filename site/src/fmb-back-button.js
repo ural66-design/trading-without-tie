@@ -4,6 +4,7 @@ let pageActive = true;
 let exitAction;
 
 function onBack() {
+  if (!document.dispatchEvent(new Event('vladimir1:telegram-header-back', {cancelable: true}))) return;
   if (exitAction) exitAction();
   else webApp.close();
 }

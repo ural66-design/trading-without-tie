@@ -590,13 +590,18 @@ body:is(.fmb-strategy,.fmb-rules,.fmb-report).fmb-guide.telegram-guide {
 [data-figure="rules-7"] .fmb-figure-steps strong { color: #B7E600; }
 .fmb-rules [data-figure="rules-7"] small { color: #E6EEF5; font-size: 12px; }
 
-/* Equal account columns in the FMB rules Mini App; website tables stay unchanged. */
+/* Keep account columns equal without forcing breaks inside words. */
+html[data-fmb-article-view="telegram"] .fmb-rules [data-figure="rules-3"] {
+  overflow-x: auto;
+}
 html[data-fmb-article-view="telegram"] .fmb-rules [data-figure="rules-3"] .fmb-figure-table {
   table-layout: fixed;
+  min-width: 16.5rem;
 }
 html[data-fmb-article-view="telegram"] .fmb-rules [data-figure="rules-3"] .fmb-figure-table thead th {
-  overflow-wrap: anywhere;
+  overflow-wrap: normal;
+  word-break: normal;
 }
 html[data-fmb-article-view="telegram"] .fmb-rules [data-figure="rules-3"] .fmb-figure-table thead th:first-child {
-  width: 24%;
+  width: 36%;
 }

@@ -1,9 +1,50 @@
-/* The legal document is a single screen, not three expanded cards. */
-body.legal-miniapp #faq > .faq-topic[hidden] { display: none; }
+/* Match the article reader without changing ordinary legal web pages. */
+body.fmb-guide.telegram-guide.legal-miniapp {
+  padding-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right));
+  padding-block-end: max(30px, env(safe-area-inset-bottom));
+}
+body.fmb-guide.telegram-guide.legal-miniapp main.panel {
+  padding-inline: 0;
+  border: 0;
+  background: transparent;
+}
+body.legal-miniapp main.panel > h1:focus:not(:focus-visible) { outline: none; }
+body.legal-miniapp #faq > .faq-topic[hidden],
+body.legal-miniapp #faq[data-document-open] > .faq-topic[open] > summary {
+  display: none;
+}
+body.legal-miniapp #faq[data-document-open] > .faq-topic[open] {
+  margin: 0;
+  overflow: visible;
+  background: transparent;
+}
 body.legal-miniapp #faq[data-document-open] > .faq-topic[open] > .legal-copy {
-  border-block-start: 0;
-  padding: 14px 0 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
 }
 body.legal-miniapp #faq[data-document-open] .legal-copy :is(ul,ol) {
   padding-inline-start: 20px;
 }
+body.legal-miniapp .legal-document-links {
+  display: grid;
+  grid-auto-rows: 1fr;
+  gap: 16px;
+  margin-block-start: 16px;
+}
+body.legal-miniapp .legal-document-links > button { margin: 0; min-width: 0; }
+body.legal-miniapp .legal-document-link {
+  min-height: 48px;
+  padding: 15px 14px;
+  border: 1px solid var(--accent);
+  border-radius: var(--control-radius);
+  background: linear-gradient(var(--positive), var(--positive)) left / 3px 100% no-repeat padding-box #e6eef5;
+  color: var(--accent);
+  font: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  text-align: left;
+  text-wrap: balance;
+  cursor: pointer;
+}
+body.legal-miniapp.t-capital-legal .legal-document-link { background-color: #e8ebe9; }

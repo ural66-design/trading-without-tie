@@ -709,3 +709,16 @@ body.tc-guide #faq > .faq-topic > summary {
   background-size: 3px 100%;
   background-repeat: no-repeat;
 }
+
+
+/* Keep every instruction readable if the interactive guide cannot initialize. */
+html:not([data-guide-loading]) .guide[data-page="guide"]:not([data-guide-ready]) .step-content[hidden] {
+  display: block !important;
+}
+html:not([data-guide-loading]) .guide[data-page="guide"]:not([data-guide-ready]) :is(.progress, .step-label, [data-restart]) {
+  display: none;
+}
+html:not([data-guide-loading]) .guide[data-page="guide"]:not([data-guide-ready]) [data-step-toggle] {
+  cursor: default;
+  pointer-events: none;
+}

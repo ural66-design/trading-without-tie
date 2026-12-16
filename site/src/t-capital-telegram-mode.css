@@ -1,0 +1,20 @@
+/* Telegram draws the native arrow outside the web page. Keep the web fallback
+   outside normal flow so the heading does not move when the SDK attaches. */
+html[data-tc-telegram] body.tc-guide > main.panel > .mini-app-nav {
+  position: fixed;
+  inset-inline-start: max(12px, env(safe-area-inset-left), var(--tg-safe-area-inset-left, 0px));
+  inset-block-end: max(12px, env(safe-area-inset-bottom), var(--tg-safe-area-inset-bottom, 0px));
+  z-index: 20;
+  margin: 0;
+  display: block;
+}
+html[data-tc-telegram] body.tc-guide > main.panel > .mini-app-nav > :not(.back:first-child) {
+  display: none;
+}
+html[data-tc-telegram][data-native-back] body.tc-guide > main.panel > .mini-app-nav {
+  display: none;
+}
+/* Only reserve clearance below content when the web fallback is available. */
+html[data-tc-telegram]:not([data-native-back]) body.tc-guide {
+  padding-block-end: max(64px, calc(env(safe-area-inset-bottom) + 52px), calc(var(--tg-safe-area-inset-bottom, 0px) + 52px));
+}

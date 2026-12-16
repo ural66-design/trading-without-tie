@@ -1,0 +1,28 @@
+/* Keep native paragraph layout stable throughout article loading. */
+body.fmb-articles main :is(p:not([role="status"]),li,blockquote,figcaption) { text-wrap: pretty; }
+body.fmb-articles main :is(.protected-name,.keep-words,.sentence-lead) {
+  hyphens: none;
+  -webkit-hyphens: none;
+}
+
+/* The native Telegram arrow can attach well after first paint. The fallback
+   stays useful until then and never inserts/removes a row in the article. */
+html[data-fmb-article-view="telegram"] body.fmb-articles > main.panel > .mini-app-nav {
+  position: fixed;
+  inset-inline-start: max(12px, env(safe-area-inset-left), var(--tg-safe-area-inset-left, 0px));
+  inset-block-end: max(12px, env(safe-area-inset-bottom), var(--tg-safe-area-inset-bottom, 0px));
+  z-index: 20;
+  margin: 0;
+  display: block;
+}
+html[data-fmb-article-view="telegram"] body.fmb-articles > main.panel > .mini-app-nav > :not(.back:first-child) {
+  display: none;
+}
+html[data-fmb-article-view="telegram"][data-native-back] body.fmb-articles > main.panel > .mini-app-nav {
+  display: none;
+}
+html[data-fmb-article-view="telegram"] body.fmb-articles {
+  padding-block-end: max(64px, calc(env(safe-area-inset-bottom) + 52px), calc(var(--tg-safe-area-inset-bottom, 0px) + 52px));
+}
+html:not([data-fmb-article-view="telegram"]) [data-fmb-article-footer] { display: none; }
+[data-fmb-article-footer] button[hidden] { display: inline-flex !important; visibility: hidden; }

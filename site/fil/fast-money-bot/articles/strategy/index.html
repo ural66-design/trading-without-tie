@@ -8,73 +8,94 @@
 <title>Diskarte sa pag-trade ng Fast Money Bot — Fast Money Bot</title>
 <link rel="icon" href="../../../../assets/tabs/fmb.svg" type="image/svg+xml">
 <link rel="preload" href="../../../../assets/fonts/font-6.woff2" as="font" type="font/woff2" crossorigin>
-<style>html[data-fmb-article-loading] main.panel { visibility: hidden; }</style>
-<script>
-document.documentElement.setAttribute('data-fmb-article-loading', '');
-setTimeout(() => {
-  if (!document.documentElement.hasAttribute('data-fmb-article-loading')) return;
-  for (const link of document.querySelectorAll('link[rel="stylesheet"]')) {
-    if (link.sheet) continue;
-    link.addEventListener('load', () => link.removeAttribute('media'), { once: true });
-    link.media = 'not all';
-  }
-  document.documentElement.removeAttribute('data-fmb-article-loading');
-}, 8000);
-</script>
-<link rel="stylesheet" href="../../../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../../../assets/fonts/fonts-articles-optional.css">
 <link rel="stylesheet" href="../../../../src/site.css?v=faq-edges">
 <link rel="stylesheet" href="../../../../src/fmb-articles.css?v=table-centers">
-<script type="module" src="../../../../src/fmb-timezone.js?v=visual-262"></script>
-<script type="module" src="../../../../src/fmb-articles.js?v=article-ready" onerror="document.documentElement.removeAttribute('data-fmb-article-loading')"></script>
-</head>
-<body class="guide fmb fmb-guide telegram-guide fmb-articles fmb-strategy" data-page="fmb-articles">
-<main class="panel"><nav class="internal-nav mini-app-nav" aria-label="Home"><a data-article-nav class="back" href="../" aria-label="Bumalik sa talaan ng nilalaman"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M14 8H2.5m4-4-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="back" href="/fil/" aria-label="Home"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 7.5 8 2l6 5.5V14h-4V9.5H6V14H2Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><details class="language-picker"><summary aria-label="Wika"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="8" fill="#0038a8"/><rect y="8" width="24" height="8" fill="#ce1126"/><path fill="#fff" d="m0 0 13 8L0 16z"/><circle cx="4.5" cy="8" r="2" fill="#fcd116"/><path d="M4.5 5v6m-3-3h6m-5-2 4 4m0-4-4 4" stroke="#fcd116" stroke-width=".6"/><path fill="#fcd116" d="m1.5 2 .8 1.8H.7zM1.5 12l.8 1.8H.7zM10 7l.8 1.8H9.2z"/></svg><span>FIL</span></summary><nav class="language-menu"><div><a href="/ru/fast-money-bot/articles/strategy/" lang="ru" hreflang="ru" data-lang="ru"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="5.33333" fill="#fff"/><rect y="5.33333" width="24" height="5.33333" fill="#0039a6"/><rect y="10.6667" width="24" height="5.33333" fill="#d52b1e"/></svg><span>Русский</span></a><a href="/en/fast-money-bot/articles/strategy/" lang="en" hreflang="en" data-lang="en"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#012169" d="M0 0h24v16H0z"/><path d="m0 0 24 16M24 0 0 16" stroke="#fff" stroke-width="4"/><path d="m0 0 24 16M24 0 0 16" stroke="#c8102e" stroke-width="1.5"/><path d="M12 0v16M0 8h24" stroke="#fff" stroke-width="6"/><path d="M12 0v16M0 8h24" stroke="#c8102e" stroke-width="3"/></svg><span>English</span></a><a href="/es/fast-money-bot/articles/strategy/" lang="es" hreflang="es" data-lang="es"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#aa151b" d="M0 0h24v16H0z"/><path fill="#f1bf00" d="M0 4h24v8H0z"/></svg><span>Español</span></a><a href="/pt-BR/fast-money-bot/articles/strategy/" lang="pt-BR" hreflang="pt-BR" data-lang="pt-BR"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#009b3a" d="M0 0h24v16H0z"/><path fill="#ffdf00" d="m12 2 10 6-10 6L2 8z"/><circle cx="12" cy="8" r="4" fill="#002776"/><path d="M8.3 6.6q4 .1 7.4 3" fill="none" stroke="#fff" stroke-width="1"/></svg><span>Português (Brasil)</span></a><a href="/tr/fast-money-bot/articles/strategy/" lang="tr" hreflang="tr" data-lang="tr"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#e30a17" d="M0 0h24v16H0z"/><circle cx="10" cy="8" r="5" fill="#fff"/><circle cx="11.5" cy="8" r="4" fill="#e30a17"/><path fill="#fff" d="m17 5 .8 2.1H20l-1.8 1.3.7 2.2L17 9.2l-1.9 1.4.7-2.2L14 7.1h2.2z"/></svg><span>Türkçe</span></a><a href="/fil/fast-money-bot/articles/strategy/" lang="fil" hreflang="fil" data-lang="fil" aria-current="page"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="8" fill="#0038a8"/><rect y="8" width="24" height="8" fill="#ce1126"/><path fill="#fff" d="m0 0 13 8L0 16z"/><circle cx="4.5" cy="8" r="2" fill="#fcd116"/><path d="M4.5 5v6m-3-3h6m-5-2 4 4m0-4-4 4" stroke="#fcd116" stroke-width=".6"/><path fill="#fcd116" d="m1.5 2 .8 1.8H.7zM1.5 12l.8 1.8H.7zM10 7l.8 1.8H9.2z"/></svg><span>Filipino</span></a><a href="/id/fast-money-bot/articles/strategy/" lang="id" hreflang="id" data-lang="id"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="8" fill="#ff0000"/><rect y="8" width="24" height="8" fill="#fff"/></svg><span>Bahasa Indonesia</span></a><a href="/ms/fast-money-bot/articles/strategy/" lang="ms" hreflang="ms" data-lang="ms"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="1.14286" fill="#cc0001"/><rect y="1.14286" width="24" height="1.14286" fill="#fff"/><rect y="2.28571" width="24" height="1.14286" fill="#cc0001"/><rect y="3.42857" width="24" height="1.14286" fill="#fff"/><rect y="4.57143" width="24" height="1.14286" fill="#cc0001"/><rect y="5.71429" width="24" height="1.14286" fill="#fff"/><rect y="6.85714" width="24" height="1.14286" fill="#cc0001"/><rect y="8" width="24" height="1.14286" fill="#fff"/><rect y="9.14286" width="24" height="1.14286" fill="#cc0001"/><rect y="10.2857" width="24" height="1.14286" fill="#fff"/><rect y="11.4286" width="24" height="1.14286" fill="#cc0001"/><rect y="12.5714" width="24" height="1.14286" fill="#fff"/><rect y="13.7143" width="24" height="1.14286" fill="#cc0001"/><rect y="14.8571" width="24" height="1.14286" fill="#fff"/><path fill="#010066" d="M0 0h13v9H0z"/><circle cx="5" cy="4.5" r="3.2" fill="#fc0"/><circle cx="6" cy="4" r="2.7" fill="#010066"/><path fill="#fc0" d="m9 1.5.6 1.8 1.8-.6-1 1.6 1.7 1-2-.1-.2 2-.9-1.7-1.6 1 .6-1.8L6.3 4l1.9-.2z"/></svg><span>Bahasa Melayu</span></a><a href="/th/fast-money-bot/articles/strategy/" lang="th" hreflang="th" data-lang="th"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="2.66667" fill="#a51931"/><rect y="2.66667" width="24" height="2.66667" fill="#fff"/><rect y="5.33333" width="24" height="2.66667" fill="#2d2a4a"/><rect y="8" width="24" height="2.66667" fill="#2d2a4a"/><rect y="10.6667" width="24" height="2.66667" fill="#fff"/><rect y="13.3333" width="24" height="2.66667" fill="#a51931"/></svg><span>ไทย</span></a><a href="/vi/fast-money-bot/articles/strategy/" lang="vi" hreflang="vi" data-lang="vi"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#da251d" d="M0 0h24v16H0z"/><path fill="#ff0" d="m12 3 1.2 3.8h4L14 9.1l1.2 3.8-3.2-2.4-3.2 2.4L10 9.1 6.8 6.8h4z"/></svg><span>Tiếng Việt</span></a><a href="/hi/fast-money-bot/articles/strategy/" lang="hi" hreflang="hi" data-lang="hi"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="5.33333" fill="#ff9933"/><rect y="5.33333" width="24" height="5.33333" fill="#fff"/><rect y="10.6667" width="24" height="5.33333" fill="#138808"/><circle cx="12" cy="8" r="2.1" fill="none" stroke="#000080" stroke-width=".5"/><path d="M12 6v4m-2-2h4m-3.4-1.4 2.8 2.8m0-2.8-2.8 2.8" stroke="#000080" stroke-width=".35"/></svg><span>हिन्दी</span></a></div></nav></details></nav>
+<script type="module" src="../../../../src/fmb-timezone.js?v=article-nav-static-1"></script>
+<script type="module" src="../../../../src/fmb-articles.js?v=stable-first-paint"></script>
+<link rel="stylesheet" href="../../../../src/fmb-articles-stable.css"></head>
+<body class="guide fmb fmb-guide telegram-guide fmb-articles fmb-strategy" data-page="fmb-articles"><!-- fmb-article-mode --><script>
+if(new URLSearchParams(location.search).get('view')==='telegram'){
+  document.documentElement.dataset.fmbArticleView='telegram';
+  document.body.classList.add('telegram-view');
+  document.addEventListener('click',event=>{
+    const a=event.target.closest?.('[data-article-nav]');
+    if(!a)return;
+    const url=new URL(a.href);
+    url.searchParams.set('view','telegram');
+    a.href=url.href;
+  },true);
+}
+</script><!-- /fmb-article-mode -->
+<main class="panel"><nav class="internal-nav mini-app-nav" aria-label="Home"><a data-article-nav="" class="back" href="../" aria-label="Bumalik sa talaan ng nilalaman"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M14 8H2.5m4-4-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><a class="back" href="/fil/" aria-label="Home"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 7.5 8 2l6 5.5V14h-4V9.5H6V14H2Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><details class="language-picker"><summary aria-label="Wika"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="8" fill="#0038a8"></rect><rect y="8" width="24" height="8" fill="#ce1126"></rect><path fill="#fff" d="m0 0 13 8L0 16z"></path><circle cx="4.5" cy="8" r="2" fill="#fcd116"></circle><path d="M4.5 5v6m-3-3h6m-5-2 4 4m0-4-4 4" stroke="#fcd116" stroke-width=".6"></path><path fill="#fcd116" d="m1.5 2 .8 1.8H.7zM1.5 12l.8 1.8H.7zM10 7l.8 1.8H9.2z"></path></svg><span>FIL</span></summary><nav class="language-menu"><div><a href="/ru/fast-money-bot/articles/strategy/" lang="ru" hreflang="ru" data-lang="ru"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="5.33333" fill="#fff"></rect><rect y="5.33333" width="24" height="5.33333" fill="#0039a6"></rect><rect y="10.6667" width="24" height="5.33333" fill="#d52b1e"></rect></svg><span>Русский</span></a><a href="/en/fast-money-bot/articles/strategy/" lang="en" hreflang="en" data-lang="en"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#012169" d="M0 0h24v16H0z"></path><path d="m0 0 24 16M24 0 0 16" stroke="#fff" stroke-width="4"></path><path d="m0 0 24 16M24 0 0 16" stroke="#c8102e" stroke-width="1.5"></path><path d="M12 0v16M0 8h24" stroke="#fff" stroke-width="6"></path><path d="M12 0v16M0 8h24" stroke="#c8102e" stroke-width="3"></path></svg><span>English</span></a><a href="/es/fast-money-bot/articles/strategy/" lang="es" hreflang="es" data-lang="es"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#aa151b" d="M0 0h24v16H0z"></path><path fill="#f1bf00" d="M0 4h24v8H0z"></path></svg><span>Español</span></a><a href="/pt-BR/fast-money-bot/articles/strategy/" lang="pt-BR" hreflang="pt-BR" data-lang="pt-BR"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#009b3a" d="M0 0h24v16H0z"></path><path fill="#ffdf00" d="m12 2 10 6-10 6L2 8z"></path><circle cx="12" cy="8" r="4" fill="#002776"></circle><path d="M8.3 6.6q4 .1 7.4 3" fill="none" stroke="#fff" stroke-width="1"></path></svg><span>Português (Brasil)</span></a><a href="/tr/fast-money-bot/articles/strategy/" lang="tr" hreflang="tr" data-lang="tr"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#e30a17" d="M0 0h24v16H0z"></path><circle cx="10" cy="8" r="5" fill="#fff"></circle><circle cx="11.5" cy="8" r="4" fill="#e30a17"></circle><path fill="#fff" d="m17 5 .8 2.1H20l-1.8 1.3.7 2.2L17 9.2l-1.9 1.4.7-2.2L14 7.1h2.2z"></path></svg><span>Türkçe</span></a><a href="/fil/fast-money-bot/articles/strategy/" lang="fil" hreflang="fil" data-lang="fil" aria-current="page"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="8" fill="#0038a8"></rect><rect y="8" width="24" height="8" fill="#ce1126"></rect><path fill="#fff" d="m0 0 13 8L0 16z"></path><circle cx="4.5" cy="8" r="2" fill="#fcd116"></circle><path d="M4.5 5v6m-3-3h6m-5-2 4 4m0-4-4 4" stroke="#fcd116" stroke-width=".6"></path><path fill="#fcd116" d="m1.5 2 .8 1.8H.7zM1.5 12l.8 1.8H.7zM10 7l.8 1.8H9.2z"></path></svg><span>Filipino</span></a><a href="/id/fast-money-bot/articles/strategy/" lang="id" hreflang="id" data-lang="id"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="8" fill="#ff0000"></rect><rect y="8" width="24" height="8" fill="#fff"></rect></svg><span>Bahasa Indonesia</span></a><a href="/ms/fast-money-bot/articles/strategy/" lang="ms" hreflang="ms" data-lang="ms"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="1.14286" fill="#cc0001"></rect><rect y="1.14286" width="24" height="1.14286" fill="#fff"></rect><rect y="2.28571" width="24" height="1.14286" fill="#cc0001"></rect><rect y="3.42857" width="24" height="1.14286" fill="#fff"></rect><rect y="4.57143" width="24" height="1.14286" fill="#cc0001"></rect><rect y="5.71429" width="24" height="1.14286" fill="#fff"></rect><rect y="6.85714" width="24" height="1.14286" fill="#cc0001"></rect><rect y="8" width="24" height="1.14286" fill="#fff"></rect><rect y="9.14286" width="24" height="1.14286" fill="#cc0001"></rect><rect y="10.2857" width="24" height="1.14286" fill="#fff"></rect><rect y="11.4286" width="24" height="1.14286" fill="#cc0001"></rect><rect y="12.5714" width="24" height="1.14286" fill="#fff"></rect><rect y="13.7143" width="24" height="1.14286" fill="#cc0001"></rect><rect y="14.8571" width="24" height="1.14286" fill="#fff"></rect><path fill="#010066" d="M0 0h13v9H0z"></path><circle cx="5" cy="4.5" r="3.2" fill="#fc0"></circle><circle cx="6" cy="4" r="2.7" fill="#010066"></circle><path fill="#fc0" d="m9 1.5.6 1.8 1.8-.6-1 1.6 1.7 1-2-.1-.2 2-.9-1.7-1.6 1 .6-1.8L6.3 4l1.9-.2z"></path></svg><span>Bahasa Melayu</span></a><a href="/th/fast-money-bot/articles/strategy/" lang="th" hreflang="th" data-lang="th"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="2.66667" fill="#a51931"></rect><rect y="2.66667" width="24" height="2.66667" fill="#fff"></rect><rect y="5.33333" width="24" height="2.66667" fill="#2d2a4a"></rect><rect y="8" width="24" height="2.66667" fill="#2d2a4a"></rect><rect y="10.6667" width="24" height="2.66667" fill="#fff"></rect><rect y="13.3333" width="24" height="2.66667" fill="#a51931"></rect></svg><span>ไทย</span></a><a href="/vi/fast-money-bot/articles/strategy/" lang="vi" hreflang="vi" data-lang="vi"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#da251d" d="M0 0h24v16H0z"></path><path fill="#ff0" d="m12 3 1.2 3.8h4L14 9.1l1.2 3.8-3.2-2.4-3.2 2.4L10 9.1 6.8 6.8h4z"></path></svg><span>Tiếng Việt</span></a><a href="/hi/fast-money-bot/articles/strategy/" lang="hi" hreflang="hi" data-lang="hi"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="5.33333" fill="#ff9933"></rect><rect y="5.33333" width="24" height="5.33333" fill="#fff"></rect><rect y="10.6667" width="24" height="5.33333" fill="#138808"></rect><circle cx="12" cy="8" r="2.1" fill="none" stroke="#000080" stroke-width=".5"></circle><path d="M12 6v4m-2-2h4m-3.4-1.4 2.8 2.8m0-2.8-2.8 2.8" stroke="#000080" stroke-width=".35"></path></svg><span>हिन्दी</span></a></div></nav></details></nav>
 
 <article>
-<h1>Diskarte sa pag-trade ng Fast Money Bot</h1>
-<p>Ang Fast Money Bot (FMB) ay isang awtomatikong sistema ng pag-trade sa merkado ng palitan ng pera.</p>
-<h2>1. Diskarte sa pag-trade</h2>
+<h1>Diskarte sa <span class="protected-name">pag-trade</span> ng <span class="protected-name">Fast Money Bot</span></h1>
+<p><span class="sentence-lead">Ang </span><span class="protected-name">Fast Money Bot</span> (FMB) ay isang awtomatikong sistema ng pag-trade sa merkado ng palitan ng pera.</p>
+<h2><span class="protected-name">1</span>. Diskarte sa <span class="protected-name">pag-trade</span></h2>
 <p>Gumagamit ang FMB ng tatlong pangkat ng mga trade. Bawat pangkat ay sumusunod sa sarili nitong lohika sa pag-trade.</p>
 <h3><strong>Pangkat na sumusunod sa trend</strong></h3>
 <p>Dinisenyo ito para mag-trade kasabay ng pangunahing direksiyon ng presyo: bumili sa pataas na trend at magbenta sa pababang trend.</p>
 <h3><strong>Pangkat</strong><strong> na sumasalungat sa trend</strong></h3>
 <p>Nakabatay ito sa isang mahalagang katangian ng merkado ng palitan ng pera: ang mga pansamantalang pag-atras ng presyo o pullback.</p>
-<p>Ang pullback ay pansamantalang paggalaw ng presyo na salungat sa pangunahing trend. Sinasamantala ito ng malalaking kalahok sa merkado upang makabuo ng mga posisyon. Nakakatulong sa paglitaw nito ang pagsasara ng mga trade at pagpapatupad ng mga order sa kabaligtarang direksiyon.</p>
-<p>Kahit malakas ang trend, paalon ang galaw ng presyo. Likas na bahagi ng merkado ng palitan ng pera ang mga pullback. Dito nakabatay ang diskarte ng FMB laban sa trend, na gumagamit ng pag-average ng presyo.</p>
+<p><span class="sentence-lead">Ang </span>pullback ay pansamantalang paggalaw ng presyo na salungat sa pangunahing trend. Sinasamantala ito ng malalaking kalahok sa merkado upang makabuo ng mga posisyon. Nakakatulong sa paglitaw nito ang pagsasara ng mga trade at pagpapatupad ng mga order sa kabaligtarang direksiyon.</p>
+<p>Kahit malakas ang trend, paalon ang galaw ng presyo. Likas na bahagi ng merkado ng palitan ng pera ang mga pullback. <span class="sentence-lead">Dito </span>nakabatay ang diskarte ng FMB laban sa trend, na gumagamit ng pag-average ng presyo.</p>
 <h3><strong>Pambalanse</strong></h3>
 <p>Natatanging mekanismo ng FMB na dinisenyo para mag-trade kapag patagilid ang galaw ng presyo, balansehin ang bigat ng pag-trade, at pabilisin ang pagbangon ng kapital.</p>
-<figure class="fmb-article-figure" data-figure="strategy-1"></figure>
+<figure class="fmb-article-figure" data-figure="strategy-1"><figcaption>Pangunahing galaw ng merkado ng palitan ng pera</figcaption><div class="strategy-market-grid"><div><svg viewBox="-8 -8 266 176" aria-hidden="true">
+      <path class="strategy-gridlines" d="M0 10h250 M0 47h250 M0 85h250 M0 123h250 M0 158h250"></path>
+      <polyline class="trend" points="6,156 47,112 78,128 121,64 153,83 193,15 246,33"></polyline><polyline class="pullback" points="47,112 78,128"></polyline><polyline class="pullback" points="121,64 153,83"></polyline><polyline class="pullback" points="193,15 246,33"></polyline>
+    </svg><strong data-prose-block="">Pataas na trend</strong></div><div><svg viewBox="-8 -8 266 176" aria-hidden="true">
+      <path class="strategy-gridlines" d="M0 10h250 M0 47h250 M0 85h250 M0 123h250 M0 158h250"></path>
+      <polyline class="sideways" points="6,85 44,25 82,106 121,20 164,102 205,28 246,72"></polyline>
+    </svg><strong data-prose-block="">Patagilid na galaw</strong></div><div><svg viewBox="-8 -8 266 176" aria-hidden="true">
+      <path class="strategy-gridlines" d="M0 10h250 M0 47h250 M0 85h250 M0 123h250 M0 158h250"></path>
+      <polyline class="trend" points="6,0 45,48 73,28 116,94 146,73 185,139 211,119 246,157"></polyline><polyline class="pullback" points="45,48 73,28"></polyline><polyline class="pullback" points="116,94 146,73"></polyline><polyline class="pullback" points="185,139 211,119"></polyline>
+    </svg><strong data-prose-block="">Pababang trend</strong></div></div><ul class="fmb-figure-legend"><li><i class="trend" aria-hidden="true"></i>Trend</li><li><i class="pullback" aria-hidden="true"></i><span class="sentence-lead">Mga </span>pullback</li><li><i class="sideways" aria-hidden="true"></i>Patagilid na galaw</li></ul><p class="fmb-figure-note">Eskema ng paggalaw ng presyo</p></figure>
 <p>Sabay-sabay na umaandar at nagtutulungan ang tatlong pangkat, kaya nagagamit ang iba’t ibang paggalaw ng merkado sa iisang sistema ng pag-trade.</p>
-<h2>2. Mga teknolohiya sa pag-trade</h2>
+<h2><span class="protected-name">2</span>. <span class="sentence-lead">Mga </span>teknolohiya sa <span class="protected-name">pag-trade</span></h2>
 <p>Bawat isa sa tatlong pangkat ay may sariling algorithm para sa dinamikong pamamahala ng mga parameter sa pag-trade.</p>
 <p>Dahil dito, maaaring:</p>
 <ul>
-<li>Mas mahusay na mapakinabangan ang maliliit na galaw ng presyo kapag kalmado ang merkado.</li>
+<li><span class="sentence-lead">Mas </span>mahusay na mapakinabangan ang maliliit na galaw ng presyo kapag kalmado ang merkado.</li>
 <li>Maiangkop ang tindi ng pag-trade sa mga pagbabago sa aktibidad ng merkado.</li>
 <li>Mapamahalaan ang bigat ng pag-trade habang tumatagal ang isang trend.</li>
 <li>Mapaliit ang pullback na kailangan upang maisara ang pangkat ng mga trade.</li>
 </ul>
-<h2>3. Konpigurasyon ng pag-trade</h2>
+<h2><span class="protected-name">3</span>. Konpigurasyon ng <span class="protected-name">pag-trade</span></h2>
 <ul>
 <li><strong>Pares ng pera: </strong>EUR/USD.</li>
-<li><strong>Time frame: </strong>M1 (1 minuto).</li>
+<li><strong><span class="sentence-lead">Time </span>frame: </strong>M1 (<span class="protected-name">1 minuto</span>).</li>
 <li><strong>Konpigurasyon: </strong>agresibo.</li>
 </ul>
 <p>Pinili ang EUR/USD dahil sa mataas na liquidity at relatibong mababang gastos sa pag-trade.</p>
-<p>Sa isang minutong time frame, napapakinabangan kahit ang maliliit na galaw ng presyo. Pinatataas naman ng agresibong setting ang tindi ng pag-trade.</p>
-<h2>4. Kapital sa pag-trade at reserbang kapital</h2>
+<p><span class="sentence-lead">Sa </span>isang minutong time frame, napapakinabangan kahit ang maliliit na galaw ng presyo. Pinatataas naman ng agresibong setting ang tindi ng pag-trade.</p>
+<h2><span class="protected-name">4</span>. Kapital sa <span class="protected-name">pag-trade</span> at reserbang kapital</h2>
 <p>Maaaring lumaki ang bigat ng pag-trade habang tumatagal ang isang trend. Upang mapanatili ang operasyon ng algorithm sa mga panahong iyon, inirerekomenda ang paghahanda at paggamit ng reserbang kapital.</p>
-<p><strong>Kapital sa pag-trade</strong> ang pondong direktang ginagamit sa pag-trade.</p>
+<p><strong>Kapital sa <span class="protected-name">pag-trade</span></strong> ang pondong direktang ginagamit sa pag-trade.</p>
 <p><strong>Reserbang kapital</strong> ang pondong nakahiwalay at ginagamit kung kinakailangan.</p>
-<p>Mas mainam na itago ang reserba sa isa pang account sa parehong broker. Sa ganitong paraan, mabilis na maililipat ang pondo sa trading account.</p>
-<figure class="fmb-article-figure" data-figure="strategy-2"></figure>
-<p>Tinalakay nang mas detalyado ang paghahati ng kapital at paggamit ng reserba sa artikulong “Mga tuntunin sa pag-trade”.</p>
-<h2>5. Pamamahala ng kapital sa pag-trade</h2>
-<p>Sa konsepto ng pag-trade ng Fast Money Bot, buwanang inaalis ang tubo mula sa account ng robot upang maibalik ang balanse sa orihinal na halaga.</p>
+<p><span class="sentence-lead">Mas </span>mainam na itago ang reserba sa isa pang account sa parehong broker. <span class="sentence-lead">Sa </span>ganitong paraan, mabilis na maililipat ang pondo sa trading account.</p>
+<figure class="fmb-article-figure" data-figure="strategy-2"><figcaption>Estruktura ng kapital</figcaption><div class="strategy-capital-grid"><div><svg class="strategy-capital-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M6 15l4-5 4 3 6-7"></path></svg>
+      <strong data-prose-block="">Kapital sa <span class="protected-name">pag-trade</span></strong><p>Ginagamit sa pag-trade</p>
+      <div class="strategy-account"><strong data-prose-block="">Trading account</strong><small data-prose-block="">Aktibong kapital</small></div>
+    </div><div><svg class="strategy-capital-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"></rect><path d="M3 10h18m-7 4h3"></path></svg>
+      <strong data-prose-block="">Reserbang kapital</strong><p>Nakahanda sa labas ng pag-trade</p>
+      <div class="strategy-account"><strong data-prose-block="">Isa pang account sa parehong broker</strong><small data-prose-block="">Mas mainam na opsiyon</small></div><div class="strategy-account"><strong data-prose-block="">Bank account / card</strong><small data-prose-block="">Alternatibong opsiyon</small></div>
+    </div>
+    <svg class="strategy-capital-arrow" aria-hidden="true">
+      <line x1="75%" y1="0" x2="75%" y2="23"></line>
+      <line x1="75%" y1="23" x2="25%" y2="23"></line>
+      <line x1="25%" y1="23" x2="25%" y2="2"></line>
+      <svg x="25%" width="12" height="12" overflow="visible"><path d="M-5 7 0 2 5 7"></path></svg>
+    </svg>
+  </div><p class="fmb-figure-note">Paglipat ng pondo kung kailangan</p></figure>
+<p>Tinalakay nang mas detalyado ang paghahati ng kapital at paggamit ng reserba sa artikulong “<span class="protected-name">Mga</span> <span class="protected-name">tuntunin</span> <span class="protected-name">sa</span> <span class="protected-name">pag-trade</span>”.</p>
+<h2><span class="protected-name">5</span>. Pamamahala ng kapital sa <span class="protected-name">pag-trade</span></h2>
+<p><span class="sentence-lead">Sa </span>konsepto ng pag-trade ng <span class="protected-name">Fast Money Bot</span>, buwanang inaalis ang tubo mula sa account ng robot upang maibalik ang balanse sa orihinal na halaga.</p>
 <p>Pangunahing layunin nito na manatiling abot-kaya para sa mga bagong kalahok ang halagang kailangan upang makasali sa FMB, anuman ang itinagal ng operasyon ng algorithm at ang naipong resulta sa pananalapi.</p>
-<p>Ang mga kalahok ang nagpapasya sa halaga ng sarili nilang kapital sa pag-trade at sa dalas ng pag-withdraw ng tubo.</p>
+<p><span class="sentence-lead">Ang </span>mga kalahok ang nagpapasya sa halaga ng sarili nilang kapital sa pag-trade at sa dalas ng pag-withdraw ng tubo.</p>
 
-</article>
+<!-- fmb-article-footer --><nav class="fmb-article-links" data-fmb-article-footer aria-label="Lahat ng artikulo"><a href="../report/?view=telegram"><span>Ulat ng pagsusuri ng AI</span></a><a href="../rules/?view=telegram"><span>Mga tuntunin sa pag-trade gamit ang FMB</span></a><button type="button" class="button secondary" hidden>Isara ang mga artikulo</button></nav><!-- /fmb-article-footer --></article>
 </main>
 </body>
 </html>

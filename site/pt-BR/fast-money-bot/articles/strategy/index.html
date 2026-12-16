@@ -8,73 +8,94 @@
 <title>Estratégia de trading do Fast Money Bot — Fast Money Bot</title>
 <link rel="icon" href="../../../../assets/tabs/fmb.svg" type="image/svg+xml">
 <link rel="preload" href="../../../../assets/fonts/font-6.woff2" as="font" type="font/woff2" crossorigin>
-<style>html[data-fmb-article-loading] main.panel { visibility: hidden; }</style>
-<script>
-document.documentElement.setAttribute('data-fmb-article-loading', '');
-setTimeout(() => {
-  if (!document.documentElement.hasAttribute('data-fmb-article-loading')) return;
-  for (const link of document.querySelectorAll('link[rel="stylesheet"]')) {
-    if (link.sheet) continue;
-    link.addEventListener('load', () => link.removeAttribute('media'), { once: true });
-    link.media = 'not all';
-  }
-  document.documentElement.removeAttribute('data-fmb-article-loading');
-}, 8000);
-</script>
-<link rel="stylesheet" href="../../../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../../../assets/fonts/fonts-articles-optional.css">
 <link rel="stylesheet" href="../../../../src/site.css?v=faq-edges">
 <link rel="stylesheet" href="../../../../src/fmb-articles.css?v=table-centers">
-<script type="module" src="../../../../src/fmb-timezone.js?v=visual-262"></script>
-<script type="module" src="../../../../src/fmb-articles.js?v=article-ready" onerror="document.documentElement.removeAttribute('data-fmb-article-loading')"></script>
-</head>
-<body class="guide fmb fmb-guide telegram-guide fmb-articles fmb-strategy" data-page="fmb-articles">
-<main class="panel"><nav class="internal-nav mini-app-nav" aria-label="Início"><a data-article-nav class="back" href="../" aria-label="Voltar ao sumário"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M14 8H2.5m4-4-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="back" href="/pt-BR/" aria-label="Início"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 7.5 8 2l6 5.5V14h-4V9.5H6V14H2Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><details class="language-picker"><summary aria-label="Idioma"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#009b3a" d="M0 0h24v16H0z"/><path fill="#ffdf00" d="m12 2 10 6-10 6L2 8z"/><circle cx="12" cy="8" r="4" fill="#002776"/><path d="M8.3 6.6q4 .1 7.4 3" fill="none" stroke="#fff" stroke-width="1"/></svg><span>PT</span></summary><nav class="language-menu"><div><a href="/ru/fast-money-bot/articles/strategy/" lang="ru" hreflang="ru" data-lang="ru"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="5.33333" fill="#fff"/><rect y="5.33333" width="24" height="5.33333" fill="#0039a6"/><rect y="10.6667" width="24" height="5.33333" fill="#d52b1e"/></svg><span>Русский</span></a><a href="/en/fast-money-bot/articles/strategy/" lang="en" hreflang="en" data-lang="en"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#012169" d="M0 0h24v16H0z"/><path d="m0 0 24 16M24 0 0 16" stroke="#fff" stroke-width="4"/><path d="m0 0 24 16M24 0 0 16" stroke="#c8102e" stroke-width="1.5"/><path d="M12 0v16M0 8h24" stroke="#fff" stroke-width="6"/><path d="M12 0v16M0 8h24" stroke="#c8102e" stroke-width="3"/></svg><span>English</span></a><a href="/es/fast-money-bot/articles/strategy/" lang="es" hreflang="es" data-lang="es"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#aa151b" d="M0 0h24v16H0z"/><path fill="#f1bf00" d="M0 4h24v8H0z"/></svg><span>Español</span></a><a href="/pt-BR/fast-money-bot/articles/strategy/" lang="pt-BR" hreflang="pt-BR" data-lang="pt-BR" aria-current="page"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#009b3a" d="M0 0h24v16H0z"/><path fill="#ffdf00" d="m12 2 10 6-10 6L2 8z"/><circle cx="12" cy="8" r="4" fill="#002776"/><path d="M8.3 6.6q4 .1 7.4 3" fill="none" stroke="#fff" stroke-width="1"/></svg><span>Português (Brasil)</span></a><a href="/tr/fast-money-bot/articles/strategy/" lang="tr" hreflang="tr" data-lang="tr"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#e30a17" d="M0 0h24v16H0z"/><circle cx="10" cy="8" r="5" fill="#fff"/><circle cx="11.5" cy="8" r="4" fill="#e30a17"/><path fill="#fff" d="m17 5 .8 2.1H20l-1.8 1.3.7 2.2L17 9.2l-1.9 1.4.7-2.2L14 7.1h2.2z"/></svg><span>Türkçe</span></a><a href="/fil/fast-money-bot/articles/strategy/" lang="fil" hreflang="fil" data-lang="fil"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="8" fill="#0038a8"/><rect y="8" width="24" height="8" fill="#ce1126"/><path fill="#fff" d="m0 0 13 8L0 16z"/><circle cx="4.5" cy="8" r="2" fill="#fcd116"/><path d="M4.5 5v6m-3-3h6m-5-2 4 4m0-4-4 4" stroke="#fcd116" stroke-width=".6"/><path fill="#fcd116" d="m1.5 2 .8 1.8H.7zM1.5 12l.8 1.8H.7zM10 7l.8 1.8H9.2z"/></svg><span>Filipino</span></a><a href="/id/fast-money-bot/articles/strategy/" lang="id" hreflang="id" data-lang="id"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="8" fill="#ff0000"/><rect y="8" width="24" height="8" fill="#fff"/></svg><span>Bahasa Indonesia</span></a><a href="/ms/fast-money-bot/articles/strategy/" lang="ms" hreflang="ms" data-lang="ms"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="1.14286" fill="#cc0001"/><rect y="1.14286" width="24" height="1.14286" fill="#fff"/><rect y="2.28571" width="24" height="1.14286" fill="#cc0001"/><rect y="3.42857" width="24" height="1.14286" fill="#fff"/><rect y="4.57143" width="24" height="1.14286" fill="#cc0001"/><rect y="5.71429" width="24" height="1.14286" fill="#fff"/><rect y="6.85714" width="24" height="1.14286" fill="#cc0001"/><rect y="8" width="24" height="1.14286" fill="#fff"/><rect y="9.14286" width="24" height="1.14286" fill="#cc0001"/><rect y="10.2857" width="24" height="1.14286" fill="#fff"/><rect y="11.4286" width="24" height="1.14286" fill="#cc0001"/><rect y="12.5714" width="24" height="1.14286" fill="#fff"/><rect y="13.7143" width="24" height="1.14286" fill="#cc0001"/><rect y="14.8571" width="24" height="1.14286" fill="#fff"/><path fill="#010066" d="M0 0h13v9H0z"/><circle cx="5" cy="4.5" r="3.2" fill="#fc0"/><circle cx="6" cy="4" r="2.7" fill="#010066"/><path fill="#fc0" d="m9 1.5.6 1.8 1.8-.6-1 1.6 1.7 1-2-.1-.2 2-.9-1.7-1.6 1 .6-1.8L6.3 4l1.9-.2z"/></svg><span>Bahasa Melayu</span></a><a href="/th/fast-money-bot/articles/strategy/" lang="th" hreflang="th" data-lang="th"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="2.66667" fill="#a51931"/><rect y="2.66667" width="24" height="2.66667" fill="#fff"/><rect y="5.33333" width="24" height="2.66667" fill="#2d2a4a"/><rect y="8" width="24" height="2.66667" fill="#2d2a4a"/><rect y="10.6667" width="24" height="2.66667" fill="#fff"/><rect y="13.3333" width="24" height="2.66667" fill="#a51931"/></svg><span>ไทย</span></a><a href="/vi/fast-money-bot/articles/strategy/" lang="vi" hreflang="vi" data-lang="vi"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#da251d" d="M0 0h24v16H0z"/><path fill="#ff0" d="m12 3 1.2 3.8h4L14 9.1l1.2 3.8-3.2-2.4-3.2 2.4L10 9.1 6.8 6.8h4z"/></svg><span>Tiếng Việt</span></a><a href="/hi/fast-money-bot/articles/strategy/" lang="hi" hreflang="hi" data-lang="hi"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="5.33333" fill="#ff9933"/><rect y="5.33333" width="24" height="5.33333" fill="#fff"/><rect y="10.6667" width="24" height="5.33333" fill="#138808"/><circle cx="12" cy="8" r="2.1" fill="none" stroke="#000080" stroke-width=".5"/><path d="M12 6v4m-2-2h4m-3.4-1.4 2.8 2.8m0-2.8-2.8 2.8" stroke="#000080" stroke-width=".35"/></svg><span>हिन्दी</span></a></div></nav></details></nav>
+<script type="module" src="../../../../src/fmb-timezone.js?v=article-nav-static-1"></script>
+<script type="module" src="../../../../src/fmb-articles.js?v=stable-first-paint"></script>
+<link rel="stylesheet" href="../../../../src/fmb-articles-stable.css"></head>
+<body class="guide fmb fmb-guide telegram-guide fmb-articles fmb-strategy" data-page="fmb-articles"><!-- fmb-article-mode --><script>
+if(new URLSearchParams(location.search).get('view')==='telegram'){
+  document.documentElement.dataset.fmbArticleView='telegram';
+  document.body.classList.add('telegram-view');
+  document.addEventListener('click',event=>{
+    const a=event.target.closest?.('[data-article-nav]');
+    if(!a)return;
+    const url=new URL(a.href);
+    url.searchParams.set('view','telegram');
+    a.href=url.href;
+  },true);
+}
+</script><!-- /fmb-article-mode -->
+<main class="panel"><nav class="internal-nav mini-app-nav" aria-label="Início"><a data-article-nav="" class="back" href="../" aria-label="Voltar ao sumário"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M14 8H2.5m4-4-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><a class="back" href="/pt-BR/" aria-label="Início"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 7.5 8 2l6 5.5V14h-4V9.5H6V14H2Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><details class="language-picker"><summary aria-label="Idioma"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#009b3a" d="M0 0h24v16H0z"></path><path fill="#ffdf00" d="m12 2 10 6-10 6L2 8z"></path><circle cx="12" cy="8" r="4" fill="#002776"></circle><path d="M8.3 6.6q4 .1 7.4 3" fill="none" stroke="#fff" stroke-width="1"></path></svg><span>PT</span></summary><nav class="language-menu"><div><a href="/ru/fast-money-bot/articles/strategy/" lang="ru" hreflang="ru" data-lang="ru"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="5.33333" fill="#fff"></rect><rect y="5.33333" width="24" height="5.33333" fill="#0039a6"></rect><rect y="10.6667" width="24" height="5.33333" fill="#d52b1e"></rect></svg><span>Русский</span></a><a href="/en/fast-money-bot/articles/strategy/" lang="en" hreflang="en" data-lang="en"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#012169" d="M0 0h24v16H0z"></path><path d="m0 0 24 16M24 0 0 16" stroke="#fff" stroke-width="4"></path><path d="m0 0 24 16M24 0 0 16" stroke="#c8102e" stroke-width="1.5"></path><path d="M12 0v16M0 8h24" stroke="#fff" stroke-width="6"></path><path d="M12 0v16M0 8h24" stroke="#c8102e" stroke-width="3"></path></svg><span>English</span></a><a href="/es/fast-money-bot/articles/strategy/" lang="es" hreflang="es" data-lang="es"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#aa151b" d="M0 0h24v16H0z"></path><path fill="#f1bf00" d="M0 4h24v8H0z"></path></svg><span>Español</span></a><a href="/pt-BR/fast-money-bot/articles/strategy/" lang="pt-BR" hreflang="pt-BR" data-lang="pt-BR" aria-current="page"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#009b3a" d="M0 0h24v16H0z"></path><path fill="#ffdf00" d="m12 2 10 6-10 6L2 8z"></path><circle cx="12" cy="8" r="4" fill="#002776"></circle><path d="M8.3 6.6q4 .1 7.4 3" fill="none" stroke="#fff" stroke-width="1"></path></svg><span>Português (Brasil)</span></a><a href="/tr/fast-money-bot/articles/strategy/" lang="tr" hreflang="tr" data-lang="tr"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#e30a17" d="M0 0h24v16H0z"></path><circle cx="10" cy="8" r="5" fill="#fff"></circle><circle cx="11.5" cy="8" r="4" fill="#e30a17"></circle><path fill="#fff" d="m17 5 .8 2.1H20l-1.8 1.3.7 2.2L17 9.2l-1.9 1.4.7-2.2L14 7.1h2.2z"></path></svg><span>Türkçe</span></a><a href="/fil/fast-money-bot/articles/strategy/" lang="fil" hreflang="fil" data-lang="fil"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="8" fill="#0038a8"></rect><rect y="8" width="24" height="8" fill="#ce1126"></rect><path fill="#fff" d="m0 0 13 8L0 16z"></path><circle cx="4.5" cy="8" r="2" fill="#fcd116"></circle><path d="M4.5 5v6m-3-3h6m-5-2 4 4m0-4-4 4" stroke="#fcd116" stroke-width=".6"></path><path fill="#fcd116" d="m1.5 2 .8 1.8H.7zM1.5 12l.8 1.8H.7zM10 7l.8 1.8H9.2z"></path></svg><span>Filipino</span></a><a href="/id/fast-money-bot/articles/strategy/" lang="id" hreflang="id" data-lang="id"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="8" fill="#ff0000"></rect><rect y="8" width="24" height="8" fill="#fff"></rect></svg><span>Bahasa Indonesia</span></a><a href="/ms/fast-money-bot/articles/strategy/" lang="ms" hreflang="ms" data-lang="ms"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="1.14286" fill="#cc0001"></rect><rect y="1.14286" width="24" height="1.14286" fill="#fff"></rect><rect y="2.28571" width="24" height="1.14286" fill="#cc0001"></rect><rect y="3.42857" width="24" height="1.14286" fill="#fff"></rect><rect y="4.57143" width="24" height="1.14286" fill="#cc0001"></rect><rect y="5.71429" width="24" height="1.14286" fill="#fff"></rect><rect y="6.85714" width="24" height="1.14286" fill="#cc0001"></rect><rect y="8" width="24" height="1.14286" fill="#fff"></rect><rect y="9.14286" width="24" height="1.14286" fill="#cc0001"></rect><rect y="10.2857" width="24" height="1.14286" fill="#fff"></rect><rect y="11.4286" width="24" height="1.14286" fill="#cc0001"></rect><rect y="12.5714" width="24" height="1.14286" fill="#fff"></rect><rect y="13.7143" width="24" height="1.14286" fill="#cc0001"></rect><rect y="14.8571" width="24" height="1.14286" fill="#fff"></rect><path fill="#010066" d="M0 0h13v9H0z"></path><circle cx="5" cy="4.5" r="3.2" fill="#fc0"></circle><circle cx="6" cy="4" r="2.7" fill="#010066"></circle><path fill="#fc0" d="m9 1.5.6 1.8 1.8-.6-1 1.6 1.7 1-2-.1-.2 2-.9-1.7-1.6 1 .6-1.8L6.3 4l1.9-.2z"></path></svg><span>Bahasa Melayu</span></a><a href="/th/fast-money-bot/articles/strategy/" lang="th" hreflang="th" data-lang="th"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="2.66667" fill="#a51931"></rect><rect y="2.66667" width="24" height="2.66667" fill="#fff"></rect><rect y="5.33333" width="24" height="2.66667" fill="#2d2a4a"></rect><rect y="8" width="24" height="2.66667" fill="#2d2a4a"></rect><rect y="10.6667" width="24" height="2.66667" fill="#fff"></rect><rect y="13.3333" width="24" height="2.66667" fill="#a51931"></rect></svg><span>ไทย</span></a><a href="/vi/fast-money-bot/articles/strategy/" lang="vi" hreflang="vi" data-lang="vi"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#da251d" d="M0 0h24v16H0z"></path><path fill="#ff0" d="m12 3 1.2 3.8h4L14 9.1l1.2 3.8-3.2-2.4-3.2 2.4L10 9.1 6.8 6.8h4z"></path></svg><span>Tiếng Việt</span></a><a href="/hi/fast-money-bot/articles/strategy/" lang="hi" hreflang="hi" data-lang="hi"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="5.33333" fill="#ff9933"></rect><rect y="5.33333" width="24" height="5.33333" fill="#fff"></rect><rect y="10.6667" width="24" height="5.33333" fill="#138808"></rect><circle cx="12" cy="8" r="2.1" fill="none" stroke="#000080" stroke-width=".5"></circle><path d="M12 6v4m-2-2h4m-3.4-1.4 2.8 2.8m0-2.8-2.8 2.8" stroke="#000080" stroke-width=".35"></path></svg><span>हिन्दी</span></a></div></nav></details></nav>
 
 <article>
-<h1>Estratégia de trading do Fast Money Bot</h1>
-<p>O Fast Money Bot (FMB) é um sistema automatizado de negociação no mercado de câmbio.</p>
-<h2>1. Estratégia de trading</h2>
-<p>O FMB se baseia em três cestas de operações, cada uma com sua própria lógica de negociação.</p>
+<h1>Estratégia de trading do <span class="protected-name">Fast Money Bot</span></h1>
+<p><span class="sentence-lead">O </span><span class="protected-name">Fast Money Bot</span> (FMB) é um sistema automatizado de negociação no mercado de câmbio.</p>
+<h2><span class="protected-name">1</span>. Estratégia de trading</h2>
+<p><span class="sentence-lead">O </span>FMB se baseia em três cestas de operações, cada uma com sua própria lógica de negociação.</p>
 <h3><strong>Cesta de tendência</strong></h3>
 <p>Destina-se a operar na direção do movimento principal do preço: compras em uma tendência de alta e vendas em uma tendência de baixa.</p>
 <h3><strong>Cesta</strong><strong> de contratendência</strong></h3>
 <p>Baseia-se em uma característica importante do mercado de câmbio: as retrações.</p>
-<p>Uma retração é um movimento temporário do preço contra a tendência principal. Grandes participantes do mercado aproveitam as retrações para montar posições. O fechamento de operações e a execução de ordens em sentido contrário contribuem para que elas ocorram.</p>
-<p>Mesmo em uma tendência forte, o preço se move em ondas. As retrações são parte inerente do mercado de câmbio. Essa característica fundamenta a estratégia de contratendência do FMB, que utiliza o cálculo do preço médio.</p>
+<p><span class="sentence-lead">Uma </span>retração é um movimento temporário do preço contra a tendência principal. Grandes participantes do mercado aproveitam as retrações para montar posições. <span class="sentence-lead">O </span>fechamento de operações e a execução de ordens em sentido contrário contribuem para que elas ocorram.</p>
+<p>Mesmo em uma tendência forte, o preço se move em ondas. <span class="sentence-lead">As </span>retrações são parte inerente do mercado de câmbio. <span class="sentence-lead">Essa </span>característica fundamenta a estratégia de contratendência do FMB, que utiliza o cálculo do preço médio.</p>
 <h3><strong>Compensador</strong></h3>
 <p>Desenvolvimento exclusivo do FMB, destinado a operar em movimentos laterais, compensar a carga operacional e acelerar a recuperação do capital.</p>
-<figure class="fmb-article-figure" data-figure="strategy-1"></figure>
-<p>As três cestas funcionam simultaneamente e se complementam, permitindo aproveitar diferentes movimentos do mercado em um único sistema de negociação.</p>
-<h2>2. Tecnologias de negociação</h2>
-<p>As três cestas usam algoritmos próprios para gerenciar dinamicamente os parâmetros de negociação.</p>
-<p>Isso permite:</p>
+<figure class="fmb-article-figure" data-figure="strategy-1"><figcaption>Principais movimentos do mercado de câmbio</figcaption><div class="strategy-market-grid"><div><svg viewBox="-8 -8 266 176" aria-hidden="true">
+      <path class="strategy-gridlines" d="M0 10h250 M0 47h250 M0 85h250 M0 123h250 M0 158h250"></path>
+      <polyline class="trend" points="6,156 47,112 78,128 121,64 153,83 193,15 246,33"></polyline><polyline class="pullback" points="47,112 78,128"></polyline><polyline class="pullback" points="121,64 153,83"></polyline><polyline class="pullback" points="193,15 246,33"></polyline>
+    </svg><strong data-prose-block="">Tendência de alta</strong></div><div><svg viewBox="-8 -8 266 176" aria-hidden="true">
+      <path class="strategy-gridlines" d="M0 10h250 M0 47h250 M0 85h250 M0 123h250 M0 158h250"></path>
+      <polyline class="sideways" points="6,85 44,25 82,106 121,20 164,102 205,28 246,72"></polyline>
+    </svg><strong data-prose-block="">Movimento lateral</strong></div><div><svg viewBox="-8 -8 266 176" aria-hidden="true">
+      <path class="strategy-gridlines" d="M0 10h250 M0 47h250 M0 85h250 M0 123h250 M0 158h250"></path>
+      <polyline class="trend" points="6,0 45,48 73,28 116,94 146,73 185,139 211,119 246,157"></polyline><polyline class="pullback" points="45,48 73,28"></polyline><polyline class="pullback" points="116,94 146,73"></polyline><polyline class="pullback" points="185,139 211,119"></polyline>
+    </svg><strong data-prose-block="">Tendência de baixa</strong></div></div><ul class="fmb-figure-legend"><li><i class="trend" aria-hidden="true"></i>Tendência</li><li><i class="pullback" aria-hidden="true"></i>Retrações</li><li><i class="sideways" aria-hidden="true"></i>Movimento lateral</li></ul><p class="fmb-figure-note">Representação esquemática do movimento do preço</p></figure>
+<p><span class="sentence-lead">As </span>três cestas funcionam simultaneamente e se complementam, permitindo aproveitar diferentes movimentos do mercado em um único sistema de negociação.</p>
+<h2><span class="protected-name">2</span>. Tecnologias de negociação</h2>
+<p><span class="sentence-lead">As </span>três cestas usam algoritmos próprios para gerenciar dinamicamente os parâmetros de negociação.</p>
+<p><span class="sentence-lead">Isso </span>permite:</p>
 <ul>
 <li>Aproveitar melhor pequenos movimentos de preço em um mercado calmo.</li>
 <li>Adaptar a intensidade de negociação às mudanças na atividade do mercado.</li>
 <li>Gerenciar a carga operacional durante tendências prolongadas.</li>
 <li>Reduzir o tamanho da retração necessária para fechar uma cesta de operações.</li>
 </ul>
-<h2>3. Configuração de negociação</h2>
+<h2><span class="protected-name">3</span>. Configuração de negociação</h2>
 <ul>
-<li><strong>Par de moedas: </strong>EUR/USD.</li>
-<li><strong>Período gráfico: </strong>M1 (1 minuto).</li>
+<li><strong><span class="sentence-lead">Par </span>de moedas: </strong>EUR/USD.</li>
+<li><strong>Período gráfico: </strong>M1 (<span class="protected-name">1 minuto</span>).</li>
 <li><strong>Configuração: </strong>agressiva.</li>
 </ul>
-<p>O par EUR/USD foi escolhido pela alta liquidez e pelos custos de negociação relativamente baixos.</p>
-<p>O período gráfico de um minuto permite aproveitar até movimentos pequenos de preço, e os ajustes agressivos proporcionam maior intensidade de negociação.</p>
-<h2>4. Capital de negociação e de reserva</h2>
-<p>Durante tendências prolongadas, a carga operacional pode aumentar. Para manter o funcionamento do algoritmo nesses períodos, recomenda-se dispor de capital de reserva e utilizá-lo.</p>
+<p><span class="sentence-lead">O </span>par EUR/USD foi escolhido pela alta liquidez e pelos custos de negociação relativamente baixos.</p>
+<p><span class="sentence-lead">O </span>período gráfico de um minuto permite aproveitar até movimentos pequenos de preço, e os ajustes agressivos proporcionam maior intensidade de negociação.</p>
+<h2><span class="protected-name">4</span>. Capital de negociação e de reserva</h2>
+<p>Durante tendências prolongadas, a carga operacional pode aumentar. <span class="sentence-lead">Para </span>manter o funcionamento do algoritmo nesses períodos, recomenda-se dispor de capital de reserva e utilizá-lo.</p>
 <p><strong>Capital de negociação</strong> é o conjunto de recursos usados diretamente nas operações.</p>
 <p><strong>Capital de reserva</strong> é o conjunto de recursos mantidos separadamente e usados quando necessário.</p>
-<p>A opção preferencial para manter a reserva é outra conta na mesma corretora. Isso permite transferir recursos rapidamente para a conta de negociação.</p>
-<figure class="fmb-article-figure" data-figure="strategy-2"></figure>
-<p>A distribuição do capital e o uso da reserva são detalhados no artigo “Regras de negociação”.</p>
-<h2>5. Gestão do capital de negociação</h2>
-<p>A abordagem de negociação do Fast Money Bot prevê a retirada mensal dos lucros da conta do robô, de modo que o saldo volte ao valor inicial.</p>
-<p>O objetivo principal dessa abordagem é manter acessível a entrada de novos participantes no FMB, independentemente do tempo de funcionamento do algoritmo e do resultado financeiro acumulado.</p>
-<p>Os participantes determinam por conta própria o valor de seu capital de negociação e a frequência de retirada dos lucros.</p>
+<p><span class="sentence-lead">A </span>opção preferencial para manter a reserva é outra conta na mesma corretora. <span class="sentence-lead">Isso </span>permite transferir recursos rapidamente para a conta de negociação.</p>
+<figure class="fmb-article-figure" data-figure="strategy-2"><figcaption>Estrutura do capital</figcaption><div class="strategy-capital-grid"><div><svg class="strategy-capital-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M6 15l4-5 4 3 6-7"></path></svg>
+      <strong data-prose-block="">Capital de negociação</strong><p>Usado para negociar</p>
+      <div class="strategy-account"><strong data-prose-block="">Conta de negociação</strong><small data-prose-block="">Capital ativo</small></div>
+    </div><div><svg class="strategy-capital-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"></rect><path d="M3 10h18m-7 4h3"></path></svg>
+      <strong data-prose-block="">Capital de reserva</strong><p>Mantido fora das operações</p>
+      <div class="strategy-account"><strong data-prose-block="">Outra conta na mesma corretora</strong><small data-prose-block="">Opção preferencial</small></div><div class="strategy-account"><strong data-prose-block="">Conta bancária / cartão</strong><small data-prose-block="">Opção alternativa</small></div>
+    </div>
+    <svg class="strategy-capital-arrow" aria-hidden="true">
+      <line x1="75%" y1="0" x2="75%" y2="23"></line>
+      <line x1="75%" y1="23" x2="25%" y2="23"></line>
+      <line x1="25%" y1="23" x2="25%" y2="2"></line>
+      <svg x="25%" width="12" height="12" overflow="visible"><path d="M-5 7 0 2 5 7"></path></svg>
+    </svg>
+  </div><p class="fmb-figure-note">Transferência de recursos quando necessário</p></figure>
+<p><span class="sentence-lead">A </span>distribuição do capital e o uso da reserva são detalhados no artigo “<span class="protected-name">Regras</span> <span class="protected-name">de</span> <span class="protected-name">negociação</span>”.</p>
+<h2><span class="protected-name">5</span>. Gestão do capital de negociação</h2>
+<p><span class="sentence-lead">A </span>abordagem de negociação do <span class="protected-name">Fast Money Bot</span> prevê a retirada mensal dos lucros da conta do robô, de modo que o saldo volte ao valor inicial.</p>
+<p><span class="sentence-lead">O </span>objetivo principal dessa abordagem é manter acessível a entrada de novos participantes no FMB, independentemente do tempo de funcionamento do algoritmo e do resultado financeiro acumulado.</p>
+<p><span class="sentence-lead">Os </span>participantes determinam por conta própria o valor de seu capital de negociação e a frequência de retirada dos lucros.</p>
 
-</article>
+<!-- fmb-article-footer --><nav class="fmb-article-links" data-fmb-article-footer aria-label="Todos os artigos"><a href="../report/?view=telegram"><span>Relatório analítico de IA</span></a><a href="../rules/?view=telegram"><span>Regras para operar com o FMB</span></a><button type="button" class="button secondary" hidden>Fechar artigos</button></nav><!-- /fmb-article-footer --></article>
 </main>
 </body>
 </html>

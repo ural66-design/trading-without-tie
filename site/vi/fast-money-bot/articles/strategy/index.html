@@ -9,73 +9,94 @@
 <link rel="icon" href="../../../../assets/tabs/fmb.svg" type="image/svg+xml">
 <link rel="preload" href="../../../../assets/fonts/font-4.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../../../assets/fonts/font-6.woff2" as="font" type="font/woff2" crossorigin>
-<style>html[data-fmb-article-loading] main.panel { visibility: hidden; }</style>
-<script>
-document.documentElement.setAttribute('data-fmb-article-loading', '');
-setTimeout(() => {
-  if (!document.documentElement.hasAttribute('data-fmb-article-loading')) return;
-  for (const link of document.querySelectorAll('link[rel="stylesheet"]')) {
-    if (link.sheet) continue;
-    link.addEventListener('load', () => link.removeAttribute('media'), { once: true });
-    link.media = 'not all';
-  }
-  document.documentElement.removeAttribute('data-fmb-article-loading');
-}, 8000);
-</script>
-<link rel="stylesheet" href="../../../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../../../assets/fonts/fonts-articles-optional.css">
 <link rel="stylesheet" href="../../../../src/site.css?v=faq-edges">
 <link rel="stylesheet" href="../../../../src/fmb-articles.css?v=table-centers">
-<script type="module" src="../../../../src/fmb-timezone.js?v=visual-262"></script>
-<script type="module" src="../../../../src/fmb-articles.js?v=article-ready" onerror="document.documentElement.removeAttribute('data-fmb-article-loading')"></script>
-</head>
-<body class="guide fmb fmb-guide telegram-guide fmb-articles fmb-strategy" data-page="fmb-articles">
-<main class="panel"><nav class="internal-nav mini-app-nav" aria-label="Trang chủ"><a data-article-nav class="back" href="../" aria-label="Quay lại mục lục"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M14 8H2.5m4-4-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="back" href="/vi/" aria-label="Trang chủ"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 7.5 8 2l6 5.5V14h-4V9.5H6V14H2Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><details class="language-picker"><summary aria-label="Chọn ngôn ngữ"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#da251d" d="M0 0h24v16H0z"/><path fill="#ff0" d="m12 3 1.2 3.8h4L14 9.1l1.2 3.8-3.2-2.4-3.2 2.4L10 9.1 6.8 6.8h4z"/></svg><span>VI</span></summary><nav class="language-menu"><div><a href="/ru/fast-money-bot/articles/strategy/" lang="ru" hreflang="ru" data-lang="ru"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="5.33333" fill="#fff"/><rect y="5.33333" width="24" height="5.33333" fill="#0039a6"/><rect y="10.6667" width="24" height="5.33333" fill="#d52b1e"/></svg><span>Русский</span></a><a href="/en/fast-money-bot/articles/strategy/" lang="en" hreflang="en" data-lang="en"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#012169" d="M0 0h24v16H0z"/><path d="m0 0 24 16M24 0 0 16" stroke="#fff" stroke-width="4"/><path d="m0 0 24 16M24 0 0 16" stroke="#c8102e" stroke-width="1.5"/><path d="M12 0v16M0 8h24" stroke="#fff" stroke-width="6"/><path d="M12 0v16M0 8h24" stroke="#c8102e" stroke-width="3"/></svg><span>English</span></a><a href="/es/fast-money-bot/articles/strategy/" lang="es" hreflang="es" data-lang="es"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#aa151b" d="M0 0h24v16H0z"/><path fill="#f1bf00" d="M0 4h24v8H0z"/></svg><span>Español</span></a><a href="/pt-BR/fast-money-bot/articles/strategy/" lang="pt-BR" hreflang="pt-BR" data-lang="pt-BR"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#009b3a" d="M0 0h24v16H0z"/><path fill="#ffdf00" d="m12 2 10 6-10 6L2 8z"/><circle cx="12" cy="8" r="4" fill="#002776"/><path d="M8.3 6.6q4 .1 7.4 3" fill="none" stroke="#fff" stroke-width="1"/></svg><span>Português (Brasil)</span></a><a href="/tr/fast-money-bot/articles/strategy/" lang="tr" hreflang="tr" data-lang="tr"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#e30a17" d="M0 0h24v16H0z"/><circle cx="10" cy="8" r="5" fill="#fff"/><circle cx="11.5" cy="8" r="4" fill="#e30a17"/><path fill="#fff" d="m17 5 .8 2.1H20l-1.8 1.3.7 2.2L17 9.2l-1.9 1.4.7-2.2L14 7.1h2.2z"/></svg><span>Türkçe</span></a><a href="/fil/fast-money-bot/articles/strategy/" lang="fil" hreflang="fil" data-lang="fil"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="8" fill="#0038a8"/><rect y="8" width="24" height="8" fill="#ce1126"/><path fill="#fff" d="m0 0 13 8L0 16z"/><circle cx="4.5" cy="8" r="2" fill="#fcd116"/><path d="M4.5 5v6m-3-3h6m-5-2 4 4m0-4-4 4" stroke="#fcd116" stroke-width=".6"/><path fill="#fcd116" d="m1.5 2 .8 1.8H.7zM1.5 12l.8 1.8H.7zM10 7l.8 1.8H9.2z"/></svg><span>Filipino</span></a><a href="/id/fast-money-bot/articles/strategy/" lang="id" hreflang="id" data-lang="id"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="8" fill="#ff0000"/><rect y="8" width="24" height="8" fill="#fff"/></svg><span>Bahasa Indonesia</span></a><a href="/ms/fast-money-bot/articles/strategy/" lang="ms" hreflang="ms" data-lang="ms"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="1.14286" fill="#cc0001"/><rect y="1.14286" width="24" height="1.14286" fill="#fff"/><rect y="2.28571" width="24" height="1.14286" fill="#cc0001"/><rect y="3.42857" width="24" height="1.14286" fill="#fff"/><rect y="4.57143" width="24" height="1.14286" fill="#cc0001"/><rect y="5.71429" width="24" height="1.14286" fill="#fff"/><rect y="6.85714" width="24" height="1.14286" fill="#cc0001"/><rect y="8" width="24" height="1.14286" fill="#fff"/><rect y="9.14286" width="24" height="1.14286" fill="#cc0001"/><rect y="10.2857" width="24" height="1.14286" fill="#fff"/><rect y="11.4286" width="24" height="1.14286" fill="#cc0001"/><rect y="12.5714" width="24" height="1.14286" fill="#fff"/><rect y="13.7143" width="24" height="1.14286" fill="#cc0001"/><rect y="14.8571" width="24" height="1.14286" fill="#fff"/><path fill="#010066" d="M0 0h13v9H0z"/><circle cx="5" cy="4.5" r="3.2" fill="#fc0"/><circle cx="6" cy="4" r="2.7" fill="#010066"/><path fill="#fc0" d="m9 1.5.6 1.8 1.8-.6-1 1.6 1.7 1-2-.1-.2 2-.9-1.7-1.6 1 .6-1.8L6.3 4l1.9-.2z"/></svg><span>Bahasa Melayu</span></a><a href="/th/fast-money-bot/articles/strategy/" lang="th" hreflang="th" data-lang="th"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="2.66667" fill="#a51931"/><rect y="2.66667" width="24" height="2.66667" fill="#fff"/><rect y="5.33333" width="24" height="2.66667" fill="#2d2a4a"/><rect y="8" width="24" height="2.66667" fill="#2d2a4a"/><rect y="10.6667" width="24" height="2.66667" fill="#fff"/><rect y="13.3333" width="24" height="2.66667" fill="#a51931"/></svg><span>ไทย</span></a><a href="/vi/fast-money-bot/articles/strategy/" lang="vi" hreflang="vi" data-lang="vi" aria-current="page"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#da251d" d="M0 0h24v16H0z"/><path fill="#ff0" d="m12 3 1.2 3.8h4L14 9.1l1.2 3.8-3.2-2.4-3.2 2.4L10 9.1 6.8 6.8h4z"/></svg><span>Tiếng Việt</span></a><a href="/hi/fast-money-bot/articles/strategy/" lang="hi" hreflang="hi" data-lang="hi"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="5.33333" fill="#ff9933"/><rect y="5.33333" width="24" height="5.33333" fill="#fff"/><rect y="10.6667" width="24" height="5.33333" fill="#138808"/><circle cx="12" cy="8" r="2.1" fill="none" stroke="#000080" stroke-width=".5"/><path d="M12 6v4m-2-2h4m-3.4-1.4 2.8 2.8m0-2.8-2.8 2.8" stroke="#000080" stroke-width=".35"/></svg><span>हिन्दी</span></a></div></nav></details></nav>
+<script type="module" src="../../../../src/fmb-timezone.js?v=article-nav-static-1"></script>
+<script type="module" src="../../../../src/fmb-articles.js?v=stable-first-paint"></script>
+<link rel="stylesheet" href="../../../../src/fmb-articles-stable.css"></head>
+<body class="guide fmb fmb-guide telegram-guide fmb-articles fmb-strategy" data-page="fmb-articles"><!-- fmb-article-mode --><script>
+if(new URLSearchParams(location.search).get('view')==='telegram'){
+  document.documentElement.dataset.fmbArticleView='telegram';
+  document.body.classList.add('telegram-view');
+  document.addEventListener('click',event=>{
+    const a=event.target.closest?.('[data-article-nav]');
+    if(!a)return;
+    const url=new URL(a.href);
+    url.searchParams.set('view','telegram');
+    a.href=url.href;
+  },true);
+}
+</script><!-- /fmb-article-mode -->
+<main class="panel"><nav class="internal-nav mini-app-nav" aria-label="Trang chủ"><a data-article-nav="" class="back" href="../" aria-label="Quay lại mục lục"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M14 8H2.5m4-4-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><a class="back" href="/vi/" aria-label="Trang chủ"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 7.5 8 2l6 5.5V14h-4V9.5H6V14H2Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><details class="language-picker"><summary aria-label="Chọn ngôn ngữ"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#da251d" d="M0 0h24v16H0z"></path><path fill="#ff0" d="m12 3 1.2 3.8h4L14 9.1l1.2 3.8-3.2-2.4-3.2 2.4L10 9.1 6.8 6.8h4z"></path></svg><span>VI</span></summary><nav class="language-menu"><div><a href="/ru/fast-money-bot/articles/strategy/" lang="ru" hreflang="ru" data-lang="ru"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="5.33333" fill="#fff"></rect><rect y="5.33333" width="24" height="5.33333" fill="#0039a6"></rect><rect y="10.6667" width="24" height="5.33333" fill="#d52b1e"></rect></svg><span>Русский</span></a><a href="/en/fast-money-bot/articles/strategy/" lang="en" hreflang="en" data-lang="en"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#012169" d="M0 0h24v16H0z"></path><path d="m0 0 24 16M24 0 0 16" stroke="#fff" stroke-width="4"></path><path d="m0 0 24 16M24 0 0 16" stroke="#c8102e" stroke-width="1.5"></path><path d="M12 0v16M0 8h24" stroke="#fff" stroke-width="6"></path><path d="M12 0v16M0 8h24" stroke="#c8102e" stroke-width="3"></path></svg><span>English</span></a><a href="/es/fast-money-bot/articles/strategy/" lang="es" hreflang="es" data-lang="es"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#aa151b" d="M0 0h24v16H0z"></path><path fill="#f1bf00" d="M0 4h24v8H0z"></path></svg><span>Español</span></a><a href="/pt-BR/fast-money-bot/articles/strategy/" lang="pt-BR" hreflang="pt-BR" data-lang="pt-BR"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#009b3a" d="M0 0h24v16H0z"></path><path fill="#ffdf00" d="m12 2 10 6-10 6L2 8z"></path><circle cx="12" cy="8" r="4" fill="#002776"></circle><path d="M8.3 6.6q4 .1 7.4 3" fill="none" stroke="#fff" stroke-width="1"></path></svg><span>Português (Brasil)</span></a><a href="/tr/fast-money-bot/articles/strategy/" lang="tr" hreflang="tr" data-lang="tr"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#e30a17" d="M0 0h24v16H0z"></path><circle cx="10" cy="8" r="5" fill="#fff"></circle><circle cx="11.5" cy="8" r="4" fill="#e30a17"></circle><path fill="#fff" d="m17 5 .8 2.1H20l-1.8 1.3.7 2.2L17 9.2l-1.9 1.4.7-2.2L14 7.1h2.2z"></path></svg><span>Türkçe</span></a><a href="/fil/fast-money-bot/articles/strategy/" lang="fil" hreflang="fil" data-lang="fil"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="8" fill="#0038a8"></rect><rect y="8" width="24" height="8" fill="#ce1126"></rect><path fill="#fff" d="m0 0 13 8L0 16z"></path><circle cx="4.5" cy="8" r="2" fill="#fcd116"></circle><path d="M4.5 5v6m-3-3h6m-5-2 4 4m0-4-4 4" stroke="#fcd116" stroke-width=".6"></path><path fill="#fcd116" d="m1.5 2 .8 1.8H.7zM1.5 12l.8 1.8H.7zM10 7l.8 1.8H9.2z"></path></svg><span>Filipino</span></a><a href="/id/fast-money-bot/articles/strategy/" lang="id" hreflang="id" data-lang="id"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="8" fill="#ff0000"></rect><rect y="8" width="24" height="8" fill="#fff"></rect></svg><span>Bahasa Indonesia</span></a><a href="/ms/fast-money-bot/articles/strategy/" lang="ms" hreflang="ms" data-lang="ms"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="1.14286" fill="#cc0001"></rect><rect y="1.14286" width="24" height="1.14286" fill="#fff"></rect><rect y="2.28571" width="24" height="1.14286" fill="#cc0001"></rect><rect y="3.42857" width="24" height="1.14286" fill="#fff"></rect><rect y="4.57143" width="24" height="1.14286" fill="#cc0001"></rect><rect y="5.71429" width="24" height="1.14286" fill="#fff"></rect><rect y="6.85714" width="24" height="1.14286" fill="#cc0001"></rect><rect y="8" width="24" height="1.14286" fill="#fff"></rect><rect y="9.14286" width="24" height="1.14286" fill="#cc0001"></rect><rect y="10.2857" width="24" height="1.14286" fill="#fff"></rect><rect y="11.4286" width="24" height="1.14286" fill="#cc0001"></rect><rect y="12.5714" width="24" height="1.14286" fill="#fff"></rect><rect y="13.7143" width="24" height="1.14286" fill="#cc0001"></rect><rect y="14.8571" width="24" height="1.14286" fill="#fff"></rect><path fill="#010066" d="M0 0h13v9H0z"></path><circle cx="5" cy="4.5" r="3.2" fill="#fc0"></circle><circle cx="6" cy="4" r="2.7" fill="#010066"></circle><path fill="#fc0" d="m9 1.5.6 1.8 1.8-.6-1 1.6 1.7 1-2-.1-.2 2-.9-1.7-1.6 1 .6-1.8L6.3 4l1.9-.2z"></path></svg><span>Bahasa Melayu</span></a><a href="/th/fast-money-bot/articles/strategy/" lang="th" hreflang="th" data-lang="th"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="2.66667" fill="#a51931"></rect><rect y="2.66667" width="24" height="2.66667" fill="#fff"></rect><rect y="5.33333" width="24" height="2.66667" fill="#2d2a4a"></rect><rect y="8" width="24" height="2.66667" fill="#2d2a4a"></rect><rect y="10.6667" width="24" height="2.66667" fill="#fff"></rect><rect y="13.3333" width="24" height="2.66667" fill="#a51931"></rect></svg><span>ไทย</span></a><a href="/vi/fast-money-bot/articles/strategy/" lang="vi" hreflang="vi" data-lang="vi" aria-current="page"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#da251d" d="M0 0h24v16H0z"></path><path fill="#ff0" d="m12 3 1.2 3.8h4L14 9.1l1.2 3.8-3.2-2.4-3.2 2.4L10 9.1 6.8 6.8h4z"></path></svg><span>Tiếng Việt</span></a><a href="/hi/fast-money-bot/articles/strategy/" lang="hi" hreflang="hi" data-lang="hi"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="5.33333" fill="#ff9933"></rect><rect y="5.33333" width="24" height="5.33333" fill="#fff"></rect><rect y="10.6667" width="24" height="5.33333" fill="#138808"></rect><circle cx="12" cy="8" r="2.1" fill="none" stroke="#000080" stroke-width=".5"></circle><path d="M12 6v4m-2-2h4m-3.4-1.4 2.8 2.8m0-2.8-2.8 2.8" stroke="#000080" stroke-width=".35"></path></svg><span>हिन्दी</span></a></div></nav></details></nav>
 
 <article>
-<h1>Chiến lược giao dịch của Fast Money Bot</h1>
-<p>Fast Money Bot (FMB) là hệ thống giao dịch tự động trên thị trường ngoại hối.</p>
-<h2>1. Chiến lược giao dịch</h2>
-<p>FMB dựa trên ba nhóm giao dịch, mỗi nhóm vận hành theo logic giao dịch riêng.</p>
-<h3><strong>Nhóm giao dịch theo xu hướng</strong></h3>
-<p>Nhóm này được thiết kế để giao dịch theo hướng biến động chính của giá: mua trong xu hướng tăng và bán trong xu hướng giảm.</p>
-<h3><strong>Nhóm giao dịch</strong><strong> ngược xu hướng</strong></h3>
-<p>Nhóm này dựa trên một đặc điểm quan trọng của thị trường ngoại hối: các nhịp điều chỉnh.</p>
-<p>Nhịp điều chỉnh là chuyển động tạm thời của giá ngược với xu hướng chính. Các nhà giao dịch lớn tận dụng các nhịp điều chỉnh để tích lũy vị thế, còn việc đóng giao dịch và khớp lệnh ngược chiều góp phần tạo ra những nhịp này.</p>
-<p>Ngay cả khi xu hướng mạnh, giá vẫn biến động theo từng đợt sóng. Các nhịp điều chỉnh là một phần tất yếu của thị trường ngoại hối. Chiến lược ngược xu hướng của FMB dựa trên đặc điểm này và áp dụng phương pháp bình quân giá.</p>
-<h3><strong>Cơ chế bù trừ</strong></h3>
-<p>Đây là phát triển riêng của FMB, được thiết kế để giao dịch khi thị trường đi ngang, bù đắp tải giao dịch và đẩy nhanh quá trình phục hồi vốn.</p>
-<figure class="fmb-article-figure" data-figure="strategy-1"></figure>
-<p>Cả ba nhóm hoạt động đồng thời và bổ trợ cho nhau, cho phép tận dụng các biến động khác nhau của thị trường trong cùng một hệ thống giao dịch.</p>
-<h2>2. Công nghệ giao dịch</h2>
-<p>Cả ba nhóm đều có thuật toán riêng để quản lý linh hoạt các thông số giao dịch.</p>
-<p>Nhờ đó có thể:</p>
+<h1>Chiến lược giao dịch của <span class="protected-name">Fast Money Bot</span></h1>
+<p><span class="protected-name">Fast Money Bot</span> (FMB) là hệ thống giao dịch tự động trên thị trường ngoại hối.</p>
+<h2><span class="protected-name">1</span>. Chiến lược giao dịch</h2>
+<p><span class="sentence-lead">FMB </span>dựa trên ba nhóm giao dịch, mỗi nhóm vận hành theo logic giao dịch riêng.</p>
+<h3><strong><span class="sentence-lead">Nhóm </span>giao dịch theo xu hướng</strong></h3>
+<p><span class="sentence-lead">Nhóm </span>này được thiết kế để giao dịch theo hướng biến động chính của giá: mua trong xu hướng tăng và bán trong xu hướng giảm.</p>
+<h3><strong><span class="sentence-lead">Nhóm </span>giao dịch</strong><strong> ngược xu hướng</strong></h3>
+<p><span class="sentence-lead">Nhóm </span>này dựa trên một đặc điểm quan trọng của thị trường ngoại hối: các nhịp điều chỉnh.</p>
+<p><span class="sentence-lead">Nhịp </span>điều chỉnh là chuyển động tạm thời của giá ngược với xu hướng chính. <span class="sentence-lead">Các </span>nhà giao dịch lớn tận dụng các nhịp điều chỉnh để tích lũy vị thế, còn việc đóng giao dịch và khớp lệnh ngược chiều góp phần tạo ra những nhịp này.</p>
+<p><span class="sentence-lead">Ngay </span>cả khi xu hướng mạnh, giá vẫn biến động theo từng đợt sóng. <span class="sentence-lead">Các </span>nhịp điều chỉnh là một phần tất yếu của thị trường ngoại hối. Chiến lược ngược xu hướng của FMB dựa trên đặc điểm này và áp dụng phương pháp bình quân giá.</p>
+<h3><strong><span class="sentence-lead">Cơ </span>chế bù trừ</strong></h3>
+<p><span class="sentence-lead">Đây </span>là phát triển riêng của FMB, được thiết kế để giao dịch khi thị trường đi ngang, bù đắp tải giao dịch và đẩy nhanh quá trình phục hồi vốn.</p>
+<figure class="fmb-article-figure" data-figure="strategy-1"><figcaption><span class="sentence-lead">Các </span>biến động chính của thị trường ngoại hối</figcaption><div class="strategy-market-grid"><div><svg viewBox="-8 -8 266 176" aria-hidden="true">
+      <path class="strategy-gridlines" d="M0 10h250 M0 47h250 M0 85h250 M0 123h250 M0 158h250"></path>
+      <polyline class="trend" points="6,156 47,112 78,128 121,64 153,83 193,15 246,33"></polyline><polyline class="pullback" points="47,112 78,128"></polyline><polyline class="pullback" points="121,64 153,83"></polyline><polyline class="pullback" points="193,15 246,33"></polyline>
+    </svg><strong data-prose-block="">Xu hướng tăng</strong></div><div><svg viewBox="-8 -8 266 176" aria-hidden="true">
+      <path class="strategy-gridlines" d="M0 10h250 M0 47h250 M0 85h250 M0 123h250 M0 158h250"></path>
+      <polyline class="sideways" points="6,85 44,25 82,106 121,20 164,102 205,28 246,72"></polyline>
+    </svg><strong data-prose-block="">Đi ngang</strong></div><div><svg viewBox="-8 -8 266 176" aria-hidden="true">
+      <path class="strategy-gridlines" d="M0 10h250 M0 47h250 M0 85h250 M0 123h250 M0 158h250"></path>
+      <polyline class="trend" points="6,0 45,48 73,28 116,94 146,73 185,139 211,119 246,157"></polyline><polyline class="pullback" points="45,48 73,28"></polyline><polyline class="pullback" points="116,94 146,73"></polyline><polyline class="pullback" points="185,139 211,119"></polyline>
+    </svg><strong data-prose-block="">Xu hướng giảm</strong></div></div><ul class="fmb-figure-legend"><li><i class="trend" aria-hidden="true"></i><span class="sentence-lead">Xu </span>hướng</li><li><i class="pullback" aria-hidden="true"></i><span class="sentence-lead">Nhịp </span>điều chỉnh</li><li><i class="sideways" aria-hidden="true"></i><span class="sentence-lead">Đi </span>ngang</li></ul><p class="fmb-figure-note"><span class="sentence-lead">Sơ </span>đồ biến động giá</p></figure>
+<p><span class="sentence-lead">Cả </span>ba nhóm hoạt động đồng thời và bổ trợ cho nhau, cho phép tận dụng các biến động khác nhau của thị trường trong cùng một hệ thống giao dịch.</p>
+<h2><span class="protected-name">2</span>. <span class="sentence-lead">Công </span>nghệ giao dịch</h2>
+<p><span class="sentence-lead">Cả </span>ba nhóm đều có thuật toán riêng để quản lý linh hoạt các thông số giao dịch.</p>
+<p><span class="sentence-lead">Nhờ </span>đó có thể:</p>
 <ul>
-<li>Tận dụng hiệu quả hơn những biến động giá nhỏ khi thị trường yên ắng.</li>
-<li>Điều chỉnh cường độ giao dịch theo thay đổi trong hoạt động thị trường.</li>
-<li>Quản lý tải giao dịch trong các xu hướng kéo dài.</li>
-<li>Giảm độ lớn của nhịp điều chỉnh cần thiết để đóng một nhóm giao dịch.</li>
+<li><span class="sentence-lead">Tận </span>dụng hiệu quả hơn những biến động giá nhỏ khi thị trường yên ắng.</li>
+<li><span class="sentence-lead">Điều </span>chỉnh cường độ giao dịch theo thay đổi trong hoạt động thị trường.</li>
+<li><span class="sentence-lead">Quản </span>lý tải giao dịch trong các xu hướng kéo dài.</li>
+<li><span class="sentence-lead">Giảm </span>độ lớn của nhịp điều chỉnh cần thiết để đóng một nhóm giao dịch.</li>
 </ul>
-<h2>3. Cấu hình giao dịch</h2>
+<h2><span class="protected-name">3</span>. <span class="sentence-lead">Cấu </span>hình giao dịch</h2>
 <ul>
-<li><strong>Cặp tiền tệ: </strong>EUR/USD.</li>
-<li><strong>Khung thời gian: </strong>M1 (1 phút).</li>
-<li><strong>Cấu hình: </strong>mạnh.</li>
+<li><strong><span class="sentence-lead">Cặp </span>tiền tệ: </strong>EUR/USD.</li>
+<li><strong>Khung thời gian: </strong>M1 (<span class="protected-name">1 phút</span>).</li>
+<li><strong><span class="sentence-lead">Cấu </span>hình: </strong>mạnh.</li>
 </ul>
 <p>EUR/USD được chọn nhờ tính thanh khoản cao và chi phí giao dịch tương đối thấp.</p>
 <p>Khung thời gian một phút cho phép tận dụng cả những biến động giá nhỏ, còn thiết lập mạnh làm tăng cường độ giao dịch.</p>
-<h2>4. Vốn giao dịch và vốn dự phòng</h2>
-<p>Trong các xu hướng kéo dài, tải giao dịch có thể tăng. Để duy trì hoạt động của thuật toán trong những giai đoạn đó, nên chuẩn bị và sử dụng vốn dự phòng.</p>
-<p><strong>Vốn giao dịch</strong> là khoản tiền được sử dụng trực tiếp để giao dịch.</p>
-<p><strong>Vốn dự phòng</strong> là khoản tiền được lưu giữ riêng và sử dụng khi cần.</p>
-<p>Nên giữ khoản dự phòng trong một tài khoản khác tại cùng nhà môi giới. Nhờ vậy, tiền có thể được chuyển nhanh vào tài khoản giao dịch.</p>
-<figure class="fmb-article-figure" data-figure="strategy-2"></figure>
-<p>Thông tin chi tiết về phân bổ vốn và sử dụng khoản dự phòng được trình bày trong bài «Quy tắc giao dịch».</p>
-<h2>5. Quản lý vốn giao dịch</h2>
-<p>Phương thức giao dịch của Fast Money Bot dự kiến rút lợi nhuận khỏi tài khoản robot giao dịch hằng tháng để đưa số dư trở về mức ban đầu.</p>
-<p>Mục đích chính của cách làm này là duy trì ngưỡng tham gia ở mức dễ tiếp cận cho người mới sử dụng FMB, bất kể thời gian thuật toán đã vận hành hay kết quả tài chính đã tích lũy.</p>
+<h2><span class="protected-name">4</span>. <span class="sentence-lead">Vốn </span>giao dịch và vốn dự phòng</h2>
+<p>Trong các xu hướng kéo dài, tải giao dịch có thể tăng. <span class="sentence-lead">Để </span>duy trì hoạt động của thuật toán trong những giai đoạn đó, nên chuẩn bị và sử dụng vốn dự phòng.</p>
+<p><strong><span class="sentence-lead">Vốn </span>giao dịch</strong> là khoản tiền được sử dụng trực tiếp để giao dịch.</p>
+<p><strong><span class="sentence-lead">Vốn </span>dự phòng</strong> là khoản tiền được lưu giữ riêng và sử dụng khi cần.</p>
+<p><span class="sentence-lead">Nên </span>giữ khoản dự phòng trong một tài khoản khác tại cùng nhà môi giới. <span class="sentence-lead">Nhờ </span>vậy, tiền có thể được chuyển nhanh vào tài khoản giao dịch.</p>
+<figure class="fmb-article-figure" data-figure="strategy-2"><figcaption><span class="sentence-lead">Cơ </span>cấu vốn</figcaption><div class="strategy-capital-grid"><div><svg class="strategy-capital-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M6 15l4-5 4 3 6-7"></path></svg>
+      <strong data-prose-block="">Vốn giao dịch</strong><p><span class="sentence-lead">Dùng </span>để giao dịch</p>
+      <div class="strategy-account"><strong data-prose-block="">Tài khoản giao dịch</strong><small data-prose-block="">Vốn đang hoạt động</small></div>
+    </div><div><svg class="strategy-capital-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"></rect><path d="M3 10h18m-7 4h3"></path></svg>
+      <strong data-prose-block="">Vốn dự phòng</strong><p><span class="sentence-lead">Giữ </span>ngoài tài khoản giao dịch</p>
+      <div class="strategy-account"><strong data-prose-block="">Tài khoản khác tại cùng nhà môi giới</strong><small data-prose-block="">Phương án ưu tiên</small></div><div class="strategy-account"><strong data-prose-block="">Tài khoản / thẻ ngân hàng</strong><small data-prose-block="">Phương án thay thế</small></div>
+    </div>
+    <svg class="strategy-capital-arrow" aria-hidden="true">
+      <line x1="75%" y1="0" x2="75%" y2="23"></line>
+      <line x1="75%" y1="23" x2="25%" y2="23"></line>
+      <line x1="25%" y1="23" x2="25%" y2="2"></line>
+      <svg x="25%" width="12" height="12" overflow="visible"><path d="M-5 7 0 2 5 7"></path></svg>
+    </svg>
+  </div><p class="fmb-figure-note">Chuyển tiền khi cần</p></figure>
+<p>Thông tin chi tiết về phân bổ vốn và sử dụng khoản dự phòng được trình bày trong bài «<span class="protected-name">Quy</span> <span class="protected-name">tắc</span> <span class="protected-name">giao</span> <span class="protected-name">dịch</span>».</p>
+<h2><span class="protected-name">5</span>. <span class="sentence-lead">Quản </span>lý vốn giao dịch</h2>
+<p>Phương thức giao dịch của <span class="protected-name">Fast Money Bot</span> dự kiến rút lợi nhuận khỏi tài khoản robot giao dịch hằng tháng để đưa số dư trở về mức ban đầu.</p>
+<p><span class="sentence-lead">Mục </span>đích chính của cách làm này là duy trì ngưỡng tham gia ở mức dễ tiếp cận cho người mới sử dụng FMB, bất kể thời gian thuật toán đã vận hành hay kết quả tài chính đã tích lũy.</p>
 <p>Người tham gia tự quyết định quy mô vốn giao dịch của mình và tần suất rút lợi nhuận.</p>
 
-</article>
+<!-- fmb-article-footer --><nav class="fmb-article-links" data-fmb-article-footer aria-label="Tất cả bài viết"><a href="../report/?view=telegram"><span>Báo cáo phân tích AI</span></a><a href="../rules/?view=telegram"><span>Quy tắc giao dịch với FMB</span></a><button type="button" class="button secondary" hidden>Đóng bài viết</button></nav><!-- /fmb-article-footer --></article>
 </main>
 </body>
 </html>

@@ -107,8 +107,16 @@ const slugs = ['strategy', 'report', 'rules'];
 export function initArticleNavigation(webApp, contents) {
   const article = document.querySelector('main > article');
   const current = location.pathname.split('/').filter(Boolean).at(-1);
-  if (!article || !contents || !slugs.includes(current) ||
-      article.querySelector('[data-fmb-article-footer]')) return;
+  if (!article || !contents || !slugs.includes(current)) return;
+  const existing = article.querySelector('[data-fmb-article-footer]');
+  if (existing) {
+    const close = existing.querySelector('button[hidden]');
+    if (close) {
+      close.addEventListener('click', () => webApp.close());
+      close.hidden = false;
+    }
+    return;
+  }
   const lang = document.documentElement.lang;
   const titles = Object.hasOwn(articleTitles, lang) ? articleTitles[lang] : articleTitles.en;
   const [allLabel, closeLabel] = Object.hasOwn(controls, lang) ? controls[lang] : controls.en;
@@ -139,4 +147,14 @@ export function initArticleNavigation(webApp, contents) {
   close.addEventListener('click', () => webApp.close());
   footer.append(close);
   article.append(footer);
+}
+
+export function staticArticleNavigation(current, lang) {
+  const title = Object.hasOwn(articleTitles, lang) ? articleTitles[lang] : articleTitles.en;
+  const [label, close] = Object.hasOwn(controls, lang) ? controls[lang] : controls.en;
+  const esc = text => text.replace(/[&<">]/g, c => ({'&':'&amp;','<':'&lt;','"':'&quot;','>':'&gt;'}[c]));
+  return `<nav class="fmb-article-links" data-fmb-article-footer aria-label="${esc(label)}">`
+    + slugs.filter(slug => slug !== current).map(slug =>
+      `<a href="../${slug}/?view=telegram"><span>${esc(title[slug])}</span></a>`).join('')
+    + `<button type="button" class="button secondary" hidden>${esc(close)}</button></nav>`;
 }

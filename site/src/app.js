@@ -37,9 +37,12 @@ let state=readState(null), storageFailed=false, transfer=null;
 try { transfer=JSON.parse(sessionStorage.getItem('vladimir1:transfer'));sessionStorage.removeItem('vladimir1:transfer'); } catch {}
 const isTransfer=transfer?.target===location.pathname&&Date.now()-transfer.time<30000;
 const picker=document.querySelector('.language-picker');
-const pickerAnchor=document.createComment('language-picker');
-picker.before(pickerAnchor);
-const originalLanguageLinks=[...picker.querySelectorAll('a')].map(a=>a.href);
+const firstFrame=document.legalFirstFrame;
+delete document.legalFirstFrame;
+firstFrame?.fallback.abort();
+const pickerAnchor=firstFrame?.anchor??document.createComment('language-picker');
+if(!firstFrame)picker.before(pickerAnchor);
+const originalLanguageLinks=firstFrame?.originalLanguageLinks??[...picker.querySelectorAll('a')].map(a=>a.href);
 picker.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')picker.open=true;});
 picker.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')picker.open=false;});
 picker.querySelector('summary').addEventListener('click',e=>{
@@ -48,8 +51,9 @@ picker.querySelector('summary').addEventListener('click',e=>{
 picker.addEventListener('focusout',e=>{if(e.relatedTarget&&!picker.contains(e.relatedTarget))picker.open=false;});
 document.addEventListener('pointerdown',e=>{if(!picker.contains(e.target))picker.open=false;});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&picker.open){picker.open=false;picker.querySelector('summary').focus();}});
-let modal=null, lastFocus=null,scrollTop=0,modalRequest=0;
-let legalGutter=null;
+let modal=firstFrame?{kind:'legal',doc:firstFrame.doc}:null;
+let lastFocus=firstFrame?.previousFocus??null,scrollTop=firstFrame?.scrollTop??0,modalRequest=0;
+let legalGutter=firstFrame?.gutter??null;
 const dialog=document.querySelector('#dialog');
 const standaloneCopy=document.querySelector('main.legal-copy');
 const guideURL=new URL(location.href);
@@ -71,24 +75,6 @@ function readingPosition(copy,scroller){
   const index=Math.max(0,sections.findLastIndex(top=>top<=edge));
   const span=sections[index+1]-sections[index];
   return {index,ratio:span>0?Math.min(1,Math.max(0,(edge-sections[index])/span)):0,atStart:scroller.scrollTop<2};
-}
-function restoreReading(copy,scroller,reading){
-  if(reading.atStart){scroller.scrollTop=0;return;}
-  const sections=readingSections(copy);
-  const index=Math.min(reading.index,sections.length-1);
-  const start=sections[index].getBoundingClientRect().top;
-  const end=sections[index+1]?.getBoundingClientRect().top??copy.getBoundingClientRect().bottom;
-  scroller.scrollTop+=start+(end-start)*reading.ratio-readingEdge(scroller);
-}
-function restoreTransferredReading(copy,scroller){
-  if(!isTransfer||!transfer.reading)return;
-  const reading=transfer.reading;
-  document.fonts.ready.then(()=>{
-    // Wait for native navigation and the prose-spacing pass before measuring headings.
-    requestAnimationFrame(()=>requestAnimationFrame(()=>{
-      if(copy.getClientRects().length)restoreReading(copy,scroller,reading);
-    }));
-  });
 }
 let standaloneReading;
 if(standaloneCopy){
@@ -357,15 +343,17 @@ if(page==='guide'){
     });
   }
   save();render();
+  body.setAttribute('data-guide-ready', '');
+  document.documentElement.removeAttribute('data-guide-loading');
   if(!requestedDoc&&returning&&state.count<total&&!isTransfer&&!isHistoryReturn)openModal('restore',null,Boolean(history.state?.vladimirModal));
 }
 if(requestedDoc){
-  const loaded=openModal('legal',requestedDoc,true,history.state?.vladimirModal?.replaceOnClose??true);
-  loaded.then(ready=>{
-    if(ready&&modal?.kind==='legal'&&modal.doc===requestedDoc){
-      const copy=dialog.querySelector('[data-legal-doc]:not([hidden])');
-      if(copy)restoreTransferredReading(copy,dialog);
-    }
-  });
+  const replaceOnClose=history.state?.vladimirModal?.replaceOnClose??true;
+  if(firstFrame?.doc===requestedDoc){
+    // Adopt the already-visible document; never rerender or restore scroll
+    // after the initial HTML has positioned the reader.
+    history.replaceState({...history.state,vladimirModal:{kind:'legal',doc:requestedDoc,base:baseURL,replaceOnClose}},'',location.href);
+  }else{
+    openModal('legal',requestedDoc,true,replaceOnClose);
+  }
 }
-if(standaloneCopy)restoreTransferredReading(standaloneCopy,document.scrollingElement);

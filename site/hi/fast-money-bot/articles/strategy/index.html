@@ -9,73 +9,94 @@
 <link rel="icon" href="../../../../assets/tabs/fmb.svg" type="image/svg+xml">
 <link rel="preload" href="../../../../assets/fonts/font-7.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../../../assets/fonts/font-9.woff2" as="font" type="font/woff2" crossorigin>
-<style>html[data-fmb-article-loading] main.panel { visibility: hidden; }</style>
-<script>
-document.documentElement.setAttribute('data-fmb-article-loading', '');
-setTimeout(() => {
-  if (!document.documentElement.hasAttribute('data-fmb-article-loading')) return;
-  for (const link of document.querySelectorAll('link[rel="stylesheet"]')) {
-    if (link.sheet) continue;
-    link.addEventListener('load', () => link.removeAttribute('media'), { once: true });
-    link.media = 'not all';
-  }
-  document.documentElement.removeAttribute('data-fmb-article-loading');
-}, 8000);
-</script>
-<link rel="stylesheet" href="../../../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../../../assets/fonts/fonts-articles-optional.css">
 <link rel="stylesheet" href="../../../../src/site.css?v=faq-edges">
 <link rel="stylesheet" href="../../../../src/fmb-articles.css?v=table-centers">
-<script type="module" src="../../../../src/fmb-timezone.js?v=visual-262"></script>
-<script type="module" src="../../../../src/fmb-articles.js?v=article-ready" onerror="document.documentElement.removeAttribute('data-fmb-article-loading')"></script>
-</head>
-<body class="guide fmb fmb-guide telegram-guide fmb-articles fmb-strategy" data-page="fmb-articles">
-<main class="panel"><nav class="internal-nav mini-app-nav" aria-label="मुख्य पृष्ठ"><a data-article-nav class="back" href="../" aria-label="विषय-सूची पर वापस जाएँ"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M14 8H2.5m4-4-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="back" href="/hi/" aria-label="मुख्य पृष्ठ"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 7.5 8 2l6 5.5V14h-4V9.5H6V14H2Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><details class="language-picker"><summary aria-label="भाषा चुनें"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="5.33333" fill="#ff9933"/><rect y="5.33333" width="24" height="5.33333" fill="#fff"/><rect y="10.6667" width="24" height="5.33333" fill="#138808"/><circle cx="12" cy="8" r="2.1" fill="none" stroke="#000080" stroke-width=".5"/><path d="M12 6v4m-2-2h4m-3.4-1.4 2.8 2.8m0-2.8-2.8 2.8" stroke="#000080" stroke-width=".35"/></svg><span>HI</span></summary><nav class="language-menu"><div><a href="/ru/fast-money-bot/articles/strategy/" lang="ru" hreflang="ru" data-lang="ru"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="5.33333" fill="#fff"/><rect y="5.33333" width="24" height="5.33333" fill="#0039a6"/><rect y="10.6667" width="24" height="5.33333" fill="#d52b1e"/></svg><span>Русский</span></a><a href="/en/fast-money-bot/articles/strategy/" lang="en" hreflang="en" data-lang="en"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#012169" d="M0 0h24v16H0z"/><path d="m0 0 24 16M24 0 0 16" stroke="#fff" stroke-width="4"/><path d="m0 0 24 16M24 0 0 16" stroke="#c8102e" stroke-width="1.5"/><path d="M12 0v16M0 8h24" stroke="#fff" stroke-width="6"/><path d="M12 0v16M0 8h24" stroke="#c8102e" stroke-width="3"/></svg><span>English</span></a><a href="/es/fast-money-bot/articles/strategy/" lang="es" hreflang="es" data-lang="es"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#aa151b" d="M0 0h24v16H0z"/><path fill="#f1bf00" d="M0 4h24v8H0z"/></svg><span>Español</span></a><a href="/pt-BR/fast-money-bot/articles/strategy/" lang="pt-BR" hreflang="pt-BR" data-lang="pt-BR"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#009b3a" d="M0 0h24v16H0z"/><path fill="#ffdf00" d="m12 2 10 6-10 6L2 8z"/><circle cx="12" cy="8" r="4" fill="#002776"/><path d="M8.3 6.6q4 .1 7.4 3" fill="none" stroke="#fff" stroke-width="1"/></svg><span>Português (Brasil)</span></a><a href="/tr/fast-money-bot/articles/strategy/" lang="tr" hreflang="tr" data-lang="tr"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#e30a17" d="M0 0h24v16H0z"/><circle cx="10" cy="8" r="5" fill="#fff"/><circle cx="11.5" cy="8" r="4" fill="#e30a17"/><path fill="#fff" d="m17 5 .8 2.1H20l-1.8 1.3.7 2.2L17 9.2l-1.9 1.4.7-2.2L14 7.1h2.2z"/></svg><span>Türkçe</span></a><a href="/fil/fast-money-bot/articles/strategy/" lang="fil" hreflang="fil" data-lang="fil"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="8" fill="#0038a8"/><rect y="8" width="24" height="8" fill="#ce1126"/><path fill="#fff" d="m0 0 13 8L0 16z"/><circle cx="4.5" cy="8" r="2" fill="#fcd116"/><path d="M4.5 5v6m-3-3h6m-5-2 4 4m0-4-4 4" stroke="#fcd116" stroke-width=".6"/><path fill="#fcd116" d="m1.5 2 .8 1.8H.7zM1.5 12l.8 1.8H.7zM10 7l.8 1.8H9.2z"/></svg><span>Filipino</span></a><a href="/id/fast-money-bot/articles/strategy/" lang="id" hreflang="id" data-lang="id"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="8" fill="#ff0000"/><rect y="8" width="24" height="8" fill="#fff"/></svg><span>Bahasa Indonesia</span></a><a href="/ms/fast-money-bot/articles/strategy/" lang="ms" hreflang="ms" data-lang="ms"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="1.14286" fill="#cc0001"/><rect y="1.14286" width="24" height="1.14286" fill="#fff"/><rect y="2.28571" width="24" height="1.14286" fill="#cc0001"/><rect y="3.42857" width="24" height="1.14286" fill="#fff"/><rect y="4.57143" width="24" height="1.14286" fill="#cc0001"/><rect y="5.71429" width="24" height="1.14286" fill="#fff"/><rect y="6.85714" width="24" height="1.14286" fill="#cc0001"/><rect y="8" width="24" height="1.14286" fill="#fff"/><rect y="9.14286" width="24" height="1.14286" fill="#cc0001"/><rect y="10.2857" width="24" height="1.14286" fill="#fff"/><rect y="11.4286" width="24" height="1.14286" fill="#cc0001"/><rect y="12.5714" width="24" height="1.14286" fill="#fff"/><rect y="13.7143" width="24" height="1.14286" fill="#cc0001"/><rect y="14.8571" width="24" height="1.14286" fill="#fff"/><path fill="#010066" d="M0 0h13v9H0z"/><circle cx="5" cy="4.5" r="3.2" fill="#fc0"/><circle cx="6" cy="4" r="2.7" fill="#010066"/><path fill="#fc0" d="m9 1.5.6 1.8 1.8-.6-1 1.6 1.7 1-2-.1-.2 2-.9-1.7-1.6 1 .6-1.8L6.3 4l1.9-.2z"/></svg><span>Bahasa Melayu</span></a><a href="/th/fast-money-bot/articles/strategy/" lang="th" hreflang="th" data-lang="th"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="2.66667" fill="#a51931"/><rect y="2.66667" width="24" height="2.66667" fill="#fff"/><rect y="5.33333" width="24" height="2.66667" fill="#2d2a4a"/><rect y="8" width="24" height="2.66667" fill="#2d2a4a"/><rect y="10.6667" width="24" height="2.66667" fill="#fff"/><rect y="13.3333" width="24" height="2.66667" fill="#a51931"/></svg><span>ไทย</span></a><a href="/vi/fast-money-bot/articles/strategy/" lang="vi" hreflang="vi" data-lang="vi"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#da251d" d="M0 0h24v16H0z"/><path fill="#ff0" d="m12 3 1.2 3.8h4L14 9.1l1.2 3.8-3.2-2.4-3.2 2.4L10 9.1 6.8 6.8h4z"/></svg><span>Tiếng Việt</span></a><a href="/hi/fast-money-bot/articles/strategy/" lang="hi" hreflang="hi" data-lang="hi" aria-current="page"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="5.33333" fill="#ff9933"/><rect y="5.33333" width="24" height="5.33333" fill="#fff"/><rect y="10.6667" width="24" height="5.33333" fill="#138808"/><circle cx="12" cy="8" r="2.1" fill="none" stroke="#000080" stroke-width=".5"/><path d="M12 6v4m-2-2h4m-3.4-1.4 2.8 2.8m0-2.8-2.8 2.8" stroke="#000080" stroke-width=".35"/></svg><span>हिन्दी</span></a></div></nav></details></nav>
+<script type="module" src="../../../../src/fmb-timezone.js?v=article-nav-static-1"></script>
+<script type="module" src="../../../../src/fmb-articles.js?v=stable-first-paint"></script>
+<link rel="stylesheet" href="../../../../src/fmb-articles-stable.css"></head>
+<body class="guide fmb fmb-guide telegram-guide fmb-articles fmb-strategy" data-page="fmb-articles"><!-- fmb-article-mode --><script>
+if(new URLSearchParams(location.search).get('view')==='telegram'){
+  document.documentElement.dataset.fmbArticleView='telegram';
+  document.body.classList.add('telegram-view');
+  document.addEventListener('click',event=>{
+    const a=event.target.closest?.('[data-article-nav]');
+    if(!a)return;
+    const url=new URL(a.href);
+    url.searchParams.set('view','telegram');
+    a.href=url.href;
+  },true);
+}
+</script><!-- /fmb-article-mode -->
+<main class="panel"><nav class="internal-nav mini-app-nav" aria-label="मुख्य पृष्ठ"><a data-article-nav="" class="back" href="../" aria-label="विषय-सूची पर वापस जाएँ"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M14 8H2.5m4-4-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><a class="back" href="/hi/" aria-label="मुख्य पृष्ठ"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 7.5 8 2l6 5.5V14h-4V9.5H6V14H2Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><details class="language-picker"><summary aria-label="भाषा चुनें"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="5.33333" fill="#ff9933"></rect><rect y="5.33333" width="24" height="5.33333" fill="#fff"></rect><rect y="10.6667" width="24" height="5.33333" fill="#138808"></rect><circle cx="12" cy="8" r="2.1" fill="none" stroke="#000080" stroke-width=".5"></circle><path d="M12 6v4m-2-2h4m-3.4-1.4 2.8 2.8m0-2.8-2.8 2.8" stroke="#000080" stroke-width=".35"></path></svg><span>HI</span></summary><nav class="language-menu"><div><a href="/ru/fast-money-bot/articles/strategy/" lang="ru" hreflang="ru" data-lang="ru"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="5.33333" fill="#fff"></rect><rect y="5.33333" width="24" height="5.33333" fill="#0039a6"></rect><rect y="10.6667" width="24" height="5.33333" fill="#d52b1e"></rect></svg><span>Русский</span></a><a href="/en/fast-money-bot/articles/strategy/" lang="en" hreflang="en" data-lang="en"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#012169" d="M0 0h24v16H0z"></path><path d="m0 0 24 16M24 0 0 16" stroke="#fff" stroke-width="4"></path><path d="m0 0 24 16M24 0 0 16" stroke="#c8102e" stroke-width="1.5"></path><path d="M12 0v16M0 8h24" stroke="#fff" stroke-width="6"></path><path d="M12 0v16M0 8h24" stroke="#c8102e" stroke-width="3"></path></svg><span>English</span></a><a href="/es/fast-money-bot/articles/strategy/" lang="es" hreflang="es" data-lang="es"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#aa151b" d="M0 0h24v16H0z"></path><path fill="#f1bf00" d="M0 4h24v8H0z"></path></svg><span>Español</span></a><a href="/pt-BR/fast-money-bot/articles/strategy/" lang="pt-BR" hreflang="pt-BR" data-lang="pt-BR"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#009b3a" d="M0 0h24v16H0z"></path><path fill="#ffdf00" d="m12 2 10 6-10 6L2 8z"></path><circle cx="12" cy="8" r="4" fill="#002776"></circle><path d="M8.3 6.6q4 .1 7.4 3" fill="none" stroke="#fff" stroke-width="1"></path></svg><span>Português (Brasil)</span></a><a href="/tr/fast-money-bot/articles/strategy/" lang="tr" hreflang="tr" data-lang="tr"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#e30a17" d="M0 0h24v16H0z"></path><circle cx="10" cy="8" r="5" fill="#fff"></circle><circle cx="11.5" cy="8" r="4" fill="#e30a17"></circle><path fill="#fff" d="m17 5 .8 2.1H20l-1.8 1.3.7 2.2L17 9.2l-1.9 1.4.7-2.2L14 7.1h2.2z"></path></svg><span>Türkçe</span></a><a href="/fil/fast-money-bot/articles/strategy/" lang="fil" hreflang="fil" data-lang="fil"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="8" fill="#0038a8"></rect><rect y="8" width="24" height="8" fill="#ce1126"></rect><path fill="#fff" d="m0 0 13 8L0 16z"></path><circle cx="4.5" cy="8" r="2" fill="#fcd116"></circle><path d="M4.5 5v6m-3-3h6m-5-2 4 4m0-4-4 4" stroke="#fcd116" stroke-width=".6"></path><path fill="#fcd116" d="m1.5 2 .8 1.8H.7zM1.5 12l.8 1.8H.7zM10 7l.8 1.8H9.2z"></path></svg><span>Filipino</span></a><a href="/id/fast-money-bot/articles/strategy/" lang="id" hreflang="id" data-lang="id"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="8" fill="#ff0000"></rect><rect y="8" width="24" height="8" fill="#fff"></rect></svg><span>Bahasa Indonesia</span></a><a href="/ms/fast-money-bot/articles/strategy/" lang="ms" hreflang="ms" data-lang="ms"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="1.14286" fill="#cc0001"></rect><rect y="1.14286" width="24" height="1.14286" fill="#fff"></rect><rect y="2.28571" width="24" height="1.14286" fill="#cc0001"></rect><rect y="3.42857" width="24" height="1.14286" fill="#fff"></rect><rect y="4.57143" width="24" height="1.14286" fill="#cc0001"></rect><rect y="5.71429" width="24" height="1.14286" fill="#fff"></rect><rect y="6.85714" width="24" height="1.14286" fill="#cc0001"></rect><rect y="8" width="24" height="1.14286" fill="#fff"></rect><rect y="9.14286" width="24" height="1.14286" fill="#cc0001"></rect><rect y="10.2857" width="24" height="1.14286" fill="#fff"></rect><rect y="11.4286" width="24" height="1.14286" fill="#cc0001"></rect><rect y="12.5714" width="24" height="1.14286" fill="#fff"></rect><rect y="13.7143" width="24" height="1.14286" fill="#cc0001"></rect><rect y="14.8571" width="24" height="1.14286" fill="#fff"></rect><path fill="#010066" d="M0 0h13v9H0z"></path><circle cx="5" cy="4.5" r="3.2" fill="#fc0"></circle><circle cx="6" cy="4" r="2.7" fill="#010066"></circle><path fill="#fc0" d="m9 1.5.6 1.8 1.8-.6-1 1.6 1.7 1-2-.1-.2 2-.9-1.7-1.6 1 .6-1.8L6.3 4l1.9-.2z"></path></svg><span>Bahasa Melayu</span></a><a href="/th/fast-money-bot/articles/strategy/" lang="th" hreflang="th" data-lang="th"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="2.66667" fill="#a51931"></rect><rect y="2.66667" width="24" height="2.66667" fill="#fff"></rect><rect y="5.33333" width="24" height="2.66667" fill="#2d2a4a"></rect><rect y="8" width="24" height="2.66667" fill="#2d2a4a"></rect><rect y="10.6667" width="24" height="2.66667" fill="#fff"></rect><rect y="13.3333" width="24" height="2.66667" fill="#a51931"></rect></svg><span>ไทย</span></a><a href="/vi/fast-money-bot/articles/strategy/" lang="vi" hreflang="vi" data-lang="vi"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#da251d" d="M0 0h24v16H0z"></path><path fill="#ff0" d="m12 3 1.2 3.8h4L14 9.1l1.2 3.8-3.2-2.4-3.2 2.4L10 9.1 6.8 6.8h4z"></path></svg><span>Tiếng Việt</span></a><a href="/hi/fast-money-bot/articles/strategy/" lang="hi" hreflang="hi" data-lang="hi" aria-current="page"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="5.33333" fill="#ff9933"></rect><rect y="5.33333" width="24" height="5.33333" fill="#fff"></rect><rect y="10.6667" width="24" height="5.33333" fill="#138808"></rect><circle cx="12" cy="8" r="2.1" fill="none" stroke="#000080" stroke-width=".5"></circle><path d="M12 6v4m-2-2h4m-3.4-1.4 2.8 2.8m0-2.8-2.8 2.8" stroke="#000080" stroke-width=".35"></path></svg><span>हिन्दी</span></a></div></nav></details></nav>
 
 <article>
-<h1>Fast Money Bot की ट्रेडिंग रणनीति</h1>
-<p>Fast Money Bot (FMB) विदेशी मुद्रा बाज़ार में स्वचालित ट्रेडिंग की एक प्रणाली है।</p>
-<h2>1. ट्रेडिंग रणनीति</h2>
-<p>FMB में तीन ट्रेडिंग समूह हैं। हर समूह अपनी अलग ट्रेडिंग पद्धति के अनुसार काम करता है।</p>
-<h3><strong>रुझान के साथ ट्रेडिंग करने वाला समूह</strong></h3>
-<p>इसे कीमत की मुख्य दिशा में ट्रेडिंग करने के लिए बनाया गया है: तेज़ी के रुझान में खरीदना और मंदी के रुझान में बेचना।</p>
-<h3><strong>रुझान के विरुद्ध ट्रेडिंग</strong><strong> करने वाला समूह</strong></h3>
-<p>इसका आधार विदेशी मुद्रा बाज़ार की एक महत्वपूर्ण विशेषता है: कीमत का अस्थायी उलटाव।</p>
-<p>अस्थायी उलटाव में कीमत कुछ समय के लिए मुख्य रुझान की विपरीत दिशा में चलती है। बाज़ार के बड़े प्रतिभागी ऐसे उलटाव में अपनी पोज़िशन बनाते हैं। ट्रेड बंद होने और विपरीत दिशा के ऑर्डर पूरे होने से भी ऐसे उलटाव बनते हैं।</p>
-<p>मज़बूत रुझान के दौरान भी कीमत लहरों में आगे बढ़ती है। अस्थायी उलटाव विदेशी मुद्रा बाज़ार का अभिन्न हिस्सा हैं। FMB की रुझान-विरोधी रणनीति इसी विशेषता पर आधारित है और इसमें औसत कीमत की पद्धति अपनाई जाती है।</p>
-<h3><strong>संतुलन तंत्र</strong></h3>
-<p>इसे FMB ने विशेष रूप से सीमित दायरे में चल रही कीमतों पर ट्रेडिंग करने, ट्रेडिंग का भार संतुलित करने और पूँजी की रिकवरी तेज़ करने के लिए विकसित किया है।</p>
-<figure class="fmb-article-figure" data-figure="strategy-1"></figure>
-<p>तीनों समूह एक साथ काम करते हैं और एक-दूसरे को पूरक बनाते हैं। इससे एक ही प्रणाली में बाज़ार की अलग-अलग चालों का लाभ लिया जा सकता है।</p>
-<h2>2. ट्रेडिंग तकनीक</h2>
-<p>तीनों समूह अपने अलग एल्गोरिदम की मदद से ट्रेडिंग पैरामीटर को परिस्थितियों के अनुसार समायोजित करते हैं।</p>
-<p>इससे संभव होता है:</p>
+<h1><span class="protected-name">Fast Money Bot</span> की ट्रेडिंग रणनीति</h1>
+<p><span class="protected-name">Fast Money Bot</span> (FMB) विदेशी मुद्रा बाज़ार में स्वचालित ट्रेडिंग की एक प्रणाली है।</p>
+<h2><span class="protected-name">1</span>. <span class="sentence-lead">ट्रेडिंग </span>रणनीति</h2>
+<p><span class="sentence-lead">FMB </span>में तीन ट्रेडिंग समूह हैं। <span class="sentence-lead">हर </span>समूह अपनी अलग ट्रेडिंग पद्धति के अनुसार काम करता है।</p>
+<h3><strong><span class="sentence-lead">रुझान </span>के साथ ट्रेडिंग करने वाला समूह</strong></h3>
+<p><span class="sentence-lead">इसे </span>कीमत की मुख्य दिशा में ट्रेडिंग करने के लिए बनाया गया है: तेज़ी के रुझान में खरीदना और मंदी के रुझान में बेचना।</p>
+<h3><strong><span class="sentence-lead">रुझान </span>के विरुद्ध ट्रेडिंग</strong><strong> करने वाला समूह</strong></h3>
+<p><span class="sentence-lead">इसका </span>आधार विदेशी मुद्रा बाज़ार की एक महत्वपूर्ण विशेषता है: कीमत का अस्थायी उलटाव।</p>
+<p><span class="sentence-lead">अस्थायी </span>उलटाव में कीमत कुछ समय के लिए मुख्य रुझान की विपरीत दिशा में चलती है। <span class="sentence-lead">बाज़ार </span>के बड़े प्रतिभागी ऐसे उलटाव में अपनी पोज़िशन बनाते हैं। <span class="sentence-lead">ट्रेड </span>बंद होने और विपरीत दिशा के ऑर्डर पूरे होने से भी ऐसे उलटाव बनते हैं।</p>
+<p><span class="sentence-lead">मज़बूत </span>रुझान के दौरान भी कीमत लहरों में आगे बढ़ती है। <span class="sentence-lead">अस्थायी </span>उलटाव विदेशी मुद्रा बाज़ार का अभिन्न हिस्सा हैं। <span class="sentence-lead">FMB </span>की रुझान-विरोधी रणनीति इसी विशेषता पर आधारित है और इसमें औसत कीमत की पद्धति अपनाई जाती है।</p>
+<h3><strong><span class="sentence-lead">संतुलन </span>तंत्र</strong></h3>
+<p><span class="sentence-lead">इसे </span>FMB ने विशेष रूप से सीमित दायरे में चल रही कीमतों पर ट्रेडिंग करने, ट्रेडिंग का भार संतुलित करने और पूँजी की रिकवरी तेज़ करने के लिए विकसित किया है।</p>
+<figure class="fmb-article-figure" data-figure="strategy-1"><figcaption><span class="sentence-lead">विदेशी </span>मुद्रा बाज़ार की मुख्य चालें</figcaption><div class="strategy-market-grid"><div><svg viewBox="-8 -8 266 176" aria-hidden="true">
+      <path class="strategy-gridlines" d="M0 10h250 M0 47h250 M0 85h250 M0 123h250 M0 158h250"></path>
+      <polyline class="trend" points="6,156 47,112 78,128 121,64 153,83 193,15 246,33"></polyline><polyline class="pullback" points="47,112 78,128"></polyline><polyline class="pullback" points="121,64 153,83"></polyline><polyline class="pullback" points="193,15 246,33"></polyline>
+    </svg><strong data-prose-block="">तेज़ी का रुझान</strong></div><div><svg viewBox="-8 -8 266 176" aria-hidden="true">
+      <path class="strategy-gridlines" d="M0 10h250 M0 47h250 M0 85h250 M0 123h250 M0 158h250"></path>
+      <polyline class="sideways" points="6,85 44,25 82,106 121,20 164,102 205,28 246,72"></polyline>
+    </svg><strong data-prose-block="">सीमित दायरे की चाल</strong></div><div><svg viewBox="-8 -8 266 176" aria-hidden="true">
+      <path class="strategy-gridlines" d="M0 10h250 M0 47h250 M0 85h250 M0 123h250 M0 158h250"></path>
+      <polyline class="trend" points="6,0 45,48 73,28 116,94 146,73 185,139 211,119 246,157"></polyline><polyline class="pullback" points="45,48 73,28"></polyline><polyline class="pullback" points="116,94 146,73"></polyline><polyline class="pullback" points="185,139 211,119"></polyline>
+    </svg><strong data-prose-block="">मंदी का रुझान</strong></div></div><ul class="fmb-figure-legend"><li><i class="trend" aria-hidden="true"></i>रुझान</li><li><i class="pullback" aria-hidden="true"></i><span class="sentence-lead">अस्थायी </span>उलटाव</li><li><i class="sideways" aria-hidden="true"></i><span class="sentence-lead">सीमित </span>दायरे की चाल</li></ul><p class="fmb-figure-note"><span class="sentence-lead">कीमत </span>की चाल का सांकेतिक चित्र</p></figure>
+<p><span class="sentence-lead">तीनों </span>समूह एक साथ काम करते हैं और एक-दूसरे को पूरक बनाते हैं। <span class="sentence-lead">इससे </span>एक ही प्रणाली में बाज़ार की अलग-अलग चालों का लाभ लिया जा सकता है।</p>
+<h2><span class="protected-name">2</span>. <span class="sentence-lead">ट्रेडिंग </span>तकनीक</h2>
+<p><span class="sentence-lead">तीनों </span>समूह अपने अलग एल्गोरिदम की मदद से ट्रेडिंग पैरामीटर को परिस्थितियों के अनुसार समायोजित करते हैं।</p>
+<p><span class="sentence-lead">इससे </span>संभव होता है:</p>
 <ul>
-<li>शांत बाज़ार में कीमत की छोटी चालों का ज़्यादा प्रभावी उपयोग।</li>
-<li>बाज़ार की सक्रियता में बदलाव के अनुसार ट्रेडिंग की तीव्रता का समायोजन।</li>
-<li>लंबे रुझानों के दौरान ट्रेडिंग के भार का प्रबंधन।</li>
-<li>ट्रेडिंग समूह को बंद करने के लिए ज़रूरी उलटाव के आकार में कमी।</li>
+<li><span class="sentence-lead">शांत </span>बाज़ार में कीमत की छोटी चालों का ज़्यादा प्रभावी उपयोग।</li>
+<li><span class="sentence-lead">बाज़ार </span>की सक्रियता में बदलाव के अनुसार ट्रेडिंग की तीव्रता का समायोजन।</li>
+<li><span class="sentence-lead">लंबे </span>रुझानों के दौरान ट्रेडिंग के भार का प्रबंधन।</li>
+<li><span class="sentence-lead">ट्रेडिंग </span>समूह को बंद करने के लिए ज़रूरी उलटाव के आकार में कमी।</li>
 </ul>
-<h2>3. ट्रेडिंग कॉन्फ़िगरेशन</h2>
+<h2><span class="protected-name">3</span>. <span class="sentence-lead">ट्रेडिंग </span>कॉन्फ़िगरेशन</h2>
 <ul>
-<li><strong>मुद्रा जोड़ी: </strong>EUR/USD।</li>
-<li><strong>समयावधि: </strong>M1 (1 मिनट)।</li>
+<li><strong><span class="sentence-lead">मुद्रा </span>जोड़ी: </strong>EUR/USD।</li>
+<li><strong>समयावधि: </strong>M1 (<span class="protected-name">1 मिनट</span>)।</li>
 <li><strong>कॉन्फ़िगरेशन: </strong>आक्रामक।</li>
 </ul>
 <p>EUR/USD को इसकी ऊँची तरलता और अपेक्षाकृत कम ट्रेडिंग लागत के कारण चुना गया है।</p>
-<p>एक मिनट की समयावधि में कीमत की छोटी चालों का भी उपयोग किया जा सकता है। आक्रामक सेटिंग से ट्रेडिंग की तीव्रता बढ़ती है।</p>
-<h2>4. ट्रेडिंग पूँजी और आरक्षित पूँजी</h2>
-<p>लंबे रुझानों के दौरान ट्रेडिंग का भार बढ़ सकता है। ऐसे समय में एल्गोरिदम का संचालन बनाए रखने के लिए आरक्षित पूँजी रखने और उसका उपयोग करने की सलाह दी जाती है।</p>
-<p><strong>ट्रेडिंग पूँजी</strong> वह धन है जो सीधे ट्रेडिंग में लगाया जाता है।</p>
+<p><span class="sentence-lead">एक </span>मिनट की समयावधि में कीमत की छोटी चालों का भी उपयोग किया जा सकता है। आक्रामक सेटिंग से ट्रेडिंग की तीव्रता बढ़ती है।</p>
+<h2><span class="protected-name">4</span>. <span class="sentence-lead">ट्रेडिंग </span>पूँजी और आरक्षित पूँजी</h2>
+<p><span class="sentence-lead">लंबे </span>रुझानों के दौरान ट्रेडिंग का भार बढ़ सकता है। <span class="sentence-lead">ऐसे </span>समय में एल्गोरिदम का संचालन बनाए रखने के लिए आरक्षित पूँजी रखने और उसका उपयोग करने की सलाह दी जाती है।</p>
+<p><strong><span class="sentence-lead">ट्रेडिंग </span>पूँजी</strong> वह धन है जो सीधे ट्रेडिंग में लगाया जाता है।</p>
 <p><strong>आरक्षित पूँजी</strong> वह धन है जो अलग रखा जाता है और ज़रूरत होने पर इस्तेमाल होता है।</p>
-<p>आरक्षित धन को उसी ब्रोकर के पास किसी दूसरे खाते में रखना बेहतर है। इससे उसे ट्रेडिंग खाते में तुरंत स्थानांतरित किया जा सकता है।</p>
-<figure class="fmb-article-figure" data-figure="strategy-2"></figure>
-<p>पूँजी आवंटन और आरक्षित धन के उपयोग का विवरण “ट्रेडिंग के नियम” लेख में है।</p>
-<h2>5. ट्रेडिंग पूँजी का प्रबंधन</h2>
-<p>Fast Money Bot की ट्रेडिंग पद्धति में ट्रेडिंग रोबोट के खाते से हर महीने लाभ निकालकर शेष राशि को शुरुआती स्तर पर लौटाया जाता है।</p>
-<p>इसका मुख्य उद्देश्य नए FMB प्रतिभागियों के लिए ज़रूरी शुरुआती राशि को सुलभ बनाए रखना है, चाहे एल्गोरिदम कितने समय से काम कर रहा हो या कितना वित्तीय परिणाम जमा हो चुका हो।</p>
+<p>आरक्षित धन को उसी ब्रोकर के पास किसी दूसरे खाते में रखना बेहतर है। <span class="sentence-lead">इससे </span>उसे ट्रेडिंग खाते में तुरंत स्थानांतरित किया जा सकता है।</p>
+<figure class="fmb-article-figure" data-figure="strategy-2"><figcaption><span class="sentence-lead">पूँजी </span>की संरचना</figcaption><div class="strategy-capital-grid"><div><svg class="strategy-capital-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M6 15l4-5 4 3 6-7"></path></svg>
+      <strong data-prose-block="">ट्रेडिंग पूँजी</strong><p><span class="sentence-lead">ट्रेडिंग </span>में इस्तेमाल होती है</p>
+      <div class="strategy-account"><strong data-prose-block="">ट्रेडिंग खाता</strong><small data-prose-block="">सक्रिय पूँजी</small></div>
+    </div><div><svg class="strategy-capital-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"></rect><path d="M3 10h18m-7 4h3"></path></svg>
+      <strong data-prose-block="">आरक्षित पूँजी</strong><p><span class="sentence-lead">ट्रेडिंग </span>से बाहर रखी जाती है</p>
+      <div class="strategy-account"><strong data-prose-block="">उसी ब्रोकर के पास दूसरा खाता</strong><small data-prose-block="">पसंदीदा विकल्प</small></div><div class="strategy-account"><strong data-prose-block="">बैंक खाता / कार्ड</strong><small data-prose-block="">वैकल्पिक तरीका</small></div>
+    </div>
+    <svg class="strategy-capital-arrow" aria-hidden="true">
+      <line x1="75%" y1="0" x2="75%" y2="23"></line>
+      <line x1="75%" y1="23" x2="25%" y2="23"></line>
+      <line x1="25%" y1="23" x2="25%" y2="2"></line>
+      <svg x="25%" width="12" height="12" overflow="visible"><path d="M-5 7 0 2 5 7"></path></svg>
+    </svg>
+  </div><p class="fmb-figure-note"><span class="sentence-lead">ज़रूरत </span>पर धन का स्थानांतरण</p></figure>
+<p><span class="sentence-lead">पूँजी </span>आवंटन और आरक्षित धन के उपयोग का विवरण “<span class="protected-name">ट्रेडिंग</span> <span class="protected-name">के</span> <span class="protected-name">नियम</span>” लेख में है।</p>
+<h2><span class="protected-name">5</span>. <span class="sentence-lead">ट्रेडिंग </span>पूँजी का प्रबंधन</h2>
+<p><span class="protected-name">Fast Money Bot</span> की ट्रेडिंग पद्धति में ट्रेडिंग रोबोट के खाते से हर महीने लाभ निकालकर शेष राशि को शुरुआती स्तर पर लौटाया जाता है।</p>
+<p><span class="sentence-lead">इसका </span>मुख्य उद्देश्य नए FMB प्रतिभागियों के लिए ज़रूरी शुरुआती राशि को सुलभ बनाए रखना है, चाहे एल्गोरिदम कितने समय से काम कर रहा हो या कितना वित्तीय परिणाम जमा हो चुका हो।</p>
 <p>प्रतिभागी अपनी ट्रेडिंग पूँजी का आकार और लाभ निकालने की आवृत्ति स्वयं तय करते हैं।</p>
 
-</article>
+<!-- fmb-article-footer --><nav class="fmb-article-links" data-fmb-article-footer aria-label="सभी लेख"><a href="../report/?view=telegram"><span>एआई की विश्लेषणात्मक रिपोर्ट</span></a><a href="../rules/?view=telegram"><span>FMB के साथ ट्रेडिंग के नियम</span></a><button type="button" class="button secondary" hidden>लेख बंद करें</button></nav><!-- /fmb-article-footer --></article>
 </main>
 </body>
 </html>

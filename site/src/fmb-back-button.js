@@ -10,9 +10,15 @@ function onBack() {
 function attach() {
   const button = webApp?.BackButton;
   if (active || !pageActive || !back || !button) return;
-  button.onClick(onBack);
-  button.show();
+  try {
+    button.onClick(onBack);
+    button.show();
+  } catch {
+    try { button.offClick(onBack); } catch {}
+    return;
+  }
   active = true;
+  document.documentElement.dataset.nativeBack = '';
 }
 
 export function setBackAction(action) {
@@ -30,9 +36,10 @@ export function initBackButton(sdk) {
   window.addEventListener('pagehide', () => {
     pageActive = false;
     if (!active) return;
-    button.offClick(onBack);
-    button.hide();
     active = false;
+    delete document.documentElement.dataset.nativeBack;
+    try { button.offClick(onBack); } catch {}
+    try { button.hide(); } catch {}
   });
   window.addEventListener('pageshow', () => {
     pageActive = true;

@@ -1,4 +1,4 @@
-import {setBackAction} from './fmb-back-button.js?v=1';
+import {setBackAction} from './fmb-back-button.js?v=visual-262';
 import {loadLegalCopy} from './legal-copy.js?v=visual-26';
 import {normalise,checkStep,toggleStep,progressSticky} from './state.js?v=20261120fmb';
 import {bindFaq, createItemPositioner} from './fmb-item-position.js?v=telegram-back';
@@ -8,7 +8,7 @@ const fmbGuide=page==='guide'&&body.classList.contains('fmb-guide');
 const telegramGuide=(fmbGuide||tcGuide)&&new URLSearchParams(location.search).get('view')==='telegram';
 if(telegramGuide){
   body.classList.add('telegram-guide');
-  if(tcGuide)import('./fmb-timezone.js?v=tc-guide-telegram');
+  if(tcGuide)import('./fmb-timezone.js?v=visual-262');
 }
 const viewport=document.documentElement;
 const stackedViewport=matchMedia('(vertical-viewport-segments > 1)');

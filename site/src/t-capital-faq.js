@@ -1,5 +1,5 @@
-import './fmb-faq.js?v=telegram-back';
-import {initBackButton} from './fmb-back-button.js?v=1';
+import './fmb-faq.js?v=visual-262';
+import {initBackButton} from './fmb-back-button.js?v=visual-262';
 
 if (new URLSearchParams(location.search).get('view') === 'telegram') {
   document.body.classList.add('telegram-guide');

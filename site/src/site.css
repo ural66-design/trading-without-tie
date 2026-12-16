@@ -543,7 +543,7 @@ body:not(.home) .internal-nav > .language-picker {
   outline: 2px solid currentColor;
   outline-offset: 2px;
 }
-:is(.telegram-view,.telegram-guide[data-page="guide"],.tc-guide.telegram-guide) .mini-app-nav {
+html[data-native-back] .mini-app-nav {
   display: none;
 }
 body:is(.telegram-view,.telegram-guide[data-page="guide"],.tc-guide.telegram-guide) > main.panel {
@@ -594,3 +594,32 @@ body:is(.telegram-view,.telegram-guide[data-page="guide"],.tc-guide.telegram-gui
 :is(.fmb-guide,.tc-guide) #faq summary { min-block-size: 44px; }
 :is(.fmb-guide,.tc-guide) #faq summary > span:first-child { overflow-wrap: break-word; }
 .fmb-guide[data-page="fmb-faq"] h1 { padding-inline: 0; }
+
+/* Primary actions, secondary options and supporting controls. */
+body:not(.home) .button:not(.secondary):not(:disabled) {
+  font-weight: 650;
+}
+body:not(.home) .button.secondary {
+  background: #fff;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+body:not(.home) .text-button,
+body:not(.home) .internal-nav > .back {
+  background: transparent;
+  border-color: transparent;
+  color: var(--accent);
+}
+body:not(.home) :is(.text-button, .internal-nav > .back):is(:hover, :focus-visible) {
+  border-color: currentColor;
+}
+:is(.fmb,.fmb-guide) .button.positive {
+  color: #0B1F3A;
+}
+body:is(.fmb-guide,.tc-guide) .storage-status {
+  color: #962626;
+}
+:is(.telegram-view,.telegram-guide[data-page="guide"],.tc-guide.telegram-guide) .mini-app-nav > .language-picker {
+  display: none;
+}
+.guide .locked .step-number { color: var(--accent); }

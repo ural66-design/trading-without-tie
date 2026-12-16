@@ -1,4 +1,4 @@
-import {setBackAction} from './fmb-back-button.js?v=1';
+import {setBackAction} from './fmb-back-button.js?v=visual-262';
 import {bindFaq, createItemPositioner} from './fmb-item-position.js?v=telegram-back';
 
 const positioner = createItemPositioner(

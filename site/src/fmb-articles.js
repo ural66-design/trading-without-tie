@@ -112,6 +112,7 @@ function reserveCard(labels, phase, balance, equity, drawdown) {
 }
 
 if (new URLSearchParams(location.search).get('view') === 'telegram') {
+  document.documentElement.dataset.fmbArticleView = 'telegram';
   for (const link of document.querySelectorAll('[data-article-nav]')) {
     const url = new URL(link.href);
     url.searchParams.set('view', 'telegram');

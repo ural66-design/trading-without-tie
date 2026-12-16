@@ -2,6 +2,17 @@ import {closeDeepest} from './fmb-faq.js?v=visual-262';
 import {setBackAction} from './fmb-back-button.js?v=visual-262';
 import {loadLegalCopy} from './legal-copy.js?v=visual-26';
 
+const params = new URLSearchParams(location.search);
+if (params.get('view') === 'telegram' && params.get('project') === 't-capital') {
+  document.body.classList.add('t-capital-legal');
+  for (const link of document.querySelectorAll('.language-menu a[data-lang]')) {
+    const target = new URL(link.href);
+    target.searchParams.set('view', 'telegram');
+    target.searchParams.set('project', 't-capital');
+    link.href = target.href;
+  }
+}
+
 const documents = document.querySelector('#faq');
 let request = 0;
 let resuming = false;

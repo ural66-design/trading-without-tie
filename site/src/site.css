@@ -660,3 +660,52 @@ body:is(.fmb-guide,.tc-guide) .storage-status {
   outline: 1px solid var(--card-edge);
   outline-offset: -1px;
 }
+
+/* Mini App accent bars sit inside a continuous border. */
+.fmb-guide #faq > .faq-topic > summary,
+.fmb-guide .fmb-article-links > a {
+  border-inline-start: 1px solid var(--accent);
+  background-image: linear-gradient(var(--positive), var(--positive));
+  background-size: 3px 100%;
+  background-repeat: no-repeat;
+  background-clip: padding-box;
+  background-origin: padding-box;
+}
+.fmb-guide .fmb-article-links > a { border-color: var(--accent); }
+
+:is(.fmb-guide,.tc-guide) :is(.guide-intro,.howto,.risk,.step-note),
+.fmb .fmb-copy-info,
+.trading .tc-info {
+  box-shadow: none;
+  border: 1px solid var(--accent);
+  background-image: linear-gradient(var(--miniapp-stripe, var(--accent)), var(--miniapp-stripe, var(--accent)));
+  background-origin: padding-box;
+  background-clip: padding-box;
+  background-size: 3px 100%;
+  background-repeat: no-repeat;
+}
+:is(.fmb-guide,.tc-guide) .howto,
+.fmb .fmb-telegram-info,
+.trading .tc-capital { --miniapp-stripe: var(--positive); }
+:is(.fmb-guide,.tc-guide) :is(.risk,.step-note) { --miniapp-stripe: #F21D2A; }
+
+body.fmb.t-capital-legal {
+  --bg: #F4F6F4;
+  --accent: #101315;
+  --positive: #20B454;
+  background: var(--bg);
+}
+body.fmb.t-capital-legal #faq summary { color: var(--accent); }
+body.fmb.t-capital-legal #faq > .faq-topic > summary { background-color: #E8EBE9; }
+body.fmb.t-capital-legal :is(.internal-nav .back, .internal-nav .language-picker) {
+  color: var(--accent);
+}
+
+body.tc-guide #faq > .faq-topic > summary {
+  border-inline-start: 1px solid var(--accent);
+  background-image: linear-gradient(var(--positive), var(--positive));
+  background-origin: padding-box;
+  background-clip: padding-box;
+  background-size: 3px 100%;
+  background-repeat: no-repeat;
+}

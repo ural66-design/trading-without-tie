@@ -1,5 +1,5 @@
 import {setBackAction} from './fmb-back-button.js?v=visual-262';
-import {loadLegalCopy} from './legal-copy.js?v=visual-26';
+import {loadLegalCopy} from './legal-copy.js?v=stable-document';
 import {normalise,checkStep,toggleStep,progressSticky} from './state.js?v=20261120fmb';
 import {bindFaq, createItemPositioner} from './fmb-item-position.js?v=telegram-back';
 const body=document.body, page=body.dataset.page,lang=document.documentElement.lang;
@@ -48,7 +48,8 @@ picker.querySelector('summary').addEventListener('click',e=>{
 picker.addEventListener('focusout',e=>{if(e.relatedTarget&&!picker.contains(e.relatedTarget))picker.open=false;});
 document.addEventListener('pointerdown',e=>{if(!picker.contains(e.target))picker.open=false;});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&picker.open){picker.open=false;picker.querySelector('summary').focus();}});
-let modal=null, lastFocus=null,scrollTop=0;
+let modal=null, lastFocus=null,scrollTop=0,modalRequest=0;
+let legalGutter=null;
 const dialog=document.querySelector('#dialog');
 const standaloneCopy=document.querySelector('main.legal-copy');
 const guideURL=new URL(location.href);
@@ -132,14 +133,38 @@ function displayModal(kind,doc) {
   } else dialog.setAttribute('aria-labelledby',kind+'-title');
   if(kind==='restore')document.querySelector('#restore-stage').textContent=DATA.ui.restoreStep.replace('{n}',Math.min(state.count+1,total));
   if(!dialog.open){
-    scrollTop=scrollY;document.documentElement.classList.add('modal-open');dialog.showModal();
+    scrollTop=scrollY;
+    const root=document.documentElement;
+    // Keep the same viewport width with the legal dialog open. Adding a
+    // stable gutter when there was no classic scrollbar narrows the page.
+    if(kind==='legal'&&innerWidth-root.clientWidth<1){
+      legalGutter=[root.style.getPropertyValue('scrollbar-gutter'),root.style.getPropertyPriority('scrollbar-gutter')];
+      root.style.setProperty('scrollbar-gutter','auto');
+    }
+    root.classList.add('modal-open');dialog.showModal();
   }
   if(kind==='legal'&&documentChanged)dialog.scrollTop=0;
   dialog.querySelector(`[data-panel="${kind}"] button:not([hidden])`)?.focus({preventScroll:true});
-  if(kind==='legal'){
-    const copy=dialog.querySelector('[data-legal-doc]:not([hidden])');
-    return loadLegalCopy(copy,DATA.legalURLs[doc]);
+}
+function showReadyModal(kind,doc,commitNavigation=()=>{}) {
+  const request=++modalRequest;
+  if(kind!=='legal'){
+    commitNavigation();
+    displayModal(kind,doc);
+    return;
   }
+  const copy=dialog.querySelector(`[data-legal-doc="${doc}"]`);
+  if(!copy)return Promise.resolve(false);
+  const reveal=ready=>{
+    if(request!==modalRequest)return false;
+    commitNavigation();
+    displayModal(kind,doc);
+    return ready;
+  };
+  if(copy.dataset.loaded==='true')return Promise.resolve(reveal(true));
+  // Keep the current view until the new document is ready. The fallback link
+  // is revealed only after a failed request, never as an intermediate frame.
+  return loadLegalCopy(copy,DATA.legalURLs[doc]).then(reveal);
 }
 function openModal(kind,doc=null,replace=false,replaceOnClose=history.state?.vladimirModal?.replaceOnClose??false){
   let url=baseURL;
@@ -148,12 +173,18 @@ function openModal(kind,doc=null,replace=false,replaceOnClose=history.state?.vla
     url.searchParams.set('legal',doc);
   }
   const h={...history.state,vladimirModal:{kind,doc,base:baseURL,replaceOnClose}};
-  (replace?history.replaceState:history.pushState).call(history,h,'',url);
-  return displayModal(kind,doc);
+  return showReadyModal(kind,doc,()=>{
+    (replace?history.replaceState:history.pushState).call(history,h,'',url);
+  });
 }
 function hideModal(){
+  ++modalRequest;
   if(!dialog?.open)return;
   dialog.close();modal=null;document.documentElement.classList.remove('modal-open');
+  if(legalGutter){
+    const [value,priority]=legalGutter;legalGutter=null;
+    document.documentElement.style.setProperty('scrollbar-gutter',value,priority);
+  }
   pickerAnchor.after(picker);picker.open=false;
   picker.querySelectorAll('a').forEach((a,i)=>a.href=originalLanguageLinks[i]);
   scrollTo(0,scrollTop);lastFocus?.focus({preventScroll:true});lastFocus=null;
@@ -168,7 +199,7 @@ function closeModal(){
   }else if(current)history.back();
   else hideModal();
 }
-window.addEventListener('popstate',e=>{const m=e.state?.vladimirModal;if(m&&dialog)displayModal(m.kind,m.doc);else hideModal();});
+window.addEventListener('popstate',e=>{const m=e.state?.vladimirModal;if(m&&dialog)showReadyModal(m.kind,m.doc);else hideModal();});
 if(dialog){
   dialog.addEventListener('cancel',e=>{e.preventDefault();closeModal();});
   dialog.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',closeModal));
@@ -330,9 +361,11 @@ if(page==='guide'){
 }
 if(requestedDoc){
   const loaded=openModal('legal',requestedDoc,true,history.state?.vladimirModal?.replaceOnClose??true);
-  const copy=dialog.querySelector('[data-legal-doc]:not([hidden])');
   loaded.then(ready=>{
-    if(ready&&modal?.kind==='legal'&&modal.doc===requestedDoc)restoreTransferredReading(copy,dialog);
+    if(ready&&modal?.kind==='legal'&&modal.doc===requestedDoc){
+      const copy=dialog.querySelector('[data-legal-doc]:not([hidden])');
+      if(copy)restoreTransferredReading(copy,dialog);
+    }
   });
 }
 if(standaloneCopy)restoreTransferredReading(standaloneCopy,document.scrollingElement);

@@ -1,5 +1,5 @@
 import './fmb-faq.js?v=visual-262';
-import {loadLegalCopy} from './legal-copy.js?v=visual-26';
+import {loadLegalCopy} from './legal-copy.js?v=stable-document';
 
 const params = new URLSearchParams(location.search);
 if (params.get('view') === 'telegram' && params.get('project') === 't-capital') {

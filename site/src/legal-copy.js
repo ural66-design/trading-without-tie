@@ -16,7 +16,7 @@ export function loadLegalCopy(copy,url){
     }
     copy.replaceChildren(...source.childNodes);
     copy.dataset.loaded='true';
-    document.dispatchEvent(new CustomEvent('vladimir1:legal-copy-loaded',{detail:copy}));
+    // The loaded legal text is final; do not start a later layout pass.
     return true;
   }).catch(()=>false).finally(()=>{
     pendingLegalCopies.delete(copy);

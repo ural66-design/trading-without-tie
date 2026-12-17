@@ -1,5 +1,5 @@
 import {loadLegalCopy} from './legal-copy.js?v=stable-document';
-import {normalise,checkStep,toggleStep,progressSticky} from './state.js?v=guide-completion-lock-1';
+import {normalise,checkStep,toggleStep,progressSticky} from './state.js?v=guide-uncheck-first-1';
 import {bindFaq, createItemPositioner} from './fmb-item-position.js?v=telegram-back';
 const body=document.body, page=body.dataset.page,lang=document.documentElement.lang;
 const tcGuide=page==='guide'&&body.classList.contains('tc-guide');

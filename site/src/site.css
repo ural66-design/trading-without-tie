@@ -726,3 +726,9 @@ html:not([data-guide-loading]) .guide[data-page="guide"]:not([data-guide-ready])
   cursor: default;
   pointer-events: none;
 }
+
+
+/* Keep the step controls full-size; tighten only the space above and below them. */
+:is(.fmb-guide,.tc-guide)[data-page="guide"] #progress ~ .step > .step-head {
+  padding-block: 8px;
+}

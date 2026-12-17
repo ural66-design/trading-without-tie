@@ -649,6 +649,7 @@ body:is(.fmb-guide,.tc-guide) .storage-status {
   box-shadow: none;
 }
 .faq-page #faq .faq-questions { padding-inline: 0; }
+.faq-page[data-page="fmb-faq"] #faq > .faq-topic > summary { padding-block: 10px; }
 
 :is(.fmb-guide,.tc-guide) #faq > details:not(.faq-topic),
 :is(.fmb-guide,.tc-guide) #faq .faq-questions > details {

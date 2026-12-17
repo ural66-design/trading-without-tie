@@ -269,7 +269,7 @@ body.guide.tc-guide { --accent: #101315; --positive: #20B454; }
 .tc-guide .step.complete .step-number { background: #20B454; }
 .tc-guide .step-label input { accent-color: #20B454; }
 .tc-guide #progress-fill { background: #20B454; }
-.tc-guide :is(.step-content,.modal-actions) .button:not(.secondary) { background: #20B454; border-color: #20B454; color: #101315; }
+.tc-guide :is(.step-content a.button:not(.secondary), .modal-actions > .button:is([data-continue],[data-confirm-done],[data-leader-confirm])) { background: #20B454; border-color: #20B454; color: #101315; }
 .tc-guide .button.positive { background: #20B454; border-color: #20B454; color: #101315; }
 .tc-guide .completion { border-color: #20B454; background: #20B4540D; }
 .tc-guide .step-note { border-left-color: #F21D2A; background: #F21D2A0D; }
@@ -740,4 +740,103 @@ html:not([data-guide-loading]) .guide[data-page="guide"]:not([data-guide-ready])
 .tc-guide[data-page="guide"] > main > .guide-intro { background-color: #F6FAF7; }
 :is(.fmb-guide,.tc-guide)[data-page="guide"] > main > .risk:has(+ #connection-steps-title) {
   margin-block-end: 28px;
+}
+
+/* Guide controls: one rhythm. Wrapped labels may grow without shrinking tap targets. */
+:is(.fmb-guide,.tc-guide)[data-page="guide"] #progress ~ .step > .step-head {
+  min-block-size: 48px;
+  padding-block: 2px;
+}
+:is(.fmb-guide,.tc-guide)[data-page="guide"] .step-head > :is(.step-toggle,.step-label) {
+  min-block-size: 44px;
+}
+:is(.fmb-guide,.tc-guide)[data-page="guide"] .step-head > .step-toggle {
+  padding-block: 3px;
+  overflow-wrap: normal;
+}
+:is(.fmb-guide,.tc-guide)[data-page="guide"] :is(.step-content,.modal-actions) .button {
+  min-block-size: 48px;
+}
+@media (min-width: 560px) {
+  :is(.fmb-guide,.tc-guide)[data-page="guide"] .modal-actions:has(> .secondary ~ .secondary) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  :is(.fmb-guide,.tc-guide)[data-page="guide"] .modal-actions:has(> .secondary ~ .secondary) > :not(.secondary) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* The project and its guide use the same selected-tab colors. */
+.trading[data-page="trading"] .legal-tabs [aria-selected="true"] {
+  background: #1013150D;
+  border-color: #101315;
+  color: #101315;
+}
+/* Non-compact tabs keep equal columns per row; the existing compact selector
+   still takes over where the sticky header would cover too much of the page. */
+:is(.fmb,.trading,.fmb-guide,.tc-guide) .legal-dialog:not(.legal-header-compact) .legal-tabs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+:is(.fmb,.trading,.fmb-guide,.tc-guide) .legal-dialog:not(.legal-header-compact) .legal-tabs > button {
+  min-inline-size: 0;
+  min-block-size: 44px;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+@media (min-width: 640px) {
+  :is(.fmb,.trading,.fmb-guide,.tc-guide) .legal-dialog:not(.legal-header-compact) .legal-tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Sheet 3: public project typography. Load as a normal stylesheet after route styles. */
+body:not(.home):is(.fmb,.trading,.guide,.legal-page) > main.panel h1 {
+  font-size: 32px;
+  line-height: 1.2;
+}
+@media (max-width: 600px) {
+  body:not(.home):is(.fmb,.trading,.guide,.legal-page) > main.panel h1 {
+    font-size: 28px;
+  }
+}
+body:not(.home):is(.fmb,.trading,.guide,.legal-page) :is(main.panel,.legal-copy)
+  h2:not(:where(figure,table,.fmb-article-figure,.support-card,nav,button,label,[role="button"],[role="checkbox"]) *) {
+  font-size: 22px;
+  line-height: 1.3;
+}
+body:not(.home):is(.fmb,.trading,.guide,.legal-page) :is(main.panel,.legal-copy)
+  h3:not(:where(figure,table,.fmb-article-figure,.support-card,nav,button,label,[role="button"],[role="checkbox"]) *) {
+  font-size: 18px;
+  line-height: 1.4;
+}
+body:not(.home):is(.fmb,.trading,.guide,.legal-page) :is(main.panel,.legal-copy)
+  :is(p,li):not(:where(figure,table,.fmb-article-figure,.support-card,nav,button,label,[role="button"],[role="checkbox"]) *,[role="status"],.fmb-article-caption) {
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+/* The two article links share equal rows. Close keeps its own natural height. */
+.fmb-article-links[data-fmb-article-footer] {
+  grid-template-rows: repeat(2, 1fr);
+  grid-auto-rows: auto;
+}
+.fmb-article-links[data-fmb-article-footer] > a::after {
+  content: "";
+  flex: none;
+  inline-size: 8px;
+  block-size: 8px;
+  margin-inline: 3px;
+  border-block-start: 2px solid currentColor;
+  border-inline-end: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+.fmb-article-links[data-fmb-article-footer] > button {
+  justify-self: center;
+  max-inline-size: 100%;
+  min-block-size: 44px;
+  margin-block-start: 8px;
+  padding: 8px 16px;
+  font-size: 14px;
 }

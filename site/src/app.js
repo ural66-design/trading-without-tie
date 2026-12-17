@@ -1,5 +1,5 @@
 import {loadLegalCopy} from './legal-copy.js?v=stable-document';
-import {normalise,checkStep,toggleStep,progressSticky} from './state.js?v=guide-uncheck-reset-1';
+import {normalise,checkStep,toggleStep,progressSticky} from './state.js?v=guide-step-guard-1';
 import {bindFaq, createItemPositioner} from './fmb-item-position.js?v=telegram-back';
 const body=document.body, page=body.dataset.page,lang=document.documentElement.lang;
 const tcGuide=page==='guide'&&body.classList.contains('tc-guide');
@@ -240,7 +240,7 @@ if(page==='guide'){
       s.classList.toggle('locked',locked);s.classList.toggle('complete',i<state.count);
       const button=s.querySelector('[data-step-toggle]');
       button.disabled=locked;
-      if(state.count===total)button.setAttribute('aria-disabled','true');
+      if(i<state.count)button.setAttribute('aria-disabled','true');
       else button.removeAttribute('aria-disabled');
       button.setAttribute('aria-expanded',String(open));
       if(!keepStepBodies)s.querySelector('.step-content').hidden=!open;

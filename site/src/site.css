@@ -513,6 +513,7 @@ body:has(> main > .internal-nav):not(.telegram-view,.telegram-guide[data-page="g
   padding-block-start: max(16px, env(safe-area-inset-top));
 }
 .internal-nav {
+  --language-panel-fill: #fff;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -524,7 +525,7 @@ body:has(> main > .internal-nav):not(.telegram-view,.telegram-guide[data-page="g
   block-size: 44px;
   border: 1px solid currentColor;
   border-radius: 12px;
-  background: #fff;
+  background: var(--language-panel-fill);
   color: inherit;
 }
 .internal-nav > .back {
@@ -535,7 +536,7 @@ body:has(> main > .internal-nav):not(.telegram-view,.telegram-guide[data-page="g
 }
 .internal-nav > .back > svg { width: 20px; height: 20px; }
 .internal-nav > .back:is(:hover,:focus-visible,:active) {
-  background: #fff;
+  background: var(--language-panel-fill);
   border-color: currentColor;
 }
 body:not(.home) .internal-nav > .language-picker {

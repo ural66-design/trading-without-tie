@@ -733,3 +733,10 @@ html:not([data-guide-loading]) .guide[data-page="guide"]:not([data-guide-ready])
 :is(.fmb-guide,.tc-guide)[data-page="guide"] #progress ~ .step > .step-head {
   padding-block: 8px;
 }
+
+/* Keep the guide introduction distinct from its page and separate the steps. */
+.fmb-guide[data-page="guide"] > main > .guide-intro { background-color: #F7FAEE; }
+.tc-guide[data-page="guide"] > main > .guide-intro { background-color: #F6FAF7; }
+:is(.fmb-guide,.tc-guide)[data-page="guide"] > main > .risk:has(+ #connection-steps-title) {
+  margin-block-end: 28px;
+}

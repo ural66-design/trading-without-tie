@@ -6,7 +6,7 @@ export function normalise(raw,total=3) {
 export function checkStep(state,index,checked,total=3) {
   if(index<0||index>=total||index>state.count) return state;
   if(checked) return index===state.count ? {...state,visited:true,count:index+1,open:index<total-1?index+1:null} : state;
-  return {...state,visited:true,count:index,open:0};
+  return {...state,visited:true,count:0,open:0};
 }
 export function toggleStep(state,index,total=3) {
   return state.count===total||index>state.count||index<0||index>=total ? state : {...state,open:state.open===index?null:index};

@@ -840,3 +840,15 @@ body:not(.home):is(.fmb,.trading,.guide,.legal-page) :is(main.panel,.legal-copy)
   padding: 8px 16px;
   font-size: 14px;
 }
+
+/* Narrow prose only: 368px viewport leaves at most 344px within the page rails.
+   Keep the approved type scale, language wrapping, controls and wider layouts. */
+@media (max-width: 368px) {
+  :root { --v1-compact-paragraph-line-height: 1.45; }
+  :root:is(:lang(th),:lang(hi)) { --v1-compact-paragraph-line-height: 1.50; }
+
+  body:not(.home):is(.fmb,.trading,.guide,.legal-page) :is(main.panel,.legal-copy)
+    p:not(:where(figure,table,.fmb-article-figure,.support-card,nav,button,label,[role="button"],[role="checkbox"]) *,[role="status"],.fmb-article-caption):where(:not(:has(.button,button,input,select,textarea,[role="button"]))) {
+    line-height: var(--v1-compact-paragraph-line-height);
+  }
+}

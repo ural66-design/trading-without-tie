@@ -29,7 +29,7 @@ export const articles = {
   'rules-3': {
     title: "Susut nilai pada akaun robot apabila susut nilai pada akaun peserta mencapai 50%",
     columns: ["Pengganda", "Akaun robot", "Akaun peserta"],
-    note: "FMB menghantar makluman apabila susut nilai pada akaun robot mencapai 50%.",
+    note: "Bot Telegram FMB menghantar makluman apabila susut nilai pada akaun robot mencapai 50%.",
   },
   'rules-4': {
     title: "Contoh penggunaan modal rizab",

@@ -29,7 +29,7 @@ export const articles = {
   'rules-3': {
     title: "Penurunan pada rekening robot saat penurunan pada rekening peserta mencapai 50%",
     columns: ["Pengali", "Rekening robot", "Rekening peserta"],
-    note: "FMB mengirimkan pemberitahuan saat penurunan pada rekening robot mencapai 50%.",
+    note: "Bot Telegram FMB mengirimkan pemberitahuan saat penurunan pada rekening robot mencapai 50%.",
   },
   'rules-4': {
     title: "Contoh penggunaan modal cadangan",

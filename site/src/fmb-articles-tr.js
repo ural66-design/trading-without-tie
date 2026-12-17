@@ -29,7 +29,7 @@ export const articles = {
   'rules-3': {
     title: "Katılımcı hesabındaki düşüş %50’ye ulaştığında robot hesabındaki düşüş",
     columns: ["Çarpan", "Robot hesabı", "Katılımcı hesabı"],
-    note: "Robot hesabındaki düşüş %50’ye ulaştığında FMB bildirim gönderir.",
+    note: "Robot hesabındaki düşüş %50’ye ulaştığında FMB Telegram botu bildirim gönderir.",
   },
   'rules-4': {
     title: "Rezerv sermayesi kullanımına örnek",

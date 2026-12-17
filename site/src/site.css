@@ -445,7 +445,8 @@ body.tc-guide.telegram-guide[data-page="guide"] {
   border-radius: 9px;
 }
 .fmb-guide #faq .faq-questions > details > summary,
-.fmb-guide #faq > details:not(.faq-topic) > summary {
+.fmb-guide #faq > details:not(.faq-topic) > summary,
+.tc-guide[data-page="guide"] #faq > details:not(.faq-topic) > summary {
   gap: 10px;
   padding: 11px 10px;
   font-size: 15px;

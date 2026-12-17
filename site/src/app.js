@@ -1,5 +1,5 @@
 import {loadLegalCopy} from './legal-copy.js?v=stable-document';
-import {normalise,checkStep,toggleStep,progressSticky} from './state.js?v=20261120fmb';
+import {normalise,checkStep,toggleStep,progressSticky} from './state.js?v=guide-completion-lock-1';
 import {bindFaq, createItemPositioner} from './fmb-item-position.js?v=telegram-back';
 const body=document.body, page=body.dataset.page,lang=document.documentElement.lang;
 const tcGuide=page==='guide'&&body.classList.contains('tc-guide');
@@ -239,7 +239,10 @@ if(page==='guide'){
       const locked=i>state.count,open=state.open===i&&!locked;
       s.classList.toggle('locked',locked);s.classList.toggle('complete',i<state.count);
       const button=s.querySelector('[data-step-toggle]');
-      button.disabled=locked;button.setAttribute('aria-expanded',String(open));
+      button.disabled=locked;
+      if(state.count===total)button.setAttribute('aria-disabled','true');
+      else button.removeAttribute('aria-disabled');
+      button.setAttribute('aria-expanded',String(open));
       if(!keepStepBodies)s.querySelector('.step-content').hidden=!open;
       boxes[i].checked=i<state.count;boxes[i].disabled=locked;
     });
@@ -268,7 +271,8 @@ if(page==='guide'){
     changeStep(next,next.count===total?document.querySelector('#completion'):null);
   }));
   document.querySelectorAll('[data-step-toggle]').forEach((b,i)=>b.addEventListener('click',()=>{
-    changeStep(toggleStep(state,i,total));
+    const next=toggleStep(state,i,total);
+    if(next!==state)changeStep(next);
   }));
   function restart(){
     guidePositioner?.reset();

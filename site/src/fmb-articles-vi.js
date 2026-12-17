@@ -29,7 +29,7 @@ export const articles = {
   'rules-3': {
     title: "Mức sụt giảm trên tài khoản robot khi tài khoản người tham gia sụt giảm 50%",
     columns: ["Hệ số", "Tài khoản của robot", "Tài khoản của người tham gia"],
-    note: "FMB gửi thông báo khi mức sụt giảm trên tài khoản robot đạt 50%.",
+    note: "Bot Telegram của FMB gửi thông báo khi mức sụt giảm trên tài khoản robot đạt 50%.",
   },
   'rules-4': {
     title: "Ví dụ sử dụng vốn dự phòng",

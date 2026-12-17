@@ -29,7 +29,7 @@ export const articles = {
   'rules-3': {
     title: "Caída en la cuenta del robot cuando la cuenta del participante alcanza una caída del 50%",
     columns: ["Multiplicador", "Cuenta del robot", "Cuenta del participante"],
-    note: "FMB envía un aviso cuando la caída en la cuenta del robot alcanza el 50%.",
+    note: "El bot de Telegram de FMB envía un aviso cuando la caída en la cuenta del robot alcanza el 50%.",
   },
   'rules-4': {
     title: "Ejemplo de uso del capital de reserva",

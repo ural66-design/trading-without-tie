@@ -29,7 +29,7 @@ export const articles = {
   'rules-3': {
     title: "Drawdown sa account ng robot kapag umabot sa 50% ang drawdown sa account ng kalahok",
     columns: ["Multiplier", "Account ng robot", "Account ng kalahok"],
-    note: "Nagpapadala ng abiso ang FMB kapag umabot sa 50% ang drawdown sa account ng robot.",
+    note: "Nagpapadala ng abiso ang Telegram bot ng FMB kapag umabot sa 50% ang drawdown sa account ng robot.",
   },
   'rules-4': {
     title: "Halimbawa ng paggamit ng reserbang kapital",

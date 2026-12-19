@@ -7,11 +7,760 @@
 <meta name="robots" content="noindex">
 <title>Reglas para operar con Fast Money Bot — Fast Money Bot</title>
 <link rel="icon" href="../../../../assets/tabs/fmb.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../../../src/site.css?v=typography-clean-20261219">
+<link rel="stylesheet" href="../../../../src/site.css?v=typography-final-20261220">
 <link rel="stylesheet" href="../../../../src/fmb-articles.css?v=table-words">
 <script type="module" src="../../../../src/fmb-timezone.js?v=article-nav-static-1"></script>
 <script type="module" src="../../../../src/fmb-articles.js?v=stable-first-paint"></script>
-<link rel="stylesheet" href="../../../../src/fmb-articles-stable.css?v=typography-clean-20261219"></head>
+<link rel="stylesheet" href="../../../../src/fmb-articles-stable.css?v=typography-clean-20261219"><script type="module" blocking="render">const atomic = '.protected-name,.keep-words,.long-word';
+const controls = 'script,style,input,select,textarea,[contenteditable],p[role=status],.home p[data-home-intro],[aria-hidden=true],.step-toggle .step-number';
+const nameSeparator = '[\\s\\u00a0]*';
+const names = /Fast[\s\u00a0]+Money[\s\u00a0]+Bot|MetaTrader[\s\u00a0]*4|Classic[\s\u00a0]+Pro|Markets4you|Vladimir1\.com|T[-‑]Capital|Myfxbook|Telegram(?:[-‑](?:бот|канал)[а-яё]*)?|YouTube|Google\s*\/\s*Facebook|Google|Facebook|Share4you|e-mail|\b(?:ID|IP)[-‑][\p{L}\p{M}]+|(?:стоп[-‑]лосс[\p{L}\p{M}]*|stop[-‑]loss(?:[-‑]nya)?|proof[-‑]of[-‑]address)/giu;
+const number = '\\d+(?:[.,]\\d+)?';
+const units = '(?:минут[а-яё]*|час[а-яё]*|секунд[а-яё]*|км|кг|мин\\.|minutes?|hours?|seconds?|km|kg|minutos?|horas?|segundos?|menit|minit|jam|dakika|saat|phút|giờ|นาที|ชั่วโมง|मिनट|घंट[ेा]|USD|EUR|USDT)';
+const values = '[$€£]'+nameSeparator+number+'|'+number+nameSeparator+'%|\\d+\\s*[:–—−-]\\s*\\d+|'+number+nameSeparator+units+'(?![\\p{L}\\p{M}])';
+// Export the same matchers used by the formatter for corpus and regression checks.
+export const protectionRegistry = {
+  brands: /Fast\s+Money\s+Bot|T[-‑]Capital|MetaTrader\s*4|Markets4you|Classic\s+Pro|Myfxbook|Vladimir1\.com|YouTube|Google\s*\/\s*Facebook|Google|Facebook|Share4you|Bot\s+Telegram|Telegram(?:\s+ID|[-‑](?:бот(?:а|е|у)?|канал(?:а|е|у)?))?/iu,
+  terms: /стоп[-‑]лосс(?:ов|а|ом|е|ы)?|stop[-‑]loss(?:es|[-‑]nya)?|स्टॉप[-‑]लॉस|proof[-‑]of[-‑]address|e-mail|ID[-‑]карт[ауые]|IP[-‑]адрес(?:а|ов|е|ом)?/iu,
+  values: new RegExp('[$€£]'+nameSeparator+number+'|'+number+nameSeparator+'(?:[%$€£]|руб\\.|'+units+')|'+number+'\\s*[:–—−-]\\s*'+number, 'iu')
+};
+// Article tables and charts also display standalone and locale-grouped numbers.
+const grouped = '(?:\\d{1,3}(?:[ .,  ]\\d{2,3})*[ .,  ]\\d{3}(?:[.,]\\d+)?|'+number+')';
+const sign = '[+−-]?[≈~]?';
+const signed = sign+grouped;
+const articleUnits = '(?:'+units+'|ч|мин|сек|h|min|sec|seg|s|oras|detik|giây|sekund[ae]?|सेकंड|वินาที|(?:sa|dk|sn|ชม)\\.)';
+const articleValues = sign+'(?:[%$€£]'+nameSeparator+')?'+grouped+
+  '(?:\\s*[:–—−-]\\s*'+signed+'|'+nameSeparator+'(?:[%$€£]|руб\\.|'+articleUnits+'))?';
+const homeAtoms = new RegExp(names.source+'|'+values,'giu');
+const wordEdge = '[\\p{L}\\p{M}\\p{N}_]';
+const guideAtoms = new RegExp('(?<!'+wordEdge+')('+Object.values(protectionRegistry).map(r=>r.source).join('|')+')(?!'+wordEdge+')','giu');
+const articleAtoms = new RegExp('(?<!'+wordEdge+')('+protectionRegistry.brands.source+'|'+
+  protectionRegistry.terms.source+'|'+articleValues+')(?!'+wordEdge+')','giu');
+const quotedText = /«[^»]+»|“[^”]+”|„[^“]+“|"[^"\n]+"/gu;
+const compoundWord = /[\p{L}\p{M}\p{N}]+(?:[-‐‑][\p{L}\p{M}\p{N}]+)+/gu;
+
+const language = document.documentElement.lang;
+const segmenter = new Intl.Segmenter(language,{granularity:'word'});
+const sentenceSegmenter = new Intl.Segmenter(language,{granularity:'sentence'});
+const prose = 'main:not(.placeholder), dialog .legal-copy, dialog [data-panel=leader]';
+const articleMenuLabel = '.fmb-article-links > a > span:first-child';
+const textBlocks = 'p,li,blockquote,figcaption,dd,td,h1,h2,h3,h4,h5,h6,summary,.button,.step-toggle,'+
+  '.fmb-articles :is(th,[data-prose-block]),'+articleMenuLabel;
+const blocks = [...new Set([...document.querySelectorAll(prose)].flatMap(e=>[...e.querySelectorAll(textBlocks)]))].filter(e=>!e.closest(controls));
+const technicalLinks = 'a[href^="mailto:"],a[href^="tel:"]';
+const noHyphens = 'h1,h2,h3,h4,h5,h6,strong,b,button,.button';
+const scrollTabStops = new WeakSet();
+const prepared = new WeakSet();
+
+function nodesOf(block) {
+  const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  for (let node=walker.nextNode(); node; node=walker.nextNode()) {
+    const parent=node.parentElement;
+    if (parent.closest(textBlocks)===block && !parent.closest(controls)) nodes.push(node);
+  }
+  return nodes;
+}
+
+function textMap(nodes) {
+  let text='';
+  const segments=[];
+  for (const node of nodes) {
+    const from=text.length, offsets=[];
+    for(let i=0;i<node.length;i++){
+      if(node.data[i]==='\u00ad'||node.data[i]==='\u2060')continue;
+      offsets.push(i);
+      text+=node.data[i];
+    }
+    if(offsets.length)segments.push({node,from,to:text.length,offsets});
+  }
+  const point=i=>{
+    const s=segments.find(entry=>entry.from<=i&&i<entry.to);
+    return s&&{node:s.node,offset:s.offsets[i-s.from]};
+  };
+  return {text,segments,point};
+}
+
+const graphemes = new Intl.Segmenter(language);
+
+function sentencePairs(text,home,control) {
+  const starts=new Set([...sentenceSegmenter.segment(text)].slice(1).map(x=>x.index));
+  if(!home)starts.add(0);
+  // Quoted endings are not segmented uniformly in all engines.
+  for(const m of text.matchAll(/(?:\.[»”"’')\]]*\s+|[!?।॥。！？][»”"’')\]]*\s*)(?=[¿¡«“„"‘'(\[]*[\p{Lu}\p{Script=Thai}\p{Script=Devanagari}])/gu)){
+    starts.add(m.index+m[0].length);
+  }
+  if(!home)for(const m of text.matchAll(/…[»”"'’)\]]*\s+(?=[¿¡«“„"'(\[]*[\p{Lu}\p{Script=Thai}\p{Script=Devanagari}])/gu))starts.add(m.index+m[0].length);
+  const abbrev=/(?:^|[^\p{L}])(?:т\.\s*[едкпнч]|г|ул|им|рис|стр|см|др|пр|мин|макс|руб|mr|mrs|ms|dr|prof|jr|sr|no|fig|vs|etc|e\.g|i\.e|p\. ej|p\. ex|srta|ud|dra|örn|bkz|vb|mis|dll|dsb|v\.v)\.$/iu;
+  const words=[...segmenter.segment(text)].filter(x=>x.isWordLike),pairs=new Map();
+  for(const start of starts){
+    const previous=text.slice(0,start).trimEnd().replace(/[»”"’')\]]+$/u,'');
+    if(start&&(!/[.!?…。।॥！？]$/u.test(previous)||abbrev.test(previous)||/(?:^|\s)\p{Lu}\.$/u.test(previous)))continue;
+    const i=words.findIndex(w=>w.index>=start);
+    if(i<0||i+1>=words.length)continue;
+    const [first,next]=words.slice(i,i+2),size=(first.segment.normalize('NFC').match(/\p{L}/gu)||[]).length;
+    if(!size||size>4||!/^\p{L}[\p{L}\p{M}]*$/u.test(first.segment)||!/\p{L}/u.test(next.segment))continue;
+    if(!/^[\s¿¡«“„"‘'(\[]*$/u.test(text.slice(start,first.index)))continue;
+    const separator=text.slice(first.index+first.segment.length,next.index);
+    if(!/^\s*$/u.test(separator))continue;
+    // Spaced text needs protection only through the existing separator.
+    // In unspaced scripts include the next grapheme to cover the boundary.
+    if(!separator&&!home&&!control)continue;
+    const boundary=next.index+(separator?0:graphemes.segment(next.segment).containing(0).segment.length);
+    pairs.set(first.index,{from:first.index,boundary,to:next.index+next.segment.length});
+  }
+  return [...pairs.values()];
+}
+
+function edgeThroughInline(block,node,offset,start) {
+  while(node.parentNode!==block && node.parentElement?.matches('span,b,strong,em,i,small,a') &&
+    (start?offset===0&&!node.previousSibling:offset===(node.nodeType===3?node.length:node.childNodes.length)&&!node.nextSibling)){
+    node=node.parentNode;
+    offset=start?0:node.childNodes.length;
+  }
+  return {node,offset};
+}
+
+function protect(block,map,from,to) {
+  const first=map.point(from),last=map.point(to-1);
+  if(!first||!last||first.node.parentElement.closest(technicalLinks)||last.node.parentElement.closest(technicalLinks))return;
+  // Keep the explicit internal breakpoints of responsive article phrases and dates.
+  if(first.node.parentElement.closest('.fmb-prose-keep')||last.node.parentElement.closest('.fmb-prose-keep'))return;
+  if(first.node.parentElement.closest(atomic)?.contains(last.node))return;
+  const a=edgeThroughInline(block,first.node,first.offset,true);
+  const b=edgeThroughInline(block,last.node,last.offset+1,false);
+  const range=document.createRange();
+  range.setStart(a.node,a.offset);
+  range.setEnd(b.node,b.offset);
+  if(a.node.nodeType===1&&a.node!==range.commonAncestorContainer)range.setStartBefore(a.node);
+  if(b.node.nodeType===1&&b.node!==range.commonAncestorContainer)range.setEndAfter(b.node);
+  // Static currency units are indivisible. A live match may cover only part of one.
+  if(!block.closest('.home')&&[...block.querySelectorAll('[data-money-keep]')].some(atom=>range.intersectsNode(atom)))return;
+  const common=range.commonAncestorContainer;
+  // Preserve link elements and handlers when a match straddles only part of a link.
+  if([...block.querySelectorAll('a')].some(link=>!link.contains(common)&&
+    (link.contains(range.startContainer)||link.contains(range.endContainer)))){
+    for(const wbr of block.querySelectorAll('wbr'))if(range.intersectsNode(wbr))wbr.remove();
+    for(const part of [...map.segments].reverse()){
+      const start=Math.max(from,part.from),end=Math.min(to,part.to);
+      if(start>=end)continue;
+      for(let i=end-1;i>=start;i--){
+        const offset=part.offsets[i-part.from];
+        if(i<to-1&&(i===part.to-1||/[\s\-‐/]/u.test(part.node.data[offset])))part.node.insertData(offset+1,'\u2060');
+      }
+    }
+    return;
+  }
+  const contents=range.extractContents();
+  for(const wbr of contents.querySelectorAll('wbr'))wbr.remove();
+  for(const nested of contents.querySelectorAll('.protected-name'))nested.classList.remove('protected-name');
+  const walk=document.createTreeWalker(contents,NodeFilter.SHOW_TEXT);
+  for(let n=walk.nextNode();n;n=walk.nextNode())if(n.data.includes('\u00ad'))n.data=n.data.replaceAll('\u00ad','');
+  const span=document.createElement('span');
+  span.className='protected-name';
+  span.append(contents);
+  if(!block.closest('.home')&&span.textContent.toLowerCase()==='vladimir1.com')span.classList.add('protected-domain');
+  range.insertNode(span);
+}
+
+function prepare(block) {
+  if(prepared.has(block))return;
+  prepared.add(block);
+  const clean=textMap(nodesOf(block));
+  const home=block.closest('.home');
+  // Normal project prose follows the language's line-breaking rules.
+  // Keep the approved separate homepage and control/figure policies intact.
+  const ordinaryProse=!home&&block.matches('p,li,blockquote,dd')&&
+    !block.closest('figure,table,nav,form,button,summary,.button,.step-toggle,.support-card');
+  const quotes=ordinaryProse?[]:[...clean.text.matchAll(quotedText)].map(m=>[m.index,m.index+m[0].length]);
+  const matcher=block.closest('.fmb-articles')?articleAtoms:home?homeAtoms:guideAtoms;
+  const hits=[...clean.text.matchAll(matcher)].map(m=>[m.index,m.index+m[0].length]);
+  for (const [from,to] of quotes) {
+    for (const word of segmenter.segment(clean.text.slice(from,to))) {
+      if (word.isWordLike) hits.push([from+word.index, from+word.index+word.segment.length]);
+    }
+  }
+  const sentences=home&&block.matches('p,li,blockquote,figcaption,dd,td,summary,h1,h2,h3,h4,h5,h6,'+articleMenuLabel)
+    ?sentencePairs(clean.text,home,block.matches('summary,button,.button,'+articleMenuLabel)):[];
+  // The approved home layout already forbids hyphenation within all words.
+  if(home)hits.push(...sentences.map(({from,to})=>[from,to]));
+  for(const m of clean.text.matchAll(compoundWord)){
+    const end=m.index+m[0].length;
+    if(home||(!ordinaryProse&&clean.point(m.index)?.node.parentElement.closest(noHyphens))||quotes.some(([a,b])=>a<=m.index&&m.index<b)||
+       (home&&hits.some(([a,b])=>a<end&&m.index<b)))hits.push([m.index,end]);
+  }
+  for(const e of home?block.querySelectorAll(atomic):[]){
+    const segments=clean.segments.filter(x=>e.contains(x.node));
+    if(!segments.length)continue;
+    const from=segments[0].from,to=segments.at(-1).to;
+    if(hits.some(([a,b])=>a<to&&from<b))hits.push([from,to]);
+  }
+  const merged=[];
+  for(const [a,b] of hits.sort((x,y)=>x[0]-y[0]||y[1]-x[1])){
+    const last=merged.at(-1);
+    if(last&&a<last[1]){if(home)last[1]=Math.max(last[1],b);}
+    else merged.push([a,b]);
+  }
+  for(const [a,b] of merged.reverse())protect(block,clean,a,b);
+
+}
+
+const context=document.createElement('canvas').getContext('2d');
+const lineReserve=.25;
+const spaceReserve=1/16;
+
+function textPieces(block, spaceWidths) {
+  return nodesOf(block).flatMap(node=>{
+    const fontSpace=node.parentElement.closest('.guide-inline-scroll')?0:normalSpace(node.parentElement, spaceWidths);
+    const parts=[];
+    for(const match of node.data.matchAll(/ +|[^ ]+/g)){
+      const start=match.index,end=start+match[0].length;
+      parts.push({node,start,end,space:match[0][0]===' ',normal:fontSpace});
+    }
+    return parts;
+  });
+}
+
+function normalSpace(element, spaceWidths) {
+  const font=getComputedStyle(element).font;
+  if(!spaceWidths.has(font)){
+    context.font=font;
+    spaceWidths.set(font,context.measureText(' ').width);
+  }
+  return spaceWidths.get(font);
+}
+
+function lineLayout(pieces,start=0) {
+  const range=document.createRange(),lines=[];
+  for(let index=start;index<pieces.length;index++){
+    const piece=pieces[index];
+    range.setStart(piece.node,piece.start);
+    range.setEnd(piece.node,piece.end);
+    const fragments=[...range.getClientRects()].filter(rect=>rect.width>.02&&rect.height);
+    for(const rect of fragments){
+      const middle=(rect.top+rect.bottom)/2;
+      let line=lines.at(-1);
+      if(!line||Math.abs(line.middle-middle)>=Math.min(line.height,rect.height)*.5){
+        line={middle,height:rect.height,left:Infinity,right:-Infinity,firstWord:-1,word:-1,fragment:0,gaps:[]};
+        lines.push(line);
+      }
+      if(piece.space){
+        line.gaps.push({piece,rect});
+      }else if(piece.node.data.trim()){
+        line.left=Math.min(line.left,rect.left);
+        line.right=Math.max(line.right,rect.right);
+        if(line.firstWord<0)line.firstWord=index;
+        line.word=index;
+        line.fragment=rect.width;
+        line.split=fragments.length>1;
+      }
+    }
+  }
+  return lines.filter(line=>line.word>=0);
+}
+
+function planSpacing(block,pieces,retry=false,start=0) {
+  const css=getComputedStyle(block);
+  const box=block.getBoundingClientRect();
+  const edge=box.right-parseFloat(css.borderRightWidth)-parseFloat(css.paddingRight);
+  const width=edge-box.left-parseFloat(css.borderLeftWidth)-parseFloat(css.paddingLeft);
+  const lines=lineLayout(pieces,start),changes=new Map();
+  for(const line of lines.slice(0,-1)){
+    const slack=edge-line.right-(retry?3:lineReserve);
+    if(slack<=0)continue;
+    const gaps=line.gaps.filter(({rect})=>rect.left>line.left&&rect.right<line.right);
+    const room=gaps.map(({piece,rect})=>Math.max(0,piece.normal*1.5-rect.width-(retry ? .1875 : spaceReserve)));
+    const total=room.reduce((sum,value)=>sum+value,0);
+    if(!total)continue;
+    const share=Math.min(1,slack/total);
+    for(const [index,{piece}] of gaps.entries()){
+      const pixels=Math.floor(64*room[index]*share)/64;
+      if(pixels>0)changes.set(piece,pixels+'px');
+    }
+  }
+  return {block,pieces,lines,changes,edge,width};
+}
+
+function sameEnding(a,b) {
+  return a.word===b.word&&a.split===b.split&&(!a.split||Math.abs(a.fragment-b.fragment)<1.5);
+}
+
+function lastFragment(piece,line) {
+  const value=piece.node.data.slice(piece.start,piece.end);
+  const units=[...graphemes.segment(value)];
+  const range=document.createRange();
+  let from=0,to=units.length;
+  while(from<to){
+    const i=(from+to)>>1;
+    const offset=piece.start+units[i].index;
+    range.setStart(piece.node,offset);
+    range.setEnd(piece.node,offset+units[i].segment.length);
+    const box=range.getBoundingClientRect();
+    if(box.top+box.height/2<line.middle-line.height*.5)from=i+1;
+    else to=i;
+  }
+  return value.slice(units[from]?.index??value.length);
+}
+
+function ending({lines,pieces}) {
+  if(lines.length<2)return {single:false,short:false};
+  const last=lines.at(-1);
+  if(last.gaps.some(({rect})=>rect.left>last.left&&rect.right<last.right))return {single:false,short:false};
+  const first=pieces[last.firstWord];
+  const previousWord=lines.at(-2).word;
+  const splitPiece=previousWord===last.firstWord;
+  const continuation=splitPiece;
+  const piecesOnLast=pieces.slice(last.firstWord,last.word+1);
+  const text=piecesOnLast.map((piece,i)=>i===0&&splitPiece?lastFragment(piece,last):piece.node.data.slice(piece.start,piece.end)).join('');
+  let words=0,letters=0;
+  for(const part of segmenter.segment(text)){
+    if(!part.isWordLike)continue;
+    if(++words>1)return {single:false,short:false};
+    letters=(part.segment.normalize('NFC').match(/\p{L}/gu)||[]).length;
+  }
+  return {single:words===1,short:words===1&&continuation&&letters<4&&language!=='vi'&&
+    /^[\p{Script=Latin}\p{Script=Cyrillic}\p{M}\p{P}]+$/u.test(text)&&
+    !first.node.parentElement.closest(atomic+','+noHyphens+','+technicalLinks)};
+}
+
+function remainingGap(plan,line) {
+  const extra=line.gaps.reduce((total,{piece})=>total+(parseFloat(plan.changes.get(piece))||0),0);
+  return Math.max(0,plan.edge-line.right-extra);
+}
+
+function layoutScore(plan) {
+  const gaps=plan.lines.slice(0,-1).map(line=>remainingGap(plan,line));
+  let score=0;
+  const limit=.15*plan.width;
+  for(const gap of gaps)score+=gap+2*Math.max(0,gap-limit);
+  return {score,worst:Math.max(0,...gaps),gaps};
+}
+
+const tailGaps=new WeakMap();
+
+function resetTail(block) {
+  const gap=tailGaps.get(block);
+  if(!gap)return;
+  gap.inserted[0].replaceWith(gap.original);
+  for(const node of gap.inserted.slice(1))node.remove();
+  tailGaps.delete(block);
+}
+
+function holdPiece({block,pieces},index,start,end) {
+  const target=pieces[index],node=target.node;
+  const span=document.createElement('span');
+  span.style.whiteSpace='nowrap';
+  span.textContent=node.data.slice(start,end);
+  const inserted=[document.createTextNode(node.data.slice(0,start)),span,document.createTextNode(node.data.slice(end))];
+  node.replaceWith(...inserted);
+  tailGaps.set(block,{original:node,inserted});
+  return pieces.map(piece=>{
+    if(piece.node!==node)return piece;
+    if(piece===target)return {...piece,node:span.firstChild,start:0,end:end-start};
+    if(piece.end<=start)return {...piece,node:inserted[0]};
+    return {...piece,node:inserted[2],start:piece.start-end,end:piece.end-end};
+  });
+}
+
+function betterEnding(plan,next,row,original) {
+  if(!next.lines.length||next.lines.length>plan.lines.length||
+    next.lines.some(line=>line.right>next.edge+.5))return false;
+  if(!plan.lines.slice(0,row).every((line,i)=>next.lines[i]&&sameEnding(line,next.lines[i])))return false;
+  const after=ending(next);
+  if(after.short&&!original.short)return false;
+  const beforeScore=layoutScore(plan),afterScore=layoutScore(next);
+  const limit=Math.max(.15*plan.width,beforeScore.worst+.03*plan.width);
+  const repairedShort=original.short&&!after.short;
+  const lastBefore=plan.lines.at(-1),lastAfter=next.lines.at(-1);
+  const repairedTiny=lastBefore.right-lastBefore.left<.12*plan.width&&lastAfter.right-lastAfter.left>=.12*next.width;
+  if(afterScore.worst>limit)return false;
+  if(repairedShort&&afterScore.gaps.some((gap,i)=>gap>beforeScore.gaps[i]+.02*plan.width))return false;
+  const cost=afterScore.score-beforeScore.score-(plan.lines.length-next.lines.length)*.1*plan.width;
+  if(cost<-.5)return true;
+  return (repairedShort||repairedTiny)&&cost<=.17*plan.width;
+}
+
+function trialBoundaries(plan,original,quality) {
+  const rows=plan.lines;
+  if(rows.length<2)return [];
+  const last=rows.length-1;
+  const worst=quality.gaps.indexOf(quality.worst)+1;
+  // Restrict the search to two plausible local changes.
+  const indices=original.single?[last,Math.max(1,last-1)]:[worst];
+  const boundaries=[...new Set(indices)].flatMap(i=>{
+    const first=rows[i].firstWord;
+    if(rows[i-1].word===first&&!original.short)return [];
+    const index=first-1;
+    const gap=plan.pieces[index];
+    if(!gap?.space||gap.node.parentElement.closest(atomic))return [];
+    return [{index,start:gap.start,end:gap.end,row:Math.max(0,i-2)}];
+  });
+  return boundaries;
+}
+
+function improveEndings(plans) {
+  let pending=[];
+  for(const [index,plan] of plans.entries()){
+    // Contact links may wrap internally as an emergency fallback. Do not force them
+    // onto the previous line using a temporary join elsewhere in the paragraph.
+    if(plan.lines.length<2||plan.block.querySelector(technicalLinks+',.typography-address,.address'))continue;
+    const original=ending(plan),quality=layoutScore(plan);
+    const lastLine=plan.lines.at(-1);
+    if(!original.short&&(!original.single||lastLine.right-lastLine.left>=.12*plan.width))continue;
+    const boundaries=trialBoundaries(plan,original,quality);
+    if(boundaries.length)pending.push({index,plan,original,boundaries});
+  }
+  for(let attempt=0;attempt<2&&pending.length;attempt++){
+    const trials=pending.flatMap(entry=>{
+      const boundary=entry.boundaries[attempt];
+      if(!boundary)return [];
+      const pieces=holdPiece(entry.plan,boundary.index,boundary.start,boundary.end);
+      return [{...entry,boundary,pieces}];
+    });
+    pending=[];
+    for(const {index,plan,original,boundaries,boundary,pieces} of trials){
+      let row=boundary.row;
+      // Validate a short suffix window first. Earlier rows are retained in the full check.
+      while(row>0&&plan.lines[row-1].word===plan.lines[row].firstWord)row--;
+      if(row){
+        const tail=planSpacing(plan.block,pieces,false,plan.lines[row].firstWord);
+        if(!betterEnding({...plan,lines:plan.lines.slice(row)},tail,0,original)){
+          pending.push({index,plan,original,boundaries});
+          continue;
+        }
+      }
+      const next=planSpacing(plan.block,pieces);
+      if(betterEnding(plan,next,row,original))plans[index]=next;
+      else pending.push({index,plan,original,boundaries});
+    }
+    for(const {plan:{block}} of pending)resetTail(block);
+  }
+  return plans;
+}
+
+// Trial only the existing breakpoints adjacent to an extremely short final
+// line. No dictionary breakpoint is removed from the source.
+const tailEdits=new WeakMap();
+function restoreLocalTail(block){
+  for(const [node,offset,char] of tailEdits.get(block)||[])if(node.isConnected)node.replaceData(offset,1,char);
+  tailEdits.delete(block);
+}
+function localTail(plan,spaceWidths){
+  if(plan.lines.length<2||plan.block.querySelector(technicalLinks+',.typography-address,.address'))return plan;
+  const last=plan.lines.at(-1),prev=plan.lines.at(-2);
+  if(last.right-last.left>=.12*plan.width&&!ending(plan).short)return plan;
+  const before=layoutScore(plan),range=document.createRange(),candidates=[];
+  const from=Math.max(0,prev.firstWord),to=Math.min(plan.pieces.length-1,last.firstWord);
+  for(let i=to;i>=from&&candidates.length<7;i--){
+    const piece=plan.pieces[i],node=piece.node;
+    if(node.parentElement.closest(atomic+','+technicalLinks))continue;
+    for(let j=piece.end-1;j>=piece.start&&candidates.length<7;j--){
+      const char=node.data[j];
+      if(char!==' '&&char!=='\u00ad')continue;
+      range.setStart(node,j);range.setEnd(node,j+1);
+      const rect=[...range.getClientRects()].filter(r=>r.height).at(-1);
+      const atBoundary=piece.space&&i>prev.word&&i<last.firstWord;
+      if(!atBoundary&&(!rect||Math.abs(rect.y+rect.height/2-prev.middle)>prev.height*.5))continue;
+      candidates.push([node,j,char,char===' '?'\u00a0':'\u2060']);
+    }
+  }
+  let best=null;
+  for(const mark of candidates){
+    const [node,offset,char,replacement]=mark;
+    node.replaceData(offset,1,replacement);
+    const next=planSpacing(plan.block,textPieces(plan.block,spaceWidths)),after=layoutScore(next),end=next.lines.at(-1);
+    const gain=end?(end.right-end.left)/next.width:0;
+    const cost=(after.score-before.score)/plan.width;
+    const earlier=plan.lines.slice(0,-2);
+    const sameEarlier=earlier.every((line,i)=>{const n=next.lines[i];return n&&Math.abs(line.right-n.right)<1&&Math.abs(line.left-n.left)<1;});
+    if(next.lines.length<=plan.lines.length&&sameEarlier&&next.lines.every(l=>l.right<=next.edge+.5)&&
+       !ending(next).short&&gain>=.12&&after.worst<=Math.max(.20*plan.width,before.worst+.10*plan.width)&&cost<=.24){
+      const rank=cost-Math.min(gain,.25)*.35;
+      if(!best||rank<best.rank)best={mark,rank};
+    }
+    node.replaceData(offset,1,char);
+  }
+  if(!best)return plan;
+  const [node,offset,char,replacement]=best.mark;
+  node.replaceData(offset,1,replacement);
+  tailEdits.set(plan.block,[[node,offset,char]]);
+  return planSpacing(plan.block,textPieces(plan.block,spaceWidths));
+}
+
+function preservesLines(plan) {
+  const after=lineLayout(plan.pieces);
+  return plan.lines.length===after.length&&after.every((line,i)=>
+    sameEnding(line,plan.lines[i])&&
+    line.gaps.every(({piece,rect})=>!piece.normal||rect.width<=1.5*piece.normal+.001));
+}
+
+function fitAtoms(blocksToFit) {
+  const atoms = [];
+  for (const {block} of blocksToFit) {
+    const style = getComputedStyle(block);
+    const width = block.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight);
+    if (width <= 0) continue;
+    for (const span of block.querySelectorAll(atomic)) {
+      if (span.closest('a[href^="mailto:"]') || span.matches('.typography-address,.address') || span.parentElement.closest(textBlocks)!==block) continue;
+      atoms.push({span,width});
+    }
+  }
+  for (const {span} of atoms) {
+    if (span.classList.contains('guide-inline-scroll')) span.classList.remove('guide-inline-scroll');
+  }
+  const oversizedAtoms = atoms.map(({span,width}) => Math.max(span.getBoundingClientRect().width,span.scrollWidth) > width + .5);
+  atoms.forEach(({span},index) => {
+    const oversized = oversizedAtoms[index];
+    span.classList.toggle('guide-inline-scroll', oversized);
+    if (oversized && !span.hasAttribute('tabindex')) { span.tabIndex=0; scrollTabStops.add(span); }
+    else if (!oversized && scrollTabStops.has(span)) { span.removeAttribute('tabindex'); scrollTabStops.delete(span); }
+  });
+}
+
+
+// Keep the original Text nodes so each resize starts with native line breaking.
+const formatted=new WeakMap();
+const applied=new WeakMap(),deferred=new Set();
+function hideSpacing(block) {
+  if(!block.classList.contains('prose-line-spaced'))return;
+  block.classList.remove('prose-line-spaced');
+  if(!block.classList.length)block.removeAttribute('class');
+}
+
+function restoreSpacing(block) {
+  hideSpacing(block);
+  for(const {original,inserted} of applied.get(block)??[]){
+    inserted[0].replaceWith(original);
+    for(const node of inserted.slice(1))node.remove();
+  }
+  applied.delete(block);
+}
+
+function applySpacing({block,pieces,changes}) {
+  const records=[];
+  applied.set(block,records);
+  for(let i=0;i<pieces.length;){
+    const original=pieces[i].node;
+    let j=i+1;
+    while(j<pieces.length&&pieces[j].node===original)j++;
+    const group=pieces.slice(i,j);
+    i=j;
+    if(!group.some(piece=>changes.has(piece)))continue;
+    const fragment=document.createDocumentFragment();
+    const inserted=[];
+    for(let k=0;k<group.length;){
+      const first=group[k],extra=changes.get(first);
+      let next=k+1;
+      if(!extra)while(next<group.length&&!changes.has(group[next]))next++;
+      const offset=first.start;
+      const text=document.createTextNode(original.data.slice(offset,group[next-1].end));
+      let inline=text;
+      if(extra){
+        inline=document.createElement('span');
+        inline.className='prose-space';
+        inline.style.setProperty('--prose-gap',extra);
+        inline.append(text);
+      }
+      fragment.append(inline);
+      inserted.push(inline);
+      for(const piece of group.slice(k,next)){
+        piece.node=text;
+        piece.start-=offset;
+        piece.end-=offset;
+      }
+      k=next;
+    }
+    original.replaceWith(fragment);
+    records.push({original,inserted});
+  }
+  block.classList.add('prose-line-spaced');
+}
+
+const boundedPrePaintAvailable = document.createElement('script').blocking?.supports?.('render') === true;
+
+// A real dictionary supplies every optional breakpoint. Prefer at most two
+// consecutive visible hyphens; keep a third if suppressing it would create
+// a large hole. Trials happen only as part of the existing pre-paint pass.
+const suppressedHyphens=new WeakMap();
+function restoreHyphens(block){
+  for(const [node,offset] of suppressedHyphens.get(block)||[]){
+    if(node.isConnected&&node.data[offset]==='\u2060')node.replaceData(offset,1,'\u00ad');
+  }
+  suppressedHyphens.delete(block);
+}
+function limitHyphenRuns(block,spaceWidths){
+  if(!block.textContent.includes('\u00ad'))return;
+  const kept=[],range=document.createRange(),limit=3;
+  function state(){
+    const pieces=textPieces(block,spaceWidths),lines=lineLayout(pieces);
+    const marks=new Map();
+    for(const piece of pieces){
+      if(piece.space||!piece.node.data.slice(piece.start,piece.end).includes('\u00ad'))continue;
+      for(let i=piece.start;i<piece.end;i++)if(piece.node.data[i]==='\u00ad'){
+        range.setStart(piece.node,i);range.setEnd(piece.node,i+1);
+        const rect=[...range.getClientRects()].find(q=>q.width>.1&&q.height);
+        if(!rect)continue;
+        let j=lines.findIndex(line=>Math.abs(line.middle-(rect.y+rect.height/2))<Math.min(line.height,rect.height)*.5);
+        if(j>=0)marks.set(j,{piece,offset:i});
+      }
+    }
+    let run=0,worst=0,total=0,candidate=null;
+    for(let i=0;i<lines.length-1;i++){
+      if(marks.has(i)){run++;worst=Math.max(worst,run);if(run>2){total++;if(!candidate)candidate={i,...marks.get(i)}}}else run=0;
+    }
+    return {lines,marks,worst,total,candidate};
+  }
+  const width=block.getBoundingClientRect().width;
+  function quality(st){const plan=planSpacing(block,textPieces(block,spaceWidths));const value=layoutScore(plan);return {worst:value.worst,score:value.score,tail:ending(plan),length:plan.lines.length};}
+  for(let pass=0;pass<limit;pass++){
+    const before=state();if(!before.candidate)break;
+    const original=quality(before),idx=before.candidate.i;
+    const candidates=[idx,idx-1,idx-2].map(i=>before.marks.get(i)).filter(Boolean);
+    let best=null;
+    for(const {piece,offset} of candidates){
+      const node=piece.node;
+      for(const mode of ['point','word']){
+        const changes=[];
+        for(let j=piece.start;j<piece.end;j++)if(node.data[j]==='\u00ad'&&(mode==='word'||j===offset)){node.replaceData(j,1,'\u2060');changes.push([node,j]);}
+        if(!changes.length)continue;
+        const next=state(),q=quality(next),bad=q.worst>Math.max(width*.27,original.worst+width*.12)||q.length>original.length+1||q.tail.short&&!original.tail.short;
+        const cost=(q.score-original.score)/width+(q.length-original.length)*.2+(q.tail.single&&!original.tail.single ? .15 : 0)+next.total*.45;
+        if(!bad&&next.total<before.total&&(!best||cost<best.cost))best={changes,cost};
+        for(const [n,j] of changes)n.replaceData(j,1,'\u00ad');
+      }
+    }
+    if(!best)break;
+    for(const [n,j] of best.changes)n.replaceData(j,1,'\u2060');kept.push(...best.changes);
+  }
+  if(kept.length)suppressedHyphens.set(block,kept);
+}
+
+function refreshSpacing(candidates) {
+  const pending=[],selection=document.getSelection();
+  const selected=selection&&!selection.isCollapsed&&selection.rangeCount?selection.getRangeAt(0):null;
+  const visible=[...candidates].filter(block=>{
+    const scope=block.matches('summary')?block.parentElement.parentElement:block;
+    return !scope?.closest('details:not([open])')&&block.getClientRects().length;
+  });
+  for(const block of visible){
+    if(!block.closest('.legal-copy,.fmb-articles')&&!prepared.has(block)&&!selected?.intersectsNode(block))prepare(block);
+  }
+  for(const block of visible){
+    const css=getComputedStyle(block);
+    const text=block.closest('.home')?block.textContent:block.textContent.replace(/[\u00ad\u2060]/g,'');
+    context.font=css.font;
+    const {width,actualBoundingBoxAscent,actualBoundingBoxDescent}=context.measureText(text);
+    const key=JSON.stringify([block.getBoundingClientRect().width,devicePixelRatio,css.font,
+      width,actualBoundingBoxAscent,actualBoundingBoxDescent,text]);
+    if(formatted.get(block)===key)continue;
+    if(selected?.intersectsNode(block)){
+      hideSpacing(block);
+      deferred.add(block);
+      continue;
+    }
+    deferred.delete(block);
+    const eligible=boundedPrePaintAvailable&&block.matches('p,li,blockquote,dd')&&!block.closest('.home,nav,form,button,code,pre,figure,table,.support-card,.guide-footer,.progress,.actions,[role=status]')&&!block.matches(':lang(th)')&&
+      !block.querySelector('p,li,blockquote,figcaption,dd,td')&&/^(start|left)$/.test(css.textAlign);
+    pending.push({block,key,eligible});
+  }
+  for(const {block} of pending){
+    if(applied.has(block))restoreSpacing(block);
+    resetTail(block);
+    restoreLocalTail(block);
+    restoreHyphens(block);
+  }
+  fitAtoms(pending.filter(({block})=>!block.closest('.legal-copy,.fmb-articles')));
+  const spaceWidths=new Map();
+  const layouts=pending.filter(({eligible})=>eligible).map(({block})=>{limitHyphenRuns(block,spaceWidths);return planSpacing(block,textPieces(block, spaceWidths));});
+  const plans=improveEndings(layouts.map(plan=>localTail(plan,spaceWidths))).filter(plan=>plan.changes.size);
+  for(const plan of plans)applySpacing(plan);
+  const rejected=plans.filter(plan=>!preservesLines(plan));
+  for(const {block} of rejected)restoreSpacing(block);
+  // When engine rounding changes a break, retry with more room at the edge.
+  const retried=rejected.map(({block})=>planSpacing(block,textPieces(block, spaceWidths),true)).filter(plan=>plan.changes.size);
+  for(const plan of retried)applySpacing(plan);
+  const unsafe=retried.filter(plan=>!preservesLines(plan));
+  for(const {block} of unsafe)restoreSpacing(block);
+  for(const {block,key} of pending)formatted.set(block,key);
+}
+// Roll back reversible layout trials if a measurement fails mid-pass.
+function safelyRefresh(candidates) {
+  try {
+    refreshSpacing(candidates);
+  } catch (error) {
+    for(const block of candidates){
+      if(applied.has(block))restoreSpacing(block);
+      resetTail(block);
+      restoreLocalTail(block);
+      restoreHyphens(block);
+      formatted.delete(block);
+    }
+    console.error(error);
+  }
+}
+const initialized=Symbol.for('vladimir1.prose-spacing');
+if(!document[initialized]){
+  document[initialized]=true;
+  const registered=new Set(blocks),widths=new WeakMap();
+  safelyRefresh(blocks);
+
+  document.addEventListener('selectionchange',()=>{
+    if(deferred.size&&document.getSelection()?.isCollapsed)safelyRefresh(deferred);
+  });
+  const observer=new ResizeObserver(entries=>{
+    const changed=[];
+    for(const {target,borderBoxSize,contentRect} of entries){
+      const width=borderBoxSize?.[0]?.inlineSize??contentRect.width;
+      if(width&&width!==widths.get(target))changed.push(target);
+      widths.set(target,width);
+    }
+    if(changed.length)safelyRefresh(changed);
+  });
+  const projectLayout=document.body.matches('.fmb,.trading,.fmb-guide,.tc-guide');
+  for(const block of blocks){
+    if(projectLayout){
+      const width=block.getBoundingClientRect().width;
+      if(width)widths.set(block,width);
+    }
+    observer.observe(block,{box:'border-box'});
+  }
+
+  // Disclosures become measurable in the mutation microtask before the next paint.
+  const visibility=new MutationObserver(records=>{
+    const shown=new Set();
+    for(const {target} of records){
+      if(!target.matches||target.hidden||target.matches('details:not([open]),dialog:not([open])'))continue;
+      if(target.closest('.legal-copy,[data-legal-doc]')||target.matches('dialog, #faq details')){
+        const late=[...target.querySelectorAll('p,li,blockquote,dd')].filter(e=>e.closest('.legal-copy,[data-legal-doc]'));
+        for(const e of late){ if(!registered.has(e)){registered.add(e);observer.observe(e,{box:'border-box'});} shown.add(e);}
+      }
+      if(registered.has(target))shown.add(target);
+      for(const block of target.querySelectorAll(textBlocks)){
+        if(registered.has(block))shown.add(block);
+      }
+    }
+    if(shown.size)safelyRefresh(shown);
+  });
+  for(const el of document.querySelectorAll('dialog,dialog [data-panel],dialog .legal-copy,#faq details,.step-content,#completion')){
+    visibility.observe(el,{attributes:true,attributeFilter:['open','hidden'],childList:el.matches('.legal-copy,[data-legal-doc]')});
+  }
+
+  const familyName=name=>name.trim().replace(/^['"]|['"]$/g,'').toLowerCase();
+  if(!projectLayout)document.fonts.addEventListener('loadingdone',event=>{
+    const families=new Set(event.fontfaces.map(face=>familyName(face.family)));
+    if(!families.size)return;
+    const affected=blocks.filter(block=>block.getClientRects().length&&
+      getComputedStyle(block).fontFamily.split(',').some(name=>families.has(familyName(name))));
+    if(affected.length)safelyRefresh(affected);
+  });
+  let pixelRatio=devicePixelRatio;
+  window.addEventListener('resize',()=>{
+    if(pixelRatio===devicePixelRatio)return;
+    pixelRatio=devicePixelRatio;
+    safelyRefresh(blocks);
+  });
+}
+</script></head>
 <body class="guide fmb fmb-guide telegram-guide fmb-articles fmb-rules" data-page="fmb-articles"><!-- fmb-article-mode --><script>
 if(new URLSearchParams(location.search).get('view')==='telegram'){
   document.documentElement.dataset.fmbArticleView='telegram';
@@ -29,22 +778,22 @@ if(new URLSearchParams(location.search).get('view')==='telegram'){
 
 <article>
 <h1>Reglas para operar con <span class="protected-name">Fast Money Bot</span></h1>
-<p><span class="protected-name">Fast Money Bot</span> automatiza las operaciones de trading, mientras que la gestión del capital sigue siendo responsabilidad del participante. Las recomendaciones para operar con <span class="protected-name">FMB</span> tienen en cuenta las características del algoritmo y su modelo matemático.</p>
+<p><span class="protected-name">Fast Money Bot</span> au­to­ma­ti­za las ope­ra­cio­nes de tra­ding, mien­tras que la ges­tión del ca­pi­tal si­gue sien­do res­pon­sa­bi­li­dad del par­ti­ci­pan­te. Las re­co­men­da­cio­nes pa­ra ope­rar con <span class="protected-name">FMB</span> tie­nen en cuen­ta las ca­rac­te­rís­ti­cas del al­go­rit­mo y su mo­de­lo ma­te­má­ti­co.</p>
 <h2><span class="protected-name">1</span>. Distribución del capital</h2>
-<p>Se recomienda dividir en dos partes el capital destinado a operar con <span class="protected-name">FMB</span>:</p>
-<p><strong>Capital de trading</strong>: fondos utilizados directamente para operar.</p>
-<p><strong>Capital de reserva</strong>: fondos adicionales para mantener el funcionamiento del algoritmo en periodos de mayor carga operativa.</p>
-<p>Disponer de capital de reserva es opcional para conectarse a <span class="protected-name">FMB</span>, aunque se recomienda encarecidamente constituirlo.</p>
-<p>Con los ajustes estándar se recomienda repartir el capital en una proporción de <span class="protected-name">50</span>/<span class="protected-name">50</span>.</p>
+<p>Se re­co­mien­da di­vi­dir en dos par­tes el ca­pi­tal des­ti­na­do a ope­rar con <span class="protected-name">FMB</span>:</p>
+<p><strong>Ca­pi­tal de tra­ding</strong>: fon­dos uti­li­za­dos di­rec­ta­men­te pa­ra ope­rar.</p>
+<p><strong>Ca­pi­tal de re­ser­va</strong>: fon­dos adi­cio­na­les pa­ra man­te­ner el fun­cio­na­mien­to del al­go­rit­mo en pe­rio­dos de ma­yor car­ga ope­ra­ti­va.</p>
+<p>Dis­po­ner de ca­pi­tal de re­ser­va es op­cio­nal pa­ra co­nec­tar­se a <span class="protected-name">FMB</span>, aun­que se re­co­mien­da en­ca­re­ci­da­men­te cons­ti­tuir­lo.</p>
+<p>Con los ajus­tes es­tán­dar se re­co­mien­da re­par­tir el ca­pi­tal en una pro­por­ción de <span class="protected-name">50</span>/<span class="protected-name">50</span>.</p>
 <figure class="fmb-article-figure" data-figure="rules-1"><figcaption>Estructura recomendada del capital</figcaption><div class="fmb-figure-grid fmb-figure-capital"><div class="fmb-figure-metric primary"><strong data-prose-block=""><span class="protected-name">50&nbsp;%</span></strong><b data-prose-block=""><span class="protected-name" data-money-keep>$200</span></b><span data-prose-block="">Capital de trading</span></div><div class="fmb-figure-metric secondary"><strong data-prose-block=""><span class="protected-name">50&nbsp;%</span></strong><b data-prose-block=""><span class="protected-name" data-money-keep>$200</span></b><span data-prose-block="">Capital de reserva</span></div></div><p class="fmb-figure-note">Capital total — <strong><span class="protected-name" data-money-keep>$400</span></strong></p></figure>
-<p>Es preferible mantener la reserva en una cuenta separada con el mismo bróker, para poder transferir rápidamente los fondos a la cuenta de trading si es necesario.</p>
-<p>También se admiten otras formas de mantener la reserva, siempre que sea posible ingresar los fondos a tiempo en la cuenta de trading.</p>
-<p>El importe recomendado de la reserva se determinó a partir del modelo matemático y de los resultados de las pruebas de <span class="protected-name">FMB</span>. A lo largo de todo el periodo de pruebas no fue necesario aportar fondos por encima de la reserva prevista. Sin embargo, no puede descartarse por completo una situación de mercado atípica que requiera un cierto aumento de la reserva. Por el momento, se trata de un escenario exclusivamente hipotético.</p>
+<p>Es pre­fe­ri­ble man­te­ner la re­ser­va en una cuen­ta se­pa­ra­da con el mis­mo bró­ker, pa­ra po­der trans­fe­rir rá­pi­da­men­te los fon­dos a la cuen­ta de tra­ding si es ne­ce­sa­rio.</p>
+<p>Tam­bién se ad­mi­ten otras for­mas de man­te­ner la re­ser­va, siem­pre que sea po­si­ble in­gre­sar los fon­dos a tiem­po en la cuen­ta de tra­ding.</p>
+<p>El im­por­te re­co­men­da­do de la re­ser­va se de­ter­mi­nó a par­tir del mo­de­lo ma­te­má­ti­co y de los re­sul­ta­dos de las prue­bas de <span class="protected-name">FMB</span>. A lo lar­go de to­do el pe­rio­do de prue­bas no fue ne­ce­sa­rio apor­tar fon­dos por en­ci­ma de la re­ser­va pre­vis­ta. Sin em­bar­go, no pue­de des­car­tar­se por com­ple­to una si­tua­ción de mer­ca­do atí­pi­ca que re­quie­ra un cier­to au­men­to de la re­ser­va. Por el mo­men­to, se tra­ta de un es­ce­na­rio ex­clu­si­va­men­te hi­po­té­ti­co.</p>
 <h2><span class="protected-name">2</span>. Multiplicador de copia</h2>
-<p>El multiplicador de copia determina el volumen de las operaciones que se copian e influye directamente en la carga operativa.</p>
-<p><strong>El multiplicador recomendado es <span class="protected-name">1</span>.</strong> El modelo matemático básico de <span class="protected-name">Fast Money Bot</span> está calculado para ese valor.</p>
-<p>Al aumentar el multiplicador, aumentan tanto el resultado financiero potencial como la amplitud de las variaciones del patrimonio de la cuenta de trading.</p>
-<p>El importe recomendado del capital de reserva se calcula en proporción al multiplicador elegido.</p>
+<p>El mul­ti­pli­ca­dor de co­pia de­ter­mi­na el vo­lu­men de las ope­ra­cio­nes que se co­pian e in­flu­ye di­rec­ta­men­te en la car­ga ope­ra­ti­va.</p>
+<p><strong>El mul­ti­pli­ca­dor re­co­men­da­do es <span class="protected-name">1</span>.</strong> El mo­de­lo ma­te­má­ti­co bá­si­co de <span class="protected-name">Fast Money Bot</span> es­tá cal­cu­la­do pa­ra ese va­lor.</p>
+<p>Al au­men­tar el mul­ti­pli­ca­dor, au­men­tan tan­to el re­sul­ta­do fi­nan­cie­ro po­ten­cial co­mo la am­pli­tud de las va­ria­cio­nes del pa­tri­mo­nio de la cuen­ta de tra­ding.</p>
+<p>El im­por­te re­co­men­da­do del ca­pi­tal de re­ser­va se cal­cu­la en pro­por­ción al mul­ti­pli­ca­dor ele­gi­do.</p>
 <figure class="fmb-article-figure" data-figure="rules-2"><figcaption id="fmb-rules-2-caption">Distribución del capital según el multiplicador</figcaption><p class="fmb-figure-note">Capital de trading — <span class="protected-name" data-money-keep>$200</span></p><table class="fmb-figure-table" aria-labelledby="fmb-rules-2-caption"><thead><tr><th scope="col">Multiplicador</th><th scope="col">Estructura del capital</th><th scope="col">Reserva / Total</th></tr></thead>
   <tbody><tr><th scope="row"><span class="protected-name">0,5</span></th><td><svg class="fmb-figure-bar" viewBox="0 0 800 12" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="fmb-bar-hatch-1" patternUnits="userSpaceOnUse" width="20" height="6" viewBox="0 0 6 6" preserveAspectRatio="none">
     <path d="M-1 1 1-1 M0 6 6 0 M5 7 7 5"></path>
@@ -58,7 +807,7 @@ if(new URLSearchParams(location.search).get('view')==='telegram'){
     <path d="M-1 1 1-1 M0 6 6 0 M5 7 7 5"></path>
   </pattern></defs><rect class="primary" x="0" y="0" width="200" height="12"></rect><rect class="secondary" x="200" y="0" width="600" height="12" fill="url(#fmb-bar-hatch-5)"></rect></svg></td><td><span class="protected-name" data-money-keep>$600</span> / <span class="protected-name" data-money-keep>$800</span></td></tr></tbody></table><ul class="fmb-figure-legend"><li><i class="primary" aria-hidden="true"></i>Capital de trading</li><li><i class="secondary" aria-hidden="true"></i>Capital de reserva</li></ul></figure>
 <h3>Consideraciones sobre el uso de un multiplicador más alto</h3>
-<p>En condiciones operativas comparables, una cuenta con un multiplicador superior a <span class="protected-name">1</span> alcanza una caída del <span class="protected-name" data-money-keep>50%</span> antes que la cuenta del robot de trading.</p>
+<p>En con­di­cio­nes ope­ra­ti­vas com­pa­ra­bles, una cuen­ta con un mul­ti­pli­ca­dor su­pe­rior a <span class="protected-name">1</span> al­can­za una caí­da del <span class="protected-name" data-money-keep>50%</span> an­tes que la cuen­ta del ro­bot de tra­ding.</p>
 <figure class="fmb-article-figure" data-figure="rules-3"><figcaption id="fmb-rules-3-caption">Caída en la cuenta del robot cuando la cuenta del participante alcanza una caída del <span class="protected-name">50&nbsp;%</span></figcaption><table class="fmb-figure-table" aria-labelledby="fmb-rules-3-caption"><thead><tr><th scope="col">Multiplicador</th><th scope="col">Cuenta del robot</th><th scope="col">Cuenta del participante</th></tr></thead>
   <tbody><tr><th scope="row"><span class="protected-name">1</span></th><td><div class="fmb-figure-labeled-bar"><svg class="fmb-figure-bar" viewBox="0 0 50 12" preserveAspectRatio="none" aria-hidden="true"><rect class="primary" x="0" y="0" width="50" height="12"></rect></svg><strong><span class="protected-name">50&nbsp;%</span></strong></div></td><td><div class="fmb-figure-labeled-bar"><svg class="fmb-figure-bar" viewBox="0 0 50 12" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="fmb-bar-hatch-6" patternUnits="userSpaceOnUse" width="1.25" height="6" viewBox="0 0 6 6" preserveAspectRatio="none">
     <path d="M-1 1 1-1 M0 6 6 0 M5 7 7 5"></path>
@@ -69,60 +818,60 @@ if(new URLSearchParams(location.search).get('view')==='telegram'){
   </pattern></defs><rect class="secondary" x="0" y="0" width="50" height="12" fill="url(#fmb-bar-hatch-8)"></rect></svg><strong><span class="protected-name">50&nbsp;%</span></strong></div></td></tr><tr><th scope="row"><span class="protected-name">3</span></th><td><div class="fmb-figure-labeled-bar"><svg class="fmb-figure-bar" viewBox="0 0 50 12" preserveAspectRatio="none" aria-hidden="true"><rect class="primary" x="0" y="0" width="16.7" height="12"></rect></svg><strong><span class="protected-name">16,7&nbsp;%</span></strong></div></td><td><div class="fmb-figure-labeled-bar"><svg class="fmb-figure-bar" viewBox="0 0 50 12" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="fmb-bar-hatch-9" patternUnits="userSpaceOnUse" width="1.25" height="6" viewBox="0 0 6 6" preserveAspectRatio="none">
     <path d="M-1 1 1-1 M0 6 6 0 M5 7 7 5"></path>
   </pattern></defs><rect class="secondary" x="0" y="0" width="50" height="12" fill="url(#fmb-bar-hatch-9)"></rect></svg><strong><span class="protected-name">50&nbsp;%</span></strong></div></td></tr></tbody></table><p class="fmb-figure-note">El <span class="protected-name">bot de Telegram</span> de <span class="protected-name">FMB</span> envía un aviso cuando la caída en la cuenta del robot alcanza el <span class="protected-name" data-money-keep>50%</span>.</p></figure>
-<p class="fmb-article-caption">Ejemplo de cálculo con copia proporcional y condiciones operativas comparables.</p>
-<p>El <span class="protected-name">bot de Telegram</span> de <span class="protected-name">FMB</span> envía un aviso para utilizar el capital de reserva únicamente cuando la cuenta del robot de trading alcanza una caída del <span class="protected-name" data-money-keep>50%</span>.</p>
-<p><span class="protected-name">FMB</span> no dispone de información sobre los parámetros individuales ni sobre el estado de las cuentas de los participantes, por lo que no ofrece avisos personalizados en función del multiplicador elegido.</p>
-<p>Al utilizar un multiplicador superior a <span class="protected-name">1</span>, es necesario supervisar la cuenta de trading de modo independiente y emplear el capital de reserva a tiempo, sin esperar un aviso del <span class="protected-name">bot de Telegram</span> de <span class="protected-name">FMB</span>.</p>
-<p><strong>El multiplicador más alto está destinado exclusivamente a participantes con experiencia</strong>, que comprenden el funcionamiento del mercado de divisas, la gestión del capital y cómo afecta a una cuenta el aumento del volumen de las operaciones.</p>
-<p>El multiplicador preferente es <span class="protected-name">1</span>, en consonancia con el modelo matemático básico de <span class="protected-name">FMB</span>.</p>
+<p class="fmb-article-caption">Ejem­plo de cálcu­lo con co­pia pro­por­cio­nal y con­di­cio­nes ope­ra­ti­vas com­pa­ra­bles.</p>
+<p>El <span class="protected-name">bot de Telegram</span> de <span class="protected-name">FMB</span> en­vía un avi­so pa­ra uti­li­zar el ca­pi­tal de re­ser­va úni­ca­men­te cuan­do la cuen­ta del ro­bot de tra­ding al­can­za una caí­da del <span class="protected-name" data-money-keep>50%</span>.</p>
+<p><span class="protected-name">FMB</span> no dis­po­ne de in­for­ma­ción so­bre los pa­rá­me­tros in­di­vi­dua­les ni so­bre el es­ta­do de las cuen­tas de los par­ti­ci­pan­tes, por lo que no ofre­ce avi­sos per­so­na­li­za­dos en fun­ción del mul­ti­pli­ca­dor ele­gi­do.</p>
+<p>Al uti­li­zar un mul­ti­pli­ca­dor su­pe­rior a <span class="protected-name">1</span>, es ne­ce­sa­rio su­per­vi­sar la cuen­ta de tra­ding de mo­do in­de­pen­dien­te y em­plear el ca­pi­tal de re­ser­va a tiem­po, sin es­pe­rar un avi­so del <span class="protected-name">bot de Telegram</span> de <span class="protected-name">FMB</span>.</p>
+<p><strong>El mul­ti­pli­ca­dor más al­to es­tá des­ti­na­do ex­clu­si­va­men­te a par­ti­ci­pan­tes con ex­pe­rien­cia</strong>, que com­pren­den el fun­cio­na­mien­to del mer­ca­do de di­vi­sas, la ges­tión del ca­pi­tal y có­mo afec­ta a una cuen­ta el au­men­to del vo­lu­men de las ope­ra­cio­nes.</p>
+<p>El mul­ti­pli­ca­dor pre­fe­ren­te es <span class="protected-name">1</span>, en con­so­nan­cia con el mo­de­lo ma­te­má­ti­co bá­si­co de <span class="protected-name">FMB</span>.</p>
 <h2><span class="protected-name">3</span>. Uso del capital de reserva</h2>
-<p>Cuando la caída actual alcanza el <span class="protected-name" data-money-keep>50%</span>, se recomienda utilizar todo el capital de reserva previsto.</p>
-<p>Para realizar un seguimiento independiente, se toman como referencia dos indicadores de la plataforma de trading:</p>
-<p><strong>Balance (saldo)</strong>: fondos que resultan de contabilizar las operaciones cerradas, los ingresos y los retiros.</p>
-<p><strong>Equity (patrimonio)</strong>: valor actual del capital, incluidas las posiciones abiertas.</p>
-<p>Si el indicador Equity es la mitad de Balance, la caída actual es del <span class="protected-name" data-money-keep>50%</span>.</p>
+<p>Cuan­do la caí­da ac­tual al­can­za el <span class="protected-name" data-money-keep>50%</span>, se re­co­mien­da uti­li­zar to­do el ca­pi­tal de re­ser­va pre­vis­to.</p>
+<p>Pa­ra rea­li­zar un se­gui­mien­to in­de­pen­dien­te, se to­man co­mo re­fe­ren­cia dos in­di­ca­do­res de la pla­ta­for­ma de tra­ding:</p>
+<p><strong>Ba­lan­ce (sal­do)</strong>: fon­dos que re­sul­tan de con­ta­bi­li­zar las ope­ra­cio­nes ce­rra­das, los in­gre­sos y los re­ti­ros.</p>
+<p><strong>Equity (pa­tri­mo­nio)</strong>: va­lor ac­tual del ca­pi­tal, in­clui­das las po­si­cio­nes abier­tas.</p>
+<p>Si el in­di­ca­dor Equity es la mi­tad de Ba­lan­ce, la caí­da ac­tual es del <span class="protected-name" data-money-keep>50%</span>.</p>
 <figure class="fmb-article-figure" data-figure="rules-4"><figcaption>Ejemplo de uso del capital de reserva</figcaption><div class="fmb-figure-flow"><div class="fmb-figure-card"><strong data-prose-block="">Antes de ingresar la reserva</strong><div class="fmb-figure-value"><span data-prose-block="">Balance</span> <b data-prose-block=""><span class="protected-name" data-money-keep>$200</span></b></div><svg class="fmb-figure-bar" viewBox="0 0 400 12" preserveAspectRatio="none" aria-hidden="true"><rect class="neutral" x="0" y="0" width="200" height="12"></rect></svg><div class="fmb-figure-value"><span data-prose-block="">Equity</span> <b data-prose-block=""><span class="protected-name" data-money-keep>$100</span></b></div><svg class="fmb-figure-bar" viewBox="0 0 400 12" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="fmb-bar-hatch-10" patternUnits="userSpaceOnUse" width="10" height="6" viewBox="0 0 6 6" preserveAspectRatio="none">
     <path d="M-1 1 1-1 M0 6 6 0 M5 7 7 5"></path>
   </pattern></defs><rect class="primary" x="0" y="0" width="100" height="12"></rect><rect class="secondary" x="100" y="0" width="100" height="12" fill="url(#fmb-bar-hatch-10)"></rect></svg><p class="fmb-figure-note">Caída <strong class="rules-drawdown"><span class="protected-name">50&nbsp;%</span></strong></p></div><div class="fmb-figure-arrow"><span data-prose-block=""><span class="protected-name">+$200</span></span><b aria-hidden="true" data-prose-block="">→</b></div><div class="fmb-figure-card"><strong data-prose-block="">Después de ingresar la reserva</strong><div class="fmb-figure-value"><span data-prose-block="">Balance</span> <b data-prose-block=""><span class="protected-name" data-money-keep>$400</span></b></div><svg class="fmb-figure-bar" viewBox="0 0 400 12" preserveAspectRatio="none" aria-hidden="true"><rect class="neutral" x="0" y="0" width="400" height="12"></rect></svg><div class="fmb-figure-value"><span data-prose-block="">Equity</span> <b data-prose-block=""><span class="protected-name" data-money-keep>$300</span></b></div><svg class="fmb-figure-bar" viewBox="0 0 400 12" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="fmb-bar-hatch-11" patternUnits="userSpaceOnUse" width="10" height="6" viewBox="0 0 6 6" preserveAspectRatio="none">
     <path d="M-1 1 1-1 M0 6 6 0 M5 7 7 5"></path>
   </pattern></defs><rect class="primary" x="0" y="0" width="300" height="12"></rect><rect class="secondary" x="300" y="0" width="100" height="12" fill="url(#fmb-bar-hatch-11)"></rect></svg><p class="fmb-figure-note">Caída <strong class="rules-drawdown"><span class="protected-name">25&nbsp;%</span></strong></p></div></div><p class="fmb-figure-note">Ingreso de la reserva sin cambios en el resultado de las <span class="protected-name fmb-prose-keep">posiciones abiertas</span></p></figure>
-<p class="fmb-article-caption">Ejemplo en el que el resultado financiero de las posiciones abiertas se mantiene constante en el momento del ingreso.</p>
-<p>El ingreso del capital de reserva aumenta el margen libre y da al algoritmo un margen adicional para seguir operando.</p>
-<p>Una vez cerrada la cuadrícula de operaciones que motivó el ingreso, se puede devolver la reserva a la cuenta separada, teniendo en cuenta el estado de la cuenta de trading y la posibilidad de retirar fondos.</p>
+<p class="fmb-article-caption">Ejem­plo en el que el re­sul­ta­do fi­nan­cie­ro de las po­si­cio­nes abier­tas se man­tie­ne cons­tan­te en el mo­men­to del in­gre­so.</p>
+<p>El in­gre­so del ca­pi­tal de re­ser­va au­men­ta el mar­gen li­bre y da al al­go­rit­mo un mar­gen adi­cio­nal pa­ra se­guir ope­ran­do.</p>
+<p>Una vez ce­rra­da la cua­drí­cu­la de ope­ra­cio­nes que mo­ti­vó el in­gre­so, se pue­de de­vol­ver la re­ser­va a la cuen­ta se­pa­ra­da, te­nien­do en cuen­ta el es­ta­do de la cuen­ta de tra­ding y la po­si­bi­li­dad de re­ti­rar fon­dos.</p>
 <h2><span class="protected-name">4</span>. Cambios en el capital de trading</h2>
-<p>Los participantes de <span class="protected-name">FMB</span> determinan por su cuenta el importe de su capital de trading y pueden aumentarlo durante la colaboración.</p>
-<p>Al aumentar el capital de trading, es necesario tener en cuenta la escala de copia vigente. El escalado automático ajusta el volumen de las operaciones posteriores según la nueva relación entre los saldos del participante y del robot de trading.</p>
-<p>Es posible que la escala no se recalcule inmediatamente después del ingreso. Por ello, no se recomienda modificar por cuenta propia el multiplicador de copia para acelerar ese proceso.</p>
-<p>Al aumentar el capital de trading, se recomienda aumentar proporcionalmente el capital de reserva.</p>
+<p>Los par­ti­ci­pan­tes de <span class="protected-name">FMB</span> de­ter­mi­nan por su cuen­ta el im­por­te de su ca­pi­tal de tra­ding y pue­den au­men­tar­lo du­ran­te la co­la­bo­ra­ción.</p>
+<p>Al au­men­tar el ca­pi­tal de tra­ding, es ne­ce­sa­rio te­ner en cuen­ta la es­ca­la de co­pia vi­gen­te. El es­ca­la­do au­to­má­ti­co ajus­ta el vo­lu­men de las ope­ra­cio­nes pos­te­rio­res se­gún la nue­va re­la­ción en­tre los sal­dos del par­ti­ci­pan­te y del ro­bot de tra­ding.</p>
+<p>Es po­si­ble que la es­ca­la no se re­cal­cu­le in­me­dia­ta­men­te des­pués del in­gre­so. Por ello, no se re­co­mien­da mo­di­fi­car por cuen­ta pro­pia el mul­ti­pli­ca­dor de co­pia pa­ra ace­le­rar ese pro­ce­so.</p>
+<p>Al au­men­tar el ca­pi­tal de tra­ding, se re­co­mien­da au­men­tar pro­por­cio­nal­men­te el ca­pi­tal de re­ser­va.</p>
 <figure class="fmb-article-figure" data-figure="rules-5"><figcaption>Aumento del capital con un multiplicador de <span class="protected-name">1</span></figcaption><div class="fmb-figure-flow"><div class="fmb-figure-card"><strong data-prose-block="">Capital inicial</strong><div class="fmb-figure-value primary"><span data-prose-block="">De trading</span> <b data-prose-block=""><span class="protected-name" data-money-keep>$200</span></b></div>
      <div class="fmb-figure-value secondary"><span data-prose-block="">De reserva</span> <b data-prose-block=""><span class="protected-name" data-money-keep>$200</span></b></div><p class="fmb-figure-note">Total: <strong><span class="protected-name" data-money-keep>$400</span></strong></p></div><div class="fmb-figure-arrow"><span data-prose-block=""></span><b aria-hidden="true" data-prose-block="">→</b></div><div class="fmb-figure-card"><strong data-prose-block="">Capital aumentado</strong><div class="fmb-figure-value primary"><span data-prose-block="">De trading</span> <b data-prose-block=""><span class="protected-name" data-money-keep>$400</span></b></div>
      <div class="fmb-figure-value secondary"><span data-prose-block="">De reserva</span> <b data-prose-block=""><span class="protected-name" data-money-keep>$400</span></b></div><p class="fmb-figure-note">Total: <strong><span class="protected-name" data-money-keep>$800</span></strong></p></div></div></figure>
-<p class="fmb-article-caption">El multiplicador de copia se mantiene sin cambios.</p>
-<p>Los participantes deciden por su cuenta con qué frecuencia retiran los beneficios.</p>
-<p>El bróker realiza liquidaciones dos veces al mes. Una vez terminadas las liquidaciones y antes de que comience la siguiente semana de trading, es posible retirar los beneficios disponibles sin desactivar la copia.</p>
+<p class="fmb-article-caption">El mul­ti­pli­ca­dor de co­pia se man­tie­ne sin cam­bios.</p>
+<p>Los par­ti­ci­pan­tes de­ci­den por su cuen­ta con qué fre­cuen­cia re­ti­ran los be­ne­fi­cios.</p>
+<p>El bró­ker rea­li­za li­qui­da­cio­nes dos ve­ces al mes. Una vez ter­mi­na­das las li­qui­da­cio­nes y an­tes de que co­mien­ce la si­guien­te se­ma­na de tra­ding, es po­si­ble re­ti­rar los be­ne­fi­cios dis­po­ni­bles sin des­ac­ti­var la co­pia.</p>
 <h2><span class="protected-name">5</span>. Intervención directa en el trading</h2>
-<p>Las cestas de operaciones de <span class="protected-name">FMB</span> funcionan de forma interrelacionada. El resultado financiero de operaciones individuales no refleja el resultado de todo el sistema de trading.</p>
-<p>Para mantener la lógica de trading prevista por el algoritmo, se recomienda:</p>
+<p>Las ces­tas de ope­ra­cio­nes de <span class="protected-name">FMB</span> fun­cio­nan de for­ma in­ter­re­la­cio­na­da. El re­sul­ta­do fi­nan­cie­ro de ope­ra­cio­nes in­di­vi­dua­les no re­fle­ja el re­sul­ta­do de to­do el sis­te­ma de tra­ding.</p>
+<p>Pa­ra man­te­ner la ló­gi­ca de tra­ding pre­vis­ta por el al­go­rit­mo, se re­co­mien­da:</p>
 <ul>
-<li>No cerrar operaciones individuales manualmente sin evaluar las consecuencias para las demás posiciones.</li>
-<li>No abrir operaciones propias en la cuenta conectada a <span class="protected-name">FMB</span>.</li>
-<li>No cambiar el multiplicador de copia sin necesidad.</li>
-<li>Al conectarse, copiar únicamente las posiciones nuevas.</li>
+<li>No ce­rrar ope­ra­cio­nes in­di­vi­dua­les ma­nual­men­te sin eva­luar las con­se­cuen­cias pa­ra las de­más po­si­cio­nes.</li>
+<li>No abrir ope­ra­cio­nes pro­pias en la cuen­ta co­nec­ta­da a <span class="protected-name">FMB</span>.</li>
+<li>No cam­biar el mul­ti­pli­ca­dor de co­pia sin ne­ce­si­dad.</li>
+<li>Al co­nec­tar­se, co­piar úni­ca­men­te las po­si­cio­nes nue­vas.</li>
 </ul>
-<p>Al desactivar la copia, las posiciones copiadas que estén abiertas se cierran a los precios actuales del mercado. Por ello, antes de desactivar la copia, es necesario tener en cuenta el estado de la cuenta de trading.</p>
+<p>Al des­ac­ti­var la co­pia, las po­si­cio­nes co­pia­das que es­tén abier­tas se cie­rran a los pre­cios ac­tua­les del mer­ca­do. Por ello, an­tes de des­ac­ti­var la co­pia, es ne­ce­sa­rio te­ner en cuen­ta el es­ta­do de la cuen­ta de tra­ding.</p>
 <h2><span class="protected-name">6</span>. Supervisión de la cuenta de trading</h2>
-<p>El bróker copia las operaciones de forma automática. No hace falta mantener encendidos permanentemente el ordenador ni la plataforma de trading.</p>
-<p>La cuenta de trading propia se puede supervisar en <span class="protected-name">MetaTrader 4</span> o en el área personal del bróker.</p>
-<p>El <span class="protected-name">bot de Telegram</span> de <span class="protected-name">FMB</span> informa cuando la cuenta del robot alcanza el umbral para usar el capital de reserva y cuando posteriormente se cierra la cesta de operaciones correspondiente.</p>
+<p>El bró­ker co­pia las ope­ra­cio­nes de for­ma au­to­má­ti­ca. No ha­ce fal­ta man­te­ner en­cen­di­dos per­ma­nen­te­men­te el or­de­na­dor ni la pla­ta­for­ma de tra­ding.</p>
+<p>La cuen­ta de tra­ding pro­pia se pue­de su­per­vi­sar en <span class="protected-name">MetaTrader 4</span> o en el área per­so­nal del bró­ker.</p>
+<p>El <span class="protected-name">bot de Telegram</span> de <span class="protected-name">FMB</span> in­for­ma cuan­do la cuen­ta del ro­bot al­can­za el um­bral pa­ra usar el ca­pi­tal de re­ser­va y cuan­do pos­te­rior­men­te se cie­rra la ces­ta de ope­ra­cio­nes co­rres­pon­dien­te.</p>
 <figure class="fmb-article-figure" data-figure="rules-6"><figcaption>Sistema de avisos de <span class="protected-name">FMB</span></figcaption><div class="fmb-figure-flow"><div class="fmb-figure-card"><strong data-prose-block="">Robot de trading</strong><p class="fmb-figure-note">Supervisión de la cuenta principal</p></div><div class="fmb-figure-arrow"><span data-prose-block=""></span><b aria-hidden="true" data-prose-block="">→</b></div><div class="fmb-figure-card"><strong data-prose-block=""><span class="fmb-prose-keep"><span class="protected-name">Bot de Telegram</span></span> de <span class="protected-name">FMB</span></strong><p class="fmb-figure-note">Avisos automáticos</p></div><div class="fmb-figure-arrow"><span data-prose-block=""></span><b aria-hidden="true" data-prose-block="">→</b></div><div class="fmb-figure-card"><strong data-prose-block="">Participante</strong><p class="fmb-figure-note"><span class="protected-name">50&nbsp;%</span> — reserva<br>Cierre — devolución</p></div></div></figure>
-<p>Para recibir la información a tiempo, es necesario suscribirse al <span class="protected-name">bot de Telegram</span> de <span class="protected-name">FMB</span> y dejar activadas las notificaciones.</p>
-<p>Los avisos se generan en función del estado de la cuenta del robot de trading. El participante supervisa su propia cuenta de forma independiente, especialmente al utilizar un multiplicador de copia más alto.</p>
+<p>Pa­ra re­ci­bir la in­for­ma­ción a tiem­po, es ne­ce­sa­rio sus­cri­bir­se al <span class="protected-name">bot de Telegram</span> de <span class="protected-name">FMB</span> y de­jar ac­ti­va­das las no­ti­fi­ca­cio­nes.</p>
+<p>Los avi­sos se ge­ne­ran en fun­ción del es­ta­do de la cuen­ta del ro­bot de tra­ding. El par­ti­ci­pan­te su­per­vi­sa su pro­pia cuen­ta de for­ma in­de­pen­dien­te, es­pe­cial­men­te al uti­li­zar un mul­ti­pli­ca­dor de co­pia más al­to.</p>
 <h2><span class="protected-name">7</span>. Disciplina financiera</h2>
-<p>Se recomienda operar con capital disponible que no esté destinado a gastos cotidianos indispensables.</p>
-<p>No se recomienda usar fondos prestados, aumentar la carga operativa por influencia de resultados anteriores ni tomar decisiones basadas en las emociones.</p>
-<p><span class="protected-name">FMB</span> usa una configuración de trading agresiva. El capital de reserva proporciona una cobertura de margen adicional, pero no garantiza la conservación de los fondos.</p>
+<p>Se re­co­mien­da ope­rar con ca­pi­tal dis­po­ni­ble que no es­té des­ti­na­do a gas­tos co­ti­dia­nos in­dis­pen­sa­bles.</p>
+<p>No se re­co­mien­da usar fon­dos pres­ta­dos, au­men­tar la car­ga ope­ra­ti­va por in­fluen­cia de re­sul­ta­dos an­te­rio­res ni to­mar de­ci­sio­nes ba­sa­das en las emo­cio­nes.</p>
+<p><span class="protected-name">FMB</span> usa una con­fi­gu­ra­ción de tra­ding agre­si­va. El ca­pi­tal de re­ser­va pro­por­cio­na una co­ber­tu­ra de mar­gen adi­cio­nal, pe­ro no ga­ran­ti­za la con­ser­va­ción de los fon­dos.</p>
 <figure class="fmb-article-figure" data-figure="rules-7"><figcaption>Principales recomendaciones de <span class="protected-name">FMB</span></figcaption><ol class="fmb-figure-steps"><li><span aria-hidden="true" data-prose-block="">1</span><div><strong data-prose-block="">Distribución del capital</strong><small data-prose-block="">Constitución del capital de trading y de reserva</small></div></li><li><span aria-hidden="true" data-prose-block="">2</span><div><strong data-prose-block="">Multiplicador de <span class="protected-name">1</span></strong><small data-prose-block="">Conformidad con el modelo matemático básico de <span class="protected-name">FMB</span></small></div></li><li><span aria-hidden="true" data-prose-block="">3</span><div><strong data-prose-block="">Uso de la reserva</strong><small data-prose-block="">Ingreso de fondos a tiempo en caso necesario</small></div></li><li><span aria-hidden="true" data-prose-block="">4</span><div><strong data-prose-block="">Gestión del capital</strong><small data-prose-block="">Aumento proporcional de la reserva al incrementarse el capital de trading</small></div></li><li><span aria-hidden="true" data-prose-block="">5</span><div><strong data-prose-block="">Trading automatizado</strong><small data-prose-block="">Conservación de la lógica operativa del algoritmo</small></div></li><li><span aria-hidden="true" data-prose-block="">6</span><div><strong data-prose-block="">Avisos de <span class="protected-name">FMB</span></strong><small data-prose-block="">Suscripción al <span class="protected-name">bot de Telegram</span> de <span class="protected-name">FMB</span> con los avisos activados</small></div></li><li><span aria-hidden="true" data-prose-block="">7</span><div><strong data-prose-block="">Disciplina financiera</strong><small data-prose-block="">Gestión prudente del capital propio</small></div></li></ol></figure>
-<p>Seguir estas recomendaciones permite utilizar <span class="protected-name">Fast Money Bot</span> de acuerdo con su modelo matemático previsto, manteniendo el control independiente sobre el capital propio.</p>
+<p>Se­guir es­tas re­co­men­da­cio­nes per­mi­te uti­li­zar <span class="protected-name">Fast Money Bot</span> de acuer­do con su mo­de­lo ma­te­má­ti­co pre­vis­to, man­te­nien­do el con­trol in­de­pen­dien­te so­bre el ca­pi­tal pro­pio.</p>
 
 <!-- fmb-article-footer --><nav class="fmb-article-links" data-fmb-article-footer aria-label="Todos los artículos"><a href="../strategy/?view=telegram"><span>Estrategia de trading de FMB</span></a><a href="../report/?view=telegram"><span>Informe analítico de IA</span></a><button type="button" class="button secondary" hidden>Cerrar artículos</button></nav><!-- /fmb-article-footer --></article>
 </main>

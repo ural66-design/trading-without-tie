@@ -7,11 +7,760 @@
 <meta name="robots" content="noindex">
 <title>Аналитический отчёт искусственного интеллекта — Fast Money Bot</title>
 <link rel="icon" href="../../../../assets/tabs/fmb.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../../../src/site.css?v=typography-clean-20261219">
+<link rel="stylesheet" href="../../../../src/site.css?v=typography-final-20261220">
 <link rel="stylesheet" href="../../../../src/fmb-articles.css?v=fmb-table-a11y">
 <script type="module" src="../../../../src/fmb-timezone.js?v=article-nav-static-1"></script>
 <script type="module" src="../../../../src/fmb-articles.js?v=stable-first-paint"></script>
-<link rel="stylesheet" href="../../../../src/fmb-articles-stable.css?v=typography-clean-20261219"></head>
+<link rel="stylesheet" href="../../../../src/fmb-articles-stable.css?v=typography-clean-20261219"><script type="module" blocking="render">const atomic = '.protected-name,.keep-words,.long-word';
+const controls = 'script,style,input,select,textarea,[contenteditable],p[role=status],.home p[data-home-intro],[aria-hidden=true],.step-toggle .step-number';
+const nameSeparator = '[\\s\\u00a0]*';
+const names = /Fast[\s\u00a0]+Money[\s\u00a0]+Bot|MetaTrader[\s\u00a0]*4|Classic[\s\u00a0]+Pro|Markets4you|Vladimir1\.com|T[-‑]Capital|Myfxbook|Telegram(?:[-‑](?:бот|канал)[а-яё]*)?|YouTube|Google\s*\/\s*Facebook|Google|Facebook|Share4you|e-mail|\b(?:ID|IP)[-‑][\p{L}\p{M}]+|(?:стоп[-‑]лосс[\p{L}\p{M}]*|stop[-‑]loss(?:[-‑]nya)?|proof[-‑]of[-‑]address)/giu;
+const number = '\\d+(?:[.,]\\d+)?';
+const units = '(?:минут[а-яё]*|час[а-яё]*|секунд[а-яё]*|км|кг|мин\\.|minutes?|hours?|seconds?|km|kg|minutos?|horas?|segundos?|menit|minit|jam|dakika|saat|phút|giờ|นาที|ชั่วโมง|मिनट|घंट[ेा]|USD|EUR|USDT)';
+const values = '[$€£]'+nameSeparator+number+'|'+number+nameSeparator+'%|\\d+\\s*[:–—−-]\\s*\\d+|'+number+nameSeparator+units+'(?![\\p{L}\\p{M}])';
+// Export the same matchers used by the formatter for corpus and regression checks.
+export const protectionRegistry = {
+  brands: /Fast\s+Money\s+Bot|T[-‑]Capital|MetaTrader\s*4|Markets4you|Classic\s+Pro|Myfxbook|Vladimir1\.com|YouTube|Google\s*\/\s*Facebook|Google|Facebook|Share4you|Bot\s+Telegram|Telegram(?:\s+ID|[-‑](?:бот(?:а|е|у)?|канал(?:а|е|у)?))?/iu,
+  terms: /стоп[-‑]лосс(?:ов|а|ом|е|ы)?|stop[-‑]loss(?:es|[-‑]nya)?|स्टॉप[-‑]लॉस|proof[-‑]of[-‑]address|e-mail|ID[-‑]карт[ауые]|IP[-‑]адрес(?:а|ов|е|ом)?/iu,
+  values: new RegExp('[$€£]'+nameSeparator+number+'|'+number+nameSeparator+'(?:[%$€£]|руб\\.|'+units+')|'+number+'\\s*[:–—−-]\\s*'+number, 'iu')
+};
+// Article tables and charts also display standalone and locale-grouped numbers.
+const grouped = '(?:\\d{1,3}(?:[ .,  ]\\d{2,3})*[ .,  ]\\d{3}(?:[.,]\\d+)?|'+number+')';
+const sign = '[+−-]?[≈~]?';
+const signed = sign+grouped;
+const articleUnits = '(?:'+units+'|ч|мин|сек|h|min|sec|seg|s|oras|detik|giây|sekund[ae]?|सेकंड|वินาที|(?:sa|dk|sn|ชม)\\.)';
+const articleValues = sign+'(?:[%$€£]'+nameSeparator+')?'+grouped+
+  '(?:\\s*[:–—−-]\\s*'+signed+'|'+nameSeparator+'(?:[%$€£]|руб\\.|'+articleUnits+'))?';
+const homeAtoms = new RegExp(names.source+'|'+values,'giu');
+const wordEdge = '[\\p{L}\\p{M}\\p{N}_]';
+const guideAtoms = new RegExp('(?<!'+wordEdge+')('+Object.values(protectionRegistry).map(r=>r.source).join('|')+')(?!'+wordEdge+')','giu');
+const articleAtoms = new RegExp('(?<!'+wordEdge+')('+protectionRegistry.brands.source+'|'+
+  protectionRegistry.terms.source+'|'+articleValues+')(?!'+wordEdge+')','giu');
+const quotedText = /«[^»]+»|“[^”]+”|„[^“]+“|"[^"\n]+"/gu;
+const compoundWord = /[\p{L}\p{M}\p{N}]+(?:[-‐‑][\p{L}\p{M}\p{N}]+)+/gu;
+
+const language = document.documentElement.lang;
+const segmenter = new Intl.Segmenter(language,{granularity:'word'});
+const sentenceSegmenter = new Intl.Segmenter(language,{granularity:'sentence'});
+const prose = 'main:not(.placeholder), dialog .legal-copy, dialog [data-panel=leader]';
+const articleMenuLabel = '.fmb-article-links > a > span:first-child';
+const textBlocks = 'p,li,blockquote,figcaption,dd,td,h1,h2,h3,h4,h5,h6,summary,.button,.step-toggle,'+
+  '.fmb-articles :is(th,[data-prose-block]),'+articleMenuLabel;
+const blocks = [...new Set([...document.querySelectorAll(prose)].flatMap(e=>[...e.querySelectorAll(textBlocks)]))].filter(e=>!e.closest(controls));
+const technicalLinks = 'a[href^="mailto:"],a[href^="tel:"]';
+const noHyphens = 'h1,h2,h3,h4,h5,h6,strong,b,button,.button';
+const scrollTabStops = new WeakSet();
+const prepared = new WeakSet();
+
+function nodesOf(block) {
+  const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  for (let node=walker.nextNode(); node; node=walker.nextNode()) {
+    const parent=node.parentElement;
+    if (parent.closest(textBlocks)===block && !parent.closest(controls)) nodes.push(node);
+  }
+  return nodes;
+}
+
+function textMap(nodes) {
+  let text='';
+  const segments=[];
+  for (const node of nodes) {
+    const from=text.length, offsets=[];
+    for(let i=0;i<node.length;i++){
+      if(node.data[i]==='\u00ad'||node.data[i]==='\u2060')continue;
+      offsets.push(i);
+      text+=node.data[i];
+    }
+    if(offsets.length)segments.push({node,from,to:text.length,offsets});
+  }
+  const point=i=>{
+    const s=segments.find(entry=>entry.from<=i&&i<entry.to);
+    return s&&{node:s.node,offset:s.offsets[i-s.from]};
+  };
+  return {text,segments,point};
+}
+
+const graphemes = new Intl.Segmenter(language);
+
+function sentencePairs(text,home,control) {
+  const starts=new Set([...sentenceSegmenter.segment(text)].slice(1).map(x=>x.index));
+  if(!home)starts.add(0);
+  // Quoted endings are not segmented uniformly in all engines.
+  for(const m of text.matchAll(/(?:\.[»”"’')\]]*\s+|[!?।॥。！？][»”"’')\]]*\s*)(?=[¿¡«“„"‘'(\[]*[\p{Lu}\p{Script=Thai}\p{Script=Devanagari}])/gu)){
+    starts.add(m.index+m[0].length);
+  }
+  if(!home)for(const m of text.matchAll(/…[»”"'’)\]]*\s+(?=[¿¡«“„"'(\[]*[\p{Lu}\p{Script=Thai}\p{Script=Devanagari}])/gu))starts.add(m.index+m[0].length);
+  const abbrev=/(?:^|[^\p{L}])(?:т\.\s*[едкпнч]|г|ул|им|рис|стр|см|др|пр|мин|макс|руб|mr|mrs|ms|dr|prof|jr|sr|no|fig|vs|etc|e\.g|i\.e|p\. ej|p\. ex|srta|ud|dra|örn|bkz|vb|mis|dll|dsb|v\.v)\.$/iu;
+  const words=[...segmenter.segment(text)].filter(x=>x.isWordLike),pairs=new Map();
+  for(const start of starts){
+    const previous=text.slice(0,start).trimEnd().replace(/[»”"’')\]]+$/u,'');
+    if(start&&(!/[.!?…。।॥！？]$/u.test(previous)||abbrev.test(previous)||/(?:^|\s)\p{Lu}\.$/u.test(previous)))continue;
+    const i=words.findIndex(w=>w.index>=start);
+    if(i<0||i+1>=words.length)continue;
+    const [first,next]=words.slice(i,i+2),size=(first.segment.normalize('NFC').match(/\p{L}/gu)||[]).length;
+    if(!size||size>4||!/^\p{L}[\p{L}\p{M}]*$/u.test(first.segment)||!/\p{L}/u.test(next.segment))continue;
+    if(!/^[\s¿¡«“„"‘'(\[]*$/u.test(text.slice(start,first.index)))continue;
+    const separator=text.slice(first.index+first.segment.length,next.index);
+    if(!/^\s*$/u.test(separator))continue;
+    // Spaced text needs protection only through the existing separator.
+    // In unspaced scripts include the next grapheme to cover the boundary.
+    if(!separator&&!home&&!control)continue;
+    const boundary=next.index+(separator?0:graphemes.segment(next.segment).containing(0).segment.length);
+    pairs.set(first.index,{from:first.index,boundary,to:next.index+next.segment.length});
+  }
+  return [...pairs.values()];
+}
+
+function edgeThroughInline(block,node,offset,start) {
+  while(node.parentNode!==block && node.parentElement?.matches('span,b,strong,em,i,small,a') &&
+    (start?offset===0&&!node.previousSibling:offset===(node.nodeType===3?node.length:node.childNodes.length)&&!node.nextSibling)){
+    node=node.parentNode;
+    offset=start?0:node.childNodes.length;
+  }
+  return {node,offset};
+}
+
+function protect(block,map,from,to) {
+  const first=map.point(from),last=map.point(to-1);
+  if(!first||!last||first.node.parentElement.closest(technicalLinks)||last.node.parentElement.closest(technicalLinks))return;
+  // Keep the explicit internal breakpoints of responsive article phrases and dates.
+  if(first.node.parentElement.closest('.fmb-prose-keep')||last.node.parentElement.closest('.fmb-prose-keep'))return;
+  if(first.node.parentElement.closest(atomic)?.contains(last.node))return;
+  const a=edgeThroughInline(block,first.node,first.offset,true);
+  const b=edgeThroughInline(block,last.node,last.offset+1,false);
+  const range=document.createRange();
+  range.setStart(a.node,a.offset);
+  range.setEnd(b.node,b.offset);
+  if(a.node.nodeType===1&&a.node!==range.commonAncestorContainer)range.setStartBefore(a.node);
+  if(b.node.nodeType===1&&b.node!==range.commonAncestorContainer)range.setEndAfter(b.node);
+  // Static currency units are indivisible. A live match may cover only part of one.
+  if(!block.closest('.home')&&[...block.querySelectorAll('[data-money-keep]')].some(atom=>range.intersectsNode(atom)))return;
+  const common=range.commonAncestorContainer;
+  // Preserve link elements and handlers when a match straddles only part of a link.
+  if([...block.querySelectorAll('a')].some(link=>!link.contains(common)&&
+    (link.contains(range.startContainer)||link.contains(range.endContainer)))){
+    for(const wbr of block.querySelectorAll('wbr'))if(range.intersectsNode(wbr))wbr.remove();
+    for(const part of [...map.segments].reverse()){
+      const start=Math.max(from,part.from),end=Math.min(to,part.to);
+      if(start>=end)continue;
+      for(let i=end-1;i>=start;i--){
+        const offset=part.offsets[i-part.from];
+        if(i<to-1&&(i===part.to-1||/[\s\-‐/]/u.test(part.node.data[offset])))part.node.insertData(offset+1,'\u2060');
+      }
+    }
+    return;
+  }
+  const contents=range.extractContents();
+  for(const wbr of contents.querySelectorAll('wbr'))wbr.remove();
+  for(const nested of contents.querySelectorAll('.protected-name'))nested.classList.remove('protected-name');
+  const walk=document.createTreeWalker(contents,NodeFilter.SHOW_TEXT);
+  for(let n=walk.nextNode();n;n=walk.nextNode())if(n.data.includes('\u00ad'))n.data=n.data.replaceAll('\u00ad','');
+  const span=document.createElement('span');
+  span.className='protected-name';
+  span.append(contents);
+  if(!block.closest('.home')&&span.textContent.toLowerCase()==='vladimir1.com')span.classList.add('protected-domain');
+  range.insertNode(span);
+}
+
+function prepare(block) {
+  if(prepared.has(block))return;
+  prepared.add(block);
+  const clean=textMap(nodesOf(block));
+  const home=block.closest('.home');
+  // Normal project prose follows the language's line-breaking rules.
+  // Keep the approved separate homepage and control/figure policies intact.
+  const ordinaryProse=!home&&block.matches('p,li,blockquote,dd')&&
+    !block.closest('figure,table,nav,form,button,summary,.button,.step-toggle,.support-card');
+  const quotes=ordinaryProse?[]:[...clean.text.matchAll(quotedText)].map(m=>[m.index,m.index+m[0].length]);
+  const matcher=block.closest('.fmb-articles')?articleAtoms:home?homeAtoms:guideAtoms;
+  const hits=[...clean.text.matchAll(matcher)].map(m=>[m.index,m.index+m[0].length]);
+  for (const [from,to] of quotes) {
+    for (const word of segmenter.segment(clean.text.slice(from,to))) {
+      if (word.isWordLike) hits.push([from+word.index, from+word.index+word.segment.length]);
+    }
+  }
+  const sentences=home&&block.matches('p,li,blockquote,figcaption,dd,td,summary,h1,h2,h3,h4,h5,h6,'+articleMenuLabel)
+    ?sentencePairs(clean.text,home,block.matches('summary,button,.button,'+articleMenuLabel)):[];
+  // The approved home layout already forbids hyphenation within all words.
+  if(home)hits.push(...sentences.map(({from,to})=>[from,to]));
+  for(const m of clean.text.matchAll(compoundWord)){
+    const end=m.index+m[0].length;
+    if(home||(!ordinaryProse&&clean.point(m.index)?.node.parentElement.closest(noHyphens))||quotes.some(([a,b])=>a<=m.index&&m.index<b)||
+       (home&&hits.some(([a,b])=>a<end&&m.index<b)))hits.push([m.index,end]);
+  }
+  for(const e of home?block.querySelectorAll(atomic):[]){
+    const segments=clean.segments.filter(x=>e.contains(x.node));
+    if(!segments.length)continue;
+    const from=segments[0].from,to=segments.at(-1).to;
+    if(hits.some(([a,b])=>a<to&&from<b))hits.push([from,to]);
+  }
+  const merged=[];
+  for(const [a,b] of hits.sort((x,y)=>x[0]-y[0]||y[1]-x[1])){
+    const last=merged.at(-1);
+    if(last&&a<last[1]){if(home)last[1]=Math.max(last[1],b);}
+    else merged.push([a,b]);
+  }
+  for(const [a,b] of merged.reverse())protect(block,clean,a,b);
+
+}
+
+const context=document.createElement('canvas').getContext('2d');
+const lineReserve=.25;
+const spaceReserve=1/16;
+
+function textPieces(block, spaceWidths) {
+  return nodesOf(block).flatMap(node=>{
+    const fontSpace=node.parentElement.closest('.guide-inline-scroll')?0:normalSpace(node.parentElement, spaceWidths);
+    const parts=[];
+    for(const match of node.data.matchAll(/ +|[^ ]+/g)){
+      const start=match.index,end=start+match[0].length;
+      parts.push({node,start,end,space:match[0][0]===' ',normal:fontSpace});
+    }
+    return parts;
+  });
+}
+
+function normalSpace(element, spaceWidths) {
+  const font=getComputedStyle(element).font;
+  if(!spaceWidths.has(font)){
+    context.font=font;
+    spaceWidths.set(font,context.measureText(' ').width);
+  }
+  return spaceWidths.get(font);
+}
+
+function lineLayout(pieces,start=0) {
+  const range=document.createRange(),lines=[];
+  for(let index=start;index<pieces.length;index++){
+    const piece=pieces[index];
+    range.setStart(piece.node,piece.start);
+    range.setEnd(piece.node,piece.end);
+    const fragments=[...range.getClientRects()].filter(rect=>rect.width>.02&&rect.height);
+    for(const rect of fragments){
+      const middle=(rect.top+rect.bottom)/2;
+      let line=lines.at(-1);
+      if(!line||Math.abs(line.middle-middle)>=Math.min(line.height,rect.height)*.5){
+        line={middle,height:rect.height,left:Infinity,right:-Infinity,firstWord:-1,word:-1,fragment:0,gaps:[]};
+        lines.push(line);
+      }
+      if(piece.space){
+        line.gaps.push({piece,rect});
+      }else if(piece.node.data.trim()){
+        line.left=Math.min(line.left,rect.left);
+        line.right=Math.max(line.right,rect.right);
+        if(line.firstWord<0)line.firstWord=index;
+        line.word=index;
+        line.fragment=rect.width;
+        line.split=fragments.length>1;
+      }
+    }
+  }
+  return lines.filter(line=>line.word>=0);
+}
+
+function planSpacing(block,pieces,retry=false,start=0) {
+  const css=getComputedStyle(block);
+  const box=block.getBoundingClientRect();
+  const edge=box.right-parseFloat(css.borderRightWidth)-parseFloat(css.paddingRight);
+  const width=edge-box.left-parseFloat(css.borderLeftWidth)-parseFloat(css.paddingLeft);
+  const lines=lineLayout(pieces,start),changes=new Map();
+  for(const line of lines.slice(0,-1)){
+    const slack=edge-line.right-(retry?3:lineReserve);
+    if(slack<=0)continue;
+    const gaps=line.gaps.filter(({rect})=>rect.left>line.left&&rect.right<line.right);
+    const room=gaps.map(({piece,rect})=>Math.max(0,piece.normal*1.5-rect.width-(retry ? .1875 : spaceReserve)));
+    const total=room.reduce((sum,value)=>sum+value,0);
+    if(!total)continue;
+    const share=Math.min(1,slack/total);
+    for(const [index,{piece}] of gaps.entries()){
+      const pixels=Math.floor(64*room[index]*share)/64;
+      if(pixels>0)changes.set(piece,pixels+'px');
+    }
+  }
+  return {block,pieces,lines,changes,edge,width};
+}
+
+function sameEnding(a,b) {
+  return a.word===b.word&&a.split===b.split&&(!a.split||Math.abs(a.fragment-b.fragment)<1.5);
+}
+
+function lastFragment(piece,line) {
+  const value=piece.node.data.slice(piece.start,piece.end);
+  const units=[...graphemes.segment(value)];
+  const range=document.createRange();
+  let from=0,to=units.length;
+  while(from<to){
+    const i=(from+to)>>1;
+    const offset=piece.start+units[i].index;
+    range.setStart(piece.node,offset);
+    range.setEnd(piece.node,offset+units[i].segment.length);
+    const box=range.getBoundingClientRect();
+    if(box.top+box.height/2<line.middle-line.height*.5)from=i+1;
+    else to=i;
+  }
+  return value.slice(units[from]?.index??value.length);
+}
+
+function ending({lines,pieces}) {
+  if(lines.length<2)return {single:false,short:false};
+  const last=lines.at(-1);
+  if(last.gaps.some(({rect})=>rect.left>last.left&&rect.right<last.right))return {single:false,short:false};
+  const first=pieces[last.firstWord];
+  const previousWord=lines.at(-2).word;
+  const splitPiece=previousWord===last.firstWord;
+  const continuation=splitPiece;
+  const piecesOnLast=pieces.slice(last.firstWord,last.word+1);
+  const text=piecesOnLast.map((piece,i)=>i===0&&splitPiece?lastFragment(piece,last):piece.node.data.slice(piece.start,piece.end)).join('');
+  let words=0,letters=0;
+  for(const part of segmenter.segment(text)){
+    if(!part.isWordLike)continue;
+    if(++words>1)return {single:false,short:false};
+    letters=(part.segment.normalize('NFC').match(/\p{L}/gu)||[]).length;
+  }
+  return {single:words===1,short:words===1&&continuation&&letters<4&&language!=='vi'&&
+    /^[\p{Script=Latin}\p{Script=Cyrillic}\p{M}\p{P}]+$/u.test(text)&&
+    !first.node.parentElement.closest(atomic+','+noHyphens+','+technicalLinks)};
+}
+
+function remainingGap(plan,line) {
+  const extra=line.gaps.reduce((total,{piece})=>total+(parseFloat(plan.changes.get(piece))||0),0);
+  return Math.max(0,plan.edge-line.right-extra);
+}
+
+function layoutScore(plan) {
+  const gaps=plan.lines.slice(0,-1).map(line=>remainingGap(plan,line));
+  let score=0;
+  const limit=.15*plan.width;
+  for(const gap of gaps)score+=gap+2*Math.max(0,gap-limit);
+  return {score,worst:Math.max(0,...gaps),gaps};
+}
+
+const tailGaps=new WeakMap();
+
+function resetTail(block) {
+  const gap=tailGaps.get(block);
+  if(!gap)return;
+  gap.inserted[0].replaceWith(gap.original);
+  for(const node of gap.inserted.slice(1))node.remove();
+  tailGaps.delete(block);
+}
+
+function holdPiece({block,pieces},index,start,end) {
+  const target=pieces[index],node=target.node;
+  const span=document.createElement('span');
+  span.style.whiteSpace='nowrap';
+  span.textContent=node.data.slice(start,end);
+  const inserted=[document.createTextNode(node.data.slice(0,start)),span,document.createTextNode(node.data.slice(end))];
+  node.replaceWith(...inserted);
+  tailGaps.set(block,{original:node,inserted});
+  return pieces.map(piece=>{
+    if(piece.node!==node)return piece;
+    if(piece===target)return {...piece,node:span.firstChild,start:0,end:end-start};
+    if(piece.end<=start)return {...piece,node:inserted[0]};
+    return {...piece,node:inserted[2],start:piece.start-end,end:piece.end-end};
+  });
+}
+
+function betterEnding(plan,next,row,original) {
+  if(!next.lines.length||next.lines.length>plan.lines.length||
+    next.lines.some(line=>line.right>next.edge+.5))return false;
+  if(!plan.lines.slice(0,row).every((line,i)=>next.lines[i]&&sameEnding(line,next.lines[i])))return false;
+  const after=ending(next);
+  if(after.short&&!original.short)return false;
+  const beforeScore=layoutScore(plan),afterScore=layoutScore(next);
+  const limit=Math.max(.15*plan.width,beforeScore.worst+.03*plan.width);
+  const repairedShort=original.short&&!after.short;
+  const lastBefore=plan.lines.at(-1),lastAfter=next.lines.at(-1);
+  const repairedTiny=lastBefore.right-lastBefore.left<.12*plan.width&&lastAfter.right-lastAfter.left>=.12*next.width;
+  if(afterScore.worst>limit)return false;
+  if(repairedShort&&afterScore.gaps.some((gap,i)=>gap>beforeScore.gaps[i]+.02*plan.width))return false;
+  const cost=afterScore.score-beforeScore.score-(plan.lines.length-next.lines.length)*.1*plan.width;
+  if(cost<-.5)return true;
+  return (repairedShort||repairedTiny)&&cost<=.17*plan.width;
+}
+
+function trialBoundaries(plan,original,quality) {
+  const rows=plan.lines;
+  if(rows.length<2)return [];
+  const last=rows.length-1;
+  const worst=quality.gaps.indexOf(quality.worst)+1;
+  // Restrict the search to two plausible local changes.
+  const indices=original.single?[last,Math.max(1,last-1)]:[worst];
+  const boundaries=[...new Set(indices)].flatMap(i=>{
+    const first=rows[i].firstWord;
+    if(rows[i-1].word===first&&!original.short)return [];
+    const index=first-1;
+    const gap=plan.pieces[index];
+    if(!gap?.space||gap.node.parentElement.closest(atomic))return [];
+    return [{index,start:gap.start,end:gap.end,row:Math.max(0,i-2)}];
+  });
+  return boundaries;
+}
+
+function improveEndings(plans) {
+  let pending=[];
+  for(const [index,plan] of plans.entries()){
+    // Contact links may wrap internally as an emergency fallback. Do not force them
+    // onto the previous line using a temporary join elsewhere in the paragraph.
+    if(plan.lines.length<2||plan.block.querySelector(technicalLinks+',.typography-address,.address'))continue;
+    const original=ending(plan),quality=layoutScore(plan);
+    const lastLine=plan.lines.at(-1);
+    if(!original.short&&(!original.single||lastLine.right-lastLine.left>=.12*plan.width))continue;
+    const boundaries=trialBoundaries(plan,original,quality);
+    if(boundaries.length)pending.push({index,plan,original,boundaries});
+  }
+  for(let attempt=0;attempt<2&&pending.length;attempt++){
+    const trials=pending.flatMap(entry=>{
+      const boundary=entry.boundaries[attempt];
+      if(!boundary)return [];
+      const pieces=holdPiece(entry.plan,boundary.index,boundary.start,boundary.end);
+      return [{...entry,boundary,pieces}];
+    });
+    pending=[];
+    for(const {index,plan,original,boundaries,boundary,pieces} of trials){
+      let row=boundary.row;
+      // Validate a short suffix window first. Earlier rows are retained in the full check.
+      while(row>0&&plan.lines[row-1].word===plan.lines[row].firstWord)row--;
+      if(row){
+        const tail=planSpacing(plan.block,pieces,false,plan.lines[row].firstWord);
+        if(!betterEnding({...plan,lines:plan.lines.slice(row)},tail,0,original)){
+          pending.push({index,plan,original,boundaries});
+          continue;
+        }
+      }
+      const next=planSpacing(plan.block,pieces);
+      if(betterEnding(plan,next,row,original))plans[index]=next;
+      else pending.push({index,plan,original,boundaries});
+    }
+    for(const {plan:{block}} of pending)resetTail(block);
+  }
+  return plans;
+}
+
+// Trial only the existing breakpoints adjacent to an extremely short final
+// line. No dictionary breakpoint is removed from the source.
+const tailEdits=new WeakMap();
+function restoreLocalTail(block){
+  for(const [node,offset,char] of tailEdits.get(block)||[])if(node.isConnected)node.replaceData(offset,1,char);
+  tailEdits.delete(block);
+}
+function localTail(plan,spaceWidths){
+  if(plan.lines.length<2||plan.block.querySelector(technicalLinks+',.typography-address,.address'))return plan;
+  const last=plan.lines.at(-1),prev=plan.lines.at(-2);
+  if(last.right-last.left>=.12*plan.width&&!ending(plan).short)return plan;
+  const before=layoutScore(plan),range=document.createRange(),candidates=[];
+  const from=Math.max(0,prev.firstWord),to=Math.min(plan.pieces.length-1,last.firstWord);
+  for(let i=to;i>=from&&candidates.length<7;i--){
+    const piece=plan.pieces[i],node=piece.node;
+    if(node.parentElement.closest(atomic+','+technicalLinks))continue;
+    for(let j=piece.end-1;j>=piece.start&&candidates.length<7;j--){
+      const char=node.data[j];
+      if(char!==' '&&char!=='\u00ad')continue;
+      range.setStart(node,j);range.setEnd(node,j+1);
+      const rect=[...range.getClientRects()].filter(r=>r.height).at(-1);
+      const atBoundary=piece.space&&i>prev.word&&i<last.firstWord;
+      if(!atBoundary&&(!rect||Math.abs(rect.y+rect.height/2-prev.middle)>prev.height*.5))continue;
+      candidates.push([node,j,char,char===' '?'\u00a0':'\u2060']);
+    }
+  }
+  let best=null;
+  for(const mark of candidates){
+    const [node,offset,char,replacement]=mark;
+    node.replaceData(offset,1,replacement);
+    const next=planSpacing(plan.block,textPieces(plan.block,spaceWidths)),after=layoutScore(next),end=next.lines.at(-1);
+    const gain=end?(end.right-end.left)/next.width:0;
+    const cost=(after.score-before.score)/plan.width;
+    const earlier=plan.lines.slice(0,-2);
+    const sameEarlier=earlier.every((line,i)=>{const n=next.lines[i];return n&&Math.abs(line.right-n.right)<1&&Math.abs(line.left-n.left)<1;});
+    if(next.lines.length<=plan.lines.length&&sameEarlier&&next.lines.every(l=>l.right<=next.edge+.5)&&
+       !ending(next).short&&gain>=.12&&after.worst<=Math.max(.20*plan.width,before.worst+.10*plan.width)&&cost<=.24){
+      const rank=cost-Math.min(gain,.25)*.35;
+      if(!best||rank<best.rank)best={mark,rank};
+    }
+    node.replaceData(offset,1,char);
+  }
+  if(!best)return plan;
+  const [node,offset,char,replacement]=best.mark;
+  node.replaceData(offset,1,replacement);
+  tailEdits.set(plan.block,[[node,offset,char]]);
+  return planSpacing(plan.block,textPieces(plan.block,spaceWidths));
+}
+
+function preservesLines(plan) {
+  const after=lineLayout(plan.pieces);
+  return plan.lines.length===after.length&&after.every((line,i)=>
+    sameEnding(line,plan.lines[i])&&
+    line.gaps.every(({piece,rect})=>!piece.normal||rect.width<=1.5*piece.normal+.001));
+}
+
+function fitAtoms(blocksToFit) {
+  const atoms = [];
+  for (const {block} of blocksToFit) {
+    const style = getComputedStyle(block);
+    const width = block.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight);
+    if (width <= 0) continue;
+    for (const span of block.querySelectorAll(atomic)) {
+      if (span.closest('a[href^="mailto:"]') || span.matches('.typography-address,.address') || span.parentElement.closest(textBlocks)!==block) continue;
+      atoms.push({span,width});
+    }
+  }
+  for (const {span} of atoms) {
+    if (span.classList.contains('guide-inline-scroll')) span.classList.remove('guide-inline-scroll');
+  }
+  const oversizedAtoms = atoms.map(({span,width}) => Math.max(span.getBoundingClientRect().width,span.scrollWidth) > width + .5);
+  atoms.forEach(({span},index) => {
+    const oversized = oversizedAtoms[index];
+    span.classList.toggle('guide-inline-scroll', oversized);
+    if (oversized && !span.hasAttribute('tabindex')) { span.tabIndex=0; scrollTabStops.add(span); }
+    else if (!oversized && scrollTabStops.has(span)) { span.removeAttribute('tabindex'); scrollTabStops.delete(span); }
+  });
+}
+
+
+// Keep the original Text nodes so each resize starts with native line breaking.
+const formatted=new WeakMap();
+const applied=new WeakMap(),deferred=new Set();
+function hideSpacing(block) {
+  if(!block.classList.contains('prose-line-spaced'))return;
+  block.classList.remove('prose-line-spaced');
+  if(!block.classList.length)block.removeAttribute('class');
+}
+
+function restoreSpacing(block) {
+  hideSpacing(block);
+  for(const {original,inserted} of applied.get(block)??[]){
+    inserted[0].replaceWith(original);
+    for(const node of inserted.slice(1))node.remove();
+  }
+  applied.delete(block);
+}
+
+function applySpacing({block,pieces,changes}) {
+  const records=[];
+  applied.set(block,records);
+  for(let i=0;i<pieces.length;){
+    const original=pieces[i].node;
+    let j=i+1;
+    while(j<pieces.length&&pieces[j].node===original)j++;
+    const group=pieces.slice(i,j);
+    i=j;
+    if(!group.some(piece=>changes.has(piece)))continue;
+    const fragment=document.createDocumentFragment();
+    const inserted=[];
+    for(let k=0;k<group.length;){
+      const first=group[k],extra=changes.get(first);
+      let next=k+1;
+      if(!extra)while(next<group.length&&!changes.has(group[next]))next++;
+      const offset=first.start;
+      const text=document.createTextNode(original.data.slice(offset,group[next-1].end));
+      let inline=text;
+      if(extra){
+        inline=document.createElement('span');
+        inline.className='prose-space';
+        inline.style.setProperty('--prose-gap',extra);
+        inline.append(text);
+      }
+      fragment.append(inline);
+      inserted.push(inline);
+      for(const piece of group.slice(k,next)){
+        piece.node=text;
+        piece.start-=offset;
+        piece.end-=offset;
+      }
+      k=next;
+    }
+    original.replaceWith(fragment);
+    records.push({original,inserted});
+  }
+  block.classList.add('prose-line-spaced');
+}
+
+const boundedPrePaintAvailable = document.createElement('script').blocking?.supports?.('render') === true;
+
+// A real dictionary supplies every optional breakpoint. Prefer at most two
+// consecutive visible hyphens; keep a third if suppressing it would create
+// a large hole. Trials happen only as part of the existing pre-paint pass.
+const suppressedHyphens=new WeakMap();
+function restoreHyphens(block){
+  for(const [node,offset] of suppressedHyphens.get(block)||[]){
+    if(node.isConnected&&node.data[offset]==='\u2060')node.replaceData(offset,1,'\u00ad');
+  }
+  suppressedHyphens.delete(block);
+}
+function limitHyphenRuns(block,spaceWidths){
+  if(!block.textContent.includes('\u00ad'))return;
+  const kept=[],range=document.createRange(),limit=3;
+  function state(){
+    const pieces=textPieces(block,spaceWidths),lines=lineLayout(pieces);
+    const marks=new Map();
+    for(const piece of pieces){
+      if(piece.space||!piece.node.data.slice(piece.start,piece.end).includes('\u00ad'))continue;
+      for(let i=piece.start;i<piece.end;i++)if(piece.node.data[i]==='\u00ad'){
+        range.setStart(piece.node,i);range.setEnd(piece.node,i+1);
+        const rect=[...range.getClientRects()].find(q=>q.width>.1&&q.height);
+        if(!rect)continue;
+        let j=lines.findIndex(line=>Math.abs(line.middle-(rect.y+rect.height/2))<Math.min(line.height,rect.height)*.5);
+        if(j>=0)marks.set(j,{piece,offset:i});
+      }
+    }
+    let run=0,worst=0,total=0,candidate=null;
+    for(let i=0;i<lines.length-1;i++){
+      if(marks.has(i)){run++;worst=Math.max(worst,run);if(run>2){total++;if(!candidate)candidate={i,...marks.get(i)}}}else run=0;
+    }
+    return {lines,marks,worst,total,candidate};
+  }
+  const width=block.getBoundingClientRect().width;
+  function quality(st){const plan=planSpacing(block,textPieces(block,spaceWidths));const value=layoutScore(plan);return {worst:value.worst,score:value.score,tail:ending(plan),length:plan.lines.length};}
+  for(let pass=0;pass<limit;pass++){
+    const before=state();if(!before.candidate)break;
+    const original=quality(before),idx=before.candidate.i;
+    const candidates=[idx,idx-1,idx-2].map(i=>before.marks.get(i)).filter(Boolean);
+    let best=null;
+    for(const {piece,offset} of candidates){
+      const node=piece.node;
+      for(const mode of ['point','word']){
+        const changes=[];
+        for(let j=piece.start;j<piece.end;j++)if(node.data[j]==='\u00ad'&&(mode==='word'||j===offset)){node.replaceData(j,1,'\u2060');changes.push([node,j]);}
+        if(!changes.length)continue;
+        const next=state(),q=quality(next),bad=q.worst>Math.max(width*.27,original.worst+width*.12)||q.length>original.length+1||q.tail.short&&!original.tail.short;
+        const cost=(q.score-original.score)/width+(q.length-original.length)*.2+(q.tail.single&&!original.tail.single ? .15 : 0)+next.total*.45;
+        if(!bad&&next.total<before.total&&(!best||cost<best.cost))best={changes,cost};
+        for(const [n,j] of changes)n.replaceData(j,1,'\u00ad');
+      }
+    }
+    if(!best)break;
+    for(const [n,j] of best.changes)n.replaceData(j,1,'\u2060');kept.push(...best.changes);
+  }
+  if(kept.length)suppressedHyphens.set(block,kept);
+}
+
+function refreshSpacing(candidates) {
+  const pending=[],selection=document.getSelection();
+  const selected=selection&&!selection.isCollapsed&&selection.rangeCount?selection.getRangeAt(0):null;
+  const visible=[...candidates].filter(block=>{
+    const scope=block.matches('summary')?block.parentElement.parentElement:block;
+    return !scope?.closest('details:not([open])')&&block.getClientRects().length;
+  });
+  for(const block of visible){
+    if(!block.closest('.legal-copy,.fmb-articles')&&!prepared.has(block)&&!selected?.intersectsNode(block))prepare(block);
+  }
+  for(const block of visible){
+    const css=getComputedStyle(block);
+    const text=block.closest('.home')?block.textContent:block.textContent.replace(/[\u00ad\u2060]/g,'');
+    context.font=css.font;
+    const {width,actualBoundingBoxAscent,actualBoundingBoxDescent}=context.measureText(text);
+    const key=JSON.stringify([block.getBoundingClientRect().width,devicePixelRatio,css.font,
+      width,actualBoundingBoxAscent,actualBoundingBoxDescent,text]);
+    if(formatted.get(block)===key)continue;
+    if(selected?.intersectsNode(block)){
+      hideSpacing(block);
+      deferred.add(block);
+      continue;
+    }
+    deferred.delete(block);
+    const eligible=boundedPrePaintAvailable&&block.matches('p,li,blockquote,dd')&&!block.closest('.home,nav,form,button,code,pre,figure,table,.support-card,.guide-footer,.progress,.actions,[role=status]')&&!block.matches(':lang(th)')&&
+      !block.querySelector('p,li,blockquote,figcaption,dd,td')&&/^(start|left)$/.test(css.textAlign);
+    pending.push({block,key,eligible});
+  }
+  for(const {block} of pending){
+    if(applied.has(block))restoreSpacing(block);
+    resetTail(block);
+    restoreLocalTail(block);
+    restoreHyphens(block);
+  }
+  fitAtoms(pending.filter(({block})=>!block.closest('.legal-copy,.fmb-articles')));
+  const spaceWidths=new Map();
+  const layouts=pending.filter(({eligible})=>eligible).map(({block})=>{limitHyphenRuns(block,spaceWidths);return planSpacing(block,textPieces(block, spaceWidths));});
+  const plans=improveEndings(layouts.map(plan=>localTail(plan,spaceWidths))).filter(plan=>plan.changes.size);
+  for(const plan of plans)applySpacing(plan);
+  const rejected=plans.filter(plan=>!preservesLines(plan));
+  for(const {block} of rejected)restoreSpacing(block);
+  // When engine rounding changes a break, retry with more room at the edge.
+  const retried=rejected.map(({block})=>planSpacing(block,textPieces(block, spaceWidths),true)).filter(plan=>plan.changes.size);
+  for(const plan of retried)applySpacing(plan);
+  const unsafe=retried.filter(plan=>!preservesLines(plan));
+  for(const {block} of unsafe)restoreSpacing(block);
+  for(const {block,key} of pending)formatted.set(block,key);
+}
+// Roll back reversible layout trials if a measurement fails mid-pass.
+function safelyRefresh(candidates) {
+  try {
+    refreshSpacing(candidates);
+  } catch (error) {
+    for(const block of candidates){
+      if(applied.has(block))restoreSpacing(block);
+      resetTail(block);
+      restoreLocalTail(block);
+      restoreHyphens(block);
+      formatted.delete(block);
+    }
+    console.error(error);
+  }
+}
+const initialized=Symbol.for('vladimir1.prose-spacing');
+if(!document[initialized]){
+  document[initialized]=true;
+  const registered=new Set(blocks),widths=new WeakMap();
+  safelyRefresh(blocks);
+
+  document.addEventListener('selectionchange',()=>{
+    if(deferred.size&&document.getSelection()?.isCollapsed)safelyRefresh(deferred);
+  });
+  const observer=new ResizeObserver(entries=>{
+    const changed=[];
+    for(const {target,borderBoxSize,contentRect} of entries){
+      const width=borderBoxSize?.[0]?.inlineSize??contentRect.width;
+      if(width&&width!==widths.get(target))changed.push(target);
+      widths.set(target,width);
+    }
+    if(changed.length)safelyRefresh(changed);
+  });
+  const projectLayout=document.body.matches('.fmb,.trading,.fmb-guide,.tc-guide');
+  for(const block of blocks){
+    if(projectLayout){
+      const width=block.getBoundingClientRect().width;
+      if(width)widths.set(block,width);
+    }
+    observer.observe(block,{box:'border-box'});
+  }
+
+  // Disclosures become measurable in the mutation microtask before the next paint.
+  const visibility=new MutationObserver(records=>{
+    const shown=new Set();
+    for(const {target} of records){
+      if(!target.matches||target.hidden||target.matches('details:not([open]),dialog:not([open])'))continue;
+      if(target.closest('.legal-copy,[data-legal-doc]')||target.matches('dialog, #faq details')){
+        const late=[...target.querySelectorAll('p,li,blockquote,dd')].filter(e=>e.closest('.legal-copy,[data-legal-doc]'));
+        for(const e of late){ if(!registered.has(e)){registered.add(e);observer.observe(e,{box:'border-box'});} shown.add(e);}
+      }
+      if(registered.has(target))shown.add(target);
+      for(const block of target.querySelectorAll(textBlocks)){
+        if(registered.has(block))shown.add(block);
+      }
+    }
+    if(shown.size)safelyRefresh(shown);
+  });
+  for(const el of document.querySelectorAll('dialog,dialog [data-panel],dialog .legal-copy,#faq details,.step-content,#completion')){
+    visibility.observe(el,{attributes:true,attributeFilter:['open','hidden'],childList:el.matches('.legal-copy,[data-legal-doc]')});
+  }
+
+  const familyName=name=>name.trim().replace(/^['"]|['"]$/g,'').toLowerCase();
+  if(!projectLayout)document.fonts.addEventListener('loadingdone',event=>{
+    const families=new Set(event.fontfaces.map(face=>familyName(face.family)));
+    if(!families.size)return;
+    const affected=blocks.filter(block=>block.getClientRects().length&&
+      getComputedStyle(block).fontFamily.split(',').some(name=>families.has(familyName(name))));
+    if(affected.length)safelyRefresh(affected);
+  });
+  let pixelRatio=devicePixelRatio;
+  window.addEventListener('resize',()=>{
+    if(pixelRatio===devicePixelRatio)return;
+    pixelRatio=devicePixelRatio;
+    safelyRefresh(blocks);
+  });
+}
+</script></head>
 <body class="guide fmb fmb-guide telegram-guide fmb-articles fmb-report" data-page="fmb-articles"><!-- fmb-article-mode --><script>
 if(new URLSearchParams(location.search).get('view')==='telegram'){
   document.documentElement.dataset.fmbArticleView='telegram';
@@ -30,7 +779,7 @@ if(new URLSearchParams(location.search).get('view')==='telegram'){
 <article>
 <h1>Аналитический отчёт искусственного интеллекта</h1>
 <p><span class="protected-name">Fast Money Bot</span> · <span class="protected-name">EUR/USD</span> · M1 · <span class="protected-name fmb-prose-keep"><span class="protected-name">02.01</span><wbr><span class="protected-name">–04.12.2026</span></span></p>
-<p>Исследование проведено на основании детализированного отчёта тестера стратегий <span class="protected-name">MetaTrader 4</span>. Проанализированы <span class="protected-name">61 150</span> записей торговых операций, включая <span class="protected-name">6 253</span> закрытые сделки. Особое внимание уделено результативности алгоритма, взаимодействию трёх торговых корзин, скорости восстановления капитала и частоте достижения порога задействования резерва.</p>
+<p>Ис­сле­до­ва­ние про­ве­де­но на ос­но­ва­нии де­та­ли­зи­ро­ван­но­го от­чё­та те­сте­ра стра­те­гий <span class="protected-name">MetaTrader 4</span>. Про­ана­ли­зи­ро­ва­ны <span class="protected-name">61 150</span> за­пи­сей тор­го­вых опе­ра­ций, вклю­чая <span class="protected-name">6 253</span> за­кры­тые сдел­ки. Осо­бое вни­ма­ние уде­ле­но ре­зуль­та­тив­но­сти ал­го­рит­ма, вза­и­мо­дей­ствию трёх тор­го­вых кор­зин, ско­ро­сти вос­ста­нов­ле­ния ка­пи­та­ла и ча­сто­те до­сти­же­ния по­ро­га за­дей­ство­ва­ния ре­зер­ва.</p>
 <h2 id="fmb-report-table-title-1"><span class="protected-name">1</span>. Условия тестирования</h2>
 <table aria-labelledby="fmb-report-table-title-1" class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Параметр</strong></th><th scope="col"><strong>Значение</strong></th></tr></thead><tbody><tr><th scope="row">Валютная пара / таймфрейм</th><td><span class="protected-name">EUR/USD</span> · M1</td></tr>
 <tr><th scope="row">Конфигурация</th><td>Агрессивная</td></tr>
@@ -40,11 +789,11 @@ if(new URLSearchParams(location.search).get('view')==='telegram'){
 <tr><th scope="row">Исторические бары / смоделированные тики</th><td><span class="protected-name">347 387</span> / <span class="protected-name">28 034 467</span></td></tr>
 <tr><th scope="row">Метод моделирования</th><td>Все тики</td></tr>
 <tr><th scope="row">Ошибки рассогласования графиков</th><td><span class="protected-name">0</span></td></tr></tbody></table>
-<p>В исходном тестировании использовался исключительно торговый капитал. Оценка задействования резерва выполнена отдельно с учётом ежемесячного вывода прибыли и возврата торгового баланса к <span class="protected-name">20 000</span>.</p>
+<p>В ис­ход­ном те­сти­ро­ва­нии ис­поль­зо­вал­ся ис­клю­чи­тель­но тор­го­вый ка­пи­тал. Оцен­ка за­дей­ство­ва­ния ре­зер­ва вы­пол­не­на от­дель­но с учё­том еже­ме­сяч­но­го вы­во­да при­бы­ли и воз­вра­та тор­го­во­го ба­лан­са к <span class="protected-name">20 000</span>.</p>
 <h2><span class="protected-name">2</span>. Основные показатели</h2>
 <figure class="fmb-article-figure" data-figure="report-1"><figcaption>Результаты исторического тестирования</figcaption><div class="fmb-figure-grid fmb-report-metrics"><div class="fmb-figure-metric primary"><strong data-prose-block=""><span class="protected-name">+249,93%</span></strong><span data-prose-block="">Изменение баланса</span></div><div class="fmb-figure-metric primary"><strong data-prose-block=""><span class="protected-name">69 985,46</span></strong><span data-prose-block="">Итоговый баланс</span></div><div class="fmb-figure-metric primary"><strong data-prose-block=""><span class="protected-name">6 253</span></strong><span data-prose-block="">Закрытые сделки</span></div><div class="fmb-figure-metric primary"><strong data-prose-block=""><span class="protected-name" data-money-keep>79,80%</span></strong><span data-prose-block="">Прибыльные сделки</span></div><div class="fmb-figure-metric primary"><strong data-prose-block=""><span class="protected-name">2,33</span></strong><span data-prose-block="">Profit Factor</span></div><div class="fmb-figure-metric primary"><strong data-prose-block=""><span class="protected-name">2,30</span></strong><span data-prose-block="">Recovery Factor</span></div><div class="fmb-figure-metric primary"><strong data-prose-block=""><span class="protected-name">+7,99</span></strong><span data-prose-block="">Математическое ожидание</span></div><div class="fmb-figure-metric secondary"><strong data-prose-block=""><span class="protected-name" data-money-keep>77,79%</span></strong><span data-prose-block="">Максимальная просадка</span></div><div class="fmb-figure-metric primary"><strong data-prose-block=""><span class="protected-name">+49 985,46</span></strong><span data-prose-block="">Чистый результат</span></div></div></figure>
-<p>Торговый баланс увеличился практически в <span class="protected-name">3,5</span> раза. Profit Factor <span class="protected-name">2,33</span> означает, что совокупная прибыль в <span class="protected-name">2,33</span> раза превысила совокупный убыток. Recovery Factor <span class="protected-name">2,30</span> показывает отношение чистого результата к максимальной просадке в денежном выражении (<span class="protected-name">21 709,06</span>).</p>
-<p>Положительное математическое ожидание — <span class="protected-name">+7,99</span>: по совокупности <span class="protected-name">6 253</span> сделок получен положительный результат в расчёте на одну операцию с учётом всех прибыльных и убыточных сделок.</p>
+<p>Тор­го­вый ба­ланс уве­ли­чил­ся прак­ти­че­ски в <span class="protected-name">3,5</span> ра­за. Profit Factor <span class="protected-name">2,33</span> озна­ча­ет, что со­во­куп­ная при­быль в <span class="protected-name">2,33</span> ра­за пре­вы­си­ла со­во­куп­ный убы­ток. Recovery Factor <span class="protected-name">2,30</span> по­ка­зы­ва­ет от­но­ше­ние чи­сто­го ре­зуль­та­та к мак­си­маль­ной про­сад­ке в де­неж­ном вы­ра­же­нии (<span class="protected-name">21 709,06</span>).</p>
+<p>По­ло­жи­тель­ное ма­те­ма­ти­че­ское ожи­да­ние — <span class="protected-name">+7,99</span>: по со­во­куп­но­сти <span class="protected-name">6 253</span> сде­лок по­лу­чен по­ло­жи­тель­ный ре­зуль­тат в рас­чё­те на од­ну опе­ра­цию с учё­том всех при­быль­ных и убы­точ­ных сде­лок.</p>
 <h3>Соотношение результатов сделок</h3>
 <figure class="fmb-article-figure" data-figure="report-2"><figcaption>Результаты сделок и соотношение прибыли и убытка</figcaption><svg class="fmb-figure-bar" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="fmb-bar-hatch-1" patternUnits="userSpaceOnUse" width="2.5" height="6" viewBox="0 0 6 6" preserveAspectRatio="none">
     <path d="M-1 1 1-1 M0 6 6 0 M5 7 7 5"></path>
@@ -53,7 +802,7 @@ if(new URLSearchParams(location.search).get('view')==='telegram'){
       <svg class="fmb-figure-bar" viewBox="0 0 87706.56 12" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="fmb-bar-hatch-2" patternUnits="userSpaceOnUse" width="2192.6639999999998" height="6" viewBox="0 0 6 6" preserveAspectRatio="none">
     <path d="M-1 1 1-1 M0 6 6 0 M5 7 7 5"></path>
   </pattern></defs><rect class="secondary" x="0" y="0" width="37721.1" height="12" fill="url(#fmb-bar-hatch-2)"></rect></svg></div></div></figure>
-<p>Почти <span class="protected-name" data-money-keep>80%</span> сделок завершились положительным результатом. В сочетании с Profit Factor <span class="protected-name">2,33</span> это характеризует результативность алгоритма на исследованном историческом периоде.</p>
+<p>По­чти <span class="protected-name" data-money-keep>80%</span> сде­лок за­вер­ши­лись по­ло­жи­тель­ным ре­зуль­та­том. В со­че­та­нии с Profit Factor <span class="protected-name">2,33</span> это ха­рак­те­ри­зу­ет ре­зуль­та­тив­ность ал­го­рит­ма на ис­сле­до­ван­ном ис­то­ри­че­ском пе­ри­о­де.</p>
 <h2><span class="protected-name">3</span>. Динамика торгового баланса</h2>
 <figure class="fmb-article-figure" data-figure="report-3"><figcaption>Изменение баланса с начала <span class="protected-name">2026</span> года</figcaption><div class="fmb-report-chart fmb-report-growth">
         <div class="fmb-report-panel">
@@ -63,9 +812,9 @@ if(new URLSearchParams(location.search).get('view')==='telegram'){
         </div>
         <div class="fmb-report-timeline"><span style="--position:0%" data-prose-block=""><span data-prose-block="">Старт</span></span><span style="--position:8.333333333333332%" data-prose-block=""><span data-prose-block="">Янв</span></span><span style="--position:16.666666666666664%" data-prose-block=""><span data-prose-block="">Фев</span></span><span style="--position:25%" data-prose-block=""><span data-prose-block="">Мар</span></span><span style="--position:33.33333333333333%" data-prose-block=""><span data-prose-block="">Апр</span></span><span style="--position:41.66666666666667%" data-prose-block=""><span data-prose-block="">Май</span></span><span style="--position:50%" data-prose-block=""><span data-prose-block="">Июн</span></span><span style="--position:58.333333333333336%" data-prose-block=""><span data-prose-block="">Июл</span></span><span style="--position:66.66666666666666%" data-prose-block=""><span data-prose-block="">Авг</span></span><span style="--position:75%" data-prose-block=""><span data-prose-block="">Сен</span></span><span style="--position:83.33333333333334%" data-prose-block=""><span data-prose-block="">Окт</span></span><span style="--position:91.66666666666666%" data-prose-block=""><span data-prose-block="">Ноя</span></span><span style="--position:100%" data-prose-block=""><span data-prose-block="">Дек</span></span></div>
       </div></figure>
-<p class="fmb-article-caption">График отражает накопленный результат закрытых сделок, без учёта открытых позиций.</p>
+<p class="fmb-article-caption">Гра­фик от­ра­жа­ет на­коп­лен­ный ре­зуль­тат за­кры­тых сде­лок, без учё­та от­кры­тых по­зи­ций.</p>
 <figure class="fmb-article-figure" data-figure="report-4"><figcaption>Периоды с положительным итогом закрытых сделок</figcaption><div class="fmb-figure-grid fmb-report-metrics"><div class="fmb-figure-metric primary"><strong data-prose-block=""><span class="protected-name">261</span> / <span class="protected-name">264</span></strong><span data-prose-block="">Дней · <span class="protected-name" data-money-keep>98,86%</span></span></div><div class="fmb-figure-metric primary"><strong data-prose-block=""><span class="protected-name">49</span> / <span class="protected-name">49</span></strong><span data-prose-block="">Недель · <span class="protected-name" data-money-keep>100%</span></span></div><div class="fmb-figure-metric primary"><strong data-prose-block=""><span class="protected-name">11</span> / <span class="protected-name">11</span></strong><span data-prose-block="">Полных месяцев · <span class="protected-name" data-money-keep>100%</span></span></div></div></figure>
-<p>Из <span class="protected-name">264</span> дней, в которые закрывались торговые операции, <span class="protected-name">261</span> завершился положительным результатом. Все <span class="protected-name">49</span> недельных интервалов, <span class="protected-name">11</span> полных календарных месяцев и исследованная часть декабря завершились положительным результатом. Торговый результат формировался на протяжении всего исследуемого периода.</p>
+<p>Из <span class="protected-name">264</span> дней, в ко­то­рые за­кры­ва­лись тор­го­вые опе­ра­ции, <span class="protected-name">261</span> за­вер­шил­ся по­ло­жи­тель­ным ре­зуль­та­том. Все <span class="protected-name">49</span> не­дель­ных ин­тер­ва­лов, <span class="protected-name">11</span> пол­ных ка­лен­дар­ных ме­ся­цев и ис­сле­до­ван­ная часть де­ка­б­ря за­вер­ши­лись по­ло­жи­тель­ным ре­зуль­та­том. Тор­го­вый ре­зуль­тат фор­ми­ро­вал­ся на про­тя­же­нии все­го ис­сле­ду­е­мо­го пе­ри­о­да.</p>
 <figure class="fmb-article-figure" data-figure="report-5"><figcaption>Баланс / Средства / Все тики</figcaption><ul class="fmb-figure-legend"><li><i class="neutral" aria-hidden="true"></i>Баланс</li><li><i class="primary" aria-hidden="true"></i>Средства</li></ul><div class="fmb-report-chart fmb-report-tester">
         <div class="fmb-report-panel">
           <div class="fmb-report-scale"><span style="--position:5.511811023622047%" data-prose-block=""><span data-prose-block=""><span class="protected-name">66610</span></span></span><span style="--position:37.00787401574803%" data-prose-block=""><span data-prose-block=""><span class="protected-name">46421</span></span></span><span style="--position:68.50393700787401%" data-prose-block=""><span data-prose-block=""><span class="protected-name">26231</span></span></span><span style="--position:100%" data-prose-block=""><span data-prose-block=""><span class="protected-name">6041</span></span></span></div>
@@ -77,9 +826,9 @@ if(new URLSearchParams(location.search).get('view')==='telegram'){
         </div>
         <div class="fmb-report-timeline"><span style="--position:0%" data-prose-block=""><span data-prose-block=""><span class="protected-name">0</span></span></span><span style="--position:5.032258064516129%" data-prose-block=""><span data-prose-block=""><span class="protected-name">362</span></span></span><span style="--position:10.193548387096774%" data-prose-block=""><span data-prose-block=""><span class="protected-name">690</span></span></span><span style="--position:15.354838709677418%" data-prose-block=""><span data-prose-block=""><span class="protected-name">1019</span></span></span><span style="--position:20.516129032258064%" data-prose-block=""><span data-prose-block=""><span class="protected-name">1348</span></span></span><span style="--position:25.677419354838708%" data-prose-block=""><span data-prose-block=""><span class="protected-name">1676</span></span></span><span style="--position:30.838709677419356%" data-prose-block=""><span data-prose-block=""><span class="protected-name">2005</span></span></span><span style="--position:36%" data-prose-block=""><span data-prose-block=""><span class="protected-name">2334</span></span></span><span style="--position:41.16129032258065%" data-prose-block=""><span data-prose-block=""><span class="protected-name">2662</span></span></span><span style="--position:46.32258064516129%" data-prose-block=""><span data-prose-block=""><span class="protected-name">2991</span></span></span><span style="--position:51.48387096774194%" data-prose-block=""><span data-prose-block=""><span class="protected-name">3320</span></span></span><span style="--position:56.64516129032258%" data-prose-block=""><span data-prose-block=""><span class="protected-name">3648</span></span></span><span style="--position:61.806451612903224%" data-prose-block=""><span data-prose-block=""><span class="protected-name">3977</span></span></span><span style="--position:66.96774193548387%" data-prose-block=""><span data-prose-block=""><span class="protected-name">4306</span></span></span><span style="--position:72.12903225806451%" data-prose-block=""><span data-prose-block=""><span class="protected-name">4634</span></span></span><span style="--position:77.29032258064517%" data-prose-block=""><span data-prose-block=""><span class="protected-name">4963</span></span></span><span style="--position:82.45161290322581%" data-prose-block=""><span data-prose-block=""><span class="protected-name">5292</span></span></span><span style="--position:87.61290322580645%" data-prose-block=""><span data-prose-block=""><span class="protected-name">5620</span></span></span><span style="--position:92.7741935483871%" data-prose-block=""><span data-prose-block=""><span class="protected-name">5949</span></span></span><span style="--position:97.93548387096774%" data-prose-block=""><span data-prose-block=""><span class="protected-name">6278</span></span></span></div>
       </div><p class="fmb-figure-note">Визуальная реконструкция по исходному изображению графика тестера <span class="protected-name">MT4</span>.</p></figure>
-<p class="fmb-article-caption">Исходный график тестера <span class="protected-name">MT4</span>: баланс и средства, включая открытые позиции.</p>
+<p class="fmb-article-caption">Ис­ход­ный гра­фик те­сте­ра <span class="protected-name">MT4</span>: ба­ланс и сред­ства, вклю­чая от­кры­тые по­зи­ции.</p>
 <h3 id="fmb-report-table-title-2">Результаты по месяцам</h3>
-<p>Торговая концепция <span class="protected-name">FMB</span> предусматривает ежемесячный вывод прибыли с возвратом торгового баланса к первоначальному значению. Показатели ниже рассчитаны относительно фиксированного торгового капитала <span class="protected-name">20 000</span> по фактическим результатам исходного теста.</p>
+<p>Тор­го­вая кон­цеп­ция <span class="protected-name">FMB</span> пре­ду­смат­ри­ва­ет еже­ме­сяч­ный вы­вод при­бы­ли с воз­вра­том тор­го­во­го ба­лан­са к пер­во­на­чаль­но­му зна­че­нию. По­ка­за­те­ли ни­же рас­счи­та­ны от­но­си­тель­но фик­си­ро­ван­но­го тор­го­во­го ка­пи­та­ла <span class="protected-name">20 000</span> по фак­ти­че­ским ре­зуль­та­там ис­ход­но­го те­ста.</p>
 <figure class="fmb-article-figure" data-figure="report-6"><figcaption>Помесячный результат относительно <span class="protected-name">20 000</span></figcaption><div class="fmb-report-chart fmb-report-monthly">
         <div class="fmb-report-panel">
           <div class="fmb-report-scale"><span style="--position:0%" data-prose-block=""><span data-prose-block=""><span class="protected-name" data-money-keep>40%</span></span></span><span style="--position:25%" data-prose-block=""><span data-prose-block=""><span class="protected-name" data-money-keep>30%</span></span></span><span style="--position:50%" data-prose-block=""><span data-prose-block=""><span class="protected-name" data-money-keep>20%</span></span></span><span style="--position:75%" data-prose-block=""><span data-prose-block=""><span class="protected-name" data-money-keep>10%</span></span></span><span style="--position:100%" data-prose-block=""><span data-prose-block=""><span class="protected-name" data-money-keep>0%</span></span></span></div>
@@ -124,19 +873,19 @@ if(new URLSearchParams(location.search).get('view')==='telegram'){
 <tr><th scope="row">Ноябрь</th><td><span class="protected-name">597</span></td><td><span class="protected-name">+7 290,60</span></td><td><span class="protected-name">+36,45%</span></td></tr>
 <tr><th scope="row">Декабрь (<span class="protected-name">1–4</span>)</th><td><span class="protected-name">94</span></td><td><span class="protected-name">+762,61</span></td><td><span class="protected-name">+3,81%</span></td></tr>
 <tr><th scope="row"><strong>Итого</strong></th><td><strong><span class="protected-name">6 253</span></strong></td><td><strong><span class="protected-name">+49 985,46</span></strong></td><td><strong><span class="protected-name">+249,93%</span></strong></td></tr></tbody></table>
-<p class="fmb-article-caption">Декабрь — неполный месяц (<span class="protected-name">1–4</span> декабря). Среднемесячный показатель за январь–ноябрь рассчитан относительно фиксированной базы.</p>
+<p class="fmb-article-caption">Де­кабрь — не­пол­ный ме­сяц (<span class="protected-name">1–4</span> де­ка­б­ря). Сред­не­ме­сяч­ный по­ка­за­тель за ян­варь–но­ябрь рас­счи­тан от­но­си­тель­но фик­си­ро­ван­ной ба­зы.</p>
 <figure class="fmb-article-figure" data-figure="report-7"><figcaption>Результативность относительно структуры капитала</figcaption><div class="fmb-figure-grid fmb-report-metrics"><div class="fmb-figure-metric primary"><strong data-prose-block=""><span class="protected-name">+249,93%</span></strong><span data-prose-block="">От торгового капитала <span class="protected-name">20 000</span> <span class="protected-name fmb-prose-keep">за весь период</span></span></div><div class="fmb-figure-metric primary"><strong data-prose-block=""><span class="protected-name">+124,96%</span></strong><span data-prose-block="">От совокупного капитала <span class="protected-name">40 000</span> <span class="protected-name fmb-prose-keep">за весь период</span></span></div><div class="fmb-figure-metric primary"><strong data-prose-block=""><span class="protected-name" data-money-keep>22,37%</span></strong><span data-prose-block="">От торгового капитала в среднем за полный месяц</span></div><div class="fmb-figure-metric primary"><strong data-prose-block=""><span class="protected-name" data-money-keep>11,19%</span></strong><span data-prose-block="">От совокупного капитала в среднем за полный месяц</span></div></div></figure>
-<p class="fmb-article-caption">Это нормирование результатов исходного тестирования, а не отдельный тест с ежемесячными выводами и пополнениями.</p>
+<p class="fmb-article-caption">Это нор­ми­ро­ва­ние ре­зуль­та­тов ис­ход­но­го те­сти­ро­ва­ния, а не от­дель­ный тест с еже­ме­сяч­ны­ми вы­во­да­ми и по­пол­не­ни­я­ми.</p>
 <h2><span class="protected-name">4</span>. Эффективность трёх торговых корзин</h2>
-<p><span class="protected-name">Fast Money Bot</span> объединяет три торговые корзины, работающие одновременно. Трендовая корзина использует направленные движения цены и дополняет общий торговый результат. Контртрендовая корзина использует откаты валютного рынка и усреднение цены. Компенсатор работает в боковом движении, компенсирует торговую нагрузку и ускоряет восстановление капитала.</p>
+<p><span class="protected-name">Fast Money Bot</span> объ­еди­ня­ет три тор­го­вые кор­зи­ны, ра­бо­та­ю­щие од­но­вре­мен­но. Трен­до­вая кор­зи­на ис­поль­зу­ет на­прав­лен­ные дви­же­ния це­ны и до­пол­ня­ет об­щий тор­го­вый ре­зуль­тат. Кон­тр­т­рен­до­вая кор­зи­на ис­поль­зу­ет от­ка­ты ва­лют­но­го рын­ка и усред­не­ние це­ны. Ком­пен­са­тор ра­бо­та­ет в бо­ко­вом дви­же­нии, ком­пен­си­ру­ет тор­го­вую на­груз­ку и уско­ря­ет вос­ста­нов­ле­ние ка­пи­та­ла.</p>
 <figure class="fmb-article-figure" data-figure="report-8"><figcaption>Вклад торговых механизмов</figcaption><div class="fmb-report-comparison"><div><div class="fmb-figure-value"><span data-prose-block="">Выделенные трендовые сделки</span><b data-prose-block=""><span class="protected-name">+1 654,35</span> · <span class="protected-name">≈3,3%</span></b></div>
       <svg class="fmb-figure-bar" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="fmb-bar-hatch-3" patternUnits="userSpaceOnUse" width="2.5" height="6" viewBox="0 0 6 6" preserveAspectRatio="none">
     <path d="M-1 1 1-1 M0 6 6 0 M5 7 7 5"></path>
   </pattern></defs><rect class="secondary" x="0" y="0" width="3.3" height="12" fill="url(#fmb-bar-hatch-3)"></rect></svg></div><div><div class="fmb-figure-value"><span data-prose-block="">Остальные торговые операции</span><b data-prose-block=""><span class="protected-name">+48 331,11</span> · <span class="protected-name">≈96,7%</span></b></div>
       <svg class="fmb-figure-bar" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="primary" x="0" y="0" width="96.7" height="12"></rect></svg></div></div></figure>
-<p>Выделены <span class="protected-name">450</span> самостоятельных операций, соответствующих признакам трендовой корзины. Остальные операции обеспечили около <span class="protected-name" data-money-keep>96,7%</span> совокупного результата. Основную часть результата формируют взаимосвязанные торговые механизмы. Распределение оценочное: журнал тестера не маркирует сделки по корзинам.</p>
+<p>Вы­де­ле­ны <span class="protected-name">450</span> са­мо­сто­я­тель­ных опе­ра­ций, со­от­вет­ству­ю­щих при­зна­кам трен­до­вой кор­зи­ны. Осталь­ные опе­ра­ции обес­пе­чи­ли око­ло <span class="protected-name" data-money-keep>96,7%</span> со­во­куп­но­го ре­зуль­та­та. Ос­нов­ную часть ре­зуль­та­та фор­ми­ру­ют вза­и­мо­свя­зан­ные тор­го­вые ме­ха­низ­мы. Рас­пре­де­ле­ние оце­ноч­ное: жур­нал те­сте­ра не мар­ки­ру­ет сдел­ки по кор­зи­нам.</p>
 <h2><span class="protected-name">5</span>. Поведение алгоритма при повышенной торговой нагрузке</h2>
-<p>Выделены шесть дней с наибольшей концентрацией отрицательных результатов отдельных сделок. На них пришлось <span class="protected-name" data-money-keep>53,26%</span> валового убытка за весь период. При этом каждый из этих дней завершился положительным совокупным результатом закрытых операций.</p>
+<p>Вы­де­ле­ны шесть дней с наи­боль­шей кон­цен­тра­ци­ей от­ри­ца­тель­ных ре­зуль­та­тов от­дель­ных сде­лок. На них при­шлось <span class="protected-name" data-money-keep>53,26%</span> ва­ло­во­го убыт­ка за весь пе­ри­од. При этом каж­дый из этих дней за­вер­шил­ся по­ло­жи­тель­ным со­во­куп­ным ре­зуль­та­том за­кры­тых опе­ра­ций.</p>
 <figure class="fmb-article-figure" data-figure="report-9"><figcaption>Результаты дней повышенной торговой нагрузки</figcaption><div class="fmb-report-comparison"><div><div class="fmb-figure-value"><span data-prose-block=""><span class="protected-name">20.01</span></span><b data-prose-block=""><span class="protected-name">+3 421,92</span></b></div>
       <svg class="fmb-figure-bar" viewBox="0 0 6353.13 12" preserveAspectRatio="none" aria-hidden="true"><rect class="primary" x="0" y="0" width="3421.92" height="12"></rect></svg></div><div><div class="fmb-figure-value"><span data-prose-block=""><span class="protected-name">09.02</span></span><b data-prose-block=""><span class="protected-name">+3 056,62</span></b></div>
       <svg class="fmb-figure-bar" viewBox="0 0 6353.13 12" preserveAspectRatio="none" aria-hidden="true"><rect class="primary" x="0" y="0" width="3056.62" height="12"></rect></svg></div><div><div class="fmb-figure-value"><span data-prose-block=""><span class="protected-name">03.03</span></span><b data-prose-block=""><span class="protected-name">+2 026,84</span></b></div>
@@ -145,9 +894,9 @@ if(new URLSearchParams(location.search).get('view')==='telegram'){
       <svg class="fmb-figure-bar" viewBox="0 0 6353.13 12" preserveAspectRatio="none" aria-hidden="true"><rect class="primary" x="0" y="0" width="6353.13" height="12"></rect></svg></div><div><div class="fmb-figure-value"><span data-prose-block=""><span class="protected-name">12.11</span></span><b data-prose-block=""><span class="protected-name">+2 026,57</span></b></div>
       <svg class="fmb-figure-bar" viewBox="0 0 6353.13 12" preserveAspectRatio="none" aria-hidden="true"><rect class="primary" x="0" y="0" width="2026.57" height="12"></rect></svg></div></div></figure>
 <figure class="fmb-article-figure" data-figure="report-10"><figcaption>Совокупный результат шести дней</figcaption><div class="fmb-figure-grid fmb-report-metrics"><div class="fmb-figure-metric primary"><strong data-prose-block=""><span class="protected-name">+19 433,14</span></strong><span data-prose-block="">Чистый результат</span></div><div class="fmb-figure-metric primary"><strong data-prose-block=""><span class="protected-name" data-money-keep>38,88%</span></strong><span data-prose-block="">Доля итогового результата</span></div></div></figure>
-<p>Именно в периоды повышенной торговой нагрузки особенно заметен эффект взаимодействия контртрендовой корзины и компенсатора. В исследованных эпизодах алгоритм компенсировал отрицательные результаты отдельных операций и сформировал значительную часть итогового финансового результата.</p>
+<p>Имен­но в пе­ри­о­ды по­вы­шен­ной тор­го­вой на­груз­ки осо­бен­но за­ме­тен эф­фект вза­и­мо­дей­ствия кон­тр­т­рен­до­вой кор­зи­ны и ком­пен­са­то­ра. В ис­сле­до­ван­ных эпи­зо­дах ал­го­ритм ком­пен­си­ро­вал от­ри­ца­тель­ные ре­зуль­та­ты от­дель­ных опе­ра­ций и сфор­ми­ро­вал зна­чи­тель­ную часть ито­го­во­го фи­нан­со­во­го ре­зуль­та­та.</p>
 <h2 id="fmb-report-table-title-3"><span class="protected-name">6</span>. Эффективность восстановления капитала</h2>
-<p>Одной из важнейших характеристик торгового алгоритма является не только глубина просадки, но и скорость выхода из неё. Дополнительно проанализирована продолжительность восстановления наиболее нагруженных торговых сеток.</p>
+<p>Од­ной из важ­ней­ших ха­рак­те­ри­стик тор­го­во­го ал­го­рит­ма яв­ля­ет­ся не толь­ко глу­би­на про­сад­ки, но и ско­рость вы­хо­да из неё. До­пол­ни­тель­но про­ана­ли­зи­ро­ва­на про­дол­жи­тель­ность вос­ста­нов­ле­ния наи­бо­лее на­гру­жен­ных тор­го­вых се­ток.</p>
 <table aria-labelledby="fmb-report-table-title-3" class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Дата</strong></th><th scope="col"><strong>От наблюдаемого максимума до закрытия сетки</strong></th></tr></thead><tbody><tr><th scope="row"><span class="protected-name">20 января</span></th><td><span class="protected-name">1 ч</span></td></tr>
 <tr><th scope="row"><span class="protected-name">9 февраля</span></th><td><span class="protected-name">1 ч</span> <span class="protected-name">29 мин</span></td></tr>
 <tr><th scope="row"><span class="protected-name">3 марта</span></th><td><span class="protected-name">57 мин</span></td></tr>
@@ -158,12 +907,12 @@ if(new URLSearchParams(location.search).get('view')==='telegram'){
       <svg class="fmb-figure-bar" viewBox="0 0 89 12" preserveAspectRatio="none" aria-hidden="true"><rect class="primary" x="0" y="0" width="57" height="12"></rect></svg></div><div><div class="fmb-figure-value"><span data-prose-block=""><span class="protected-name">24</span> июня</span><b data-prose-block=""><span class="protected-name">75 мин</span></b></div>
       <svg class="fmb-figure-bar" viewBox="0 0 89 12" preserveAspectRatio="none" aria-hidden="true"><rect class="primary" x="0" y="0" width="75" height="12"></rect></svg></div></div></figure>
 <figure class="fmb-article-figure" data-figure="report-12"><figcaption>Восстановление исследованных сеток</figcaption><div class="fmb-figure-grid fmb-report-metrics"><div class="fmb-figure-metric primary"><strong data-prose-block=""><span class="protected-name">1 ч</span> <span class="protected-name">10 мин</span></strong><span data-prose-block="">Среднее время от наблюдаемого максимума до закрытия</span></div><div class="fmb-figure-metric primary"><strong data-prose-block=""><span class="protected-name">4</span> из <span class="protected-name">4</span></strong><span data-prose-block="">Завершённые торговые сетки</span></div></div></figure>
-<p>Во всех четырёх исследованных эпизодах соответствующие торговые сетки завершились менее чем за полтора часа после наблюдаемого максимума торговой нагрузки. Результаты демонстрируют работу компенсирующих механизмов <span class="protected-name">FMB</span> в исследованных рыночных ситуациях.</p>
+<p>Во всех че­ты­рёх ис­сле­до­ван­ных эпи­зо­дах со­от­вет­ству­ю­щие тор­го­вые сет­ки за­вер­ши­лись ме­нее чем за пол­то­ра ча­са по­сле на­блю­да­е­мо­го мак­си­му­ма тор­го­вой на­груз­ки. Ре­зуль­та­ты де­мон­стри­ру­ют ра­бо­ту ком­пен­си­ру­ю­щих ме­ха­низ­мов <span class="protected-name">FMB</span> в ис­сле­до­ван­ных ры­ноч­ных си­ту­а­ци­ях.</p>
 <h2><span class="protected-name">7</span>. Использование резервного капитала</h2>
 <figure class="fmb-article-figure" data-figure="report-13"><figcaption>Структура капитала <span class="protected-name">FMB</span></figcaption><div class="fmb-figure-grid fmb-figure-capital"><div class="fmb-figure-metric primary"><strong data-prose-block=""><span class="protected-name">20 000</span></strong><span data-prose-block=""><span class="fmb-capital-title" data-prose-block="">Торговый капитал</span> <span class="fmb-capital-ratio" data-prose-block="">· <span class="protected-name" data-money-keep>50%</span></span></span></div><div class="fmb-figure-metric secondary"><strong data-prose-block=""><span class="protected-name">20 000</span></strong><span data-prose-block=""><span class="fmb-capital-title" data-prose-block="">Резервный капитал</span> <span class="fmb-capital-ratio" data-prose-block="">· <span class="protected-name" data-money-keep>50%</span></span></span></div></div><p class="fmb-figure-note">Совокупный капитал <strong><span class="protected-name">40 000</span></strong></p></figure>
-<p>Для оценки частоты использования резерва произведён расчёт с учётом ежемесячного вывода прибыли и возврата торгового баланса к <span class="protected-name">20 000</span>. Резервный капитал задействуется при достижении просадки <span class="protected-name" data-money-keep>50%</span> от торгового баланса. Повторные изменения нагрузки в рамках одной сетки учитываются как единый эпизод.</p>
+<p>Для оцен­ки ча­сто­ты ис­поль­зо­ва­ния ре­зер­ва про­из­ве­дён рас­чёт с учё­том еже­ме­сяч­но­го вы­во­да при­бы­ли и воз­вра­та тор­го­во­го ба­лан­са к <span class="protected-name">20 000</span>. Ре­зерв­ный ка­пи­тал за­дей­ству­ет­ся при до­сти­же­нии про­сад­ки <span class="protected-name" data-money-keep>50%</span> от тор­го­во­го ба­лан­са. По­втор­ные из­ме­не­ния на­груз­ки в рам­ках од­ной сет­ки учи­ты­ва­ют­ся как еди­ный эпи­зод.</p>
 <h3 id="fmb-report-table-title-4">Эпизоды достижения порога резерва</h3>
-<p>За исследуемый период выявлены четыре торговые сетки, достигшие установленного порога при расчётном сценарии.</p>
+<p>За ис­сле­ду­е­мый пе­ри­од вы­яв­ле­ны че­ты­ре тор­го­вые сет­ки, до­стиг­шие уста­нов­лен­но­го по­ро­га при рас­чёт­ном сце­на­рии.</p>
 <table aria-labelledby="fmb-report-table-title-4" class="fmb-figure-table fmb-report-table"><thead><tr><th scope="col"><strong>Дата</strong></th><th scope="col"><strong>Расчётный максимум</strong></th><th scope="col"><strong>Интервал до снижения ниже <span class="protected-name" data-money-keep>50%</span></strong></th></tr></thead><tbody><tr><th scope="row"><span class="protected-name">20 января</span></th><td><span class="protected-name" data-money-keep>63,04%</span></td><td><span class="protected-name">5 мин</span></td></tr>
 <tr><th scope="row"><span class="protected-name">9 февраля</span></th><td><span class="protected-name" data-money-keep>100,73%</span></td><td><span class="protected-name">8 мин</span></td></tr>
 <tr><th scope="row"><span class="protected-name">3 марта</span></th><td><span class="protected-name" data-money-keep>75,52%</span></td><td><span class="protected-name">19 мин</span></td></tr>
@@ -182,11 +931,11 @@ if(new URLSearchParams(location.search).get('view')==='telegram'){
     <path d="M-1 1 1-1 M0 6 6 0 M5 7 7 5"></path>
   </pattern></defs><rect class="secondary" x="0" y="0" width="43" height="12" fill="url(#fmb-bar-hatch-7)"></rect></svg></div></div></figure>
 <figure class="fmb-article-figure" data-figure="report-15"><figcaption>Задействование резерва — расчётные интервалы</figcaption><div class="fmb-figure-grid fmb-report-metrics"><div class="fmb-figure-metric primary"><strong data-prose-block=""><span class="protected-name">4</span></strong><span data-prose-block="">Выявленных эпизода</span></div><div class="fmb-figure-metric primary"><strong data-prose-block=""><span class="protected-name">1 ч</span> <span class="protected-name">15 мин</span></strong><span data-prose-block="">Суммарная продолжительность</span></div><div class="fmb-figure-metric primary"><strong data-prose-block=""><span class="protected-name">18 мин</span> <span class="protected-name">45 сек</span></strong><span data-prose-block="">Средний интервал</span></div><div class="fmb-figure-metric primary"><strong data-prose-block=""><span class="protected-name">4</span> из <span class="protected-name">4</span></strong><span data-prose-block="">Завершённые сетки</span></div></div></figure>
-<p>При учёте совокупного капитала расчётная глубина просадки в наиболее нагруженном из выявленных эпизодов составила около <span class="protected-name" data-money-keep>51,71%</span>. Все четыре соответствующие торговые сетки были завершены в исходном тестировании.</p>
-<p class="fmb-article-caption">Методика: оценка по ценам исполнения операций с ежемесячным возвратом баланса к <span class="protected-name">20 000</span>. Интервалы определены по наблюдаемым операциям, а не по непрерывной истории средств. Пополнения и выводы в исходном тесте не проводились; отдельный тест сценария с резервом не выполнялся.</p>
+<p>При учё­те со­во­куп­но­го ка­пи­та­ла рас­чёт­ная глу­би­на про­сад­ки в наи­бо­лее на­гру­жен­ном из вы­яв­лен­ных эпи­зо­дов со­ста­ви­ла око­ло <span class="protected-name" data-money-keep>51,71%</span>. Все че­ты­ре со­от­вет­ству­ю­щие тор­го­вые сет­ки бы­ли за­вер­ше­ны в ис­ход­ном те­сти­ро­ва­нии.</p>
+<p class="fmb-article-caption">Ме­то­ди­ка: оцен­ка по це­нам ис­пол­не­ния опе­ра­ций с еже­ме­сяч­ным воз­вра­том ба­лан­са к <span class="protected-name">20 000</span>. Ин­тер­ва­лы опре­де­ле­ны по на­блю­да­е­мым опе­ра­ци­ям, а не по не­пре­рыв­ной ис­то­рии средств. По­пол­не­ния и вы­во­ды в ис­ход­ном те­сте не про­во­ди­лись; от­дель­ный тест сце­на­рия с ре­зер­вом не вы­пол­нял­ся.</p>
 <h2><span class="protected-name">8</span>. Торговля в обоих направлениях</h2>
 <figure class="fmb-article-figure" data-figure="report-16"><figcaption>Эффективность BUY / SELL</figcaption><div class="fmb-figure-grid fmb-report-metrics"><div class="fmb-figure-metric primary"><strong data-prose-block=""><span class="protected-name">3 236</span></strong><span data-prose-block="">BUY · закрытых сделок</span></div><div class="fmb-figure-metric secondary"><strong data-prose-block=""><span class="protected-name">3 017</span></strong><span data-prose-block="">SELL · закрытых сделок</span></div><div class="fmb-figure-metric primary"><strong data-prose-block=""><span class="protected-name" data-money-keep>77,87%</span></strong><span data-prose-block="">BUY · прибыльных сделок</span></div><div class="fmb-figure-metric secondary"><strong data-prose-block=""><span class="protected-name" data-money-keep>81,87%</span></strong><span data-prose-block="">SELL · прибыльных сделок</span></div><div class="fmb-figure-metric primary"><strong data-prose-block=""><span class="protected-name">+27 009,21</span></strong><span data-prose-block="">BUY · <span class="protected-name" data-money-keep>54,03%</span> результата</span></div><div class="fmb-figure-metric secondary"><strong data-prose-block=""><span class="protected-name">+22 976,25</span></strong><span data-prose-block="">SELL · <span class="protected-name" data-money-keep>45,97%</span> результата</span></div></div></figure>
-<p>Анализ показал практически равномерное распределение финансового результата между покупками (<span class="protected-name" data-money-keep>54,03%</span>) и продажами (<span class="protected-name" data-money-keep>45,97%</span>). Результативность исследованной конфигурации не была преимущественно связана с одним направлением движения валютного рынка.</p>
+<p>Ана­лиз по­ка­зал прак­ти­че­ски рав­но­мер­ное рас­пре­де­ле­ние фи­нан­со­во­го ре­зуль­та­та меж­ду по­куп­ка­ми (<span class="protected-name" data-money-keep>54,03%</span>) и про­да­жа­ми (<span class="protected-name" data-money-keep>45,97%</span>). Ре­зуль­та­тив­ность ис­сле­до­ван­ной кон­фи­гу­ра­ции не бы­ла пре­иму­ще­ствен­но свя­за­на с од­ним на­прав­ле­ни­ем дви­же­ния ва­лют­но­го рын­ка.</p>
 <h2><span class="protected-name">9</span>. Продолжительность торговых операций</h2>
 <figure class="fmb-article-figure" data-figure="report-17"><figcaption>Время удержания позиций</figcaption><div class="fmb-report-comparison"><div><div class="fmb-figure-value"><span data-prose-block="">До одного часа</span><b data-prose-block=""><span class="protected-name" data-money-keep>44,20%</span> · <span class="protected-name">2 764</span></b></div>
       <svg class="fmb-figure-bar" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect class="primary" x="0" y="0" width="44.2" height="12"></rect></svg></div><div><div class="fmb-figure-value"><span data-prose-block="">От часа до суток</span><b data-prose-block=""><span class="protected-name" data-money-keep>41,98%</span> · <span class="protected-name">2 625</span></b></div>
@@ -195,15 +944,15 @@ if(new URLSearchParams(location.search).get('view')==='telegram'){
     <path d="M-1 1 1-1 M0 6 6 0 M5 7 7 5"></path>
   </pattern></defs><rect class="secondary" x="0" y="0" width="13.82" height="12" fill="url(#fmb-bar-hatch-8)"></rect></svg></div></div></figure>
 <figure class="fmb-article-figure" data-figure="report-18"><figcaption>Торговая активность</figcaption><div class="fmb-figure-grid fmb-report-metrics"><div class="fmb-figure-metric primary"><strong data-prose-block=""><span class="protected-name">1 ч</span> <span class="protected-name">35 мин</span></strong><span data-prose-block="">Медианное время удержания</span></div><div class="fmb-figure-metric primary"><strong data-prose-block=""><span class="protected-name" data-money-keep>86,18%</span></strong><span data-prose-block="">Закрываются менее чем за сутки</span></div><div class="fmb-figure-metric primary"><strong data-prose-block=""><span class="protected-name">23,7</span></strong><span data-prose-block="">Закрытых сделок за активный день</span></div><div class="fmb-figure-metric primary"><strong data-prose-block=""><span class="protected-name">10 ч</span> <span class="protected-name">51 мин</span></strong><span data-prose-block="">Среднее время удержания</span></div></div></figure>
-<p>Половина сделок закрывалась в течение <span class="protected-name">1 часа</span> <span class="protected-name">35 минут</span>, а более <span class="protected-name" data-money-keep>86%</span> — менее чем за сутки. В среднем за день с торговыми закрытиями завершалось около <span class="protected-name">24</span> сделок. Продолжительность удержания позиций определяется рыночной ситуацией и торговыми условиями, а не фиксированным временным интервалом.</p>
+<p>По­ло­ви­на сде­лок за­кры­ва­лась в те­че­ние <span class="protected-name">1 часа</span> <span class="protected-name">35 минут</span>, а бо­лее <span class="protected-name" data-money-keep>86%</span> — ме­нее чем за сут­ки. В сред­нем за день с тор­го­вы­ми за­кры­ти­я­ми за­вер­ша­лось око­ло <span class="protected-name">24</span> сде­лок. Про­дол­жи­тель­ность удер­жа­ния по­зи­ций опре­де­ля­ет­ся ры­ноч­ной си­ту­а­ци­ей и тор­го­вы­ми усло­ви­я­ми, а не фик­си­ро­ван­ным вре­мен­ным ин­тер­ва­лом.</p>
 <h2><span class="protected-name">10</span>. Заключение искусственного интеллекта</h2>
-<p><span class="protected-name">Fast Money Bot</span> представляет собой комплексную адаптивную систему автоматизированной торговли, в основе которой лежат взаимодействие трёх торговых корзин и динамическое управление торговыми параметрами.</p>
+<p><span class="protected-name">Fast Money Bot</span> пред­став­ля­ет со­бой ком­плекс­ную адап­тив­ную си­сте­му ав­то­ма­ти­зи­ро­ван­ной тор­гов­ли, в ос­но­ве ко­то­рой ле­жат вза­и­мо­дей­ствие трёх тор­го­вых кор­зин и ди­на­ми­че­ское управ­ле­ние тор­го­вы­ми па­ра­мет­ра­ми.</p>
 <figure class="fmb-article-figure" data-figure="report-19"><figcaption>Итоговые показатели исследования</figcaption><div class="fmb-figure-grid fmb-report-metrics"><div class="fmb-figure-metric primary"><strong data-prose-block=""><span class="protected-name">+249,93%</span></strong><span data-prose-block="">От торгового капитала</span></div><div class="fmb-figure-metric primary"><strong data-prose-block=""><span class="protected-name">+124,96%</span></strong><span data-prose-block="">От совокупного капитала</span></div><div class="fmb-figure-metric primary"><strong data-prose-block=""><span class="protected-name" data-money-keep>98,86%</span></strong><span data-prose-block="">Положительных торговых дней</span></div><div class="fmb-figure-metric primary"><strong data-prose-block=""><span class="protected-name">49</span> из <span class="protected-name">49</span></strong><span data-prose-block="">Положительных недель</span></div><div class="fmb-figure-metric primary"><strong data-prose-block=""><span class="protected-name">11</span> из <span class="protected-name">11</span></strong><span data-prose-block="">Положительных полных месяцев</span></div><div class="fmb-figure-metric primary"><strong data-prose-block=""><span class="protected-name">2,33</span></strong><span data-prose-block="">Profit Factor</span></div><div class="fmb-figure-metric primary"><strong data-prose-block=""><span class="protected-name">4</span></strong><span data-prose-block="">Выявленных эпизода резерва</span></div><div class="fmb-figure-metric primary"><strong data-prose-block=""><span class="protected-name">1 ч</span> <span class="protected-name">10 мин</span></strong><span data-prose-block="">Среднее время закрытия исследованных сеток</span></div></div></figure>
-<p>Исследование показало положительное математическое ожидание на выборке из <span class="protected-name">6 253</span> сделок, результативность торговли в обоих направлениях, высокую интенсивность операций и завершение исходного теста без дополнительных пополнений. Особого внимания заслуживает взаимодействие контртрендовой корзины и компенсатора — одна из ключевых технологических особенностей <span class="protected-name">FMB</span>.</p>
-<p>Полученные показатели характеризуют результативность торговой концепции в условиях проведённого исторического тестирования. Результаты текущей торговли доступны в публичном мониторинге <span class="protected-name">MyFxBook</span>:</p>
+<p>Ис­сле­до­ва­ние по­ка­за­ло по­ло­жи­тель­ное ма­те­ма­ти­че­ское ожи­да­ние на вы­бор­ке из <span class="protected-name">6 253</span> сде­лок, ре­зуль­та­тив­ность тор­гов­ли в обо­их на­прав­ле­ни­ях, вы­со­кую ин­тен­сив­ность опе­ра­ций и за­вер­ше­ние ис­ход­но­го те­ста без до­пол­ни­тель­ных по­пол­не­ний. Осо­бо­го вни­ма­ния за­слу­жи­ва­ет вза­и­мо­дей­ствие кон­тр­т­рен­до­вой кор­зи­ны и ком­пен­са­то­ра — од­на из клю­че­вых тех­но­ло­ги­че­ских осо­бен­но­стей <span class="protected-name">FMB</span>.</p>
+<p>По­лу­чен­ные по­ка­за­те­ли ха­рак­те­ри­зу­ют ре­зуль­та­тив­ность тор­го­вой кон­цеп­ции в усло­ви­ях про­ве­дён­но­го ис­то­ри­че­ско­го те­сти­ро­ва­ния. Ре­зуль­та­ты те­ку­щей тор­гов­ли до­ступ­ны в пуб­лич­ном мо­ни­то­рин­ге <span class="protected-name">MyFxBook</span>:</p>
 <p><a class="button secondary button-icon" href="https://www.myfxbook.com/portfolio/fast-money-bot/11150309"><span class="button-icon-content"><img src="../../../../assets/fmb-myfxbook.svg?v=20261119b" width="20" height="20" alt=""><span class="protected-name"><span>Myfxbook</span></span></span></a></p>
-<p>Принципы распределения капитала и использования резерва представлены в статье «<span class="protected-name">Правила</span> торговли».</p>
-<p class="fmb-article-caption">Аналитическое исследование подготовлено ChatGPT (OpenAI) на основании детализированного отчёта Strategy Tester <span class="protected-name">MetaTrader 4</span> за период <span class="protected-name fmb-prose-keep"><span class="protected-name">02.01</span><wbr><span class="protected-name">–04.12.2026</span></span> и описания торговой стратегии <span class="protected-name">Fast Money Bot</span>.</p>
+<p>Прин­ци­пы рас­пре­де­ле­ния ка­пи­та­ла и ис­поль­зо­ва­ния ре­зер­ва пред­став­ле­ны в ста­тье «<span class="protected-name">Правила</span> тор­гов­ли».</p>
+<p class="fmb-article-caption">Ана­ли­ти­че­ское ис­сле­до­ва­ние под­го­тов­ле­но ChatGPT (OpenAI) на ос­но­ва­нии де­та­ли­зи­ро­ван­но­го от­чё­та Strategy Tester <span class="protected-name">MetaTrader 4</span> за пе­ри­од <span class="protected-name fmb-prose-keep"><span class="protected-name">02.01</span><wbr><span class="protected-name">–04.12.2026</span></span> и опи­са­ния тор­го­вой стра­те­гии <span class="protected-name">Fast Money Bot</span>.</p>
 
 <!-- fmb-article-footer --><nav class="fmb-article-links" data-fmb-article-footer aria-label="Все статьи"><a href="../strategy/?view=telegram"><span>Торговая стратегия FMB</span></a><a href="../rules/?view=telegram"><span>Правила торговли с FMB</span></a><button type="button" class="button secondary" hidden>Закрыть статьи</button></nav><!-- /fmb-article-footer --></article>
 </main>

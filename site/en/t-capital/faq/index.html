@@ -21,602 +21,1351 @@
 <link rel="apple-touch-icon" href="../../../assets/shortcuts/t-capital-any-192.png">
 
 <link rel="stylesheet" href="../../../assets/fonts/faq-cold-6.css">
-<link rel="stylesheet" href="../../../src/site.css?v=typography-clean-20261219">
-<script type="module" blocking="render" src="../../../src/prose-spacing.js?v=typography-clean-20261219"></script>
+<link rel="stylesheet" href="../../../src/site.css?v=typography-final-20261220">
+
 <link rel="stylesheet" href="../../../src/t-capital-faq.css?v=visual-26">
-<link rel="stylesheet" href="../../../src/t-capital-telegram-mode.css?v=typography-clean-20261219"></head>
+<link rel="stylesheet" href="../../../src/t-capital-telegram-mode.css?v=typography-clean-20261219"><script type="module" blocking="render">const atomic = '.protected-name,.keep-words,.long-word';
+const controls = 'script,style,input,select,textarea,[contenteditable],p[role=status],.home p[data-home-intro],[aria-hidden=true],.step-toggle .step-number';
+const nameSeparator = '[\\s\\u00a0]*';
+const names = /Fast[\s\u00a0]+Money[\s\u00a0]+Bot|MetaTrader[\s\u00a0]*4|Classic[\s\u00a0]+Pro|Markets4you|Vladimir1\.com|T[-‑]Capital|Myfxbook|Telegram(?:[-‑](?:бот|канал)[а-яё]*)?|YouTube|Google\s*\/\s*Facebook|Google|Facebook|Share4you|e-mail|\b(?:ID|IP)[-‑][\p{L}\p{M}]+|(?:стоп[-‑]лосс[\p{L}\p{M}]*|stop[-‑]loss(?:[-‑]nya)?|proof[-‑]of[-‑]address)/giu;
+const number = '\\d+(?:[.,]\\d+)?';
+const units = '(?:минут[а-яё]*|час[а-яё]*|секунд[а-яё]*|км|кг|мин\\.|minutes?|hours?|seconds?|km|kg|minutos?|horas?|segundos?|menit|minit|jam|dakika|saat|phút|giờ|นาที|ชั่วโมง|मिनट|घंट[ेा]|USD|EUR|USDT)';
+const values = '[$€£]'+nameSeparator+number+'|'+number+nameSeparator+'%|\\d+\\s*[:–—−-]\\s*\\d+|'+number+nameSeparator+units+'(?![\\p{L}\\p{M}])';
+// Export the same matchers used by the formatter for corpus and regression checks.
+export const protectionRegistry = {
+  brands: /Fast\s+Money\s+Bot|T[-‑]Capital|MetaTrader\s*4|Markets4you|Classic\s+Pro|Myfxbook|Vladimir1\.com|YouTube|Google\s*\/\s*Facebook|Google|Facebook|Share4you|Bot\s+Telegram|Telegram(?:\s+ID|[-‑](?:бот(?:а|е|у)?|канал(?:а|е|у)?))?/iu,
+  terms: /стоп[-‑]лосс(?:ов|а|ом|е|ы)?|stop[-‑]loss(?:es|[-‑]nya)?|स्टॉप[-‑]लॉस|proof[-‑]of[-‑]address|e-mail|ID[-‑]карт[ауые]|IP[-‑]адрес(?:а|ов|е|ом)?/iu,
+  values: new RegExp('[$€£]'+nameSeparator+number+'|'+number+nameSeparator+'(?:[%$€£]|руб\\.|'+units+')|'+number+'\\s*[:–—−-]\\s*'+number, 'iu')
+};
+// Article tables and charts also display standalone and locale-grouped numbers.
+const grouped = '(?:\\d{1,3}(?:[ .,  ]\\d{2,3})*[ .,  ]\\d{3}(?:[.,]\\d+)?|'+number+')';
+const sign = '[+−-]?[≈~]?';
+const signed = sign+grouped;
+const articleUnits = '(?:'+units+'|ч|мин|сек|h|min|sec|seg|s|oras|detik|giây|sekund[ae]?|सेकंड|वินาที|(?:sa|dk|sn|ชม)\\.)';
+const articleValues = sign+'(?:[%$€£]'+nameSeparator+')?'+grouped+
+  '(?:\\s*[:–—−-]\\s*'+signed+'|'+nameSeparator+'(?:[%$€£]|руб\\.|'+articleUnits+'))?';
+const homeAtoms = new RegExp(names.source+'|'+values,'giu');
+const wordEdge = '[\\p{L}\\p{M}\\p{N}_]';
+const guideAtoms = new RegExp('(?<!'+wordEdge+')('+Object.values(protectionRegistry).map(r=>r.source).join('|')+')(?!'+wordEdge+')','giu');
+const articleAtoms = new RegExp('(?<!'+wordEdge+')('+protectionRegistry.brands.source+'|'+
+  protectionRegistry.terms.source+'|'+articleValues+')(?!'+wordEdge+')','giu');
+const quotedText = /«[^»]+»|“[^”]+”|„[^“]+“|"[^"\n]+"/gu;
+const compoundWord = /[\p{L}\p{M}\p{N}]+(?:[-‐‑][\p{L}\p{M}\p{N}]+)+/gu;
+
+const language = document.documentElement.lang;
+const segmenter = new Intl.Segmenter(language,{granularity:'word'});
+const sentenceSegmenter = new Intl.Segmenter(language,{granularity:'sentence'});
+const prose = 'main:not(.placeholder), dialog .legal-copy, dialog [data-panel=leader]';
+const articleMenuLabel = '.fmb-article-links > a > span:first-child';
+const textBlocks = 'p,li,blockquote,figcaption,dd,td,h1,h2,h3,h4,h5,h6,summary,.button,.step-toggle,'+
+  '.fmb-articles :is(th,[data-prose-block]),'+articleMenuLabel;
+const blocks = [...new Set([...document.querySelectorAll(prose)].flatMap(e=>[...e.querySelectorAll(textBlocks)]))].filter(e=>!e.closest(controls));
+const technicalLinks = 'a[href^="mailto:"],a[href^="tel:"]';
+const noHyphens = 'h1,h2,h3,h4,h5,h6,strong,b,button,.button';
+const scrollTabStops = new WeakSet();
+const prepared = new WeakSet();
+
+function nodesOf(block) {
+  const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  for (let node=walker.nextNode(); node; node=walker.nextNode()) {
+    const parent=node.parentElement;
+    if (parent.closest(textBlocks)===block && !parent.closest(controls)) nodes.push(node);
+  }
+  return nodes;
+}
+
+function textMap(nodes) {
+  let text='';
+  const segments=[];
+  for (const node of nodes) {
+    const from=text.length, offsets=[];
+    for(let i=0;i<node.length;i++){
+      if(node.data[i]==='\u00ad'||node.data[i]==='\u2060')continue;
+      offsets.push(i);
+      text+=node.data[i];
+    }
+    if(offsets.length)segments.push({node,from,to:text.length,offsets});
+  }
+  const point=i=>{
+    const s=segments.find(entry=>entry.from<=i&&i<entry.to);
+    return s&&{node:s.node,offset:s.offsets[i-s.from]};
+  };
+  return {text,segments,point};
+}
+
+const graphemes = new Intl.Segmenter(language);
+
+function sentencePairs(text,home,control) {
+  const starts=new Set([...sentenceSegmenter.segment(text)].slice(1).map(x=>x.index));
+  if(!home)starts.add(0);
+  // Quoted endings are not segmented uniformly in all engines.
+  for(const m of text.matchAll(/(?:\.[»”"’')\]]*\s+|[!?।॥。！？][»”"’')\]]*\s*)(?=[¿¡«“„"‘'(\[]*[\p{Lu}\p{Script=Thai}\p{Script=Devanagari}])/gu)){
+    starts.add(m.index+m[0].length);
+  }
+  if(!home)for(const m of text.matchAll(/…[»”"'’)\]]*\s+(?=[¿¡«“„"'(\[]*[\p{Lu}\p{Script=Thai}\p{Script=Devanagari}])/gu))starts.add(m.index+m[0].length);
+  const abbrev=/(?:^|[^\p{L}])(?:т\.\s*[едкпнч]|г|ул|им|рис|стр|см|др|пр|мин|макс|руб|mr|mrs|ms|dr|prof|jr|sr|no|fig|vs|etc|e\.g|i\.e|p\. ej|p\. ex|srta|ud|dra|örn|bkz|vb|mis|dll|dsb|v\.v)\.$/iu;
+  const words=[...segmenter.segment(text)].filter(x=>x.isWordLike),pairs=new Map();
+  for(const start of starts){
+    const previous=text.slice(0,start).trimEnd().replace(/[»”"’')\]]+$/u,'');
+    if(start&&(!/[.!?…。।॥！？]$/u.test(previous)||abbrev.test(previous)||/(?:^|\s)\p{Lu}\.$/u.test(previous)))continue;
+    const i=words.findIndex(w=>w.index>=start);
+    if(i<0||i+1>=words.length)continue;
+    const [first,next]=words.slice(i,i+2),size=(first.segment.normalize('NFC').match(/\p{L}/gu)||[]).length;
+    if(!size||size>4||!/^\p{L}[\p{L}\p{M}]*$/u.test(first.segment)||!/\p{L}/u.test(next.segment))continue;
+    if(!/^[\s¿¡«“„"‘'(\[]*$/u.test(text.slice(start,first.index)))continue;
+    const separator=text.slice(first.index+first.segment.length,next.index);
+    if(!/^\s*$/u.test(separator))continue;
+    // Spaced text needs protection only through the existing separator.
+    // In unspaced scripts include the next grapheme to cover the boundary.
+    if(!separator&&!home&&!control)continue;
+    const boundary=next.index+(separator?0:graphemes.segment(next.segment).containing(0).segment.length);
+    pairs.set(first.index,{from:first.index,boundary,to:next.index+next.segment.length});
+  }
+  return [...pairs.values()];
+}
+
+function edgeThroughInline(block,node,offset,start) {
+  while(node.parentNode!==block && node.parentElement?.matches('span,b,strong,em,i,small,a') &&
+    (start?offset===0&&!node.previousSibling:offset===(node.nodeType===3?node.length:node.childNodes.length)&&!node.nextSibling)){
+    node=node.parentNode;
+    offset=start?0:node.childNodes.length;
+  }
+  return {node,offset};
+}
+
+function protect(block,map,from,to) {
+  const first=map.point(from),last=map.point(to-1);
+  if(!first||!last||first.node.parentElement.closest(technicalLinks)||last.node.parentElement.closest(technicalLinks))return;
+  // Keep the explicit internal breakpoints of responsive article phrases and dates.
+  if(first.node.parentElement.closest('.fmb-prose-keep')||last.node.parentElement.closest('.fmb-prose-keep'))return;
+  if(first.node.parentElement.closest(atomic)?.contains(last.node))return;
+  const a=edgeThroughInline(block,first.node,first.offset,true);
+  const b=edgeThroughInline(block,last.node,last.offset+1,false);
+  const range=document.createRange();
+  range.setStart(a.node,a.offset);
+  range.setEnd(b.node,b.offset);
+  if(a.node.nodeType===1&&a.node!==range.commonAncestorContainer)range.setStartBefore(a.node);
+  if(b.node.nodeType===1&&b.node!==range.commonAncestorContainer)range.setEndAfter(b.node);
+  // Static currency units are indivisible. A live match may cover only part of one.
+  if(!block.closest('.home')&&[...block.querySelectorAll('[data-money-keep]')].some(atom=>range.intersectsNode(atom)))return;
+  const common=range.commonAncestorContainer;
+  // Preserve link elements and handlers when a match straddles only part of a link.
+  if([...block.querySelectorAll('a')].some(link=>!link.contains(common)&&
+    (link.contains(range.startContainer)||link.contains(range.endContainer)))){
+    for(const wbr of block.querySelectorAll('wbr'))if(range.intersectsNode(wbr))wbr.remove();
+    for(const part of [...map.segments].reverse()){
+      const start=Math.max(from,part.from),end=Math.min(to,part.to);
+      if(start>=end)continue;
+      for(let i=end-1;i>=start;i--){
+        const offset=part.offsets[i-part.from];
+        if(i<to-1&&(i===part.to-1||/[\s\-‐/]/u.test(part.node.data[offset])))part.node.insertData(offset+1,'\u2060');
+      }
+    }
+    return;
+  }
+  const contents=range.extractContents();
+  for(const wbr of contents.querySelectorAll('wbr'))wbr.remove();
+  for(const nested of contents.querySelectorAll('.protected-name'))nested.classList.remove('protected-name');
+  const walk=document.createTreeWalker(contents,NodeFilter.SHOW_TEXT);
+  for(let n=walk.nextNode();n;n=walk.nextNode())if(n.data.includes('\u00ad'))n.data=n.data.replaceAll('\u00ad','');
+  const span=document.createElement('span');
+  span.className='protected-name';
+  span.append(contents);
+  if(!block.closest('.home')&&span.textContent.toLowerCase()==='vladimir1.com')span.classList.add('protected-domain');
+  range.insertNode(span);
+}
+
+function prepare(block) {
+  if(prepared.has(block))return;
+  prepared.add(block);
+  const clean=textMap(nodesOf(block));
+  const home=block.closest('.home');
+  // Normal project prose follows the language's line-breaking rules.
+  // Keep the approved separate homepage and control/figure policies intact.
+  const ordinaryProse=!home&&block.matches('p,li,blockquote,dd')&&
+    !block.closest('figure,table,nav,form,button,summary,.button,.step-toggle,.support-card');
+  const quotes=ordinaryProse?[]:[...clean.text.matchAll(quotedText)].map(m=>[m.index,m.index+m[0].length]);
+  const matcher=block.closest('.fmb-articles')?articleAtoms:home?homeAtoms:guideAtoms;
+  const hits=[...clean.text.matchAll(matcher)].map(m=>[m.index,m.index+m[0].length]);
+  for (const [from,to] of quotes) {
+    for (const word of segmenter.segment(clean.text.slice(from,to))) {
+      if (word.isWordLike) hits.push([from+word.index, from+word.index+word.segment.length]);
+    }
+  }
+  const sentences=home&&block.matches('p,li,blockquote,figcaption,dd,td,summary,h1,h2,h3,h4,h5,h6,'+articleMenuLabel)
+    ?sentencePairs(clean.text,home,block.matches('summary,button,.button,'+articleMenuLabel)):[];
+  // The approved home layout already forbids hyphenation within all words.
+  if(home)hits.push(...sentences.map(({from,to})=>[from,to]));
+  for(const m of clean.text.matchAll(compoundWord)){
+    const end=m.index+m[0].length;
+    if(home||(!ordinaryProse&&clean.point(m.index)?.node.parentElement.closest(noHyphens))||quotes.some(([a,b])=>a<=m.index&&m.index<b)||
+       (home&&hits.some(([a,b])=>a<end&&m.index<b)))hits.push([m.index,end]);
+  }
+  for(const e of home?block.querySelectorAll(atomic):[]){
+    const segments=clean.segments.filter(x=>e.contains(x.node));
+    if(!segments.length)continue;
+    const from=segments[0].from,to=segments.at(-1).to;
+    if(hits.some(([a,b])=>a<to&&from<b))hits.push([from,to]);
+  }
+  const merged=[];
+  for(const [a,b] of hits.sort((x,y)=>x[0]-y[0]||y[1]-x[1])){
+    const last=merged.at(-1);
+    if(last&&a<last[1]){if(home)last[1]=Math.max(last[1],b);}
+    else merged.push([a,b]);
+  }
+  for(const [a,b] of merged.reverse())protect(block,clean,a,b);
+
+}
+
+const context=document.createElement('canvas').getContext('2d');
+const lineReserve=.25;
+const spaceReserve=1/16;
+
+function textPieces(block, spaceWidths) {
+  return nodesOf(block).flatMap(node=>{
+    const fontSpace=node.parentElement.closest('.guide-inline-scroll')?0:normalSpace(node.parentElement, spaceWidths);
+    const parts=[];
+    for(const match of node.data.matchAll(/ +|[^ ]+/g)){
+      const start=match.index,end=start+match[0].length;
+      parts.push({node,start,end,space:match[0][0]===' ',normal:fontSpace});
+    }
+    return parts;
+  });
+}
+
+function normalSpace(element, spaceWidths) {
+  const font=getComputedStyle(element).font;
+  if(!spaceWidths.has(font)){
+    context.font=font;
+    spaceWidths.set(font,context.measureText(' ').width);
+  }
+  return spaceWidths.get(font);
+}
+
+function lineLayout(pieces,start=0) {
+  const range=document.createRange(),lines=[];
+  for(let index=start;index<pieces.length;index++){
+    const piece=pieces[index];
+    range.setStart(piece.node,piece.start);
+    range.setEnd(piece.node,piece.end);
+    const fragments=[...range.getClientRects()].filter(rect=>rect.width>.02&&rect.height);
+    for(const rect of fragments){
+      const middle=(rect.top+rect.bottom)/2;
+      let line=lines.at(-1);
+      if(!line||Math.abs(line.middle-middle)>=Math.min(line.height,rect.height)*.5){
+        line={middle,height:rect.height,left:Infinity,right:-Infinity,firstWord:-1,word:-1,fragment:0,gaps:[]};
+        lines.push(line);
+      }
+      if(piece.space){
+        line.gaps.push({piece,rect});
+      }else if(piece.node.data.trim()){
+        line.left=Math.min(line.left,rect.left);
+        line.right=Math.max(line.right,rect.right);
+        if(line.firstWord<0)line.firstWord=index;
+        line.word=index;
+        line.fragment=rect.width;
+        line.split=fragments.length>1;
+      }
+    }
+  }
+  return lines.filter(line=>line.word>=0);
+}
+
+function planSpacing(block,pieces,retry=false,start=0) {
+  const css=getComputedStyle(block);
+  const box=block.getBoundingClientRect();
+  const edge=box.right-parseFloat(css.borderRightWidth)-parseFloat(css.paddingRight);
+  const width=edge-box.left-parseFloat(css.borderLeftWidth)-parseFloat(css.paddingLeft);
+  const lines=lineLayout(pieces,start),changes=new Map();
+  for(const line of lines.slice(0,-1)){
+    const slack=edge-line.right-(retry?3:lineReserve);
+    if(slack<=0)continue;
+    const gaps=line.gaps.filter(({rect})=>rect.left>line.left&&rect.right<line.right);
+    const room=gaps.map(({piece,rect})=>Math.max(0,piece.normal*1.5-rect.width-(retry ? .1875 : spaceReserve)));
+    const total=room.reduce((sum,value)=>sum+value,0);
+    if(!total)continue;
+    const share=Math.min(1,slack/total);
+    for(const [index,{piece}] of gaps.entries()){
+      const pixels=Math.floor(64*room[index]*share)/64;
+      if(pixels>0)changes.set(piece,pixels+'px');
+    }
+  }
+  return {block,pieces,lines,changes,edge,width};
+}
+
+function sameEnding(a,b) {
+  return a.word===b.word&&a.split===b.split&&(!a.split||Math.abs(a.fragment-b.fragment)<1.5);
+}
+
+function lastFragment(piece,line) {
+  const value=piece.node.data.slice(piece.start,piece.end);
+  const units=[...graphemes.segment(value)];
+  const range=document.createRange();
+  let from=0,to=units.length;
+  while(from<to){
+    const i=(from+to)>>1;
+    const offset=piece.start+units[i].index;
+    range.setStart(piece.node,offset);
+    range.setEnd(piece.node,offset+units[i].segment.length);
+    const box=range.getBoundingClientRect();
+    if(box.top+box.height/2<line.middle-line.height*.5)from=i+1;
+    else to=i;
+  }
+  return value.slice(units[from]?.index??value.length);
+}
+
+function ending({lines,pieces}) {
+  if(lines.length<2)return {single:false,short:false};
+  const last=lines.at(-1);
+  if(last.gaps.some(({rect})=>rect.left>last.left&&rect.right<last.right))return {single:false,short:false};
+  const first=pieces[last.firstWord];
+  const previousWord=lines.at(-2).word;
+  const splitPiece=previousWord===last.firstWord;
+  const continuation=splitPiece;
+  const piecesOnLast=pieces.slice(last.firstWord,last.word+1);
+  const text=piecesOnLast.map((piece,i)=>i===0&&splitPiece?lastFragment(piece,last):piece.node.data.slice(piece.start,piece.end)).join('');
+  let words=0,letters=0;
+  for(const part of segmenter.segment(text)){
+    if(!part.isWordLike)continue;
+    if(++words>1)return {single:false,short:false};
+    letters=(part.segment.normalize('NFC').match(/\p{L}/gu)||[]).length;
+  }
+  return {single:words===1,short:words===1&&continuation&&letters<4&&language!=='vi'&&
+    /^[\p{Script=Latin}\p{Script=Cyrillic}\p{M}\p{P}]+$/u.test(text)&&
+    !first.node.parentElement.closest(atomic+','+noHyphens+','+technicalLinks)};
+}
+
+function remainingGap(plan,line) {
+  const extra=line.gaps.reduce((total,{piece})=>total+(parseFloat(plan.changes.get(piece))||0),0);
+  return Math.max(0,plan.edge-line.right-extra);
+}
+
+function layoutScore(plan) {
+  const gaps=plan.lines.slice(0,-1).map(line=>remainingGap(plan,line));
+  let score=0;
+  const limit=.15*plan.width;
+  for(const gap of gaps)score+=gap+2*Math.max(0,gap-limit);
+  return {score,worst:Math.max(0,...gaps),gaps};
+}
+
+const tailGaps=new WeakMap();
+
+function resetTail(block) {
+  const gap=tailGaps.get(block);
+  if(!gap)return;
+  gap.inserted[0].replaceWith(gap.original);
+  for(const node of gap.inserted.slice(1))node.remove();
+  tailGaps.delete(block);
+}
+
+function holdPiece({block,pieces},index,start,end) {
+  const target=pieces[index],node=target.node;
+  const span=document.createElement('span');
+  span.style.whiteSpace='nowrap';
+  span.textContent=node.data.slice(start,end);
+  const inserted=[document.createTextNode(node.data.slice(0,start)),span,document.createTextNode(node.data.slice(end))];
+  node.replaceWith(...inserted);
+  tailGaps.set(block,{original:node,inserted});
+  return pieces.map(piece=>{
+    if(piece.node!==node)return piece;
+    if(piece===target)return {...piece,node:span.firstChild,start:0,end:end-start};
+    if(piece.end<=start)return {...piece,node:inserted[0]};
+    return {...piece,node:inserted[2],start:piece.start-end,end:piece.end-end};
+  });
+}
+
+function betterEnding(plan,next,row,original) {
+  if(!next.lines.length||next.lines.length>plan.lines.length||
+    next.lines.some(line=>line.right>next.edge+.5))return false;
+  if(!plan.lines.slice(0,row).every((line,i)=>next.lines[i]&&sameEnding(line,next.lines[i])))return false;
+  const after=ending(next);
+  if(after.short&&!original.short)return false;
+  const beforeScore=layoutScore(plan),afterScore=layoutScore(next);
+  const limit=Math.max(.15*plan.width,beforeScore.worst+.03*plan.width);
+  const repairedShort=original.short&&!after.short;
+  const lastBefore=plan.lines.at(-1),lastAfter=next.lines.at(-1);
+  const repairedTiny=lastBefore.right-lastBefore.left<.12*plan.width&&lastAfter.right-lastAfter.left>=.12*next.width;
+  if(afterScore.worst>limit)return false;
+  if(repairedShort&&afterScore.gaps.some((gap,i)=>gap>beforeScore.gaps[i]+.02*plan.width))return false;
+  const cost=afterScore.score-beforeScore.score-(plan.lines.length-next.lines.length)*.1*plan.width;
+  if(cost<-.5)return true;
+  return (repairedShort||repairedTiny)&&cost<=.17*plan.width;
+}
+
+function trialBoundaries(plan,original,quality) {
+  const rows=plan.lines;
+  if(rows.length<2)return [];
+  const last=rows.length-1;
+  const worst=quality.gaps.indexOf(quality.worst)+1;
+  // Restrict the search to two plausible local changes.
+  const indices=original.single?[last,Math.max(1,last-1)]:[worst];
+  const boundaries=[...new Set(indices)].flatMap(i=>{
+    const first=rows[i].firstWord;
+    if(rows[i-1].word===first&&!original.short)return [];
+    const index=first-1;
+    const gap=plan.pieces[index];
+    if(!gap?.space||gap.node.parentElement.closest(atomic))return [];
+    return [{index,start:gap.start,end:gap.end,row:Math.max(0,i-2)}];
+  });
+  return boundaries;
+}
+
+function improveEndings(plans) {
+  let pending=[];
+  for(const [index,plan] of plans.entries()){
+    // Contact links may wrap internally as an emergency fallback. Do not force them
+    // onto the previous line using a temporary join elsewhere in the paragraph.
+    if(plan.lines.length<2||plan.block.querySelector(technicalLinks+',.typography-address,.address'))continue;
+    const original=ending(plan),quality=layoutScore(plan);
+    const lastLine=plan.lines.at(-1);
+    if(!original.short&&(!original.single||lastLine.right-lastLine.left>=.12*plan.width))continue;
+    const boundaries=trialBoundaries(plan,original,quality);
+    if(boundaries.length)pending.push({index,plan,original,boundaries});
+  }
+  for(let attempt=0;attempt<2&&pending.length;attempt++){
+    const trials=pending.flatMap(entry=>{
+      const boundary=entry.boundaries[attempt];
+      if(!boundary)return [];
+      const pieces=holdPiece(entry.plan,boundary.index,boundary.start,boundary.end);
+      return [{...entry,boundary,pieces}];
+    });
+    pending=[];
+    for(const {index,plan,original,boundaries,boundary,pieces} of trials){
+      let row=boundary.row;
+      // Validate a short suffix window first. Earlier rows are retained in the full check.
+      while(row>0&&plan.lines[row-1].word===plan.lines[row].firstWord)row--;
+      if(row){
+        const tail=planSpacing(plan.block,pieces,false,plan.lines[row].firstWord);
+        if(!betterEnding({...plan,lines:plan.lines.slice(row)},tail,0,original)){
+          pending.push({index,plan,original,boundaries});
+          continue;
+        }
+      }
+      const next=planSpacing(plan.block,pieces);
+      if(betterEnding(plan,next,row,original))plans[index]=next;
+      else pending.push({index,plan,original,boundaries});
+    }
+    for(const {plan:{block}} of pending)resetTail(block);
+  }
+  return plans;
+}
+
+// Trial only the existing breakpoints adjacent to an extremely short final
+// line. No dictionary breakpoint is removed from the source.
+const tailEdits=new WeakMap();
+function restoreLocalTail(block){
+  for(const [node,offset,char] of tailEdits.get(block)||[])if(node.isConnected)node.replaceData(offset,1,char);
+  tailEdits.delete(block);
+}
+function localTail(plan,spaceWidths){
+  if(plan.lines.length<2||plan.block.querySelector(technicalLinks+',.typography-address,.address'))return plan;
+  const last=plan.lines.at(-1),prev=plan.lines.at(-2);
+  if(last.right-last.left>=.12*plan.width&&!ending(plan).short)return plan;
+  const before=layoutScore(plan),range=document.createRange(),candidates=[];
+  const from=Math.max(0,prev.firstWord),to=Math.min(plan.pieces.length-1,last.firstWord);
+  for(let i=to;i>=from&&candidates.length<7;i--){
+    const piece=plan.pieces[i],node=piece.node;
+    if(node.parentElement.closest(atomic+','+technicalLinks))continue;
+    for(let j=piece.end-1;j>=piece.start&&candidates.length<7;j--){
+      const char=node.data[j];
+      if(char!==' '&&char!=='\u00ad')continue;
+      range.setStart(node,j);range.setEnd(node,j+1);
+      const rect=[...range.getClientRects()].filter(r=>r.height).at(-1);
+      const atBoundary=piece.space&&i>prev.word&&i<last.firstWord;
+      if(!atBoundary&&(!rect||Math.abs(rect.y+rect.height/2-prev.middle)>prev.height*.5))continue;
+      candidates.push([node,j,char,char===' '?'\u00a0':'\u2060']);
+    }
+  }
+  let best=null;
+  for(const mark of candidates){
+    const [node,offset,char,replacement]=mark;
+    node.replaceData(offset,1,replacement);
+    const next=planSpacing(plan.block,textPieces(plan.block,spaceWidths)),after=layoutScore(next),end=next.lines.at(-1);
+    const gain=end?(end.right-end.left)/next.width:0;
+    const cost=(after.score-before.score)/plan.width;
+    const earlier=plan.lines.slice(0,-2);
+    const sameEarlier=earlier.every((line,i)=>{const n=next.lines[i];return n&&Math.abs(line.right-n.right)<1&&Math.abs(line.left-n.left)<1;});
+    if(next.lines.length<=plan.lines.length&&sameEarlier&&next.lines.every(l=>l.right<=next.edge+.5)&&
+       !ending(next).short&&gain>=.12&&after.worst<=Math.max(.20*plan.width,before.worst+.10*plan.width)&&cost<=.24){
+      const rank=cost-Math.min(gain,.25)*.35;
+      if(!best||rank<best.rank)best={mark,rank};
+    }
+    node.replaceData(offset,1,char);
+  }
+  if(!best)return plan;
+  const [node,offset,char,replacement]=best.mark;
+  node.replaceData(offset,1,replacement);
+  tailEdits.set(plan.block,[[node,offset,char]]);
+  return planSpacing(plan.block,textPieces(plan.block,spaceWidths));
+}
+
+function preservesLines(plan) {
+  const after=lineLayout(plan.pieces);
+  return plan.lines.length===after.length&&after.every((line,i)=>
+    sameEnding(line,plan.lines[i])&&
+    line.gaps.every(({piece,rect})=>!piece.normal||rect.width<=1.5*piece.normal+.001));
+}
+
+function fitAtoms(blocksToFit) {
+  const atoms = [];
+  for (const {block} of blocksToFit) {
+    const style = getComputedStyle(block);
+    const width = block.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight);
+    if (width <= 0) continue;
+    for (const span of block.querySelectorAll(atomic)) {
+      if (span.closest('a[href^="mailto:"]') || span.matches('.typography-address,.address') || span.parentElement.closest(textBlocks)!==block) continue;
+      atoms.push({span,width});
+    }
+  }
+  for (const {span} of atoms) {
+    if (span.classList.contains('guide-inline-scroll')) span.classList.remove('guide-inline-scroll');
+  }
+  const oversizedAtoms = atoms.map(({span,width}) => Math.max(span.getBoundingClientRect().width,span.scrollWidth) > width + .5);
+  atoms.forEach(({span},index) => {
+    const oversized = oversizedAtoms[index];
+    span.classList.toggle('guide-inline-scroll', oversized);
+    if (oversized && !span.hasAttribute('tabindex')) { span.tabIndex=0; scrollTabStops.add(span); }
+    else if (!oversized && scrollTabStops.has(span)) { span.removeAttribute('tabindex'); scrollTabStops.delete(span); }
+  });
+}
+
+
+// Keep the original Text nodes so each resize starts with native line breaking.
+const formatted=new WeakMap();
+const applied=new WeakMap(),deferred=new Set();
+function hideSpacing(block) {
+  if(!block.classList.contains('prose-line-spaced'))return;
+  block.classList.remove('prose-line-spaced');
+  if(!block.classList.length)block.removeAttribute('class');
+}
+
+function restoreSpacing(block) {
+  hideSpacing(block);
+  for(const {original,inserted} of applied.get(block)??[]){
+    inserted[0].replaceWith(original);
+    for(const node of inserted.slice(1))node.remove();
+  }
+  applied.delete(block);
+}
+
+function applySpacing({block,pieces,changes}) {
+  const records=[];
+  applied.set(block,records);
+  for(let i=0;i<pieces.length;){
+    const original=pieces[i].node;
+    let j=i+1;
+    while(j<pieces.length&&pieces[j].node===original)j++;
+    const group=pieces.slice(i,j);
+    i=j;
+    if(!group.some(piece=>changes.has(piece)))continue;
+    const fragment=document.createDocumentFragment();
+    const inserted=[];
+    for(let k=0;k<group.length;){
+      const first=group[k],extra=changes.get(first);
+      let next=k+1;
+      if(!extra)while(next<group.length&&!changes.has(group[next]))next++;
+      const offset=first.start;
+      const text=document.createTextNode(original.data.slice(offset,group[next-1].end));
+      let inline=text;
+      if(extra){
+        inline=document.createElement('span');
+        inline.className='prose-space';
+        inline.style.setProperty('--prose-gap',extra);
+        inline.append(text);
+      }
+      fragment.append(inline);
+      inserted.push(inline);
+      for(const piece of group.slice(k,next)){
+        piece.node=text;
+        piece.start-=offset;
+        piece.end-=offset;
+      }
+      k=next;
+    }
+    original.replaceWith(fragment);
+    records.push({original,inserted});
+  }
+  block.classList.add('prose-line-spaced');
+}
+
+const boundedPrePaintAvailable = document.createElement('script').blocking?.supports?.('render') === true;
+
+// A real dictionary supplies every optional breakpoint. Prefer at most two
+// consecutive visible hyphens; keep a third if suppressing it would create
+// a large hole. Trials happen only as part of the existing pre-paint pass.
+const suppressedHyphens=new WeakMap();
+function restoreHyphens(block){
+  for(const [node,offset] of suppressedHyphens.get(block)||[]){
+    if(node.isConnected&&node.data[offset]==='\u2060')node.replaceData(offset,1,'\u00ad');
+  }
+  suppressedHyphens.delete(block);
+}
+function limitHyphenRuns(block,spaceWidths){
+  if(!block.textContent.includes('\u00ad'))return;
+  const kept=[],range=document.createRange(),limit=3;
+  function state(){
+    const pieces=textPieces(block,spaceWidths),lines=lineLayout(pieces);
+    const marks=new Map();
+    for(const piece of pieces){
+      if(piece.space||!piece.node.data.slice(piece.start,piece.end).includes('\u00ad'))continue;
+      for(let i=piece.start;i<piece.end;i++)if(piece.node.data[i]==='\u00ad'){
+        range.setStart(piece.node,i);range.setEnd(piece.node,i+1);
+        const rect=[...range.getClientRects()].find(q=>q.width>.1&&q.height);
+        if(!rect)continue;
+        let j=lines.findIndex(line=>Math.abs(line.middle-(rect.y+rect.height/2))<Math.min(line.height,rect.height)*.5);
+        if(j>=0)marks.set(j,{piece,offset:i});
+      }
+    }
+    let run=0,worst=0,total=0,candidate=null;
+    for(let i=0;i<lines.length-1;i++){
+      if(marks.has(i)){run++;worst=Math.max(worst,run);if(run>2){total++;if(!candidate)candidate={i,...marks.get(i)}}}else run=0;
+    }
+    return {lines,marks,worst,total,candidate};
+  }
+  const width=block.getBoundingClientRect().width;
+  function quality(st){const plan=planSpacing(block,textPieces(block,spaceWidths));const value=layoutScore(plan);return {worst:value.worst,score:value.score,tail:ending(plan),length:plan.lines.length};}
+  for(let pass=0;pass<limit;pass++){
+    const before=state();if(!before.candidate)break;
+    const original=quality(before),idx=before.candidate.i;
+    const candidates=[idx,idx-1,idx-2].map(i=>before.marks.get(i)).filter(Boolean);
+    let best=null;
+    for(const {piece,offset} of candidates){
+      const node=piece.node;
+      for(const mode of ['point','word']){
+        const changes=[];
+        for(let j=piece.start;j<piece.end;j++)if(node.data[j]==='\u00ad'&&(mode==='word'||j===offset)){node.replaceData(j,1,'\u2060');changes.push([node,j]);}
+        if(!changes.length)continue;
+        const next=state(),q=quality(next),bad=q.worst>Math.max(width*.27,original.worst+width*.12)||q.length>original.length+1||q.tail.short&&!original.tail.short;
+        const cost=(q.score-original.score)/width+(q.length-original.length)*.2+(q.tail.single&&!original.tail.single ? .15 : 0)+next.total*.45;
+        if(!bad&&next.total<before.total&&(!best||cost<best.cost))best={changes,cost};
+        for(const [n,j] of changes)n.replaceData(j,1,'\u00ad');
+      }
+    }
+    if(!best)break;
+    for(const [n,j] of best.changes)n.replaceData(j,1,'\u2060');kept.push(...best.changes);
+  }
+  if(kept.length)suppressedHyphens.set(block,kept);
+}
+
+function refreshSpacing(candidates) {
+  const pending=[],selection=document.getSelection();
+  const selected=selection&&!selection.isCollapsed&&selection.rangeCount?selection.getRangeAt(0):null;
+  const visible=[...candidates].filter(block=>{
+    const scope=block.matches('summary')?block.parentElement.parentElement:block;
+    return !scope?.closest('details:not([open])')&&block.getClientRects().length;
+  });
+  for(const block of visible){
+    if(!block.closest('.legal-copy,.fmb-articles')&&!prepared.has(block)&&!selected?.intersectsNode(block))prepare(block);
+  }
+  for(const block of visible){
+    const css=getComputedStyle(block);
+    const text=block.closest('.home')?block.textContent:block.textContent.replace(/[\u00ad\u2060]/g,'');
+    context.font=css.font;
+    const {width,actualBoundingBoxAscent,actualBoundingBoxDescent}=context.measureText(text);
+    const key=JSON.stringify([block.getBoundingClientRect().width,devicePixelRatio,css.font,
+      width,actualBoundingBoxAscent,actualBoundingBoxDescent,text]);
+    if(formatted.get(block)===key)continue;
+    if(selected?.intersectsNode(block)){
+      hideSpacing(block);
+      deferred.add(block);
+      continue;
+    }
+    deferred.delete(block);
+    const eligible=boundedPrePaintAvailable&&block.matches('p,li,blockquote,dd')&&!block.closest('.home,nav,form,button,code,pre,figure,table,.support-card,.guide-footer,.progress,.actions,[role=status]')&&!block.matches(':lang(th)')&&
+      !block.querySelector('p,li,blockquote,figcaption,dd,td')&&/^(start|left)$/.test(css.textAlign);
+    pending.push({block,key,eligible});
+  }
+  for(const {block} of pending){
+    if(applied.has(block))restoreSpacing(block);
+    resetTail(block);
+    restoreLocalTail(block);
+    restoreHyphens(block);
+  }
+  fitAtoms(pending.filter(({block})=>!block.closest('.legal-copy,.fmb-articles')));
+  const spaceWidths=new Map();
+  const layouts=pending.filter(({eligible})=>eligible).map(({block})=>{limitHyphenRuns(block,spaceWidths);return planSpacing(block,textPieces(block, spaceWidths));});
+  const plans=improveEndings(layouts.map(plan=>localTail(plan,spaceWidths))).filter(plan=>plan.changes.size);
+  for(const plan of plans)applySpacing(plan);
+  const rejected=plans.filter(plan=>!preservesLines(plan));
+  for(const {block} of rejected)restoreSpacing(block);
+  // When engine rounding changes a break, retry with more room at the edge.
+  const retried=rejected.map(({block})=>planSpacing(block,textPieces(block, spaceWidths),true)).filter(plan=>plan.changes.size);
+  for(const plan of retried)applySpacing(plan);
+  const unsafe=retried.filter(plan=>!preservesLines(plan));
+  for(const {block} of unsafe)restoreSpacing(block);
+  for(const {block,key} of pending)formatted.set(block,key);
+}
+// Roll back reversible layout trials if a measurement fails mid-pass.
+function safelyRefresh(candidates) {
+  try {
+    refreshSpacing(candidates);
+  } catch (error) {
+    for(const block of candidates){
+      if(applied.has(block))restoreSpacing(block);
+      resetTail(block);
+      restoreLocalTail(block);
+      restoreHyphens(block);
+      formatted.delete(block);
+    }
+    console.error(error);
+  }
+}
+const initialized=Symbol.for('vladimir1.prose-spacing');
+if(!document[initialized]){
+  document[initialized]=true;
+  const registered=new Set(blocks),widths=new WeakMap();
+  safelyRefresh(blocks);
+
+  document.addEventListener('selectionchange',()=>{
+    if(deferred.size&&document.getSelection()?.isCollapsed)safelyRefresh(deferred);
+  });
+  const observer=new ResizeObserver(entries=>{
+    const changed=[];
+    for(const {target,borderBoxSize,contentRect} of entries){
+      const width=borderBoxSize?.[0]?.inlineSize??contentRect.width;
+      if(width&&width!==widths.get(target))changed.push(target);
+      widths.set(target,width);
+    }
+    if(changed.length)safelyRefresh(changed);
+  });
+  const projectLayout=document.body.matches('.fmb,.trading,.fmb-guide,.tc-guide');
+  for(const block of blocks){
+    if(projectLayout){
+      const width=block.getBoundingClientRect().width;
+      if(width)widths.set(block,width);
+    }
+    observer.observe(block,{box:'border-box'});
+  }
+
+  // Disclosures become measurable in the mutation microtask before the next paint.
+  const visibility=new MutationObserver(records=>{
+    const shown=new Set();
+    for(const {target} of records){
+      if(!target.matches||target.hidden||target.matches('details:not([open]),dialog:not([open])'))continue;
+      if(target.closest('.legal-copy,[data-legal-doc]')||target.matches('dialog, #faq details')){
+        const late=[...target.querySelectorAll('p,li,blockquote,dd')].filter(e=>e.closest('.legal-copy,[data-legal-doc]'));
+        for(const e of late){ if(!registered.has(e)){registered.add(e);observer.observe(e,{box:'border-box'});} shown.add(e);}
+      }
+      if(registered.has(target))shown.add(target);
+      for(const block of target.querySelectorAll(textBlocks)){
+        if(registered.has(block))shown.add(block);
+      }
+    }
+    if(shown.size)safelyRefresh(shown);
+  });
+  for(const el of document.querySelectorAll('dialog,dialog [data-panel],dialog .legal-copy,#faq details,.step-content,#completion')){
+    visibility.observe(el,{attributes:true,attributeFilter:['open','hidden'],childList:el.matches('.legal-copy,[data-legal-doc]')});
+  }
+
+  const familyName=name=>name.trim().replace(/^['"]|['"]$/g,'').toLowerCase();
+  if(!projectLayout)document.fonts.addEventListener('loadingdone',event=>{
+    const families=new Set(event.fontfaces.map(face=>familyName(face.family)));
+    if(!families.size)return;
+    const affected=blocks.filter(block=>block.getClientRects().length&&
+      getComputedStyle(block).fontFamily.split(',').some(name=>families.has(familyName(name))));
+    if(affected.length)safelyRefresh(affected);
+  });
+  let pixelRatio=devicePixelRatio;
+  window.addEventListener('resize',()=>{
+    if(pixelRatio===devicePixelRatio)return;
+    pixelRatio=devicePixelRatio;
+    safelyRefresh(blocks);
+  });
+}
+</script></head>
 <body class="guide fmb-guide tc-guide faq-page" data-page="fmb-faq"><script>if(new URLSearchParams(location.search).get('view')==='telegram'){document.documentElement.dataset.tcTelegram='';document.body.classList.add('telegram-guide');}</script>
 <main class="panel"><nav class="internal-nav mini-app-nav" aria-label="Home"><a class="back" href="/en/t-capital/" aria-label="Trading"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M14 8H2.5m4-4-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="back" href="/en/" aria-label="Home"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 7.5 8 2l6 5.5V14h-4V9.5H6V14H2Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><details class="language-picker"><summary aria-label="Language"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#012169" d="M0 0h24v16H0z"/><path d="m0 0 24 16M24 0 0 16" stroke="#fff" stroke-width="4"/><path d="m0 0 24 16M24 0 0 16" stroke="#c8102e" stroke-width="1.5"/><path d="M12 0v16M0 8h24" stroke="#fff" stroke-width="6"/><path d="M12 0v16M0 8h24" stroke="#c8102e" stroke-width="3"/></svg><span>EN</span></summary><nav class="language-menu"><div><a href="/ru/t-capital/faq/" lang="ru" hreflang="ru" data-lang="ru"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="5.33333" fill="#fff"/><rect y="5.33333" width="24" height="5.33333" fill="#0039a6"/><rect y="10.6667" width="24" height="5.33333" fill="#d52b1e"/></svg><span>Русский</span></a><a href="/en/t-capital/faq/" lang="en" hreflang="en" data-lang="en" aria-current="page"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#012169" d="M0 0h24v16H0z"/><path d="m0 0 24 16M24 0 0 16" stroke="#fff" stroke-width="4"/><path d="m0 0 24 16M24 0 0 16" stroke="#c8102e" stroke-width="1.5"/><path d="M12 0v16M0 8h24" stroke="#fff" stroke-width="6"/><path d="M12 0v16M0 8h24" stroke="#c8102e" stroke-width="3"/></svg><span>English</span></a><a href="/es/t-capital/faq/" lang="es" hreflang="es" data-lang="es"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#aa151b" d="M0 0h24v16H0z"/><path fill="#f1bf00" d="M0 4h24v8H0z"/></svg><span>Español</span></a><a href="/pt-BR/t-capital/faq/" lang="pt-BR" hreflang="pt-BR" data-lang="pt-BR"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#009b3a" d="M0 0h24v16H0z"/><path fill="#ffdf00" d="m12 2 10 6-10 6L2 8z"/><circle cx="12" cy="8" r="4" fill="#002776"/><path d="M8.3 6.6q4 .1 7.4 3" fill="none" stroke="#fff" stroke-width="1"/></svg><span>Português (Brasil)</span></a><a href="/tr/t-capital/faq/" lang="tr" hreflang="tr" data-lang="tr"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#e30a17" d="M0 0h24v16H0z"/><circle cx="10" cy="8" r="5" fill="#fff"/><circle cx="11.5" cy="8" r="4" fill="#e30a17"/><path fill="#fff" d="m17 5 .8 2.1H20l-1.8 1.3.7 2.2L17 9.2l-1.9 1.4.7-2.2L14 7.1h2.2z"/></svg><span>Türkçe</span></a><a href="/fil/t-capital/faq/" lang="fil" hreflang="fil" data-lang="fil"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="8" fill="#0038a8"/><rect y="8" width="24" height="8" fill="#ce1126"/><path fill="#fff" d="m0 0 13 8L0 16z"/><circle cx="4.5" cy="8" r="2" fill="#fcd116"/><path d="M4.5 5v6m-3-3h6m-5-2 4 4m0-4-4 4" stroke="#fcd116" stroke-width=".6"/><path fill="#fcd116" d="m1.5 2 .8 1.8H.7zM1.5 12l.8 1.8H.7zM10 7l.8 1.8H9.2z"/></svg><span>Filipino</span></a><a href="/id/t-capital/faq/" lang="id" hreflang="id" data-lang="id"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="8" fill="#ff0000"/><rect y="8" width="24" height="8" fill="#fff"/></svg><span>Bahasa Indonesia</span></a><a href="/ms/t-capital/faq/" lang="ms" hreflang="ms" data-lang="ms"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="1.14286" fill="#cc0001"/><rect y="1.14286" width="24" height="1.14286" fill="#fff"/><rect y="2.28571" width="24" height="1.14286" fill="#cc0001"/><rect y="3.42857" width="24" height="1.14286" fill="#fff"/><rect y="4.57143" width="24" height="1.14286" fill="#cc0001"/><rect y="5.71429" width="24" height="1.14286" fill="#fff"/><rect y="6.85714" width="24" height="1.14286" fill="#cc0001"/><rect y="8" width="24" height="1.14286" fill="#fff"/><rect y="9.14286" width="24" height="1.14286" fill="#cc0001"/><rect y="10.2857" width="24" height="1.14286" fill="#fff"/><rect y="11.4286" width="24" height="1.14286" fill="#cc0001"/><rect y="12.5714" width="24" height="1.14286" fill="#fff"/><rect y="13.7143" width="24" height="1.14286" fill="#cc0001"/><rect y="14.8571" width="24" height="1.14286" fill="#fff"/><path fill="#010066" d="M0 0h13v9H0z"/><circle cx="5" cy="4.5" r="3.2" fill="#fc0"/><circle cx="6" cy="4" r="2.7" fill="#010066"/><path fill="#fc0" d="m9 1.5.6 1.8 1.8-.6-1 1.6 1.7 1-2-.1-.2 2-.9-1.7-1.6 1 .6-1.8L6.3 4l1.9-.2z"/></svg><span>Bahasa Melayu</span></a><a href="/th/t-capital/faq/" lang="th" hreflang="th" data-lang="th"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="2.66667" fill="#a51931"/><rect y="2.66667" width="24" height="2.66667" fill="#fff"/><rect y="5.33333" width="24" height="2.66667" fill="#2d2a4a"/><rect y="8" width="24" height="2.66667" fill="#2d2a4a"/><rect y="10.6667" width="24" height="2.66667" fill="#fff"/><rect y="13.3333" width="24" height="2.66667" fill="#a51931"/></svg><span>ไทย</span></a><a href="/vi/t-capital/faq/" lang="vi" hreflang="vi" data-lang="vi"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#da251d" d="M0 0h24v16H0z"/><path fill="#ff0" d="m12 3 1.2 3.8h4L14 9.1l1.2 3.8-3.2-2.4-3.2 2.4L10 9.1 6.8 6.8h4z"/></svg><span>Tiếng Việt</span></a><a href="/hi/t-capital/faq/" lang="hi" hreflang="hi" data-lang="hi"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="5.33333" fill="#ff9933"/><rect y="5.33333" width="24" height="5.33333" fill="#fff"/><rect y="10.6667" width="24" height="5.33333" fill="#138808"/><circle cx="12" cy="8" r="2.1" fill="none" stroke="#000080" stroke-width=".5"/><path d="M12 6v4m-2-2h4m-3.4-1.4 2.8 2.8m0-2.8-2.8 2.8" stroke="#000080" stroke-width=".35"/></svg><span>हिन्दी</span></a></div></nav></details></nav>
 <h1><span class="protected-name">T-Capital</span> FAQ</h1>
 <section id="faq">
 <details class="faq-topic" name="faq-topics"><summary><span>About the project</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="faq-questions">
 <details name="faq-topic-1"><summary><span>What is <span class="protected-name">T-Capital</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p><span class="protected-name">T-Capital</span> is a copy trading project based on the author's personal interest in trading in financial markets.</p>
-<p>The author trades with their own funds, using comprehensive market analysis and established principles of capital management.</p>
-<p>The public portion of the project is intended to demonstrate the results of trade and to enable like-minded individuals to reproduce trading operations independently through a copy-trading system.</p>
+<p><span class="protected-name">T-Capital</span> is a copy trad­ing project based on the au­thor's per­sonal in­ter­est in trad­ing in fi­nan­cial mar­kets.</p>
+<p>The au­thor trades with their own funds, us­ing com­pre­hen­sive mar­ket anal­y­sis and es­tab­lished prin­ci­ples of cap­i­tal man­age­ment.</p>
+<p>The pub­lic por­tion of the project is in­tended to demon­strate the re­sults of trade and to en­able like-minded in­di­vid­u­als to re­pro­duce trad­ing op­er­a­tions in­de­pen­dently through a copy-trading sys­tem.</p>
 </div></details>
 <details name="faq-topic-1"><summary><span>How is <span class="protected-name">T-Capital</span> different from other projects?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p><span class="protected-name">T-Capital</span>'s main difference lies in the philosophy of the project:</p>
+<p><span class="protected-name">T-Capital</span>'s main dif­fer­ence lies in the phi­los­o­phy of the project:</p>
 <ul>
-<li>The project’s existence does not depend on the number of participants, the size of their capital, fees received, or cooperation with any particular broker.</li>
-<li>The trade is conducted on the author's own funds and in his interests.</li>
-<li>The public demonstration of trade results is informational and informative.</li>
-<li>The initiative to connect comes solely from stakeholders.</li>
-<li>The reward is a result of the author's personal passion, not the goal of the project.</li>
+<li>The project’s ex­is­tence does not de­pend on the num­ber of par­tic­i­pants, the size of their cap­i­tal, fees re­ceived, or co­op­er­a­tion with any par­tic­u­lar bro­ker.</li>
+<li>The trade is con­ducted on the au­thor's own funds and in his in­ter­ests.</li>
+<li>The pub­lic demon­stra­tion of trade re­sults is in­for­ma­tional and in­for­ma­tive.</li>
+<li>The ini­tia­tive to con­nect comes solely from stake­hold­ers.</li>
+<li>The re­ward is a re­sult of the au­thor's per­sonal pas­sion, not the goal of the project.</li>
 </ul>
 </div></details>
 <details name="faq-topic-1"><summary><span>Why is there a <span class="protected-name" data-money-keep>30%</span> copyright fee?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>The author's remuneration is provided for the possibility of practical use of the results of the author's intellectual work and commercial activities.</p>
-<p>It contributes to maintaining and further developing the project, including costs for server infrastructure, software, artificial intelligence and other technological services.</p>
-<p>The reward is a result of the author's personal passion, not the goal of the project. <span class="protected-name">T-Capital</span>'s existence and development are not dependent on receiving such remuneration.</p>
+<p>The au­thor's re­mu­ner­a­tion is pro­vided for the pos­si­bil­ity of prac­ti­cal use of the re­sults of the au­thor's in­tel­lec­tual work and com­mer­cial ac­tiv­i­ties.</p>
+<p>It con­trib­utes to main­tain­ing and fur­ther de­vel­op­ing the project, in­clud­ing costs for server in­fra­struc­ture, soft­ware, ar­ti­fi­cial in­tel­li­gence and other tech­no­log­i­cal ser­vices.</p>
+<p>The re­ward is a re­sult of the au­thor's per­sonal pas­sion, not the goal of the project. <span class="protected-name">T-Capital</span>'s ex­is­tence and de­vel­op­ment are not de­pen­dent on re­ceiv­ing such re­mu­ner­a­tion.</p>
 </div></details>
 <details name="faq-topic-1"><summary><span>How are trade transactions copied?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Trading transactions are copied through the <span class="protected-name">Share4you</span> system of <span class="protected-name">Markets4you</span>.</p>
-<p>The trading operations performed on the author's own account are automatically reproduced on your trading account taking into account the size of the trading capital and the copying multiplier you have set.</p>
-<p>Using a copy-trading system allows like-minded individuals to independently reproduce trading operations without disclosing the author's intellectual property and non-public trading methods.</p>
+<p>Trad­ing trans­ac­tions are copied through the <span class="protected-name">Share4you</span> sys­tem of <span class="protected-name">Markets4you</span>.</p>
+<p>The trad­ing op­er­a­tions per­formed on the au­thor's own ac­count are au­to­mat­i­cally re­pro­duced on your trad­ing ac­count tak­ing into ac­count the size of the trad­ing cap­i­tal and the copy­ing mul­ti­plier you have set.</p>
+<p>Us­ing a copy-trading sys­tem al­lows like-minded in­di­vid­u­als to in­de­pen­dently re­pro­duce trad­ing op­er­a­tions with­out dis­clos­ing the au­thor's in­tel­lec­tual prop­erty and non-public trad­ing meth­ods.</p>
 </div></details>
 <details name="faq-topic-1"><summary><span>Under what conditions can you connect to <span class="protected-name">T-Capital</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Connection is free and does not include connection fees, subscription fees or other direct payments to the project author.</p>
-<p>If a positive financial result is achieved, the author’s fee is <span class="protected-name" data-money-keep>30%</span> of new profits only.</p>
-<p>The broker handles settlements automatically under the High-Water Mark principle. The recovery of previously incurred trade losses is not accompanied by a re-calculation of the author's remuneration.</p>
+<p>Con­nec­tion is free and does not in­clude con­nec­tion fees, sub­scrip­tion fees or other di­rect pay­ments to the project au­thor.</p>
+<p>If a pos­i­tive fi­nan­cial re­sult is achieved, the au­thor’s fee is <span class="protected-name" data-money-keep>30%</span> of new prof­its only.</p>
+<p>The bro­ker han­dles set­tle­ments au­to­mat­i­cally un­der the High-Water Mark prin­ci­ple. The re­cov­ery of pre­vi­ously in­curred trade losses is not ac­com­pa­nied by a re-calculation of the au­thor's re­mu­ner­a­tion.</p>
 </div></details>
 <details name="faq-topic-1"><summary><span>What is the recommended amount to start trading?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>The author's trading capital is <span class="protected-name" data-money-keep>$1000</span>.</p>
-<p>To comply with the risk management parameters set out in the trading strategy, it is highly recommended to use a trading deposit of at least <span class="protected-name" data-money-keep>$1000</span> and a copying multiplier of 1 or less.</p>
-<p>These conditions are designed to keep the calculated risk per trade within <span class="protected-name" data-money-keep>1%</span> of trading capital and the total risk across open positions within <span class="protected-name" data-money-keep>3%</span>.</p>
-<p>When using a smaller deposit, the accuracy of the proportional copying may be violated by restrictions on the minimum trading position.</p>
+<p>The au­thor's trad­ing cap­i­tal is <span class="protected-name" data-money-keep>$1000</span>.</p>
+<p>To com­ply with the risk man­age­ment pa­ram­e­ters set out in the trad­ing strat­egy, it is highly rec­om­mended to use a trad­ing de­posit of at least <span class="protected-name" data-money-keep>$1000</span> and a copy­ing mul­ti­plier of 1 or less.</p>
+<p>These con­di­tions are de­signed to keep the cal­cu­lated risk per trade within <span class="protected-name" data-money-keep>1%</span> of trad­ing cap­i­tal and the to­tal risk across open po­si­tions within <span class="protected-name" data-money-keep>3%</span>.</p>
+<p>When us­ing a smaller de­posit, the ac­cu­racy of the pro­por­tional copy­ing may be vi­o­lated by re­stric­tions on the min­i­mum trad­ing po­si­tion.</p>
 </div></details>
 <details name="faq-topic-1"><summary><span>Where will my money be and who will manage it?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>All funds are in your personal accounts with the <span class="protected-name">Markets4you</span> broker.</p>
-<p>The author of the project is not required to transfer money. Trading transactions are performed exclusively on the author's own account, and their reproduction on your trading account is carried out by the broker's technical means through a copy trading system.</p>
-<p>Capital management, trade choice and financial risk control are your responsibility.</p>
-<p>The author of the project has no access to your personal trading accounts or funds.</p>
-<p>The broker serves trading accounts, executes trading and conducts financial transactions. The author of the project does not represent the broker or make decisions on his behalf.</p>
+<p>All funds are in your per­sonal ac­counts with the <span class="protected-name">Markets4you</span> bro­ker.</p>
+<p>The au­thor of the project is not re­quired to trans­fer money. Trad­ing trans­ac­tions are per­formed ex­clu­sively on the au­thor's own ac­count, and their re­pro­duc­tion on your trad­ing ac­count is car­ried out by the bro­ker's tech­ni­cal means through a copy trad­ing sys­tem.</p>
+<p>Cap­i­tal man­age­ment, trade choice and fi­nan­cial risk con­trol are your re­spon­si­bil­ity.</p>
+<p>The au­thor of the project has no ac­cess to your per­sonal trad­ing ac­counts or funds.</p>
+<p>The bro­ker serves trad­ing ac­counts, ex­e­cutes trad­ing and con­ducts fi­nan­cial trans­ac­tions. The au­thor of the project does not rep­re­sent the bro­ker or make de­ci­sions on his be­half.</p>
 </div></details>
 <details name="faq-topic-1"><summary><span>Do you need to trade on your own?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>No. All trades are copied automatically by the broker.</p>
-<p>You don't have to analyze the market, open and close trades, or keep your computer on all the time.</p>
+<p>No. All trades are copied au­to­mat­i­cally by the bro­ker.</p>
+<p>You don't have to an­a­lyze the mar­ket, open and close trades, or keep your com­puter on all the time.</p>
 </div></details>
 <details name="faq-topic-1"><summary><span>How is <span class="protected-name">T-Capital</span> trading?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Trading is handled on the basis of a comprehensive analysis of the financial market.</p>
-<p>The opening, escorting and closing of trading positions shall be carried out in accordance with the applied trading strategy and the established rules of capital management.</p>
-<p>The basic principles of trade are presented in the section Trade strategy.</p>
+<p>Trad­ing is han­dled on the ba­sis of a com­pre­hen­sive anal­y­sis of the fi­nan­cial mar­ket.</p>
+<p>The open­ing, es­cort­ing and clos­ing of trad­ing po­si­tions shall be car­ried out in ac­cor­dance with the ap­plied trad­ing strat­egy and the es­tab­lished rules of cap­i­tal man­age­ment.</p>
+<p>The ba­sic prin­ci­ples of trade are pre­sented in the sec­tion Trade strat­egy.</p>
 </div></details>
 <details name="faq-topic-1"><summary><span>Is it possible to collaborate individually with the author of the project?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p><span class="protected-name">T-Capital</span> is based on the author's personal passion for trading in financial markets. Individual cooperation is not the main focus of the project, but interesting proposals can be considered separately.</p>
-<p>The possibility of individual interaction is considered if you have a trading capital of <span class="protected-name" data-money-keep>$50 000</span>.</p>
-<p>You can send suggestions to support@vladimir1.com.</p>
-<p>The consideration of the proposal does not imply a compulsory agreement to cooperate and does not involve the transfer of funds to the author or the management of the capital of the participants.</p>
+<p><span class="protected-name">T-Capital</span> is based on the au­thor's per­sonal pas­sion for trad­ing in fi­nan­cial mar­kets. In­di­vid­ual co­op­er­a­tion is not the main fo­cus of the project, but in­ter­est­ing pro­pos­als can be con­sid­ered sep­a­rately.</p>
+<p>The pos­si­bil­ity of in­di­vid­ual in­ter­ac­tion is con­sid­ered if you have a trad­ing cap­i­tal of <span class="protected-name" data-money-keep>$50 000</span>.</p>
+<p>You can send sug­ges­tions to support@vladimir1.com.</p>
+<p>The con­sid­er­a­tion of the pro­posal does not im­ply a com­pul­sory agree­ment to co­op­er­ate and does not in­volve the trans­fer of funds to the au­thor or the man­age­ment of the cap­i­tal of the par­tic­i­pants.</p>
 </div></details>
 </div></details>
 <details class="faq-topic" name="faq-topics"><summary><span>Getting connected</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="faq-questions">
 <details name="faq-topic-2"><summary><span>How do I connect to <span class="protected-name">T-Capital</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>You need to do three steps to connect:</p>
+<p>You need to do three steps to con­nect:</p>
 <ul>
-<li>Register with <span class="protected-name">Markets4you</span>.</li>
-<li>I'm going through the verification.</li>
-<li>Set up copy rules, create a trading account and replenish it in a convenient way.</li>
+<li>Reg­is­ter with <span class="protected-name">Markets4you</span>.</li>
+<li>I'm go­ing through the ver­i­fi­ca­tion.</li>
+<li>Set up copy rules, cre­ate a trad­ing ac­count and re­plen­ish it in a con­ve­nient way.</li>
 </ul>
-<p>Detailed step-by-step instructions can be found in the Connect section of the website and in the project's <span class="protected-name">Telegram bot</span>.</p>
+<p>De­tailed step-by-step in­struc­tions can be found in the Con­nect sec­tion of the web­site and in the project's <span class="protected-name">Telegram bot</span>.</p>
 </div></details>
 <details name="faq-topic-2"><summary><span>Can I use the existing <span class="protected-name">Markets4you</span> account?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>If you already have a personal office at the <span class="protected-name">Markets4you</span> brokerage, you do not need to re-register.</p>
-<p>Log in to your existing account and continue to sign in as instructed.</p>
+<p>If you al­ready have a per­sonal of­fice at the <span class="protected-name">Markets4you</span> bro­ker­age, you do not need to re-register.</p>
+<p>Log in to your ex­ist­ing ac­count and con­tinue to sign in as in­structed.</p>
 </div></details>
 <details name="faq-topic-2"><summary><span>Can I connect through another broker?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Yes. The possibility of connecting through another broker is considered in the context of individual interaction with own trading capital from <span class="protected-name" data-money-keep>$50 000</span>.</p>
-<p>The technical possibilities and conditions are discussed individually.</p>
+<p>Yes. The pos­si­bil­ity of con­nect­ing through an­other bro­ker is con­sid­ered in the con­text of in­di­vid­ual in­ter­ac­tion with own trad­ing cap­i­tal from <span class="protected-name" data-money-keep>$50 000</span>.</p>
+<p>The tech­ni­cal pos­si­bil­i­ties and con­di­tions are dis­cussed in­di­vid­u­ally.</p>
 </div></details>
 <details name="faq-topic-2"><summary><span>What type of trading account is used at <span class="protected-name">T-Capital</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Trades are copied through a USD-denominated <span class="protected-name">Classic Pro</span> trading account with 1:2000 leverage.</p>
-<p>The required account type is created when you connect to the copy.</p>
-<p>Recommended trading deposit from <span class="protected-name" data-money-keep>$1000</span>.</p>
+<p>Trades are copied through a USD-denominated <span class="protected-name">Classic Pro</span> trad­ing ac­count with 1:2000 lever­age.</p>
+<p>The re­quired ac­count type is cre­ated when you con­nect to the copy.</p>
+<p>Rec­om­mended trad­ing de­posit from <span class="protected-name" data-money-keep>$1000</span>.</p>
 </div></details>
 <details name="faq-topic-2"><summary><span>Can I connect multiple trading accounts?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Yes. Within one private <span class="protected-name">Markets4you</span> office, you can connect multiple trading accounts with individual deposit amounts and copying multipliers.</p>
-<p>A separate copy rule is created for each account.</p>
+<p>Yes. Within one pri­vate <span class="protected-name">Markets4you</span> of­fice, you can con­nect mul­ti­ple trad­ing ac­counts with in­di­vid­ual de­posit amounts and copy­ing mul­ti­pli­ers.</p>
+<p>A sep­a­rate copy rule is cre­ated for each ac­count.</p>
 </div></details>
 <details name="faq-topic-2"><summary><span>Is it mandatory to connect to the <span class="protected-name">T-Capital</span> <span class="protected-name">Telegram bot</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>No, the copying of trading transactions is done by the broker and is not dependent on the use of the <span class="protected-name">Telegram bot</span>.</p>
-<p>The <span class="protected-name">Telegram bot</span> provides access to the connection instructions, trading strategy, monitoring, frequently asked questions, and an AI consultant.</p>
+<p>No, the copy­ing of trad­ing trans­ac­tions is done by the bro­ker and is not de­pen­dent on the use of the <span class="protected-name">Telegram bot</span>.</p>
+<p>The <span class="protected-name">Telegram bot</span> pro­vides ac­cess to the con­nec­tion in­struc­tions, trad­ing strat­egy, mon­i­tor­ing, fre­quently asked ques­tions, and an AI con­sul­tant.</p>
 </div></details>
 <details name="faq-topic-2"><summary><span>When does trading start after the connection?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Once the copy and replenishment rule is created, the new transactions will be automatically copied.</p>
-<p>The first trading operations may not appear immediately, as positions are opened only when the market conditions are right.</p>
+<p>Once the copy and re­plen­ish­ment rule is cre­ated, the new trans­ac­tions will be au­to­mat­i­cally copied.</p>
+<p>The first trad­ing op­er­a­tions may not ap­pear im­me­di­ately, as po­si­tions are opened only when the mar­ket con­di­tions are right.</p>
 </div></details>
 <details name="faq-topic-2"><summary><span>How do I make sure the connection is done correctly?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>In <span class="protected-name">Markets4you</span>'s private office, open the section Copytrading → Copy Rules.</p>
-<p>The list must contain a created copying rule called Rule No....</p>
-<p>Make sure the rule is active, applies to the <span class="protected-name">T-Capital</span> leader and is connected to the correct trading account.</p>
+<p>In <span class="protected-name">Markets4you</span>'s pri­vate of­fice, open the sec­tion Copy­trad­ing → Copy Rules.</p>
+<p>The list must con­tain a cre­ated copy­ing rule called Rule No....</p>
+<p>Make sure the rule is ac­tive, ap­plies to the <span class="protected-name">T-Capital</span> leader and is con­nected to the cor­rect trad­ing ac­count.</p>
 </div></details>
 <details name="faq-topic-2"><summary><span>Where to go if there's a connection problem?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>For registration, replenishment of the trading account and technical operation of the copying system, you should contact the support service of the <span class="protected-name">Markets4you</span> broker.</p>
-<p>For questions directly related to the <span class="protected-name">T-Capital</span> project, please contact Frequently Asked Questions, the AI consultant <span class="protected-name">Telegram</span>-bot or email support@vladimir1.com.</p>
-<p>Decisions on the broker's accounts and services are made by the broker.</p>
+<p>For reg­is­tra­tion, re­plen­ish­ment of the trad­ing ac­count and tech­ni­cal op­er­a­tion of the copy­ing sys­tem, you should con­tact the sup­port ser­vice of the <span class="protected-name">Markets4you</span> bro­ker.</p>
+<p>For ques­tions di­rectly re­lated to the <span class="protected-name">T-Capital</span> project, please con­tact Fre­quently Asked Ques­tions, the AI con­sul­tant <span class="protected-name">Telegram</span>-bot or email support@vladimir1.com.</p>
+<p>De­ci­sions on the bro­ker's ac­counts and ser­vices are made by the bro­ker.</p>
 </div></details>
 </div></details>
 <details class="faq-topic" name="faq-topics"><summary><span>Verification</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="faq-questions">
 <details name="faq-topic-3"><summary><span>What is verification and why is it necessary?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Verification the verification procedure for the identity and address of the client, carried out by the <span class="protected-name">Markets4you</span> broker in accordance with the applicable regulatory requirements.</p>
-<p>The verification of documents and decision-making on the results of verification are solely the responsibility of the broker.</p>
+<p>Ver­i­fi­ca­tion the ver­i­fi­ca­tion pro­ce­dure for the iden­tity and ad­dress of the client, car­ried out by the <span class="protected-name">Markets4you</span> bro­ker in ac­cor­dance with the ap­pli­ca­ble reg­u­la­tory re­quire­ments.</p>
+<p>The ver­i­fi­ca­tion of doc­u­ments and decision-making on the re­sults of ver­i­fi­ca­tion are solely the re­spon­si­bil­ity of the bro­ker.</p>
 </div></details>
 <details name="faq-topic-3"><summary><span>What documents are required to pass verification?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>To pass verification , you must provide two documents:</p>
+<p>To pass ver­i­fi­ca­tion , you must pro­vide two doc­u­ments:</p>
 <ul>
-<li>Identity document containing a photograph, surname, first name and last name, if provided for. This can be a passport, ID card, residence permit or permanent residence permit.</li>
-<li>A document confirming your residence, including your name and address.</li>
+<li>Iden­tity doc­u­ment con­tain­ing a pho­to­graph, sur­name, first name and last name, if pro­vided for. This can be a pass­port, ID card, res­i­dence per­mit or per­ma­nent res­i­dence per­mit.</li>
+<li>A doc­u­ment con­firm­ing your res­i­dence, in­clud­ing your name and ad­dress.</li>
 </ul>
-<p>Images of both documents must be provided without editing.</p>
-<p>In some cases, the broker may ask for additional documents or information.</p>
+<p>Im­ages of both doc­u­ments must be pro­vided with­out edit­ing.</p>
+<p>In some cases, the bro­ker may ask for ad­di­tional doc­u­ments or in­for­ma­tion.</p>
 </div></details>
 <details name="faq-topic-3"><summary><span>What documents are suitable to confirm your address?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>To confirm the address of residence:</p>
+<p>To con­firm the ad­dress of res­i­dence:</p>
 <ul>
-<li>The passport page with the registration address.</li>
-<li>The utility bill.</li>
-<li>The internet or phone bill.</li>
-<li>It's a bank statement.</li>
-<li>The lease of housing.</li>
-<li>Other similar documents.</li>
+<li>The pass­port page with the reg­is­tra­tion ad­dress.</li>
+<li>The util­ity bill.</li>
+<li>The in­ter­net or phone bill.</li>
+<li>It's a bank state­ment.</li>
+<li>The lease of hous­ing.</li>
+<li>Other sim­i­lar doc­u­ments.</li>
 </ul>
-<p>The main requirement the document must contain your surname and residence address.</p>
+<p>The main re­quire­ment the doc­u­ment must con­tain your sur­name and res­i­dence ad­dress.</p>
 </div></details>
 <details name="faq-topic-3"><summary><span>What if the utility bills are for another person?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>In this case, you can provide a rental agreement or other document confirming your address.</p>
+<p>In this case, you can pro­vide a rental agree­ment or other doc­u­ment con­firm­ing your ad­dress.</p>
 </div></details>
 <details name="faq-topic-3"><summary><span>What if the address of your actual residence is different from that of your passport?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>The verification must include reliable information about the place of residence and confirm it with relevant documents.</p>
-<p>Address confirmation options are determined by the broker's requirements.</p>
+<p>The ver­i­fi­ca­tion must in­clude re­li­able in­for­ma­tion about the place of res­i­dence and con­firm it with rel­e­vant doc­u­ments.</p>
+<p>Ad­dress con­fir­ma­tion op­tions are de­ter­mined by the bro­ker's re­quire­ments.</p>
 </div></details>
 <details name="faq-topic-3"><summary><span>What if my country isn't on the registration list?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Please contact the <span class="protected-name">Markets4you</span> support service to find out if you can register and serve customers in your country.</p>
-<p>When registering, you must provide reliable information about your country of residence.</p>
+<p>Please con­tact the <span class="protected-name">Markets4you</span> sup­port ser­vice to find out if you can reg­is­ter and serve cus­tomers in your coun­try.</p>
+<p>When reg­is­ter­ing, you must pro­vide re­li­able in­for­ma­tion about your coun­try of res­i­dence.</p>
 </div></details>
 <details name="faq-topic-3"><summary><span>How long does it take to verify?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>The length of the check depends on the country of residence, the documents provided, the load of the verification service and the need for additional checks.</p>
-<p>Verification deadlines are determined by the broker and cannot be guaranteed by <span class="protected-name">T-Capital</span>.</p>
+<p>The length of the check de­pends on the coun­try of res­i­dence, the doc­u­ments pro­vided, the load of the ver­i­fi­ca­tion ser­vice and the need for ad­di­tional checks.</p>
+<p>Ver­i­fi­ca­tion dead­lines are de­ter­mined by the bro­ker and can­not be guar­an­teed by <span class="protected-name">T-Capital</span>.</p>
 </div></details>
 <details name="faq-topic-3"><summary><span>What if the broker refused my papers?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Find out the reason for the refusal in the broker's personal office and remedy the shortcomings.</p>
-<p>The reasons for the refusal may be insufficient image quality, incomplete data, inconsistency of personal information or expiry of the document.</p>
-<p>If the reason for the refusal is unclear, contact the <span class="protected-name">Markets4you</span> support service.</p>
+<p>Find out the rea­son for the re­fusal in the bro­ker's per­sonal of­fice and rem­edy the short­com­ings.</p>
+<p>The rea­sons for the re­fusal may be in­suf­fi­cient im­age qual­ity, in­com­plete data, in­con­sis­tency of per­sonal in­for­ma­tion or ex­piry of the doc­u­ment.</p>
+<p>If the rea­son for the re­fusal is un­clear, con­tact the <span class="protected-name">Markets4you</span> sup­port ser­vice.</p>
 </div></details>
 <details name="faq-topic-3"><summary><span>Should I hand over my papers to the <span class="protected-name">T-Capital</span> author?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>No. All documents are provided exclusively through the official interface of the <span class="protected-name">Markets4you</span> broker.</p>
-<p>The author of the project does not request identity documents, passwords from a personal office or confirmation codes.</p>
+<p>No. All doc­u­ments are pro­vided ex­clu­sively through the of­fi­cial in­ter­face of the <span class="protected-name">Markets4you</span> bro­ker.</p>
+<p>The au­thor of the project does not re­quest iden­tity doc­u­ments, pass­words from a per­sonal of­fice or con­fir­ma­tion codes.</p>
 </div></details>
 <details name="faq-topic-3"><summary><span>Where can I get help with verification?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>You should contact the <span class="protected-name">Markets4you</span> support service directly for document verification and requirements.</p>
-<p>Further information can be obtained from <span class="protected-name">T-Capital</span>'s AI consultant or support@vladimir1.com.</p>
-<p>In some cases, it is possible to assist in speeding up the processing of an application through additional channels of communication with the broker's representatives.</p>
-<p>Such assistance does not imply representation of the interests of the broker, decision-making powers or guarantees of resolution.</p>
+<p>You should con­tact the <span class="protected-name">Markets4you</span> sup­port ser­vice di­rectly for doc­u­ment ver­i­fi­ca­tion and re­quire­ments.</p>
+<p>Fur­ther in­for­ma­tion can be ob­tained from <span class="protected-name">T-Capital</span>'s AI con­sul­tant or support@vladimir1.com.</p>
+<p>In some cases, it is pos­si­ble to as­sist in speed­ing up the pro­cess­ing of an ap­pli­ca­tion through ad­di­tional chan­nels of com­mu­ni­ca­tion with the bro­ker's rep­re­sen­ta­tives.</p>
+<p>Such as­sis­tance does not im­ply rep­re­sen­ta­tion of the in­ter­ests of the bro­ker, decision-making pow­ers or guar­an­tees of res­o­lu­tion.</p>
 </div></details>
 </div></details>
 <details class="faq-topic" name="faq-topics"><summary><span>Trading results</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="faq-questions">
 <details name="faq-topic-4"><summary><span>Where can I find out the results of <span class="protected-name">T-Capital</span>'s trading?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p><span class="protected-name">T-Capital</span>'s trading results are in the public domain.</p>
-<p>The independent monitoring service <span class="protected-name">Myfxbook</span> is used to independently study trade statistics, transaction history, profitability and settlement.</p>
-<p>Monitoring is available in the corresponding section of the <span class="protected-name">Telegram bot</span> and on the project website.</p>
+<p><span class="protected-name">T-Capital</span>'s trad­ing re­sults are in the pub­lic do­main.</p>
+<p>The in­de­pen­dent mon­i­tor­ing ser­vice <span class="protected-name">Myfxbook</span> is used to in­de­pen­dently study trade sta­tis­tics, trans­ac­tion his­tory, prof­itabil­ity and set­tle­ment.</p>
+<p>Mon­i­tor­ing is avail­able in the cor­re­spond­ing sec­tion of the <span class="protected-name">Telegram bot</span> and on the project web­site.</p>
 </div></details>
 <details name="faq-topic-4"><summary><span>What's the return on <span class="protected-name">T-Capital</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Actual profitability depends on market conditions and the availability of suitable trading opportunities.</p>
-<p>Fixed and forecast yields are not established.</p>
-<p>Up-to-date trading results are available in the <span class="protected-name">Myfxbook</span> public monitoring.</p>
+<p>Ac­tual prof­itabil­ity de­pends on mar­ket con­di­tions and the avail­abil­ity of suit­able trad­ing op­por­tu­ni­ties.</p>
+<p>Fixed and fore­cast yields are not es­tab­lished.</p>
+<p>Up-to-date trad­ing re­sults are avail­able in the <span class="protected-name">Myfxbook</span> pub­lic mon­i­tor­ing.</p>
 </div></details>
 <details name="faq-topic-4"><summary><span>In what period is the history of trade presented?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p><span class="protected-name">Myfxbook</span>'s monitoring presents the history of real trading since October 2026, when public copying of <span class="protected-name">T-Capital</span>'s trading operations was launched.</p>
+<p><span class="protected-name">Myfxbook</span>'s mon­i­tor­ing presents the his­tory of real trad­ing since Oc­to­ber 2026, when pub­lic copy­ing of <span class="protected-name">T-Capital</span>'s trad­ing op­er­a­tions was launched.</p>
 </div></details>
 <details name="faq-topic-4"><summary><span>How do you calculate the profit, taking into account the author's compensation?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Consider a conditional example:</p>
+<p>Con­sider a con­di­tional ex­am­ple:</p>
 <ul>
 <li>The trade profit is <span class="protected-name" data-money-keep>$100</span>.</li>
-<li>The author's remuneration (<span class="protected-name" data-money-keep>30%</span>) is <span class="protected-name" data-money-keep>$30</span>.</li>
-<li>Profit after author's compensation <span class="protected-name" data-money-keep>$70</span>.</li>
+<li>The au­thor's re­mu­ner­a­tion (<span class="protected-name" data-money-keep>30%</span>) is <span class="protected-name" data-money-keep>$30</span>.</li>
+<li>Profit af­ter au­thor's com­pen­sa­tion <span class="protected-name" data-money-keep>$70</span>.</li>
 </ul>
-<p>The calculation is made on the condition that all gains are new gains according to the High-Water Mark principle.</p>
-<p>The above example does not take into account the individual tax liabilities of the participant and is not a profit forecast.</p>
+<p>The cal­cu­la­tion is made on the con­di­tion that all gains are new gains ac­cord­ing to the High-Water Mark prin­ci­ple.</p>
+<p>The above ex­am­ple does not take into ac­count the in­di­vid­ual tax li­a­bil­i­ties of the par­tic­i­pant and is not a profit fore­cast.</p>
 </div></details>
 <details name="faq-topic-4"><summary><span>Why can the results on my account be different from <span class="protected-name">T-Capital</span>'s?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Differences in trade results may be due to the following factors:</p>
+<p>Dif­fer­ences in trade re­sults may be due to the fol­low­ing fac­tors:</p>
 <ul>
-<li>The size of the trading deposit.</li>
-<li>Set by the copying multiplier.</li>
-<li>The moment of connection to the copy.</li>
-<li>Features of execution of trade operations.</li>
-<li>The replenishment and withdrawal of funds.</li>
-<li>By calculating the author's remuneration.</li>
+<li>The size of the trad­ing de­posit.</li>
+<li>Set by the copy­ing mul­ti­plier.</li>
+<li>The mo­ment of con­nec­tion to the copy.</li>
+<li>Fea­tures of ex­e­cu­tion of trade op­er­a­tions.</li>
+<li>The re­plen­ish­ment and with­drawal of funds.</li>
+<li>By cal­cu­lat­ing the au­thor's re­mu­ner­a­tion.</li>
 </ul>
-<p>Therefore, the results of each participant's trading account must be considered individually.</p>
+<p>There­fore, the re­sults of each par­tic­i­pant's trad­ing ac­count must be con­sid­ered in­di­vid­u­ally.</p>
 </div></details>
 <details name="faq-topic-4"><summary><span>Why do we have a trade deadlock?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>The drop is a natural consequence of the change in market prices and the emergence of loss-making trade operations.</p>
-<p><span class="protected-name">T-Capital</span>'s trading strategy provides for the mandatory use of Stop Loss and the limitation of the calculated risk for each transaction and set of open positions.</p>
-<p>The existence of established risk limits does not preclude the occurrence of a sequence of loss-making transactions and a decrease in trading capital.</p>
-<p>In evaluating the results, not only profitability but also depth, duration and recovery dynamics should be taken into account.</p>
+<p>The drop is a nat­u­ral con­se­quence of the change in mar­ket prices and the emer­gence of loss-making trade op­er­a­tions.</p>
+<p><span class="protected-name">T-Capital</span>'s trad­ing strat­egy pro­vides for the manda­tory use of Stop Loss and the lim­i­ta­tion of the cal­cu­lated risk for each trans­ac­tion and set of open po­si­tions.</p>
+<p>The ex­is­tence of es­tab­lished risk lim­its does not pre­clude the oc­cur­rence of a se­quence of loss-making trans­ac­tions and a de­crease in trad­ing cap­i­tal.</p>
+<p>In eval­u­at­ing the re­sults, not only prof­itabil­ity but also depth, du­ra­tion and re­cov­ery dy­nam­ics should be taken into ac­count.</p>
 </div></details>
 <details name="faq-topic-4"><summary><span>Do previous results guarantee future profits?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>No, the results of trade in previous periods do not guarantee similar results in the future.</p>
-<p>Trading on the financial markets involves the risk of partial or complete loss of trading capital.</p>
+<p>No, the re­sults of trade in pre­vi­ous pe­ri­ods do not guar­an­tee sim­i­lar re­sults in the fu­ture.</p>
+<p>Trad­ing on the fi­nan­cial mar­kets in­volves the risk of par­tial or com­plete loss of trad­ing cap­i­tal.</p>
 </div></details>
 </div></details>
 <details class="faq-topic" name="faq-topics"><summary><span>Copy trading</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="faq-questions">
 <details name="faq-topic-5"><summary><span>What is copy trading and how does it work?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Copytreading automatic copying of trading transactions from one trading account to another.</p>
-<p>Under <span class="protected-name">T-Capital</span>, copying is carried out through the <span class="protected-name">Share4you</span> system of the <span class="protected-name">Markets4you</span> broker.</p>
-<p>Trading operations from the author's own account are automatically replicated on the connected trading accounts, taking into account the size of the trading deposit and the set copying multiplier.</p>
+<p>Copy­tread­ing au­to­matic copy­ing of trad­ing trans­ac­tions from one trad­ing ac­count to an­other.</p>
+<p>Un­der <span class="protected-name">T-Capital</span>, copy­ing is car­ried out through the <span class="protected-name">Share4you</span> sys­tem of the <span class="protected-name">Markets4you</span> bro­ker.</p>
+<p>Trad­ing op­er­a­tions from the au­thor's own ac­count are au­to­mat­i­cally repli­cated on the con­nected trad­ing ac­counts, tak­ing into ac­count the size of the trad­ing de­posit and the set copy­ing mul­ti­plier.</p>
 </div></details>
 <details name="faq-topic-5"><summary><span>What's a copying multiplier?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>When copying trading operations, the volume of open positions is automatically calculated in proportion to the ratio of the leader's and the project participant's trading deposits.</p>
-<p>The copying multiplier allows you to further reduce or increase this proportionally calculated volume.</p>
-<p>For example, a leader's trading deposit is <span class="protected-name" data-money-keep>$1000</span>, and your trading deposit is <span class="protected-name" data-money-keep>$5000</span>.</p>
-<p>When a leader opens a trading position with a volume of 1 lot on your account , the calculation volume will be:</p>
+<p>When copy­ing trad­ing op­er­a­tions, the vol­ume of open po­si­tions is au­to­mat­i­cally cal­cu­lated in pro­por­tion to the ra­tio of the leader's and the project par­tic­i­pant's trad­ing de­posits.</p>
+<p>The copy­ing mul­ti­plier al­lows you to fur­ther re­duce or in­crease this pro­por­tion­ally cal­cu­lated vol­ume.</p>
+<p>For ex­am­ple, a leader's trad­ing de­posit is <span class="protected-name" data-money-keep>$1000</span>, and your trad­ing de­posit is <span class="protected-name" data-money-keep>$5000</span>.</p>
+<p>When a leader opens a trad­ing po­si­tion with a vol­ume of 1 lot on your ac­count , the cal­cu­la­tion vol­ume will be:</p>
 <ul>
-<li>The multiplier is 0.5 2.5 lots.</li>
-<li>The multiplier is 1 5 lots.</li>
-<li>The multiplier is 1.5 7.5 lots.</li>
-<li>The multiplier of 2 10 lots.</li>
+<li>The mul­ti­plier is 0.5 2.5 lots.</li>
+<li>The mul­ti­plier is 1 5 lots.</li>
+<li>The mul­ti­plier is 1.5 7.5 lots.</li>
+<li>The mul­ti­plier of 2 10 lots.</li>
 </ul>
-<p>Multiplying 1 is the basic calculation value. In this sense, the proportion between the size of the trading deposit and the volume of trade operations is maintained.</p>
-<p>A multiplier less than 1 reduces the calculation trade load, and a multiplier greater than 1 increases it.</p>
+<p>Mul­ti­ply­ing 1 is the ba­sic cal­cu­la­tion value. In this sense, the pro­por­tion be­tween the size of the trad­ing de­posit and the vol­ume of trade op­er­a­tions is main­tained.</p>
+<p>A mul­ti­plier less than 1 re­duces the cal­cu­la­tion trade load, and a mul­ti­plier greater than 1 in­creases it.</p>
 </div></details>
 <details name="faq-topic-5"><summary><span>What copying multiplier is recommended to install?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Recommended copying multiplier 1.</p>
-<p>For a trading deposit of <span class="protected-name" data-money-keep>$1000</span>, this value is intended to preserve the risk-management calculation parameters provided for in <span class="protected-name">T-Capital</span>'s trading strategy.</p>
-<p>A multiplier less than 1 reduces the computed trade load.</p>
-<p>Using a multiplier greater than 1 increases trading risks and is not recommended.</p>
+<p>Rec­om­mended copy­ing mul­ti­plier 1.</p>
+<p>For a trad­ing de­posit of <span class="protected-name" data-money-keep>$1000</span>, this value is in­tended to pre­serve the risk-management cal­cu­la­tion pa­ram­e­ters pro­vided for in <span class="protected-name">T-Capital</span>'s trad­ing strat­egy.</p>
+<p>A mul­ti­plier less than 1 re­duces the com­puted trade load.</p>
+<p>Us­ing a mul­ti­plier greater than 1 in­creases trad­ing risks and is not rec­om­mended.</p>
 </div></details>
 <details name="faq-topic-5"><summary><span>Can I change the copying multiplier after connecting?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Yes, the copying multiplier can be changed without disconnecting from <span class="protected-name">T-Capital</span>.</p>
-<p>To do this, you need to open the section Copytrading → Copy Rules in your <span class="protected-name">Markets4you</span> account, select the appropriate rule and change the multiplier value.</p>
-<p>It is not recommended to change the base multiplier without understanding the consequences of such a decision.</p>
-<p>Increasing the multiplier increases the trading load and may lead to a higher risk limitation on your trading account than is stipulated in the strategy.</p>
+<p>Yes, the copy­ing mul­ti­plier can be changed with­out dis­con­nect­ing from <span class="protected-name">T-Capital</span>.</p>
+<p>To do this, you need to open the sec­tion Copy­trad­ing → Copy Rules in your <span class="protected-name">Markets4you</span> ac­count, se­lect the ap­pro­pri­ate rule and change the mul­ti­plier value.</p>
+<p>It is not rec­om­mended to change the base mul­ti­plier with­out un­der­stand­ing the con­se­quences of such a de­ci­sion.</p>
+<p>In­creas­ing the mul­ti­plier in­creases the trad­ing load and may lead to a higher risk lim­i­ta­tion on your trad­ing ac­count than is stip­u­lated in the strat­egy.</p>
 </div></details>
 <details name="faq-topic-5"><summary><span>Why do you need automated trading scaling?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Automatic scaling allows the copying system to recalculate the ratio of a participant's and a leader's trading deposits after the leader's trade is closed.</p>
-<p>This ensures that the set copying multiplier is maintained when the size of trading deposits are changed in the course of trading.</p>
-<p>When connected to <span class="protected-name">T-Capital</span>, you need to activate automatic scaling after the leader's closing.</p>
+<p>Au­to­matic scal­ing al­lows the copy­ing sys­tem to re­cal­cu­late the ra­tio of a par­tic­i­pant's and a leader's trad­ing de­posits af­ter the leader's trade is closed.</p>
+<p>This en­sures that the set copy­ing mul­ti­plier is main­tained when the size of trad­ing de­posits are changed in the course of trad­ing.</p>
+<p>When con­nected to <span class="protected-name">T-Capital</span>, you need to ac­ti­vate au­to­matic scal­ing af­ter the leader's clos­ing.</p>
 </div></details>
 <details name="faq-topic-5"><summary><span>Do I need to copy the trading positions that are already open when I connect?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>No, you only need to choose to copy new trading transactions when you're connected.</p>
-<p>Copying previously opened positions is carried out at current market prices, which may differ significantly from the initial opening prices of trades, which may lead to differences in trading results.</p>
+<p>No, you only need to choose to copy new trad­ing trans­ac­tions when you're con­nected.</p>
+<p>Copy­ing pre­vi­ously opened po­si­tions is car­ried out at cur­rent mar­ket prices, which may dif­fer sig­nif­i­cantly from the ini­tial open­ing prices of trades, which may lead to dif­fer­ences in trad­ing re­sults.</p>
 </div></details>
 <details name="faq-topic-5"><summary><span>Why aren't trading positions open on my account after I connect?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p><span class="protected-name">T-Capital</span>'s trading intensity is 5 to 20 trades per month depending on the market situation.</p>
-<p>Trading operations may be absent for a few days or longer.</p>
-<p>The absence of open positions does not indicate that the project has stopped working or that the copying system is failing.</p>
-<p>Make sure your trading account is full and the copying rule is active.</p>
-<p>If new transactions appear in your <span class="protected-name">T-Capital</span> account but are not copied to your trading account, contact the <span class="protected-name">Markets4you</span> support service.</p>
+<p><span class="protected-name">T-Capital</span>'s trad­ing in­ten­sity is 5 to 20 trades per month de­pend­ing on the mar­ket sit­u­a­tion.</p>
+<p>Trad­ing op­er­a­tions may be ab­sent for a few days or longer.</p>
+<p>The ab­sence of open po­si­tions does not in­di­cate that the project has stopped work­ing or that the copy­ing sys­tem is fail­ing.</p>
+<p>Make sure your trad­ing ac­count is full and the copy­ing rule is ac­tive.</p>
+<p>If new trans­ac­tions ap­pear in your <span class="protected-name">T-Capital</span> ac­count but are not copied to your trad­ing ac­count, con­tact the <span class="protected-name">Markets4you</span> sup­port ser­vice.</p>
 </div></details>
 <details name="faq-topic-5"><summary><span>Can I turn off copying at any time?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Yes, you can stop copying any trading transaction yourself at any time.</p>
-<p>When disconnecting, the procedure for closing open copying trading positions and fixing their current financial result in accordance with the broker's rules should be taken into account.</p>
-<p>It is recommended to assess the status of open positions and their current financial results before disconnecting.</p>
+<p>Yes, you can stop copy­ing any trad­ing trans­ac­tion your­self at any time.</p>
+<p>When dis­con­nect­ing, the pro­ce­dure for clos­ing open copy­ing trad­ing po­si­tions and fix­ing their cur­rent fi­nan­cial re­sult in ac­cor­dance with the bro­ker's rules should be taken into ac­count.</p>
+<p>It is rec­om­mended to as­sess the sta­tus of open po­si­tions and their cur­rent fi­nan­cial re­sults be­fore dis­con­nect­ing.</p>
 </div></details>
 <details name="faq-topic-5"><summary><span>Can I reconnect after the shutdown?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>There's no limit to the number of repeats of <span class="protected-name">T-Capital</span>.</p>
-<p>To resume copying, you need to reconnect to the leader using the <span class="protected-name">Share4you</span> system by setting the necessary copying settings.</p>
-<p>Re-registration and verification by the broker is not required when using a validated personal office.</p>
+<p>There's no limit to the num­ber of re­peats of <span class="protected-name">T-Capital</span>.</p>
+<p>To re­sume copy­ing, you need to re­con­nect to the leader us­ing the <span class="protected-name">Share4you</span> sys­tem by set­ting the nec­es­sary copy­ing set­tings.</p>
+<p>Re-registration and ver­i­fi­ca­tion by the bro­ker is not re­quired when us­ing a val­i­dated per­sonal of­fice.</p>
 </div></details>
 <details name="faq-topic-5"><summary><span>Is it possible to make a profit without cutting off copying?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Yes. Twice a month, on Saturday-Sunday nights, the broker <span class="protected-name">Markets4you</span> conducts cross-checks between copywriters and leaders.</p>
-<p>After the mutual settlement is completed and before the next trading week begins, it is possible to withdraw profit without disconnecting from copying and forced closure of open trading positions.</p>
-<p>The availability of the transaction and the amount available for withdrawal must be checked at the broker's personal office.</p>
+<p>Yes. Twice a month, on Saturday-Sunday nights, the bro­ker <span class="protected-name">Markets4you</span> con­ducts cross-checks be­tween copy­writ­ers and lead­ers.</p>
+<p>Af­ter the mu­tual set­tle­ment is com­pleted and be­fore the next trad­ing week be­gins, it is pos­si­ble to with­draw profit with­out dis­con­nect­ing from copy­ing and forced clo­sure of open trad­ing po­si­tions.</p>
+<p>The avail­abil­ity of the trans­ac­tion and the amount avail­able for with­drawal must be checked at the bro­ker's per­sonal of­fice.</p>
 </div></details>
 <details name="faq-topic-5"><summary><span>How is the copyright fee calculated?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>The author’s fee is <span class="protected-name" data-money-keep>30%</span> of new profits only and is calculated using the High-Water Mark principle.</p>
-<p>For example, if the trading account makes a profit of <span class="protected-name" data-money-keep>$100</span> and then loses <span class="protected-name" data-money-keep>$40</span>, recovering those <span class="protected-name" data-money-keep>$40</span> does not incur another fee payable to the author.</p>
-<p>The remuneration shall be re-accrued only on a profit greater than the maximum financial result previously achieved.</p>
-<p>All calculations and transfers of the author's remuneration are automatically made by the broker.</p>
+<p>The au­thor’s fee is <span class="protected-name" data-money-keep>30%</span> of new prof­its only and is cal­cu­lated us­ing the High-Water Mark prin­ci­ple.</p>
+<p>For ex­am­ple, if the trad­ing ac­count makes a profit of <span class="protected-name" data-money-keep>$100</span> and then loses <span class="protected-name" data-money-keep>$40</span>, re­cov­er­ing those <span class="protected-name" data-money-keep>$40</span> does not in­cur an­other fee payable to the au­thor.</p>
+<p>The re­mu­ner­a­tion shall be re-accrued only on a profit greater than the max­i­mum fi­nan­cial re­sult pre­vi­ously achieved.</p>
+<p>All cal­cu­la­tions and trans­fers of the au­thor's re­mu­ner­a­tion are au­to­mat­i­cally made by the bro­ker.</p>
 </div></details>
 </div></details>
 <details class="faq-topic" name="faq-topics"><summary><span>Trading strategy</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="faq-questions">
 <details name="faq-topic-6"><summary><span>On what principles is <span class="protected-name">T-Capital</span>'s trading strategy based?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>The trading strategy is based on a comprehensive approach that combines graphic analysis, market structure analysis, liquidity zone definition and individual elements of the Smart Money concept.</p>
-<p>Trade decisions are made on the basis of a combination of factors and current market situation.</p>
-<p>Trade discipline and risk control is a priority, not the number of transactions.</p>
+<p>The trad­ing strat­egy is based on a com­pre­hen­sive ap­proach that com­bines graphic anal­y­sis, mar­ket struc­ture anal­y­sis, liq­uid­ity zone def­i­ni­tion and in­di­vid­ual el­e­ments of the Smart Money con­cept.</p>
+<p>Trade de­ci­sions are made on the ba­sis of a com­bi­na­tion of fac­tors and cur­rent mar­ket sit­u­a­tion.</p>
+<p>Trade dis­ci­pline and risk con­trol is a pri­or­ity, not the num­ber of trans­ac­tions.</p>
 </div></details>
 <details name="faq-topic-6"><summary><span>What trading instruments does <span class="protected-name">T-Capital</span> trade?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>The main trading instruments are:</p>
+<p>The main trad­ing in­stru­ments are:</p>
 <ul>
-<li><span class="protected-name">EUR/USD</span> EUR/US dollar</li>
-<li>GBP/USD British pound/US dollar.</li>
-<li>USD/CAD US dollar / Canadian dollar.</li>
+<li><span class="protected-name">EUR/USD</span> EUR/US dol­lar</li>
+<li>GBP/USD British pound/US dol­lar.</li>
+<li>USD/CAD US dol­lar / Cana­dian dol­lar.</li>
 </ul>
 </div></details>
 <details name="faq-topic-6"><summary><span>What is the maximum risk for a single transaction?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>The maximum calculated risk per transaction is <span class="protected-name" data-money-keep>1%</span> of the trading capital.</p>
-<p>The size of the trading position is determined taking into account the distance to the set Stop Loss.</p>
-<p>To comply with the risk-management parameters for copying, it is highly recommended to use a trading deposit of at least <span class="protected-name" data-money-keep>$1,000</span> and a copying multiplier of 1 or less.</p>
+<p>The max­i­mum cal­cu­lated risk per trans­ac­tion is <span class="protected-name" data-money-keep>1%</span> of the trad­ing cap­i­tal.</p>
+<p>The size of the trad­ing po­si­tion is de­ter­mined tak­ing into ac­count the dis­tance to the set Stop Loss.</p>
+<p>To com­ply with the risk-management pa­ram­e­ters for copy­ing, it is highly rec­om­mended to use a trad­ing de­posit of at least <span class="protected-name" data-money-keep>$1,000</span> and a copy­ing mul­ti­plier of 1 or less.</p>
 </div></details>
 <details name="faq-topic-6"><summary><span>How many deals can be opened at the same time?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>No more than three trades may be open at a time, excluding positions moved to break-even.</p>
+<p>No more than three trades may be open at a time, ex­clud­ing po­si­tions moved to break-even.</p>
 </div></details>
 <details name="faq-topic-6"><summary><span>What is the maximum aggregate risk for open positions?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>The maximum calculated aggregate risk for open trading positions is <span class="protected-name" data-money-keep>3%</span> of the trading capital.</p>
-<p>These restrictions apply to the author's trading account. The actual risk on the participants' accounts may vary depending on the size of the trading deposit, the set copying multiplier and the features of executing trading operations.</p>
+<p>The max­i­mum cal­cu­lated ag­gre­gate risk for open trad­ing po­si­tions is <span class="protected-name" data-money-keep>3%</span> of the trad­ing cap­i­tal.</p>
+<p>These re­stric­tions ap­ply to the au­thor's trad­ing ac­count. The ac­tual risk on the par­tic­i­pants' ac­counts may vary de­pend­ing on the size of the trad­ing de­posit, the set copy­ing mul­ti­plier and the fea­tures of ex­e­cut­ing trad­ing op­er­a­tions.</p>
 </div></details>
 <details name="faq-topic-6"><summary><span>Is Stop Loss always used?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Every trade must be accompanied by a Stop Loss installation.</p>
-<p>Stop Loss is designed to limit potential loss on a trading position. In the event of sharp changes in market prices, the actual execution price may differ from the established level.</p>
+<p>Ev­ery trade must be ac­com­pa­nied by a Stop Loss in­stal­la­tion.</p>
+<p>Stop Loss is de­signed to limit po­ten­tial loss on a trad­ing po­si­tion. In the event of sharp changes in mar­ket prices, the ac­tual ex­e­cu­tion price may dif­fer from the es­tab­lished level.</p>
 </div></details>
 <details name="faq-topic-6"><summary><span>In what cases is trade suspended?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>After three Stop Loss triggers in a day, trading stops until the next day.</p>
-<p>This rule is part of the trade risk management system and compliance with trade discipline.</p>
+<p>Af­ter three Stop Loss trig­gers in a day, trad­ing stops un­til the next day.</p>
+<p>This rule is part of the trade risk man­age­ment sys­tem and com­pli­ance with trade dis­ci­pline.</p>
 </div></details>
 <details name="faq-topic-6"><summary><span>How often do you trade?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>The usual trade intensity is 5 to 20 transactions per month.</p>
-<p>The number of trading operations depends on the market conditions and the availability of suitable opportunities to enter the market.</p>
+<p>The usual trade in­ten­sity is 5 to 20 trans­ac­tions per month.</p>
+<p>The num­ber of trad­ing op­er­a­tions de­pends on the mar­ket con­di­tions and the avail­abil­ity of suit­able op­por­tu­ni­ties to en­ter the mar­ket.</p>
 </div></details>
 <details name="faq-topic-6"><summary><span>What does it mean to move a trade to break-even?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Moving a trade to break-even means moving the Stop Loss to the entry price or to a level that covers the expected trading costs.</p>
-<p>The purpose of this action is to eliminate or minimize the calculation loss on the previously open position.</p>
-<p>The actual outcome of the closure depends on the trade costs and the terms of the order.</p>
+<p>Mov­ing a trade to break-even means mov­ing the Stop Loss to the en­try price or to a level that cov­ers the ex­pected trad­ing costs.</p>
+<p>The pur­pose of this ac­tion is to elim­i­nate or min­i­mize the cal­cu­la­tion loss on the pre­vi­ously open po­si­tion.</p>
+<p>The ac­tual out­come of the clo­sure de­pends on the trade costs and the terms of the or­der.</p>
 </div></details>
 <details name="faq-topic-6"><summary><span>Why is 1:2000 leverage used?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>High leverage reduces the margin required to open and maintain trading positions.</p>
-<p>For the same trading volume, leverage does not directly affect the profit or loss resulting from a change in the market price.</p>
-<p>Trading risk management in <span class="protected-name">T-Capital</span> is done by determining trading positions, setting Stop Loss and limiting the total trading load.</p>
+<p>High lever­age re­duces the mar­gin re­quired to open and main­tain trad­ing po­si­tions.</p>
+<p>For the same trad­ing vol­ume, lever­age does not di­rectly af­fect the profit or loss re­sult­ing from a change in the mar­ket price.</p>
+<p>Trad­ing risk man­age­ment in <span class="protected-name">T-Capital</span> is done by de­ter­min­ing trad­ing po­si­tions, set­ting Stop Loss and lim­it­ing the to­tal trad­ing load.</p>
 </div></details>
 <details name="faq-topic-6"><summary><span>What are the days and hours of trading?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>There's no fixed trading schedule. Trading operations shall be carried out only when appropriate market conditions arise during the working hours of the relevant financial markets.</p>
-<p>The absence of open deals does not mean that the business or market analysis is terminated.</p>
-<p>If there are no opportunities, new positions will not open.</p>
+<p>There's no fixed trad­ing sched­ule. Trad­ing op­er­a­tions shall be car­ried out only when ap­pro­pri­ate mar­ket con­di­tions arise dur­ing the work­ing hours of the rel­e­vant fi­nan­cial mar­kets.</p>
+<p>The ab­sence of open deals does not mean that the busi­ness or mar­ket anal­y­sis is ter­mi­nated.</p>
+<p>If there are no op­por­tu­ni­ties, new po­si­tions will not open.</p>
 </div></details>
 </div></details>
 <details class="faq-topic" name="faq-topics"><summary><span><span class="protected-name">Markets4you</span></span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="faq-questions">
 <details name="faq-topic-7"><summary><span>What is a <span class="protected-name">Markets4you</span> broker?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p><span class="protected-name">Markets4you</span>, formerly Forex4you, an international broker providing services to access financial markets and automatically copy trading transactions through the <span class="protected-name">Share4you</span> system.</p>
-<p>As part of a standard <span class="protected-name">T-Capital</span> connection, the broker ensures that trading operations are executed, trading accounts are serviced, financial transactions are conducted and the author's remuneration is automatically calculated.</p>
+<p><span class="protected-name">Markets4you</span>, for­merly Forex4you, an in­ter­na­tional bro­ker pro­vid­ing ser­vices to ac­cess fi­nan­cial mar­kets and au­to­mat­i­cally copy trad­ing trans­ac­tions through the <span class="protected-name">Share4you</span> sys­tem.</p>
+<p>As part of a stan­dard <span class="protected-name">T-Capital</span> con­nec­tion, the bro­ker en­sures that trad­ing op­er­a­tions are ex­e­cuted, trad­ing ac­counts are ser­viced, fi­nan­cial trans­ac­tions are con­ducted and the au­thor's re­mu­ner­a­tion is au­to­mat­i­cally cal­cu­lated.</p>
 </div></details>
 <details name="faq-topic-7"><summary><span>Who regulates the activities of <span class="protected-name">Markets4you</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>E-Global Trade &amp; Finance Group, Inc., operating under the <span class="protected-name">Markets4you</span> brand, is licensed by the British Virgin Islands Financial Services Commission (BVI FSC).</p>
-<p>Licensing, legal entities and terms of service are available on the broker's official website.</p>
+<p>E-Global Trade &amp; Fi­nance Group, Inc., op­er­at­ing un­der the <span class="protected-name">Markets4you</span> brand, is li­censed by the British Vir­gin Is­lands Fi­nan­cial Ser­vices Com­mis­sion (BVI FSC).</p>
+<p>Li­cens­ing, le­gal en­ti­ties and terms of ser­vice are avail­able on the bro­ker's of­fi­cial web­site.</p>
 </div></details>
 <details name="faq-topic-7"><summary><span>Why did you choose <span class="protected-name">Markets4you</span> to work for <span class="protected-name">T-Capital</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>The choice of a broker is due to the combination of trading conditions and functional possibilities:</p>
+<p>The choice of a bro­ker is due to the com­bi­na­tion of trad­ing con­di­tions and func­tional pos­si­bil­i­ties:</p>
 <ul>
-<li>Availability of the <span class="protected-name">Classic Pro</span> dollar trading accounts.</li>
-<li>Support for the <span class="protected-name">MetaTrader 4</span> trading platform.</li>
-<li>Having your own copy system for <span class="protected-name">Share4you</span> trading.</li>
-<li>Automatic calculation of the author's remuneration based on High-Water Mark.</li>
-<li>The ability to transfer money between your own accounts.</li>
-<li>The availability of broker services in the regions where the project is carried out.</li>
+<li>Avail­abil­ity of the <span class="protected-name">Classic Pro</span> dol­lar trad­ing ac­counts.</li>
+<li>Sup­port for the <span class="protected-name">MetaTrader 4</span> trad­ing plat­form.</li>
+<li>Hav­ing your own copy sys­tem for <span class="protected-name">Share4you</span> trad­ing.</li>
+<li>Au­to­matic cal­cu­la­tion of the au­thor's re­mu­ner­a­tion based on High-Water Mark.</li>
+<li>The abil­ity to trans­fer money be­tween your own ac­counts.</li>
+<li>The avail­abil­ity of bro­ker ser­vices in the re­gions where the project is car­ried out.</li>
 </ul>
-<p>The existence of a partner program and the remuneration provided for by it did not determine the choice of the broker and is not a mandatory condition for cooperation with him.</p>
+<p>The ex­is­tence of a part­ner pro­gram and the re­mu­ner­a­tion pro­vided for by it did not de­ter­mine the choice of the bro­ker and is not a manda­tory con­di­tion for co­op­er­a­tion with him.</p>
 </div></details>
 <details name="faq-topic-7"><summary><span>What is the relationship between <span class="protected-name">T-Capital</span> and <span class="protected-name">Markets4you</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p><span class="protected-name">T-Capital</span> and <span class="protected-name">Markets4you</span> operate independently.</p>
-<p>The existence and development of the <span class="protected-name">T-Capital</span> project is not dependent on a particular broker.</p>
-<p><span class="protected-name">Markets4you</span> has been chosen as the technical infrastructure for standard connectivity of project participants due to the trading conditions and functionality provided.</p>
-<p>All participants' money is in their own accounts with the broker.</p>
-<p>The author of the project does not accept the participants' money, has no access to their private offices and cannot dispose of their money.</p>
-<p><span class="protected-name">T-Capital</span> does not represent the broker and is not involved in making decisions concerning his activities.</p>
+<p><span class="protected-name">T-Capital</span> and <span class="protected-name">Markets4you</span> op­er­ate in­de­pen­dently.</p>
+<p>The ex­is­tence and de­vel­op­ment of the <span class="protected-name">T-Capital</span> project is not de­pen­dent on a par­tic­u­lar bro­ker.</p>
+<p><span class="protected-name">Markets4you</span> has been cho­sen as the tech­ni­cal in­fra­struc­ture for stan­dard con­nec­tiv­ity of project par­tic­i­pants due to the trad­ing con­di­tions and func­tion­al­ity pro­vided.</p>
+<p>All par­tic­i­pants' money is in their own ac­counts with the bro­ker.</p>
+<p>The au­thor of the project does not ac­cept the par­tic­i­pants' money, has no ac­cess to their pri­vate of­fices and can­not dis­pose of their money.</p>
+<p><span class="protected-name">T-Capital</span> does not rep­re­sent the bro­ker and is not in­volved in mak­ing de­ci­sions con­cern­ing his ac­tiv­i­ties.</p>
 </div></details>
 <details name="faq-topic-7"><summary><span>How can you replenish a trading account and withdraw money?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>The <span class="protected-name">Markets4you</span> broker provides various ways of conducting financial transactions:</p>
+<p>The <span class="protected-name">Markets4you</span> bro­ker pro­vides var­i­ous ways of con­duct­ing fi­nan­cial trans­ac­tions:</p>
 <ul>
 <li>The bank cards.</li>
-<li>Bank transfers.</li>
-<li>Electronic payment systems.</li>
-<li>Cryptocurrencies.</li>
-<li>Other regional payment systems.</li>
+<li>Bank trans­fers.</li>
+<li>Elec­tronic pay­ment sys­tems.</li>
+<li>Cryp­tocur­ren­cies.</li>
+<li>Other re­gional pay­ment sys­tems.</li>
 </ul>
-<p>The availability of specific ways to replenish and withdraw money depends on the country you live in.</p>
-<p>All options available to you are displayed in the broker's personal office.</p>
+<p>The avail­abil­ity of spe­cific ways to re­plen­ish and with­draw money de­pends on the coun­try you live in.</p>
+<p>All op­tions avail­able to you are dis­played in the bro­ker's per­sonal of­fice.</p>
 </div></details>
 <details name="faq-topic-7"><summary><span>Does the broker charge a commission for the replenishment and withdrawal of funds?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>The size of the commission depends on the chosen method of conducting the financial transaction, the broker's conditions and the relevant payment system.</p>
-<p>Information on fees, minimum and maximum amounts of transactions can be found at <span class="protected-name">Markets4you</span>'s personal account when you choose the appropriate payment method.</p>
+<p>The size of the com­mis­sion de­pends on the cho­sen method of con­duct­ing the fi­nan­cial trans­ac­tion, the bro­ker's con­di­tions and the rel­e­vant pay­ment sys­tem.</p>
+<p>In­for­ma­tion on fees, min­i­mum and max­i­mum amounts of trans­ac­tions can be found at <span class="protected-name">Markets4you</span>'s per­sonal ac­count when you choose the ap­pro­pri­ate pay­ment method.</p>
 </div></details>
 <details name="faq-topic-7"><summary><span>What are the costs of trading?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>The following costs may arise in the course of trade:</p>
+<p>The fol­low­ing costs may arise in the course of trade:</p>
 <ul>
-<li>Spread is the difference between the purchase price and the sale price of a trading instrument.</li>
-<li>Commercial commission (Commission) fee to the broker for making trading transactions.</li>
-<li>A swap is the calculation or write-off of cash when trading positions are moved to the next trading day.</li>
+<li>Spread is the dif­fer­ence be­tween the pur­chase price and the sale price of a trad­ing in­stru­ment.</li>
+<li>Com­mer­cial com­mis­sion (Com­mis­sion) fee to the bro­ker for mak­ing trad­ing trans­ac­tions.</li>
+<li>A swap is the cal­cu­la­tion or write-off of cash when trad­ing po­si­tions are moved to the next trad­ing day.</li>
 </ul>
-<p>The amount of trade expenses is determined by the broker's terms and is taken into account when forming the financial result of trade operations.</p>
+<p>The amount of trade ex­penses is de­ter­mined by the bro­ker's terms and is taken into ac­count when form­ing the fi­nan­cial re­sult of trade op­er­a­tions.</p>
 </div></details>
 <details name="faq-topic-7"><summary><span>What is Margin Call and Stop Out?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Margin Call is a warning level set by the broker, indicating a decrease in the marginal security of trading positions.</p>
-<p>Stop Out is the level at which a broker begins to forcefully close open trading positions due to insufficient margin provision.</p>
-<p>The following basic values are provided for the <span class="protected-name">Classic Pro</span> trading account:</p>
+<p>Mar­gin Call is a warn­ing level set by the bro­ker, in­di­cat­ing a de­crease in the mar­ginal se­cu­rity of trad­ing po­si­tions.</p>
+<p>Stop Out is the level at which a bro­ker be­gins to force­fully close open trad­ing po­si­tions due to in­suf­fi­cient mar­gin pro­vi­sion.</p>
+<p>The fol­low­ing ba­sic val­ues are pro­vided for the <span class="protected-name">Classic Pro</span> trad­ing ac­count:</p>
 <ul>
-<li>Margin Call is <span class="protected-name" data-money-keep>100%</span> .</li>
+<li>Mar­gin Call is <span class="protected-name" data-money-keep>100%</span> .</li>
 <li>Stop Out is <span class="protected-name" data-money-keep>20%</span>.</li>
 </ul>
-<p>These figures indicate the Margin Level, not the current drawdown of the trading account.</p>
+<p>These fig­ures in­di­cate the Mar­gin Level, not the cur­rent draw­down of the trad­ing ac­count.</p>
 </div></details>
 <details name="faq-topic-7"><summary><span>What if the funds do not go into the trading account or there are problems with withdrawing?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>You need to contact the <span class="protected-name">Markets4you</span> support directly.</p>
-<p>The broker has information on the status of financial transactions, the reasons for possible delays and the requirements of the relevant payment systems.</p>
-<p>In some cases, if you do not get results by contacting the broker's support service yourself, you can send your request to support@vladimir1.com.</p>
-<p>With additional channels of communication with the broker's representatives, it is possible to help speed up the processing of the application.</p>
-<p>In this case, the decision-making, timing and results of the examination of applications are solely the responsibility of the broker.</p>
+<p>You need to con­tact the <span class="protected-name">Markets4you</span> sup­port di­rectly.</p>
+<p>The bro­ker has in­for­ma­tion on the sta­tus of fi­nan­cial trans­ac­tions, the rea­sons for pos­si­ble de­lays and the re­quire­ments of the rel­e­vant pay­ment sys­tems.</p>
+<p>In some cases, if you do not get re­sults by con­tact­ing the bro­ker's sup­port ser­vice your­self, you can send your re­quest to support@vladimir1.com.</p>
+<p>With ad­di­tional chan­nels of com­mu­ni­ca­tion with the bro­ker's rep­re­sen­ta­tives, it is pos­si­ble to help speed up the pro­cess­ing of the ap­pli­ca­tion.</p>
+<p>In this case, the decision-making, tim­ing and re­sults of the ex­am­i­na­tion of ap­pli­ca­tions are solely the re­spon­si­bil­ity of the bro­ker.</p>
 </div></details>
 <details name="faq-topic-7"><summary><span>How can I contact <span class="protected-name">Markets4you</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p><span class="protected-name">Markets4you</span> broker support is available around the clock, seven days a week (24/7).</p>
-<p>You can contact the support service via online chat on the broker's official website, as well as via email support@markets4you.com.</p>
+<p><span class="protected-name">Markets4you</span> bro­ker sup­port is avail­able around the clock, seven days a week (24/7).</p>
+<p>You can con­tact the sup­port ser­vice via on­line chat on the bro­ker's of­fi­cial web­site, as well as via email support@markets4you.com.</p>
 </div></details>
 </div></details>
 <details class="faq-topic" name="faq-topics"><summary><span><span class="protected-name">MetaTrader 4</span></span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="faq-questions">
 <details name="faq-topic-8"><summary><span>What is <span class="protected-name">MetaTrader 4</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p><span class="protected-name">MetaTrader 4</span> (<span class="protected-name">MT4</span>) is a trading platform for trading transactions and monitoring the status of a trading account.</p>
-<p><span class="protected-name">T-Capital</span> members are advised to log in using an investor password.</p>
-<p>It eliminates the possibility of opening or closing trades at random and allows you to monitor trading operations even without trading experience.</p>
+<p><span class="protected-name">MetaTrader 4</span> (<span class="protected-name">MT4</span>) is a trad­ing plat­form for trad­ing trans­ac­tions and mon­i­tor­ing the sta­tus of a trad­ing ac­count.</p>
+<p><span class="protected-name">T-Capital</span> mem­bers are ad­vised to log in us­ing an in­vestor pass­word.</p>
+<p>It elim­i­nates the pos­si­bil­ity of open­ing or clos­ing trades at ran­dom and al­lows you to mon­i­tor trad­ing op­er­a­tions even with­out trad­ing ex­pe­ri­ence.</p>
 </div></details>
 <details name="faq-topic-8"><summary><span>Is it necessary to install <span class="protected-name">MetaTrader 4</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>No. Trading transactions are copied automatically by the broker and do not depend on <span class="protected-name">MetaTrader 4</span> being available on your device.</p>
-<p>It is recommended to set up a trading terminal for independent monitoring of the status of trading accounts and monitoring of trading operations.</p>
+<p>No. Trad­ing trans­ac­tions are copied au­to­mat­i­cally by the bro­ker and do not de­pend on <span class="protected-name">MetaTrader 4</span> be­ing avail­able on your de­vice.</p>
+<p>It is rec­om­mended to set up a trad­ing ter­mi­nal for in­de­pen­dent mon­i­tor­ing of the sta­tus of trad­ing ac­counts and mon­i­tor­ing of trad­ing op­er­a­tions.</p>
 </div></details>
 <details name="faq-topic-8"><summary><span>What devices can you install <span class="protected-name">MetaTrader 4</span> on?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p><span class="protected-name">MetaTrader 4</span> is available for Windows and macOS-powered computers, as well as Android and iOS-powered smartphones and tablets.</p>
-<p>The trading terminal can be downloaded from the official <span class="protected-name">MetaTrader 4</span> website, the <span class="protected-name">Markets4you</span> website or from the relevant app store.</p>
+<p><span class="protected-name">MetaTrader 4</span> is avail­able for Win­dows and macOS-powered com­put­ers, as well as An­droid and iOS-powered smart­phones and tablets.</p>
+<p>The trad­ing ter­mi­nal can be down­loaded from the of­fi­cial <span class="protected-name">MetaTrader 4</span> web­site, the <span class="protected-name">Markets4you</span> web­site or from the rel­e­vant app store.</p>
 </div></details>
 <details name="faq-topic-8"><summary><span>How to connect your trading account to <span class="protected-name">MetaTrader 4</span> on a computer?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>To connect , you need to use the following data:</p>
+<p>To con­nect , you need to use the fol­low­ing data:</p>
 <ul>
-<li>The number of the trading account (Login).</li>
-<li>Name of the trading server (Server).</li>
-<li>Investor password (Investor Password)</li>
+<li>The num­ber of the trad­ing ac­count (Lo­gin).</li>
+<li>Name of the trad­ing server (Server).</li>
+<li>In­vestor pass­word (In­vestor Pass­word)</li>
 </ul>
-<p>The details of the trading account can be found in the broker's personal office or in the <span class="protected-name">e-mail</span> received when it is created.</p>
-<p>Connection sequence:</p>
+<p>The de­tails of the trad­ing ac­count can be found in the bro­ker's per­sonal of­fice or in the <span class="protected-name">e-mail</span> re­ceived when it is cre­ated.</p>
+<p>Con­nec­tion se­quence:</p>
 <ol>
-<li>Install and run a trading terminal.</li>
-<li>In the top menu, select File → Connect to a trading account.</li>
-<li>In the Login field, enter your trading account number.</li>
-<li>Enter the investor password in the Password field.</li>
-<li>In the Server field, select or enter the name of the trading server specified by the broker.</li>
-<li>Click on the entry.</li>
+<li>In­stall and run a trad­ing ter­mi­nal.</li>
+<li>In the top menu, se­lect File → Con­nect to a trad­ing ac­count.</li>
+<li>In the Lo­gin field, en­ter your trad­ing ac­count num­ber.</li>
+<li>En­ter the in­vestor pass­word in the Pass­word field.</li>
+<li>In the Server field, se­lect or en­ter the name of the trad­ing server spec­i­fied by the bro­ker.</li>
+<li>Click on the en­try.</li>
 </ol>
-<p>If the required server is not on the list, open File → Open an account, search the broker's server and select a connection to an existing trading account.</p>
-<p>After successful connection, the Trading tab will display the status of the trading account and the open trading positions if any.</p>
-<p>The names of individual menu items may vary slightly depending on the version of the application and the language of the interface.</p>
+<p>If the re­quired server is not on the list, open File → Open an ac­count, search the bro­ker's server and se­lect a con­nec­tion to an ex­ist­ing trad­ing ac­count.</p>
+<p>Af­ter suc­cess­ful con­nec­tion, the Trad­ing tab will dis­play the sta­tus of the trad­ing ac­count and the open trad­ing po­si­tions if any.</p>
+<p>The names of in­di­vid­ual menu items may vary slightly de­pend­ing on the ver­sion of the ap­pli­ca­tion and the lan­guage of the in­ter­face.</p>
 </div></details>
 <details name="faq-topic-8"><summary><span>How to connect your trading account to <span class="protected-name">MetaTrader 4</span> on Android?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>To connect , you need to use the following data:</p>
+<p>To con­nect , you need to use the fol­low­ing data:</p>
 <ul>
-<li>The number of the trading account (Login).</li>
-<li>Name of the trading server (Server).</li>
-<li>Investor password (Investor Password)</li>
+<li>The num­ber of the trad­ing ac­count (Lo­gin).</li>
+<li>Name of the trad­ing server (Server).</li>
+<li>In­vestor pass­word (In­vestor Pass­word)</li>
 </ul>
-<p>The details of the trading account can be found in the broker's personal office or in the <span class="protected-name">e-mail</span> received when it is created.</p>
-<p>Connection sequence:</p>
+<p>The de­tails of the trad­ing ac­count can be found in the bro­ker's per­sonal of­fice or in the <span class="protected-name">e-mail</span> re­ceived when it is cre­ated.</p>
+<p>Con­nec­tion se­quence:</p>
 <ol>
-<li>Install the <span class="protected-name">MetaTrader 4</span> app from MetaQuotes.</li>
+<li>In­stall the <span class="protected-name">MetaTrader 4</span> app from MetaQuotes.</li>
 <li>Run the app.</li>
-<li>Open the side menu in the upper left corner.</li>
-<li>Select Account management.</li>
+<li>Open the side menu in the up­per left cor­ner.</li>
+<li>Se­lect Ac­count man­age­ment.</li>
 <li>Click on the + icon.</li>
-<li>Select Vote to an existing account.</li>
-<li>Enter <span class="protected-name">Markets4you</span> or the exact name of your trading server in the search bar.</li>
-<li>Select the server you need.</li>
-<li>Enter the trading account number and investor password.</li>
-<li>Click on the entry.</li>
-<li>Go to the Trade tab to monitor the status of your trading account.</li>
+<li>Se­lect Vote to an ex­ist­ing ac­count.</li>
+<li>En­ter <span class="protected-name">Markets4you</span> or the ex­act name of your trad­ing server in the search bar.</li>
+<li>Se­lect the server you need.</li>
+<li>En­ter the trad­ing ac­count num­ber and in­vestor pass­word.</li>
+<li>Click on the en­try.</li>
+<li>Go to the Trade tab to mon­i­tor the sta­tus of your trad­ing ac­count.</li>
 </ol>
-<p>The names of individual menu items may vary slightly depending on the version of the application and the language of the interface.</p>
+<p>The names of in­di­vid­ual menu items may vary slightly de­pend­ing on the ver­sion of the ap­pli­ca­tion and the lan­guage of the in­ter­face.</p>
 </div></details>
 <details name="faq-topic-8"><summary><span>How to connect your trading account to <span class="protected-name">MetaTrader 4</span> on iOS?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>To connect , you need to use the following data:</p>
+<p>To con­nect , you need to use the fol­low­ing data:</p>
 <ul>
-<li>The number of the trading account (Login).</li>
-<li>Name of the trading server (Server).</li>
-<li>Investor password (Investor Password)</li>
+<li>The num­ber of the trad­ing ac­count (Lo­gin).</li>
+<li>Name of the trad­ing server (Server).</li>
+<li>In­vestor pass­word (In­vestor Pass­word)</li>
 </ul>
-<p>The details of the trading account can be found in the broker's personal office or in the <span class="protected-name">e-mail</span> received when it is created.</p>
-<p>Connection sequence:</p>
+<p>The de­tails of the trad­ing ac­count can be found in the bro­ker's per­sonal of­fice or in the <span class="protected-name">e-mail</span> re­ceived when it is cre­ated.</p>
+<p>Con­nec­tion se­quence:</p>
 <ol>
-<li>Install the <span class="protected-name">MetaTrader 4</span> app from MetaQuotes from the App Store.</li>
+<li>In­stall the <span class="protected-name">MetaTrader 4</span> app from MetaQuotes from the App Store.</li>
 <li>Run the app.</li>
-<li>Go to the Settings tab.</li>
-<li>Select New account</li>
-<li>Select Vote to an existing account.</li>
-<li>Enter <span class="protected-name">Markets4you</span> or the exact name of your trading server in the search bar.</li>
-<li>Select the server you need.</li>
-<li>Enter the trading account number and investor password.</li>
-<li>Click on the entry.</li>
-<li>Go to the Trade tab to monitor the status of your trading account.</li>
+<li>Go to the Set­tings tab.</li>
+<li>Se­lect New ac­count</li>
+<li>Se­lect Vote to an ex­ist­ing ac­count.</li>
+<li>En­ter <span class="protected-name">Markets4you</span> or the ex­act name of your trad­ing server in the search bar.</li>
+<li>Se­lect the server you need.</li>
+<li>En­ter the trad­ing ac­count num­ber and in­vestor pass­word.</li>
+<li>Click on the en­try.</li>
+<li>Go to the Trade tab to mon­i­tor the sta­tus of your trad­ing ac­count.</li>
 </ol>
-<p>The names of individual menu items may vary slightly depending on the version of the application and the language of the interface.</p>
+<p>The names of in­di­vid­ual menu items may vary slightly de­pend­ing on the ver­sion of the ap­pli­ca­tion and the lan­guage of the in­ter­face.</p>
 </div></details>
 <details name="faq-topic-8"><summary><span>How does the investor password differ from the main trading password?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>The basic trading password provides access to trading operations.</p>
-<p>The investor password only allows access in the viewing mode.</p>
-<p>When using an investor password, you can monitor open positions, trading history and financial status of the account, but you cannot open, change or close trading positions yourself.</p>
+<p>The ba­sic trad­ing pass­word pro­vides ac­cess to trad­ing op­er­a­tions.</p>
+<p>The in­vestor pass­word only al­lows ac­cess in the view­ing mode.</p>
+<p>When us­ing an in­vestor pass­word, you can mon­i­tor open po­si­tions, trad­ing his­tory and fi­nan­cial sta­tus of the ac­count, but you can­not open, change or close trad­ing po­si­tions your­self.</p>
 </div></details>
 <details name="faq-topic-8"><summary><span>What are the trading account indicators in <span class="protected-name">MetaTrader 4</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>The main financial indicators are:</p>
+<p>The main fi­nan­cial in­di­ca­tors are:</p>
 <ul>
-<li>Balance balance of the trading account.</li>
-<li>Equity current assets taking into account the financial result of open positions.</li>
-<li>Margin is the guarantee of open trading positions.</li>
-<li>Free Margin free margin.</li>
-<li>Margin Level the level of margin in percentage terms.</li>
+<li>Bal­ance bal­ance of the trad­ing ac­count.</li>
+<li>Eq­uity cur­rent as­sets tak­ing into ac­count the fi­nan­cial re­sult of open po­si­tions.</li>
+<li>Mar­gin is the guar­an­tee of open trad­ing po­si­tions.</li>
+<li>Free Mar­gin free mar­gin.</li>
+<li>Mar­gin Level the level of mar­gin in per­cent­age terms.</li>
 </ul>
-<p>In addition, the trading terminal provides information on open and closed trading positions, their volumes, opening and closing prices, trade expenses and financial results.</p>
+<p>In ad­di­tion, the trad­ing ter­mi­nal pro­vides in­for­ma­tion on open and closed trad­ing po­si­tions, their vol­umes, open­ing and clos­ing prices, trade ex­penses and fi­nan­cial re­sults.</p>
 </div></details>
 <details name="faq-topic-8"><summary><span>How to determine the current deposit of your trading account in <span class="protected-name">MetaTrader 4</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>To determine the current decline in funds relative to the balance sheet, two indicators must be compared: Balance and Equity.</p>
-<p>For example:</p>
+<p>To de­ter­mine the cur­rent de­cline in funds rel­a­tive to the bal­ance sheet, two in­di­ca­tors must be com­pared: Bal­ance and Eq­uity.</p>
+<p>For ex­am­ple:</p>
 <ul>
-<li>The balance is <span class="protected-name" data-money-keep>$1,000</span>.</li>
-<li>Equity <span class="protected-name" data-money-keep>$980</span>.</li>
-<li>Current floating landing rate <span class="protected-name" data-money-keep>2%</span>.</li>
+<li>The bal­ance is <span class="protected-name" data-money-keep>$1,000</span>.</li>
+<li>Eq­uity <span class="protected-name" data-money-keep>$980</span>.</li>
+<li>Cur­rent float­ing land­ing rate <span class="protected-name" data-money-keep>2%</span>.</li>
 </ul>
-<p>It is not to be confused with the current balance sheet drop with the historical trading capital drop or the Margin Level.</p>
+<p>It is not to be con­fused with the cur­rent bal­ance sheet drop with the his­tor­i­cal trad­ing cap­i­tal drop or the Mar­gin Level.</p>
 </div></details>
 <details name="faq-topic-8"><summary><span>Is it possible to monitor multiple trading accounts in one <span class="protected-name">MetaTrader 4</span> app?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p><span class="protected-name">MetaTrader 4</span> allows you to store and switch between multiple trading accounts.</p>
-<p>When trading accounts are switched in the terminal, the copying of trading operations does not stop on any of the connected accounts.</p>
+<p><span class="protected-name">MetaTrader 4</span> al­lows you to store and switch be­tween mul­ti­ple trad­ing ac­counts.</p>
+<p>When trad­ing ac­counts are switched in the ter­mi­nal, the copy­ing of trad­ing op­er­a­tions does not stop on any of the con­nected ac­counts.</p>
 </div></details>
 <details name="faq-topic-8"><summary><span>What if <span class="protected-name">MetaTrader 4</span> is not connected to the trading account?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
 <p>You need to check:</p>
 <ul>
-<li>Having an internet connection.</li>
-<li>The correct trading account number.</li>
-<li>The correct password.</li>
-<li>Compliance of the selected trading server with your trading account data.</li>
+<li>Hav­ing an in­ter­net con­nec­tion.</li>
+<li>The cor­rect trad­ing ac­count num­ber.</li>
+<li>The cor­rect pass­word.</li>
+<li>Com­pli­ance of the se­lected trad­ing server with your trad­ing ac­count data.</li>
 </ul>
-<p>If you are unable to resolve the issue yourself, contact the <span class="protected-name">Markets4you</span> support service.</p>
+<p>If you are un­able to re­solve the is­sue your­self, con­tact the <span class="protected-name">Markets4you</span> sup­port ser­vice.</p>
 </div></details>
 </div></details>
 <details class="faq-topic" name="faq-topics"><summary><span><span class="protected-name">Myfxbook</span></span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="faq-questions">
 <details name="faq-topic-9"><summary><span>What is <span class="protected-name">Myfxbook</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p><span class="protected-name">Myfxbook</span> is an independent service for monitoring and analyzing trading results in financial markets.</p>
-<p>The service allows you to study trade statistics, the history of trade operations, profitability, landings and other indicators of the effectiveness of trading systems.</p>
-<p>The <span class="protected-name">T-Capital</span> <span class="protected-name">Myfxbook</span> is used to publicly demonstrate the results of the author's independent trading.</p>
+<p><span class="protected-name">Myfxbook</span> is an in­de­pen­dent ser­vice for mon­i­tor­ing and an­a­lyz­ing trad­ing re­sults in fi­nan­cial mar­kets.</p>
+<p>The ser­vice al­lows you to study trade sta­tis­tics, the his­tory of trade op­er­a­tions, prof­itabil­ity, land­ings and other in­di­ca­tors of the ef­fec­tive­ness of trad­ing sys­tems.</p>
+<p>The <span class="protected-name">T-Capital</span> <span class="protected-name">Myfxbook</span> is used to pub­licly demon­strate the re­sults of the au­thor's in­de­pen­dent trad­ing.</p>
 </div></details>
 <details name="faq-topic-9"><summary><span>What are the main financial indicators available on <span class="protected-name">Myfxbook</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
 <ul>
-<li>Balance (balance) the sum of money on a trading account, taking into account closed trading operations, replenishments and deductions, without taking into account the financial result of open positions.</li>
-<li>Equity (means) the current state of the trading capital taking into account profit or loss on open trading positions.</li>
-<li>Highest (maximum balance) The highest recorded value of the balance of a trading account.</li>
-<li>Profit (profit) financial result of trading operations for the period under consideration in monetary terms.</li>
-<li>Deposits total amount of money deposited into a trading account.</li>
-<li>Withdrawals (withdrawals) the total amount of money withdrawn from a trading account.</li>
+<li>Bal­ance (bal­ance) the sum of money on a trad­ing ac­count, tak­ing into ac­count closed trad­ing op­er­a­tions, re­plen­ish­ments and de­duc­tions, with­out tak­ing into ac­count the fi­nan­cial re­sult of open po­si­tions.</li>
+<li>Eq­uity (means) the cur­rent state of the trad­ing cap­i­tal tak­ing into ac­count profit or loss on open trad­ing po­si­tions.</li>
+<li>High­est (max­i­mum bal­ance) The high­est recorded value of the bal­ance of a trad­ing ac­count.</li>
+<li>Profit (profit) fi­nan­cial re­sult of trad­ing op­er­a­tions for the pe­riod un­der con­sid­er­a­tion in mon­e­tary terms.</li>
+<li>De­posits to­tal amount of money de­posited into a trad­ing ac­count.</li>
+<li>With­drawals (with­drawals) the to­tal amount of money with­drawn from a trad­ing ac­count.</li>
 </ul>
 </div></details>
 <details name="faq-topic-9"><summary><span>What's the difference between Gain and Absolute Gain?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Gain is the rate of return on a trading account, calculated taking into account the time of deposit and withdrawal of funds.</p>
-<p>Absolute Gain is the ratio of the trade profit received to the net contributed capital without taking into account the time of replenishment and deduction.</p>
-<p>Differences between these indicators may occur due to the replenishment of a trading account and the withdrawal of funds in the course of trade.</p>
+<p>Gain is the rate of re­turn on a trad­ing ac­count, cal­cu­lated tak­ing into ac­count the time of de­posit and with­drawal of funds.</p>
+<p>Ab­so­lute Gain is the ra­tio of the trade profit re­ceived to the net con­trib­uted cap­i­tal with­out tak­ing into ac­count the time of re­plen­ish­ment and de­duc­tion.</p>
+<p>Dif­fer­ences be­tween these in­di­ca­tors may oc­cur due to the re­plen­ish­ment of a trad­ing ac­count and the with­drawal of funds in the course of trade.</p>
 </div></details>
 <details name="faq-topic-9"><summary><span>What do the Daily and Monthly figures mean?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Daily and Monthly characterize the average equivalent daily and monthly returns of the trading system for the period under consideration taking into account the complex interest rate.</p>
-<p>These figures are calculated on the basis of actual trade results for previous periods.</p>
-<p>They don't mean that a trading strategy makes the same profit every day or every month.</p>
+<p>Daily and Monthly char­ac­ter­ize the av­er­age equiv­a­lent daily and monthly re­turns of the trad­ing sys­tem for the pe­riod un­der con­sid­er­a­tion tak­ing into ac­count the com­plex in­ter­est rate.</p>
+<p>These fig­ures are cal­cu­lated on the ba­sis of ac­tual trade re­sults for pre­vi­ous pe­ri­ods.</p>
+<p>They don't mean that a trad­ing strat­egy makes the same profit ev­ery day or ev­ery month.</p>
 </div></details>
 <details name="faq-topic-9"><summary><span>What is the Drawdown indicator and how do you evaluate landings correctly?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Drawdown is a drop in the value of the trading capital or a return relative to the previously reached maximum.</p>
-<p><span class="protected-name">Myfxbook</span>'s main statistics show the maximum number of registered trading accounts.</p>
-<p>When assessing landings, it is necessary to take into account not only their maximum depth, but also the duration and speed of subsequent recovery of trading capital.</p>
-<p>The historical maximum landing rate does not determine the maximum possible future landing.</p>
+<p>Draw­down is a drop in the value of the trad­ing cap­i­tal or a re­turn rel­a­tive to the pre­vi­ously reached max­i­mum.</p>
+<p><span class="protected-name">Myfxbook</span>'s main sta­tis­tics show the max­i­mum num­ber of reg­is­tered trad­ing ac­counts.</p>
+<p>When as­sess­ing land­ings, it is nec­es­sary to take into ac­count not only their max­i­mum depth, but also the du­ra­tion and speed of sub­se­quent re­cov­ery of trad­ing cap­i­tal.</p>
+<p>The his­tor­i­cal max­i­mum land­ing rate does not de­ter­mine the max­i­mum pos­si­ble fu­ture land­ing.</p>
 </div></details>
 <details name="faq-topic-9"><summary><span>Why is <span class="protected-name">Myfxbook</span>'s Drawdown different from my current trading account?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>The <span class="protected-name">Myfxbook</span> shows historical <span class="protected-name">T-Capital</span>'s trading record.</p>
-<p>The current floating rate of your trading account is determined individually based on the ratio of current balance (Balance) and current funds (Equity).</p>
-<p>In addition, the performance of your trading account may differ from that of <span class="protected-name">T-Capital</span> due to the set copying multiplier, the connection time and other individual conditions.</p>
+<p>The <span class="protected-name">Myfxbook</span> shows his­tor­i­cal <span class="protected-name">T-Capital</span>'s trad­ing record.</p>
+<p>The cur­rent float­ing rate of your trad­ing ac­count is de­ter­mined in­di­vid­u­ally based on the ra­tio of cur­rent bal­ance (Bal­ance) and cur­rent funds (Eq­uity).</p>
+<p>In ad­di­tion, the per­for­mance of your trad­ing ac­count may dif­fer from that of <span class="protected-name">T-Capital</span> due to the set copy­ing mul­ti­plier, the con­nec­tion time and other in­di­vid­ual con­di­tions.</p>
 </div></details>
 <details name="faq-topic-9"><summary><span>What does Track Record Verified and Trading Privileges Verified mean?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Track Record Verified confirmation of the availability of the trading history service to the broker's trading account data.</p>
-<p>Trading Privileges Verified confirmation that the owner has monitoring control over the relevant trading account.</p>
-<p>These marks are the result of the verification procedures provided by <span class="protected-name">Myfxbook</span>.</p>
+<p>Track Record Ver­i­fied con­fir­ma­tion of the avail­abil­ity of the trad­ing his­tory ser­vice to the bro­ker's trad­ing ac­count data.</p>
+<p>Trad­ing Priv­i­leges Ver­i­fied con­fir­ma­tion that the owner has mon­i­tor­ing con­trol over the rel­e­vant trad­ing ac­count.</p>
+<p>These marks are the re­sult of the ver­i­fi­ca­tion pro­ce­dures pro­vided by <span class="protected-name">Myfxbook</span>.</p>
 </div></details>
 </div></details>
 <details class="faq-topic" name="faq-topics"><summary><span>Taxation</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="faq-questions">
 <details name="faq-topic-10"><summary><span>Do I have to pay taxes on copying income?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>The taxation of income from copytrading is carried out in accordance with the legislation of your country of tax residence.</p>
+<p>The tax­a­tion of in­come from copy­trad­ing is car­ried out in ac­cor­dance with the leg­is­la­tion of your coun­try of tax res­i­dence.</p>
 </div></details>
 <details name="faq-topic-10"><summary><span>Does the <span class="protected-name">Markets4you</span> broker withhold taxes automatically?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>No, you're the one who declares your income and pays taxes.</p>
+<p>No, you're the one who de­clares your in­come and pays taxes.</p>
 </div></details>
 <details name="faq-topic-10"><summary><span>Is the <span class="protected-name" data-money-keep>30%</span> fee paid to the author a tax?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>No, the copyright fee is for your expenses.</p>
+<p>No, the copy­right fee is for your ex­penses.</p>
 </div></details>
 <details name="faq-topic-10"><summary><span>How do you know the amount of taxes and how to pay them?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Please contact the tax authority of your country of tax residence.</p>
+<p>Please con­tact the tax au­thor­ity of your coun­try of tax res­i­dence.</p>
 </div></details>
 </div></details>
 </section>

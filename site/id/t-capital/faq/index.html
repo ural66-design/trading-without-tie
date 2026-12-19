@@ -21,602 +21,1351 @@
 <link rel="apple-touch-icon" href="../../../assets/shortcuts/t-capital-any-192.png">
 
 <link rel="stylesheet" href="../../../assets/fonts/faq-cold-6.css">
-<link rel="stylesheet" href="../../../src/site.css?v=typography-clean-20261219">
-<script type="module" blocking="render" src="../../../src/prose-spacing.js?v=typography-clean-20261219"></script>
+<link rel="stylesheet" href="../../../src/site.css?v=typography-final-20261220">
+
 <link rel="stylesheet" href="../../../src/t-capital-faq.css?v=visual-26">
-<link rel="stylesheet" href="../../../src/t-capital-telegram-mode.css?v=typography-clean-20261219"></head>
+<link rel="stylesheet" href="../../../src/t-capital-telegram-mode.css?v=typography-clean-20261219"><script type="module" blocking="render">const atomic = '.protected-name,.keep-words,.long-word';
+const controls = 'script,style,input,select,textarea,[contenteditable],p[role=status],.home p[data-home-intro],[aria-hidden=true],.step-toggle .step-number';
+const nameSeparator = '[\\s\\u00a0]*';
+const names = /Fast[\s\u00a0]+Money[\s\u00a0]+Bot|MetaTrader[\s\u00a0]*4|Classic[\s\u00a0]+Pro|Markets4you|Vladimir1\.com|T[-‑]Capital|Myfxbook|Telegram(?:[-‑](?:бот|канал)[а-яё]*)?|YouTube|Google\s*\/\s*Facebook|Google|Facebook|Share4you|e-mail|\b(?:ID|IP)[-‑][\p{L}\p{M}]+|(?:стоп[-‑]лосс[\p{L}\p{M}]*|stop[-‑]loss(?:[-‑]nya)?|proof[-‑]of[-‑]address)/giu;
+const number = '\\d+(?:[.,]\\d+)?';
+const units = '(?:минут[а-яё]*|час[а-яё]*|секунд[а-яё]*|км|кг|мин\\.|minutes?|hours?|seconds?|km|kg|minutos?|horas?|segundos?|menit|minit|jam|dakika|saat|phút|giờ|นาที|ชั่วโมง|मिनट|घंट[ेा]|USD|EUR|USDT)';
+const values = '[$€£]'+nameSeparator+number+'|'+number+nameSeparator+'%|\\d+\\s*[:–—−-]\\s*\\d+|'+number+nameSeparator+units+'(?![\\p{L}\\p{M}])';
+// Export the same matchers used by the formatter for corpus and regression checks.
+export const protectionRegistry = {
+  brands: /Fast\s+Money\s+Bot|T[-‑]Capital|MetaTrader\s*4|Markets4you|Classic\s+Pro|Myfxbook|Vladimir1\.com|YouTube|Google\s*\/\s*Facebook|Google|Facebook|Share4you|Bot\s+Telegram|Telegram(?:\s+ID|[-‑](?:бот(?:а|е|у)?|канал(?:а|е|у)?))?/iu,
+  terms: /стоп[-‑]лосс(?:ов|а|ом|е|ы)?|stop[-‑]loss(?:es|[-‑]nya)?|स्टॉप[-‑]लॉस|proof[-‑]of[-‑]address|e-mail|ID[-‑]карт[ауые]|IP[-‑]адрес(?:а|ов|е|ом)?/iu,
+  values: new RegExp('[$€£]'+nameSeparator+number+'|'+number+nameSeparator+'(?:[%$€£]|руб\\.|'+units+')|'+number+'\\s*[:–—−-]\\s*'+number, 'iu')
+};
+// Article tables and charts also display standalone and locale-grouped numbers.
+const grouped = '(?:\\d{1,3}(?:[ .,  ]\\d{2,3})*[ .,  ]\\d{3}(?:[.,]\\d+)?|'+number+')';
+const sign = '[+−-]?[≈~]?';
+const signed = sign+grouped;
+const articleUnits = '(?:'+units+'|ч|мин|сек|h|min|sec|seg|s|oras|detik|giây|sekund[ae]?|सेकंड|वินาที|(?:sa|dk|sn|ชม)\\.)';
+const articleValues = sign+'(?:[%$€£]'+nameSeparator+')?'+grouped+
+  '(?:\\s*[:–—−-]\\s*'+signed+'|'+nameSeparator+'(?:[%$€£]|руб\\.|'+articleUnits+'))?';
+const homeAtoms = new RegExp(names.source+'|'+values,'giu');
+const wordEdge = '[\\p{L}\\p{M}\\p{N}_]';
+const guideAtoms = new RegExp('(?<!'+wordEdge+')('+Object.values(protectionRegistry).map(r=>r.source).join('|')+')(?!'+wordEdge+')','giu');
+const articleAtoms = new RegExp('(?<!'+wordEdge+')('+protectionRegistry.brands.source+'|'+
+  protectionRegistry.terms.source+'|'+articleValues+')(?!'+wordEdge+')','giu');
+const quotedText = /«[^»]+»|“[^”]+”|„[^“]+“|"[^"\n]+"/gu;
+const compoundWord = /[\p{L}\p{M}\p{N}]+(?:[-‐‑][\p{L}\p{M}\p{N}]+)+/gu;
+
+const language = document.documentElement.lang;
+const segmenter = new Intl.Segmenter(language,{granularity:'word'});
+const sentenceSegmenter = new Intl.Segmenter(language,{granularity:'sentence'});
+const prose = 'main:not(.placeholder), dialog .legal-copy, dialog [data-panel=leader]';
+const articleMenuLabel = '.fmb-article-links > a > span:first-child';
+const textBlocks = 'p,li,blockquote,figcaption,dd,td,h1,h2,h3,h4,h5,h6,summary,.button,.step-toggle,'+
+  '.fmb-articles :is(th,[data-prose-block]),'+articleMenuLabel;
+const blocks = [...new Set([...document.querySelectorAll(prose)].flatMap(e=>[...e.querySelectorAll(textBlocks)]))].filter(e=>!e.closest(controls));
+const technicalLinks = 'a[href^="mailto:"],a[href^="tel:"]';
+const noHyphens = 'h1,h2,h3,h4,h5,h6,strong,b,button,.button';
+const scrollTabStops = new WeakSet();
+const prepared = new WeakSet();
+
+function nodesOf(block) {
+  const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  for (let node=walker.nextNode(); node; node=walker.nextNode()) {
+    const parent=node.parentElement;
+    if (parent.closest(textBlocks)===block && !parent.closest(controls)) nodes.push(node);
+  }
+  return nodes;
+}
+
+function textMap(nodes) {
+  let text='';
+  const segments=[];
+  for (const node of nodes) {
+    const from=text.length, offsets=[];
+    for(let i=0;i<node.length;i++){
+      if(node.data[i]==='\u00ad'||node.data[i]==='\u2060')continue;
+      offsets.push(i);
+      text+=node.data[i];
+    }
+    if(offsets.length)segments.push({node,from,to:text.length,offsets});
+  }
+  const point=i=>{
+    const s=segments.find(entry=>entry.from<=i&&i<entry.to);
+    return s&&{node:s.node,offset:s.offsets[i-s.from]};
+  };
+  return {text,segments,point};
+}
+
+const graphemes = new Intl.Segmenter(language);
+
+function sentencePairs(text,home,control) {
+  const starts=new Set([...sentenceSegmenter.segment(text)].slice(1).map(x=>x.index));
+  if(!home)starts.add(0);
+  // Quoted endings are not segmented uniformly in all engines.
+  for(const m of text.matchAll(/(?:\.[»”"’')\]]*\s+|[!?।॥。！？][»”"’')\]]*\s*)(?=[¿¡«“„"‘'(\[]*[\p{Lu}\p{Script=Thai}\p{Script=Devanagari}])/gu)){
+    starts.add(m.index+m[0].length);
+  }
+  if(!home)for(const m of text.matchAll(/…[»”"'’)\]]*\s+(?=[¿¡«“„"'(\[]*[\p{Lu}\p{Script=Thai}\p{Script=Devanagari}])/gu))starts.add(m.index+m[0].length);
+  const abbrev=/(?:^|[^\p{L}])(?:т\.\s*[едкпнч]|г|ул|им|рис|стр|см|др|пр|мин|макс|руб|mr|mrs|ms|dr|prof|jr|sr|no|fig|vs|etc|e\.g|i\.e|p\. ej|p\. ex|srta|ud|dra|örn|bkz|vb|mis|dll|dsb|v\.v)\.$/iu;
+  const words=[...segmenter.segment(text)].filter(x=>x.isWordLike),pairs=new Map();
+  for(const start of starts){
+    const previous=text.slice(0,start).trimEnd().replace(/[»”"’')\]]+$/u,'');
+    if(start&&(!/[.!?…。।॥！？]$/u.test(previous)||abbrev.test(previous)||/(?:^|\s)\p{Lu}\.$/u.test(previous)))continue;
+    const i=words.findIndex(w=>w.index>=start);
+    if(i<0||i+1>=words.length)continue;
+    const [first,next]=words.slice(i,i+2),size=(first.segment.normalize('NFC').match(/\p{L}/gu)||[]).length;
+    if(!size||size>4||!/^\p{L}[\p{L}\p{M}]*$/u.test(first.segment)||!/\p{L}/u.test(next.segment))continue;
+    if(!/^[\s¿¡«“„"‘'(\[]*$/u.test(text.slice(start,first.index)))continue;
+    const separator=text.slice(first.index+first.segment.length,next.index);
+    if(!/^\s*$/u.test(separator))continue;
+    // Spaced text needs protection only through the existing separator.
+    // In unspaced scripts include the next grapheme to cover the boundary.
+    if(!separator&&!home&&!control)continue;
+    const boundary=next.index+(separator?0:graphemes.segment(next.segment).containing(0).segment.length);
+    pairs.set(first.index,{from:first.index,boundary,to:next.index+next.segment.length});
+  }
+  return [...pairs.values()];
+}
+
+function edgeThroughInline(block,node,offset,start) {
+  while(node.parentNode!==block && node.parentElement?.matches('span,b,strong,em,i,small,a') &&
+    (start?offset===0&&!node.previousSibling:offset===(node.nodeType===3?node.length:node.childNodes.length)&&!node.nextSibling)){
+    node=node.parentNode;
+    offset=start?0:node.childNodes.length;
+  }
+  return {node,offset};
+}
+
+function protect(block,map,from,to) {
+  const first=map.point(from),last=map.point(to-1);
+  if(!first||!last||first.node.parentElement.closest(technicalLinks)||last.node.parentElement.closest(technicalLinks))return;
+  // Keep the explicit internal breakpoints of responsive article phrases and dates.
+  if(first.node.parentElement.closest('.fmb-prose-keep')||last.node.parentElement.closest('.fmb-prose-keep'))return;
+  if(first.node.parentElement.closest(atomic)?.contains(last.node))return;
+  const a=edgeThroughInline(block,first.node,first.offset,true);
+  const b=edgeThroughInline(block,last.node,last.offset+1,false);
+  const range=document.createRange();
+  range.setStart(a.node,a.offset);
+  range.setEnd(b.node,b.offset);
+  if(a.node.nodeType===1&&a.node!==range.commonAncestorContainer)range.setStartBefore(a.node);
+  if(b.node.nodeType===1&&b.node!==range.commonAncestorContainer)range.setEndAfter(b.node);
+  // Static currency units are indivisible. A live match may cover only part of one.
+  if(!block.closest('.home')&&[...block.querySelectorAll('[data-money-keep]')].some(atom=>range.intersectsNode(atom)))return;
+  const common=range.commonAncestorContainer;
+  // Preserve link elements and handlers when a match straddles only part of a link.
+  if([...block.querySelectorAll('a')].some(link=>!link.contains(common)&&
+    (link.contains(range.startContainer)||link.contains(range.endContainer)))){
+    for(const wbr of block.querySelectorAll('wbr'))if(range.intersectsNode(wbr))wbr.remove();
+    for(const part of [...map.segments].reverse()){
+      const start=Math.max(from,part.from),end=Math.min(to,part.to);
+      if(start>=end)continue;
+      for(let i=end-1;i>=start;i--){
+        const offset=part.offsets[i-part.from];
+        if(i<to-1&&(i===part.to-1||/[\s\-‐/]/u.test(part.node.data[offset])))part.node.insertData(offset+1,'\u2060');
+      }
+    }
+    return;
+  }
+  const contents=range.extractContents();
+  for(const wbr of contents.querySelectorAll('wbr'))wbr.remove();
+  for(const nested of contents.querySelectorAll('.protected-name'))nested.classList.remove('protected-name');
+  const walk=document.createTreeWalker(contents,NodeFilter.SHOW_TEXT);
+  for(let n=walk.nextNode();n;n=walk.nextNode())if(n.data.includes('\u00ad'))n.data=n.data.replaceAll('\u00ad','');
+  const span=document.createElement('span');
+  span.className='protected-name';
+  span.append(contents);
+  if(!block.closest('.home')&&span.textContent.toLowerCase()==='vladimir1.com')span.classList.add('protected-domain');
+  range.insertNode(span);
+}
+
+function prepare(block) {
+  if(prepared.has(block))return;
+  prepared.add(block);
+  const clean=textMap(nodesOf(block));
+  const home=block.closest('.home');
+  // Normal project prose follows the language's line-breaking rules.
+  // Keep the approved separate homepage and control/figure policies intact.
+  const ordinaryProse=!home&&block.matches('p,li,blockquote,dd')&&
+    !block.closest('figure,table,nav,form,button,summary,.button,.step-toggle,.support-card');
+  const quotes=ordinaryProse?[]:[...clean.text.matchAll(quotedText)].map(m=>[m.index,m.index+m[0].length]);
+  const matcher=block.closest('.fmb-articles')?articleAtoms:home?homeAtoms:guideAtoms;
+  const hits=[...clean.text.matchAll(matcher)].map(m=>[m.index,m.index+m[0].length]);
+  for (const [from,to] of quotes) {
+    for (const word of segmenter.segment(clean.text.slice(from,to))) {
+      if (word.isWordLike) hits.push([from+word.index, from+word.index+word.segment.length]);
+    }
+  }
+  const sentences=home&&block.matches('p,li,blockquote,figcaption,dd,td,summary,h1,h2,h3,h4,h5,h6,'+articleMenuLabel)
+    ?sentencePairs(clean.text,home,block.matches('summary,button,.button,'+articleMenuLabel)):[];
+  // The approved home layout already forbids hyphenation within all words.
+  if(home)hits.push(...sentences.map(({from,to})=>[from,to]));
+  for(const m of clean.text.matchAll(compoundWord)){
+    const end=m.index+m[0].length;
+    if(home||(!ordinaryProse&&clean.point(m.index)?.node.parentElement.closest(noHyphens))||quotes.some(([a,b])=>a<=m.index&&m.index<b)||
+       (home&&hits.some(([a,b])=>a<end&&m.index<b)))hits.push([m.index,end]);
+  }
+  for(const e of home?block.querySelectorAll(atomic):[]){
+    const segments=clean.segments.filter(x=>e.contains(x.node));
+    if(!segments.length)continue;
+    const from=segments[0].from,to=segments.at(-1).to;
+    if(hits.some(([a,b])=>a<to&&from<b))hits.push([from,to]);
+  }
+  const merged=[];
+  for(const [a,b] of hits.sort((x,y)=>x[0]-y[0]||y[1]-x[1])){
+    const last=merged.at(-1);
+    if(last&&a<last[1]){if(home)last[1]=Math.max(last[1],b);}
+    else merged.push([a,b]);
+  }
+  for(const [a,b] of merged.reverse())protect(block,clean,a,b);
+
+}
+
+const context=document.createElement('canvas').getContext('2d');
+const lineReserve=.25;
+const spaceReserve=1/16;
+
+function textPieces(block, spaceWidths) {
+  return nodesOf(block).flatMap(node=>{
+    const fontSpace=node.parentElement.closest('.guide-inline-scroll')?0:normalSpace(node.parentElement, spaceWidths);
+    const parts=[];
+    for(const match of node.data.matchAll(/ +|[^ ]+/g)){
+      const start=match.index,end=start+match[0].length;
+      parts.push({node,start,end,space:match[0][0]===' ',normal:fontSpace});
+    }
+    return parts;
+  });
+}
+
+function normalSpace(element, spaceWidths) {
+  const font=getComputedStyle(element).font;
+  if(!spaceWidths.has(font)){
+    context.font=font;
+    spaceWidths.set(font,context.measureText(' ').width);
+  }
+  return spaceWidths.get(font);
+}
+
+function lineLayout(pieces,start=0) {
+  const range=document.createRange(),lines=[];
+  for(let index=start;index<pieces.length;index++){
+    const piece=pieces[index];
+    range.setStart(piece.node,piece.start);
+    range.setEnd(piece.node,piece.end);
+    const fragments=[...range.getClientRects()].filter(rect=>rect.width>.02&&rect.height);
+    for(const rect of fragments){
+      const middle=(rect.top+rect.bottom)/2;
+      let line=lines.at(-1);
+      if(!line||Math.abs(line.middle-middle)>=Math.min(line.height,rect.height)*.5){
+        line={middle,height:rect.height,left:Infinity,right:-Infinity,firstWord:-1,word:-1,fragment:0,gaps:[]};
+        lines.push(line);
+      }
+      if(piece.space){
+        line.gaps.push({piece,rect});
+      }else if(piece.node.data.trim()){
+        line.left=Math.min(line.left,rect.left);
+        line.right=Math.max(line.right,rect.right);
+        if(line.firstWord<0)line.firstWord=index;
+        line.word=index;
+        line.fragment=rect.width;
+        line.split=fragments.length>1;
+      }
+    }
+  }
+  return lines.filter(line=>line.word>=0);
+}
+
+function planSpacing(block,pieces,retry=false,start=0) {
+  const css=getComputedStyle(block);
+  const box=block.getBoundingClientRect();
+  const edge=box.right-parseFloat(css.borderRightWidth)-parseFloat(css.paddingRight);
+  const width=edge-box.left-parseFloat(css.borderLeftWidth)-parseFloat(css.paddingLeft);
+  const lines=lineLayout(pieces,start),changes=new Map();
+  for(const line of lines.slice(0,-1)){
+    const slack=edge-line.right-(retry?3:lineReserve);
+    if(slack<=0)continue;
+    const gaps=line.gaps.filter(({rect})=>rect.left>line.left&&rect.right<line.right);
+    const room=gaps.map(({piece,rect})=>Math.max(0,piece.normal*1.5-rect.width-(retry ? .1875 : spaceReserve)));
+    const total=room.reduce((sum,value)=>sum+value,0);
+    if(!total)continue;
+    const share=Math.min(1,slack/total);
+    for(const [index,{piece}] of gaps.entries()){
+      const pixels=Math.floor(64*room[index]*share)/64;
+      if(pixels>0)changes.set(piece,pixels+'px');
+    }
+  }
+  return {block,pieces,lines,changes,edge,width};
+}
+
+function sameEnding(a,b) {
+  return a.word===b.word&&a.split===b.split&&(!a.split||Math.abs(a.fragment-b.fragment)<1.5);
+}
+
+function lastFragment(piece,line) {
+  const value=piece.node.data.slice(piece.start,piece.end);
+  const units=[...graphemes.segment(value)];
+  const range=document.createRange();
+  let from=0,to=units.length;
+  while(from<to){
+    const i=(from+to)>>1;
+    const offset=piece.start+units[i].index;
+    range.setStart(piece.node,offset);
+    range.setEnd(piece.node,offset+units[i].segment.length);
+    const box=range.getBoundingClientRect();
+    if(box.top+box.height/2<line.middle-line.height*.5)from=i+1;
+    else to=i;
+  }
+  return value.slice(units[from]?.index??value.length);
+}
+
+function ending({lines,pieces}) {
+  if(lines.length<2)return {single:false,short:false};
+  const last=lines.at(-1);
+  if(last.gaps.some(({rect})=>rect.left>last.left&&rect.right<last.right))return {single:false,short:false};
+  const first=pieces[last.firstWord];
+  const previousWord=lines.at(-2).word;
+  const splitPiece=previousWord===last.firstWord;
+  const continuation=splitPiece;
+  const piecesOnLast=pieces.slice(last.firstWord,last.word+1);
+  const text=piecesOnLast.map((piece,i)=>i===0&&splitPiece?lastFragment(piece,last):piece.node.data.slice(piece.start,piece.end)).join('');
+  let words=0,letters=0;
+  for(const part of segmenter.segment(text)){
+    if(!part.isWordLike)continue;
+    if(++words>1)return {single:false,short:false};
+    letters=(part.segment.normalize('NFC').match(/\p{L}/gu)||[]).length;
+  }
+  return {single:words===1,short:words===1&&continuation&&letters<4&&language!=='vi'&&
+    /^[\p{Script=Latin}\p{Script=Cyrillic}\p{M}\p{P}]+$/u.test(text)&&
+    !first.node.parentElement.closest(atomic+','+noHyphens+','+technicalLinks)};
+}
+
+function remainingGap(plan,line) {
+  const extra=line.gaps.reduce((total,{piece})=>total+(parseFloat(plan.changes.get(piece))||0),0);
+  return Math.max(0,plan.edge-line.right-extra);
+}
+
+function layoutScore(plan) {
+  const gaps=plan.lines.slice(0,-1).map(line=>remainingGap(plan,line));
+  let score=0;
+  const limit=.15*plan.width;
+  for(const gap of gaps)score+=gap+2*Math.max(0,gap-limit);
+  return {score,worst:Math.max(0,...gaps),gaps};
+}
+
+const tailGaps=new WeakMap();
+
+function resetTail(block) {
+  const gap=tailGaps.get(block);
+  if(!gap)return;
+  gap.inserted[0].replaceWith(gap.original);
+  for(const node of gap.inserted.slice(1))node.remove();
+  tailGaps.delete(block);
+}
+
+function holdPiece({block,pieces},index,start,end) {
+  const target=pieces[index],node=target.node;
+  const span=document.createElement('span');
+  span.style.whiteSpace='nowrap';
+  span.textContent=node.data.slice(start,end);
+  const inserted=[document.createTextNode(node.data.slice(0,start)),span,document.createTextNode(node.data.slice(end))];
+  node.replaceWith(...inserted);
+  tailGaps.set(block,{original:node,inserted});
+  return pieces.map(piece=>{
+    if(piece.node!==node)return piece;
+    if(piece===target)return {...piece,node:span.firstChild,start:0,end:end-start};
+    if(piece.end<=start)return {...piece,node:inserted[0]};
+    return {...piece,node:inserted[2],start:piece.start-end,end:piece.end-end};
+  });
+}
+
+function betterEnding(plan,next,row,original) {
+  if(!next.lines.length||next.lines.length>plan.lines.length||
+    next.lines.some(line=>line.right>next.edge+.5))return false;
+  if(!plan.lines.slice(0,row).every((line,i)=>next.lines[i]&&sameEnding(line,next.lines[i])))return false;
+  const after=ending(next);
+  if(after.short&&!original.short)return false;
+  const beforeScore=layoutScore(plan),afterScore=layoutScore(next);
+  const limit=Math.max(.15*plan.width,beforeScore.worst+.03*plan.width);
+  const repairedShort=original.short&&!after.short;
+  const lastBefore=plan.lines.at(-1),lastAfter=next.lines.at(-1);
+  const repairedTiny=lastBefore.right-lastBefore.left<.12*plan.width&&lastAfter.right-lastAfter.left>=.12*next.width;
+  if(afterScore.worst>limit)return false;
+  if(repairedShort&&afterScore.gaps.some((gap,i)=>gap>beforeScore.gaps[i]+.02*plan.width))return false;
+  const cost=afterScore.score-beforeScore.score-(plan.lines.length-next.lines.length)*.1*plan.width;
+  if(cost<-.5)return true;
+  return (repairedShort||repairedTiny)&&cost<=.17*plan.width;
+}
+
+function trialBoundaries(plan,original,quality) {
+  const rows=plan.lines;
+  if(rows.length<2)return [];
+  const last=rows.length-1;
+  const worst=quality.gaps.indexOf(quality.worst)+1;
+  // Restrict the search to two plausible local changes.
+  const indices=original.single?[last,Math.max(1,last-1)]:[worst];
+  const boundaries=[...new Set(indices)].flatMap(i=>{
+    const first=rows[i].firstWord;
+    if(rows[i-1].word===first&&!original.short)return [];
+    const index=first-1;
+    const gap=plan.pieces[index];
+    if(!gap?.space||gap.node.parentElement.closest(atomic))return [];
+    return [{index,start:gap.start,end:gap.end,row:Math.max(0,i-2)}];
+  });
+  return boundaries;
+}
+
+function improveEndings(plans) {
+  let pending=[];
+  for(const [index,plan] of plans.entries()){
+    // Contact links may wrap internally as an emergency fallback. Do not force them
+    // onto the previous line using a temporary join elsewhere in the paragraph.
+    if(plan.lines.length<2||plan.block.querySelector(technicalLinks+',.typography-address,.address'))continue;
+    const original=ending(plan),quality=layoutScore(plan);
+    const lastLine=plan.lines.at(-1);
+    if(!original.short&&(!original.single||lastLine.right-lastLine.left>=.12*plan.width))continue;
+    const boundaries=trialBoundaries(plan,original,quality);
+    if(boundaries.length)pending.push({index,plan,original,boundaries});
+  }
+  for(let attempt=0;attempt<2&&pending.length;attempt++){
+    const trials=pending.flatMap(entry=>{
+      const boundary=entry.boundaries[attempt];
+      if(!boundary)return [];
+      const pieces=holdPiece(entry.plan,boundary.index,boundary.start,boundary.end);
+      return [{...entry,boundary,pieces}];
+    });
+    pending=[];
+    for(const {index,plan,original,boundaries,boundary,pieces} of trials){
+      let row=boundary.row;
+      // Validate a short suffix window first. Earlier rows are retained in the full check.
+      while(row>0&&plan.lines[row-1].word===plan.lines[row].firstWord)row--;
+      if(row){
+        const tail=planSpacing(plan.block,pieces,false,plan.lines[row].firstWord);
+        if(!betterEnding({...plan,lines:plan.lines.slice(row)},tail,0,original)){
+          pending.push({index,plan,original,boundaries});
+          continue;
+        }
+      }
+      const next=planSpacing(plan.block,pieces);
+      if(betterEnding(plan,next,row,original))plans[index]=next;
+      else pending.push({index,plan,original,boundaries});
+    }
+    for(const {plan:{block}} of pending)resetTail(block);
+  }
+  return plans;
+}
+
+// Trial only the existing breakpoints adjacent to an extremely short final
+// line. No dictionary breakpoint is removed from the source.
+const tailEdits=new WeakMap();
+function restoreLocalTail(block){
+  for(const [node,offset,char] of tailEdits.get(block)||[])if(node.isConnected)node.replaceData(offset,1,char);
+  tailEdits.delete(block);
+}
+function localTail(plan,spaceWidths){
+  if(plan.lines.length<2||plan.block.querySelector(technicalLinks+',.typography-address,.address'))return plan;
+  const last=plan.lines.at(-1),prev=plan.lines.at(-2);
+  if(last.right-last.left>=.12*plan.width&&!ending(plan).short)return plan;
+  const before=layoutScore(plan),range=document.createRange(),candidates=[];
+  const from=Math.max(0,prev.firstWord),to=Math.min(plan.pieces.length-1,last.firstWord);
+  for(let i=to;i>=from&&candidates.length<7;i--){
+    const piece=plan.pieces[i],node=piece.node;
+    if(node.parentElement.closest(atomic+','+technicalLinks))continue;
+    for(let j=piece.end-1;j>=piece.start&&candidates.length<7;j--){
+      const char=node.data[j];
+      if(char!==' '&&char!=='\u00ad')continue;
+      range.setStart(node,j);range.setEnd(node,j+1);
+      const rect=[...range.getClientRects()].filter(r=>r.height).at(-1);
+      const atBoundary=piece.space&&i>prev.word&&i<last.firstWord;
+      if(!atBoundary&&(!rect||Math.abs(rect.y+rect.height/2-prev.middle)>prev.height*.5))continue;
+      candidates.push([node,j,char,char===' '?'\u00a0':'\u2060']);
+    }
+  }
+  let best=null;
+  for(const mark of candidates){
+    const [node,offset,char,replacement]=mark;
+    node.replaceData(offset,1,replacement);
+    const next=planSpacing(plan.block,textPieces(plan.block,spaceWidths)),after=layoutScore(next),end=next.lines.at(-1);
+    const gain=end?(end.right-end.left)/next.width:0;
+    const cost=(after.score-before.score)/plan.width;
+    const earlier=plan.lines.slice(0,-2);
+    const sameEarlier=earlier.every((line,i)=>{const n=next.lines[i];return n&&Math.abs(line.right-n.right)<1&&Math.abs(line.left-n.left)<1;});
+    if(next.lines.length<=plan.lines.length&&sameEarlier&&next.lines.every(l=>l.right<=next.edge+.5)&&
+       !ending(next).short&&gain>=.12&&after.worst<=Math.max(.20*plan.width,before.worst+.10*plan.width)&&cost<=.24){
+      const rank=cost-Math.min(gain,.25)*.35;
+      if(!best||rank<best.rank)best={mark,rank};
+    }
+    node.replaceData(offset,1,char);
+  }
+  if(!best)return plan;
+  const [node,offset,char,replacement]=best.mark;
+  node.replaceData(offset,1,replacement);
+  tailEdits.set(plan.block,[[node,offset,char]]);
+  return planSpacing(plan.block,textPieces(plan.block,spaceWidths));
+}
+
+function preservesLines(plan) {
+  const after=lineLayout(plan.pieces);
+  return plan.lines.length===after.length&&after.every((line,i)=>
+    sameEnding(line,plan.lines[i])&&
+    line.gaps.every(({piece,rect})=>!piece.normal||rect.width<=1.5*piece.normal+.001));
+}
+
+function fitAtoms(blocksToFit) {
+  const atoms = [];
+  for (const {block} of blocksToFit) {
+    const style = getComputedStyle(block);
+    const width = block.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight);
+    if (width <= 0) continue;
+    for (const span of block.querySelectorAll(atomic)) {
+      if (span.closest('a[href^="mailto:"]') || span.matches('.typography-address,.address') || span.parentElement.closest(textBlocks)!==block) continue;
+      atoms.push({span,width});
+    }
+  }
+  for (const {span} of atoms) {
+    if (span.classList.contains('guide-inline-scroll')) span.classList.remove('guide-inline-scroll');
+  }
+  const oversizedAtoms = atoms.map(({span,width}) => Math.max(span.getBoundingClientRect().width,span.scrollWidth) > width + .5);
+  atoms.forEach(({span},index) => {
+    const oversized = oversizedAtoms[index];
+    span.classList.toggle('guide-inline-scroll', oversized);
+    if (oversized && !span.hasAttribute('tabindex')) { span.tabIndex=0; scrollTabStops.add(span); }
+    else if (!oversized && scrollTabStops.has(span)) { span.removeAttribute('tabindex'); scrollTabStops.delete(span); }
+  });
+}
+
+
+// Keep the original Text nodes so each resize starts with native line breaking.
+const formatted=new WeakMap();
+const applied=new WeakMap(),deferred=new Set();
+function hideSpacing(block) {
+  if(!block.classList.contains('prose-line-spaced'))return;
+  block.classList.remove('prose-line-spaced');
+  if(!block.classList.length)block.removeAttribute('class');
+}
+
+function restoreSpacing(block) {
+  hideSpacing(block);
+  for(const {original,inserted} of applied.get(block)??[]){
+    inserted[0].replaceWith(original);
+    for(const node of inserted.slice(1))node.remove();
+  }
+  applied.delete(block);
+}
+
+function applySpacing({block,pieces,changes}) {
+  const records=[];
+  applied.set(block,records);
+  for(let i=0;i<pieces.length;){
+    const original=pieces[i].node;
+    let j=i+1;
+    while(j<pieces.length&&pieces[j].node===original)j++;
+    const group=pieces.slice(i,j);
+    i=j;
+    if(!group.some(piece=>changes.has(piece)))continue;
+    const fragment=document.createDocumentFragment();
+    const inserted=[];
+    for(let k=0;k<group.length;){
+      const first=group[k],extra=changes.get(first);
+      let next=k+1;
+      if(!extra)while(next<group.length&&!changes.has(group[next]))next++;
+      const offset=first.start;
+      const text=document.createTextNode(original.data.slice(offset,group[next-1].end));
+      let inline=text;
+      if(extra){
+        inline=document.createElement('span');
+        inline.className='prose-space';
+        inline.style.setProperty('--prose-gap',extra);
+        inline.append(text);
+      }
+      fragment.append(inline);
+      inserted.push(inline);
+      for(const piece of group.slice(k,next)){
+        piece.node=text;
+        piece.start-=offset;
+        piece.end-=offset;
+      }
+      k=next;
+    }
+    original.replaceWith(fragment);
+    records.push({original,inserted});
+  }
+  block.classList.add('prose-line-spaced');
+}
+
+const boundedPrePaintAvailable = document.createElement('script').blocking?.supports?.('render') === true;
+
+// A real dictionary supplies every optional breakpoint. Prefer at most two
+// consecutive visible hyphens; keep a third if suppressing it would create
+// a large hole. Trials happen only as part of the existing pre-paint pass.
+const suppressedHyphens=new WeakMap();
+function restoreHyphens(block){
+  for(const [node,offset] of suppressedHyphens.get(block)||[]){
+    if(node.isConnected&&node.data[offset]==='\u2060')node.replaceData(offset,1,'\u00ad');
+  }
+  suppressedHyphens.delete(block);
+}
+function limitHyphenRuns(block,spaceWidths){
+  if(!block.textContent.includes('\u00ad'))return;
+  const kept=[],range=document.createRange(),limit=3;
+  function state(){
+    const pieces=textPieces(block,spaceWidths),lines=lineLayout(pieces);
+    const marks=new Map();
+    for(const piece of pieces){
+      if(piece.space||!piece.node.data.slice(piece.start,piece.end).includes('\u00ad'))continue;
+      for(let i=piece.start;i<piece.end;i++)if(piece.node.data[i]==='\u00ad'){
+        range.setStart(piece.node,i);range.setEnd(piece.node,i+1);
+        const rect=[...range.getClientRects()].find(q=>q.width>.1&&q.height);
+        if(!rect)continue;
+        let j=lines.findIndex(line=>Math.abs(line.middle-(rect.y+rect.height/2))<Math.min(line.height,rect.height)*.5);
+        if(j>=0)marks.set(j,{piece,offset:i});
+      }
+    }
+    let run=0,worst=0,total=0,candidate=null;
+    for(let i=0;i<lines.length-1;i++){
+      if(marks.has(i)){run++;worst=Math.max(worst,run);if(run>2){total++;if(!candidate)candidate={i,...marks.get(i)}}}else run=0;
+    }
+    return {lines,marks,worst,total,candidate};
+  }
+  const width=block.getBoundingClientRect().width;
+  function quality(st){const plan=planSpacing(block,textPieces(block,spaceWidths));const value=layoutScore(plan);return {worst:value.worst,score:value.score,tail:ending(plan),length:plan.lines.length};}
+  for(let pass=0;pass<limit;pass++){
+    const before=state();if(!before.candidate)break;
+    const original=quality(before),idx=before.candidate.i;
+    const candidates=[idx,idx-1,idx-2].map(i=>before.marks.get(i)).filter(Boolean);
+    let best=null;
+    for(const {piece,offset} of candidates){
+      const node=piece.node;
+      for(const mode of ['point','word']){
+        const changes=[];
+        for(let j=piece.start;j<piece.end;j++)if(node.data[j]==='\u00ad'&&(mode==='word'||j===offset)){node.replaceData(j,1,'\u2060');changes.push([node,j]);}
+        if(!changes.length)continue;
+        const next=state(),q=quality(next),bad=q.worst>Math.max(width*.27,original.worst+width*.12)||q.length>original.length+1||q.tail.short&&!original.tail.short;
+        const cost=(q.score-original.score)/width+(q.length-original.length)*.2+(q.tail.single&&!original.tail.single ? .15 : 0)+next.total*.45;
+        if(!bad&&next.total<before.total&&(!best||cost<best.cost))best={changes,cost};
+        for(const [n,j] of changes)n.replaceData(j,1,'\u00ad');
+      }
+    }
+    if(!best)break;
+    for(const [n,j] of best.changes)n.replaceData(j,1,'\u2060');kept.push(...best.changes);
+  }
+  if(kept.length)suppressedHyphens.set(block,kept);
+}
+
+function refreshSpacing(candidates) {
+  const pending=[],selection=document.getSelection();
+  const selected=selection&&!selection.isCollapsed&&selection.rangeCount?selection.getRangeAt(0):null;
+  const visible=[...candidates].filter(block=>{
+    const scope=block.matches('summary')?block.parentElement.parentElement:block;
+    return !scope?.closest('details:not([open])')&&block.getClientRects().length;
+  });
+  for(const block of visible){
+    if(!block.closest('.legal-copy,.fmb-articles')&&!prepared.has(block)&&!selected?.intersectsNode(block))prepare(block);
+  }
+  for(const block of visible){
+    const css=getComputedStyle(block);
+    const text=block.closest('.home')?block.textContent:block.textContent.replace(/[\u00ad\u2060]/g,'');
+    context.font=css.font;
+    const {width,actualBoundingBoxAscent,actualBoundingBoxDescent}=context.measureText(text);
+    const key=JSON.stringify([block.getBoundingClientRect().width,devicePixelRatio,css.font,
+      width,actualBoundingBoxAscent,actualBoundingBoxDescent,text]);
+    if(formatted.get(block)===key)continue;
+    if(selected?.intersectsNode(block)){
+      hideSpacing(block);
+      deferred.add(block);
+      continue;
+    }
+    deferred.delete(block);
+    const eligible=boundedPrePaintAvailable&&block.matches('p,li,blockquote,dd')&&!block.closest('.home,nav,form,button,code,pre,figure,table,.support-card,.guide-footer,.progress,.actions,[role=status]')&&!block.matches(':lang(th)')&&
+      !block.querySelector('p,li,blockquote,figcaption,dd,td')&&/^(start|left)$/.test(css.textAlign);
+    pending.push({block,key,eligible});
+  }
+  for(const {block} of pending){
+    if(applied.has(block))restoreSpacing(block);
+    resetTail(block);
+    restoreLocalTail(block);
+    restoreHyphens(block);
+  }
+  fitAtoms(pending.filter(({block})=>!block.closest('.legal-copy,.fmb-articles')));
+  const spaceWidths=new Map();
+  const layouts=pending.filter(({eligible})=>eligible).map(({block})=>{limitHyphenRuns(block,spaceWidths);return planSpacing(block,textPieces(block, spaceWidths));});
+  const plans=improveEndings(layouts.map(plan=>localTail(plan,spaceWidths))).filter(plan=>plan.changes.size);
+  for(const plan of plans)applySpacing(plan);
+  const rejected=plans.filter(plan=>!preservesLines(plan));
+  for(const {block} of rejected)restoreSpacing(block);
+  // When engine rounding changes a break, retry with more room at the edge.
+  const retried=rejected.map(({block})=>planSpacing(block,textPieces(block, spaceWidths),true)).filter(plan=>plan.changes.size);
+  for(const plan of retried)applySpacing(plan);
+  const unsafe=retried.filter(plan=>!preservesLines(plan));
+  for(const {block} of unsafe)restoreSpacing(block);
+  for(const {block,key} of pending)formatted.set(block,key);
+}
+// Roll back reversible layout trials if a measurement fails mid-pass.
+function safelyRefresh(candidates) {
+  try {
+    refreshSpacing(candidates);
+  } catch (error) {
+    for(const block of candidates){
+      if(applied.has(block))restoreSpacing(block);
+      resetTail(block);
+      restoreLocalTail(block);
+      restoreHyphens(block);
+      formatted.delete(block);
+    }
+    console.error(error);
+  }
+}
+const initialized=Symbol.for('vladimir1.prose-spacing');
+if(!document[initialized]){
+  document[initialized]=true;
+  const registered=new Set(blocks),widths=new WeakMap();
+  safelyRefresh(blocks);
+
+  document.addEventListener('selectionchange',()=>{
+    if(deferred.size&&document.getSelection()?.isCollapsed)safelyRefresh(deferred);
+  });
+  const observer=new ResizeObserver(entries=>{
+    const changed=[];
+    for(const {target,borderBoxSize,contentRect} of entries){
+      const width=borderBoxSize?.[0]?.inlineSize??contentRect.width;
+      if(width&&width!==widths.get(target))changed.push(target);
+      widths.set(target,width);
+    }
+    if(changed.length)safelyRefresh(changed);
+  });
+  const projectLayout=document.body.matches('.fmb,.trading,.fmb-guide,.tc-guide');
+  for(const block of blocks){
+    if(projectLayout){
+      const width=block.getBoundingClientRect().width;
+      if(width)widths.set(block,width);
+    }
+    observer.observe(block,{box:'border-box'});
+  }
+
+  // Disclosures become measurable in the mutation microtask before the next paint.
+  const visibility=new MutationObserver(records=>{
+    const shown=new Set();
+    for(const {target} of records){
+      if(!target.matches||target.hidden||target.matches('details:not([open]),dialog:not([open])'))continue;
+      if(target.closest('.legal-copy,[data-legal-doc]')||target.matches('dialog, #faq details')){
+        const late=[...target.querySelectorAll('p,li,blockquote,dd')].filter(e=>e.closest('.legal-copy,[data-legal-doc]'));
+        for(const e of late){ if(!registered.has(e)){registered.add(e);observer.observe(e,{box:'border-box'});} shown.add(e);}
+      }
+      if(registered.has(target))shown.add(target);
+      for(const block of target.querySelectorAll(textBlocks)){
+        if(registered.has(block))shown.add(block);
+      }
+    }
+    if(shown.size)safelyRefresh(shown);
+  });
+  for(const el of document.querySelectorAll('dialog,dialog [data-panel],dialog .legal-copy,#faq details,.step-content,#completion')){
+    visibility.observe(el,{attributes:true,attributeFilter:['open','hidden'],childList:el.matches('.legal-copy,[data-legal-doc]')});
+  }
+
+  const familyName=name=>name.trim().replace(/^['"]|['"]$/g,'').toLowerCase();
+  if(!projectLayout)document.fonts.addEventListener('loadingdone',event=>{
+    const families=new Set(event.fontfaces.map(face=>familyName(face.family)));
+    if(!families.size)return;
+    const affected=blocks.filter(block=>block.getClientRects().length&&
+      getComputedStyle(block).fontFamily.split(',').some(name=>families.has(familyName(name))));
+    if(affected.length)safelyRefresh(affected);
+  });
+  let pixelRatio=devicePixelRatio;
+  window.addEventListener('resize',()=>{
+    if(pixelRatio===devicePixelRatio)return;
+    pixelRatio=devicePixelRatio;
+    safelyRefresh(blocks);
+  });
+}
+</script></head>
 <body class="guide fmb-guide tc-guide faq-page" data-page="fmb-faq"><script>if(new URLSearchParams(location.search).get('view')==='telegram'){document.documentElement.dataset.tcTelegram='';document.body.classList.add('telegram-guide');}</script>
 <main class="panel"><nav class="internal-nav mini-app-nav" aria-label="Beranda"><a class="back" href="/id/t-capital/" aria-label="Trading"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M14 8H2.5m4-4-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="back" href="/id/" aria-label="Beranda"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 7.5 8 2l6 5.5V14h-4V9.5H6V14H2Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><details class="language-picker"><summary aria-label="Pilihan bahasa"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="8" fill="#ff0000"/><rect y="8" width="24" height="8" fill="#fff"/></svg><span>ID</span></summary><nav class="language-menu"><div><a href="/ru/t-capital/faq/" lang="ru" hreflang="ru" data-lang="ru"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="5.33333" fill="#fff"/><rect y="5.33333" width="24" height="5.33333" fill="#0039a6"/><rect y="10.6667" width="24" height="5.33333" fill="#d52b1e"/></svg><span>Русский</span></a><a href="/en/t-capital/faq/" lang="en" hreflang="en" data-lang="en"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#012169" d="M0 0h24v16H0z"/><path d="m0 0 24 16M24 0 0 16" stroke="#fff" stroke-width="4"/><path d="m0 0 24 16M24 0 0 16" stroke="#c8102e" stroke-width="1.5"/><path d="M12 0v16M0 8h24" stroke="#fff" stroke-width="6"/><path d="M12 0v16M0 8h24" stroke="#c8102e" stroke-width="3"/></svg><span>English</span></a><a href="/es/t-capital/faq/" lang="es" hreflang="es" data-lang="es"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#aa151b" d="M0 0h24v16H0z"/><path fill="#f1bf00" d="M0 4h24v8H0z"/></svg><span>Español</span></a><a href="/pt-BR/t-capital/faq/" lang="pt-BR" hreflang="pt-BR" data-lang="pt-BR"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#009b3a" d="M0 0h24v16H0z"/><path fill="#ffdf00" d="m12 2 10 6-10 6L2 8z"/><circle cx="12" cy="8" r="4" fill="#002776"/><path d="M8.3 6.6q4 .1 7.4 3" fill="none" stroke="#fff" stroke-width="1"/></svg><span>Português (Brasil)</span></a><a href="/tr/t-capital/faq/" lang="tr" hreflang="tr" data-lang="tr"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#e30a17" d="M0 0h24v16H0z"/><circle cx="10" cy="8" r="5" fill="#fff"/><circle cx="11.5" cy="8" r="4" fill="#e30a17"/><path fill="#fff" d="m17 5 .8 2.1H20l-1.8 1.3.7 2.2L17 9.2l-1.9 1.4.7-2.2L14 7.1h2.2z"/></svg><span>Türkçe</span></a><a href="/fil/t-capital/faq/" lang="fil" hreflang="fil" data-lang="fil"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="8" fill="#0038a8"/><rect y="8" width="24" height="8" fill="#ce1126"/><path fill="#fff" d="m0 0 13 8L0 16z"/><circle cx="4.5" cy="8" r="2" fill="#fcd116"/><path d="M4.5 5v6m-3-3h6m-5-2 4 4m0-4-4 4" stroke="#fcd116" stroke-width=".6"/><path fill="#fcd116" d="m1.5 2 .8 1.8H.7zM1.5 12l.8 1.8H.7zM10 7l.8 1.8H9.2z"/></svg><span>Filipino</span></a><a href="/id/t-capital/faq/" lang="id" hreflang="id" data-lang="id" aria-current="page"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="8" fill="#ff0000"/><rect y="8" width="24" height="8" fill="#fff"/></svg><span>Bahasa Indonesia</span></a><a href="/ms/t-capital/faq/" lang="ms" hreflang="ms" data-lang="ms"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="1.14286" fill="#cc0001"/><rect y="1.14286" width="24" height="1.14286" fill="#fff"/><rect y="2.28571" width="24" height="1.14286" fill="#cc0001"/><rect y="3.42857" width="24" height="1.14286" fill="#fff"/><rect y="4.57143" width="24" height="1.14286" fill="#cc0001"/><rect y="5.71429" width="24" height="1.14286" fill="#fff"/><rect y="6.85714" width="24" height="1.14286" fill="#cc0001"/><rect y="8" width="24" height="1.14286" fill="#fff"/><rect y="9.14286" width="24" height="1.14286" fill="#cc0001"/><rect y="10.2857" width="24" height="1.14286" fill="#fff"/><rect y="11.4286" width="24" height="1.14286" fill="#cc0001"/><rect y="12.5714" width="24" height="1.14286" fill="#fff"/><rect y="13.7143" width="24" height="1.14286" fill="#cc0001"/><rect y="14.8571" width="24" height="1.14286" fill="#fff"/><path fill="#010066" d="M0 0h13v9H0z"/><circle cx="5" cy="4.5" r="3.2" fill="#fc0"/><circle cx="6" cy="4" r="2.7" fill="#010066"/><path fill="#fc0" d="m9 1.5.6 1.8 1.8-.6-1 1.6 1.7 1-2-.1-.2 2-.9-1.7-1.6 1 .6-1.8L6.3 4l1.9-.2z"/></svg><span>Bahasa Melayu</span></a><a href="/th/t-capital/faq/" lang="th" hreflang="th" data-lang="th"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="2.66667" fill="#a51931"/><rect y="2.66667" width="24" height="2.66667" fill="#fff"/><rect y="5.33333" width="24" height="2.66667" fill="#2d2a4a"/><rect y="8" width="24" height="2.66667" fill="#2d2a4a"/><rect y="10.6667" width="24" height="2.66667" fill="#fff"/><rect y="13.3333" width="24" height="2.66667" fill="#a51931"/></svg><span>ไทย</span></a><a href="/vi/t-capital/faq/" lang="vi" hreflang="vi" data-lang="vi"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#da251d" d="M0 0h24v16H0z"/><path fill="#ff0" d="m12 3 1.2 3.8h4L14 9.1l1.2 3.8-3.2-2.4-3.2 2.4L10 9.1 6.8 6.8h4z"/></svg><span>Tiếng Việt</span></a><a href="/hi/t-capital/faq/" lang="hi" hreflang="hi" data-lang="hi"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="5.33333" fill="#ff9933"/><rect y="5.33333" width="24" height="5.33333" fill="#fff"/><rect y="10.6667" width="24" height="5.33333" fill="#138808"/><circle cx="12" cy="8" r="2.1" fill="none" stroke="#000080" stroke-width=".5"/><path d="M12 6v4m-2-2h4m-3.4-1.4 2.8 2.8m0-2.8-2.8 2.8" stroke="#000080" stroke-width=".35"/></svg><span>हिन्दी</span></a></div></nav></details></nav>
 <h1>Tanya jawab tentang <span class="protected-name">T-Capital</span></h1>
 <section id="faq">
 <details class="faq-topic" name="faq-topics"><summary><span>Tentang proyek</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="faq-questions">
 <details name="faq-topic-1"><summary><span>Apa itu <span class="protected-name">T-Capital</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p><span class="protected-name">T-Capital</span> adalah proyek copytrading yang didasarkan pada minat pribadi penulis untuk berdagang di pasar keuangan.</p>
-<p>Penggagas proyek melakukan trading dengan dana sendiri, menggunakan analisis pasar yang menyeluruh dan prinsip pengelolaan modal yang telah ditetapkan.</p>
-<p>Bagian publik dari proyek ini dimaksudkan untuk menunjukkan hasil perdagangan dan memberikan kesempatan kepada orang-orang yang berkepentingan untuk memproduksikan operasi perdagangan sendiri melalui sistem copytrading.</p>
+<p><span class="protected-name">T-Capital</span> ada­lah pro­yek cop­y­tra­ding yang di­da­sar­kan pa­da mi­nat pri­ba­di pe­nu­lis un­tuk ber­da­gang di pa­sar ke­u­ang­an.</p>
+<p>Peng­ga­gas pro­yek me­la­ku­kan tra­ding de­ng­an da­na sen­di­ri, meng­gu­na­kan ana­li­sis pa­sar yang me­nye­lu­r­uh dan prin­sip pe­nge­lo­la­an mo­dal yang te­lah di­te­tap­kan.</p>
+<p>Ba­gi­an pub­lik da­ri pro­yek ini di­mak­sud­kan un­tuk me­nun­juk­kan ha­sil per­da­gang­an dan mem­be­ri­kan ke­sem­pat­an ke­pa­da orang-orang yang ber­ke­pen­ting­an un­tuk mem­pro­duk­si­kan ope­ra­si per­da­gang­an sen­di­ri me­la­lui sis­tem cop­y­tra­ding.</p>
 </div></details>
 <details name="faq-topic-1"><summary><span>Bagaimana <span class="protected-name">T-Capital</span> berbeda dari proyek lain?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Perbedaan utama <span class="protected-name">T-Capital</span> adalah dalam filsafat proyek:</p>
+<p>Per­be­da­an uta­ma <span class="protected-name">T-Capital</span> ada­lah da­lam fil­sa­fat pro­yek:</p>
 <ul>
-<li>Kehadiran proyek tidak tergantung pada jumlah peserta, jumlah modal mereka, gaji yang diterima dan kerjasama dengan broker tertentu.</li>
-<li>Perdagangan dilakukan atas dana dan kepentingan penulis.</li>
-<li>Demonstrasi publik hasil perdagangan bersifat informasi dan pengenalan.</li>
-<li>Inisiatif untuk menghubungkan hanya berasal dari pihak yang berkepentingan.</li>
-<li>Mendapatkan hadiah adalah hasil dari minat pribadi penulis, bukan tujuan pembuatan proyek.</li>
+<li>Ke­ha­dir­an pro­yek ti­dak ter­gan­tung pa­da jum­lah pe­ser­ta, jum­lah mo­dal me­re­ka, ga­ji yang di­te­ri­ma dan ker­ja­sama de­ng­an bro­ker ter­ten­tu.</li>
+<li>Per­da­gang­an di­la­ku­kan atas da­na dan ke­pen­ting­an pe­nu­lis.</li>
+<li>De­mon­s­tra­si pub­lik ha­sil per­da­gang­an ber­si­fat in­for­ma­si dan pe­nge­nal­an.</li>
+<li>Ini­si­a­tif un­tuk meng­hu­bung­kan ha­nya ber­a­sal da­ri pi­hak yang ber­ke­pen­ting­an.</li>
+<li>Men­da­pat­kan ha­di­ah ada­lah ha­sil da­ri mi­nat pri­ba­di pe­nu­lis, bu­kan tu­ju­an pem­bu­at­an pro­yek.</li>
 </ul>
 </div></details>
 <details name="faq-topic-1"><summary><span>Mengapa ada pemberian <span class="protected-name" data-money-keep>30%</span> untuk penulis?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Penghargaan penulis disediakan untuk kemungkinan penggunaan praktis hasil kerja intelektual dan kegiatan perdagangan penulis.</p>
-<p>Ini membantu untuk mempertahankan fungsi dan pengembangan lebih lanjut proyek, termasuk biaya infrastruktur server, perangkat lunak, kecerdasan buatan, dan layanan teknologi lainnya.</p>
-<p>Mendapatkan hadiah adalah hasil dari minat pribadi penulis, bukan tujuan pembuatan proyek. Keberadaan dan perkembangan <span class="protected-name">T-Capital</span> tidak bergantung pada mendapatkan penghargaan tersebut.</p>
+<p>Peng­har­ga­an pe­nu­lis di­se­di­a­kan un­tuk ke­mung­kin­an peng­gu­na­an prak­tis ha­sil ker­ja in­te­lek­tu­al dan ke­gi­at­an per­da­gang­an pe­nu­lis.</p>
+<p>Ini mem­ban­tu un­tuk mem­per­ta­han­kan fung­si dan pe­ngem­bang­an le­bih lan­jut pro­yek, ter­ma­suk bi­a­ya in­fra­struk­tur se­r­ver, pe­rang­kat lu­nak, ke­cer­das­an bu­at­an, dan la­yan­an tek­no­lo­gi la­in­nya.</p>
+<p>Men­da­pat­kan ha­di­ah ada­lah ha­sil da­ri mi­nat pri­ba­di pe­nu­lis, bu­kan tu­ju­an pem­bu­at­an pro­yek. Ke­ber­a­da­an dan per­kem­bang­an <span class="protected-name">T-Capital</span> ti­dak ber­gan­tung pa­da men­da­pat­kan peng­har­ga­an ter­se­but.</p>
 </div></details>
 <details name="faq-topic-1"><summary><span>Bagaimana cara menyalin transaksi perdagangan?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Salin transaksi dilakukan melalui sistem <span class="protected-name">Share4you</span> dari broker <span class="protected-name">Markets4you</span>.</p>
-<p>Operasi perdagangan yang dilakukan di akun pribadi penulis akan diputar kembali secara otomatis di akun perdagangan Anda, mengingat jumlah modal perdagangan dan perkalian salinan yang Anda tentukan.</p>
-<p>Penggunaan sistem copytrading memungkinkan orang-orang yang berkepentingan untuk mereproduksi operasi perdagangan secara mandiri tanpa mengungkapkan kekayaan intelektual penulis dan metode perdagangan non-publik.</p>
+<p>Sa­lin tran­s­ak­si di­la­ku­kan me­la­lui sis­tem <span class="protected-name">Share4you</span> da­ri bro­ker <span class="protected-name">Markets4you</span>.</p>
+<p>Ope­ra­si per­da­gang­an yang di­la­ku­kan di akun pri­ba­di pe­nu­lis akan di­pu­tar kem­ba­li se­ca­ra oto­ma­tis di akun per­da­gang­an An­da, meng­i­ng­at jum­lah mo­dal per­da­gang­an dan per­ka­li­an sa­lin­an yang An­da ten­tu­kan.</p>
+<p>Peng­gu­na­an sis­tem cop­y­tra­ding me­mung­kin­kan orang-orang yang ber­ke­pen­ting­an un­tuk me­re­pro­duk­si ope­ra­si per­da­gang­an se­ca­ra man­di­ri tan­pa meng­ung­kap­kan ke­ka­ya­an in­te­lek­tu­al pe­nu­lis dan me­to­de per­da­gang­an non-publik.</p>
 </div></details>
 <details name="faq-topic-1"><summary><span>Di bawah kondisi apa Anda bisa terhubung ke <span class="protected-name">T-Capital</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Koneksi gratis dan tidak mencakup biaya koneksi, biaya pelanggan atau pembayaran langsung lainnya kepada penulis proyek.</p>
-<p>Jika hasil keuangan yang positif diperoleh, maka akan diberikan imbalan penulis sebesar <span class="protected-name" data-money-keep>30%</span> hanya dari keuntungan baru.</p>
-<p>Broker menyelesaikan perhitungan secara otomatis berdasarkan prinsip High-Water Mark. Pembuatan kembali kerugian perdagangan sebelumnya tidak disertai dengan menghitung ulang imbalan penulis.</p>
+<p>Ko­nek­si gra­tis dan ti­dak men­ca­kup bi­a­ya ko­nek­si, bi­a­ya pe­lang­gan atau pem­ba­yar­an lang­sung la­in­nya ke­pa­da pe­nu­lis pro­yek.</p>
+<p>Ji­ka ha­sil ke­u­ang­an yang po­si­tif di­per­o­leh, ma­ka akan di­be­ri­kan im­bal­an pe­nu­lis se­be­sar <span class="protected-name" data-money-keep>30%</span> ha­nya da­ri ke­un­tung­an ba­ru.</p>
+<p>Bro­ker me­nye­le­sai­kan per­hi­tung­an se­ca­ra oto­ma­tis ber­da­sar­kan prin­sip High-Water Mark. Pem­bu­at­an kem­ba­li ke­ru­gi­an per­da­gang­an se­be­lum­nya ti­dak di­ser­tai de­ng­an meng­hi­tung ulang im­bal­an pe­nu­lis.</p>
 </div></details>
 <details name="faq-topic-1"><summary><span>Berapa jumlah yang disarankan untuk memulai perdagangan?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Modal perdagangan penulis adalah <span class="protected-name" data-money-keep>$ 1.000</span>.</p>
-<p>Untuk mematuhi parameter manajemen risiko yang diatur dalam strategi trading, sangat dianjurkan untuk menggunakan deposit trading minimal <span class="protected-name" data-money-keep>$1000</span> dan copying multiplier 1 atau kurang.</p>
-<p>Ketentuan ini dirancang agar risiko yang dihitung per transaksi tidak melebihi <span class="protected-name" data-money-keep>1%</span> dari modal trading dan total risiko posisi terbuka tidak melebihi <span class="protected-name" data-money-keep>3%</span>.</p>
-<p>Dengan menggunakan deposit yang lebih kecil, keakuratan copy proporsional dapat terganggu karena pembatasan volume posisi perdagangan minimum.</p>
+<p>Mo­dal per­da­gang­an pe­nu­lis ada­lah <span class="protected-name" data-money-keep>$ 1.000</span>.</p>
+<p>Un­tuk me­ma­tu­hi pa­ra­me­ter ma­na­je­men ri­si­ko yang di­a­tur da­lam stra­te­gi tra­ding, sa­ngat di­an­jur­kan un­tuk meng­gu­na­kan de­po­sit tra­ding mi­ni­mal <span class="protected-name" data-money-keep>$1000</span> dan cop­ying mul­tip­li­er 1 atau ku­rang.</p>
+<p>Ke­ten­tu­an ini di­r­an­cang agar ri­si­ko yang di­hi­tung per tran­s­ak­si ti­dak me­le­bihi <span class="protected-name" data-money-keep>1%</span> da­ri mo­dal tra­ding dan to­tal ri­si­ko po­si­si ter­bu­ka ti­dak me­le­bihi <span class="protected-name" data-money-keep>3%</span>.</p>
+<p>De­ng­an meng­gu­na­kan de­po­sit yang le­bih ke­cil, ke­a­ku­rat­an copy pro­por­si­o­nal da­pat ter­gang­gu ka­re­na pem­ba­tas­an vo­lu­me po­si­si per­da­gang­an mi­ni­mum.</p>
 </div></details>
 <details name="faq-topic-1"><summary><span>Di mana uangku akan berada dan siapa yang akan mengelolanya?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Semua dana ada di akun pribadi Anda di Broker <span class="protected-name">Markets4you</span>.</p>
-<p>Penulis proyek tidak perlu melakukan transfer uang. Operasi perdagangan dilakukan secara eksklusif di akun pribadi penulis, dan di akun perdagangan Anda diproduksinya dilakukan dengan sarana teknis dari broker melalui sistem copytrading.</p>
-<p>Pengelolaan modal, pilihan beban perdagangan, dan pengendalian risiko keuangan adalah tanggung jawab Anda.</p>
-<p>Penulis proyek tidak memiliki akses ke akun perdagangan pribadi dan uang tunai Anda.</p>
-<p>Broker melayani akun perdagangan, melakukan transaksi perdagangan dan melakukan transaksi keuangan. Penulis proyek tidak mewakili broker dan tidak membuat keputusan atas namanya.</p>
+<p>Se­mua da­na ada di akun pri­ba­di An­da di Bro­ker <span class="protected-name">Markets4you</span>.</p>
+<p>Pe­nu­lis pro­yek ti­dak per­lu me­la­ku­kan tran­s­fer uang. Ope­ra­si per­da­gang­an di­la­ku­kan se­ca­ra eks­klu­sif di akun pri­ba­di pe­nu­lis, dan di akun per­da­gang­an An­da dipro­duk­si­nya di­la­ku­kan de­ng­an sa­ra­na tek­nis da­ri bro­ker me­la­lui sis­tem cop­y­tra­ding.</p>
+<p>Pe­nge­lo­la­an mo­dal, pi­lih­an be­ban per­da­gang­an, dan pe­ngen­da­li­an ri­si­ko ke­u­ang­an ada­lah tang­gung ja­wab An­da.</p>
+<p>Pe­nu­lis pro­yek ti­dak me­mi­l­iki ak­ses ke akun per­da­gang­an pri­ba­di dan uang tu­nai An­da.</p>
+<p>Bro­ker me­la­yani akun per­da­gang­an, me­la­ku­kan tran­s­ak­si per­da­gang­an dan me­la­ku­kan tran­s­ak­si ke­u­ang­an. Pe­nu­lis pro­yek ti­dak me­wa­kili bro­ker dan ti­dak mem­bu­at ke­pu­tus­an atas na­ma­nya.</p>
 </div></details>
 <details name="faq-topic-1"><summary><span>Haruskah kita berdagang sendiri?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Tidak. Semua transaksi disalin secara otomatis oleh sistem broker.</p>
-<p>Anda tidak perlu melakukan analisis pasar sendiri, membuka dan menutup transaksi, atau terus mengaktifkan komputer.</p>
+<p>Ti­dak. Se­mua tran­s­ak­si di­sa­lin se­ca­ra oto­ma­tis oleh sis­tem bro­ker.</p>
+<p>An­da ti­dak per­lu me­la­ku­kan ana­li­sis pa­sar sen­di­ri, mem­bu­ka dan me­nu­tup tran­s­ak­si, atau te­rus meng­ak­tif­kan kom­pu­ter.</p>
 </div></details>
 <details name="faq-topic-1"><summary><span>Bagaimana perdagangan di <span class="protected-name">T-Capital</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Perdagangan dilakukan secara manual berdasarkan analisis komprehensif pasar keuangan.</p>
-<p>Pembukaan, pengawasan dan penutupan posisi perdagangan dilakukan sesuai dengan strategi perdagangan yang diterapkan dan aturan manajemen modal yang ditetapkan.</p>
-<p>Prinsip-prinsip dasar perdagangan dipresentasikan di bagian Trading strategy.</p>
+<p>Per­da­gang­an di­la­ku­kan se­ca­ra ma­nu­al ber­da­sar­kan ana­li­sis kom­pre­hen­sif pa­sar ke­u­ang­an.</p>
+<p>Pem­bu­ka­an, peng­a­was­an dan pe­nu­tup­an po­si­si per­da­gang­an di­la­ku­kan se­su­ai de­ng­an stra­te­gi per­da­gang­an yang di­te­rap­kan dan atur­an ma­na­je­men mo­dal yang di­te­tap­kan.</p>
+<p>Prinsip-prinsip da­sar per­da­gang­an dip­re­sen­ta­si­kan di ba­gi­an Tra­ding stra­tegy.</p>
 </div></details>
 <details name="faq-topic-1"><summary><span>Apakah mungkin untuk bekerja sama secara individual dengan penulis proyek?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p><span class="protected-name">T-Capital</span> didasarkan pada minat pribadi penulis perdagangan di pasar keuangan. Kerjasama individu bukanlah arah utama proyek, namun proposal menarik dapat dipertimbangkan secara terpisah.</p>
-<p>Kemungkinan interaksi individu dipertimbangkan dengan modal perdagangan sendiri dari <span class="protected-name" data-money-keep>$ 50.000</span>.</p>
-<p>Anda dapat mengirim penawaran melalui support@vladimir1.com.</p>
-<p>Pertimbangan proposal tidak berarti persetujuan kerja sama yang wajib dan tidak menjanjikan transfer dana kepada penulis atau pengelolaan modal peserta.</p>
+<p><span class="protected-name">T-Capital</span> di­da­sar­kan pa­da mi­nat pri­ba­di pe­nu­lis per­da­gang­an di pa­sar ke­u­ang­an. Ker­ja­sama in­di­vi­du bu­kan­lah arah uta­ma pro­yek, na­mun propo­sal me­na­rik da­pat di­per­tim­bang­kan se­ca­ra ter­pi­sah.</p>
+<p>Ke­mung­kin­an in­ter­ak­si in­di­vi­du di­per­tim­bang­kan de­ng­an mo­dal per­da­gang­an sen­di­ri da­ri <span class="protected-name" data-money-keep>$ 50.000</span>.</p>
+<p>An­da da­pat me­ngir­im pe­na­war­an me­la­lui support@vladimir1.com.</p>
+<p>Per­tim­bang­an propo­sal ti­dak ber­ar­ti per­se­tu­ju­an ker­ja sa­ma yang wa­jib dan ti­dak men­jan­ji­kan tran­s­fer da­na ke­pa­da pe­nu­lis atau pe­nge­lo­la­an mo­dal pe­ser­ta.</p>
 </div></details>
 </div></details>
 <details class="faq-topic" name="faq-topics"><summary><span>Penyambungan</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="faq-questions">
 <details name="faq-topic-2"><summary><span>Bagaimana cara terhubung ke <span class="protected-name">T-Capital</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Untuk menghubungkan harus dilakukan tiga langkah:</p>
+<p>Un­tuk meng­hu­bung­kan ha­rus di­la­ku­kan ti­ga lang­kah:</p>
 <ul>
-<li>Daftarkan diri di Broker <span class="protected-name">Markets4you</span>.</li>
-<li>Periksa.</li>
-<li>Mengatur aturan penyaluran, membuat akun perdagangan dan melengkapi dengan cara yang nyaman.</li>
+<li>Daf­tar­kan di­ri di Bro­ker <span class="protected-name">Markets4you</span>.</li>
+<li>Pe­rik­sa.</li>
+<li>Meng­a­tur atur­an pe­nya­lur­an, mem­bu­at akun per­da­gang­an dan me­leng­kapi de­ng­an ca­ra yang nya­man.</li>
 </ul>
-<p>Instruksi langkah demi langkah terperinci dapat diakses di bagian Penyambung di situs dan di <span class="protected-name">bot Telegram</span> proyek.</p>
+<p>In­struk­si lang­kah de­mi lang­kah ter­pe­rin­ci da­pat di­ak­ses di ba­gi­an Pe­nyam­bung di si­tus dan di <span class="protected-name">bot Telegram</span> pro­yek.</p>
 </div></details>
 <details name="faq-topic-2"><summary><span>Bisakah saya menggunakan akun <span class="protected-name">Markets4you</span> yang ada?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Jika Anda sudah memiliki kantor pribadi di Broker <span class="protected-name">Markets4you</span>, Anda tidak perlu mendaftar kembali.</p>
-<p>Masuk ke akun yang ada dan terus terhubung sesuai instruksi.</p>
+<p>Ji­ka An­da su­dah me­mi­l­iki kan­tor pri­ba­di di Bro­ker <span class="protected-name">Markets4you</span>, An­da ti­dak per­lu men­daf­tar kem­ba­li.</p>
+<p>Ma­suk ke akun yang ada dan te­rus ter­hu­bung se­su­ai in­struk­si.</p>
 </div></details>
 <details name="faq-topic-2"><summary><span>Bisakah saya terhubung melalui broker lain?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Ya. Kemungkinan untuk terhubung melalui broker lain dipertimbangkan dalam rangka interaksi individu dengan modal perdagangan sendiri dari <span class="protected-name" data-money-keep>$ 50.000</span>.</p>
-<p>Kemampuan dan kondisi teknis akan dibahas secara individu.</p>
+<p>Ya. Ke­mung­kin­an un­tuk ter­hu­bung me­la­lui bro­ker la­in di­per­tim­bang­kan da­lam rang­ka in­ter­ak­si in­di­vi­du de­ng­an mo­dal per­da­gang­an sen­di­ri da­ri <span class="protected-name" data-money-keep>$ 50.000</span>.</p>
+<p>Ke­mam­pu­an dan kon­di­si tek­nis akan di­ba­has se­ca­ra in­di­vi­du.</p>
 </div></details>
 <details name="faq-topic-2"><summary><span>Apa jenis akun perdagangan yang digunakan di <span class="protected-name">T-Capital</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Transaksi disalin melalui akun trading <span class="protected-name">Classic Pro</span> dalam dolar AS dengan leverage 1:2000.</p>
-<p>Jenis akun yang diperlukan dibuat saat terhubung ke salinan.</p>
-<p>Deposit perdagangan yang direkomendasikan mulai dari <span class="protected-name" data-money-keep>$ 1.000</span>.</p>
+<p>Tran­s­ak­si di­sa­lin me­la­lui akun tra­ding <span class="protected-name">Classic Pro</span> da­lam do­lar AS de­ng­an le­vera­ge 1:2000.</p>
+<p>Je­nis akun yang di­per­lu­kan di­bu­at sa­at ter­hu­bung ke sa­lin­an.</p>
+<p>De­po­sit per­da­gang­an yang di­r­e­ko­men­da­si­kan mu­lai da­ri <span class="protected-name" data-money-keep>$ 1.000</span>.</p>
 </div></details>
 <details name="faq-topic-2"><summary><span>Bisakah saya menghubungkan beberapa akun perdagangan?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Ya. Dalam satu kantor pribadi <span class="protected-name">Markets4you</span> Anda dapat menghubungkan beberapa akun perdagangan dengan jumlah deposit individu dan perkalian salinan.</p>
-<p>Untuk setiap akun, ada aturan penyalinan yang berbeda.</p>
+<p>Ya. Da­lam sa­tu kan­tor pri­ba­di <span class="protected-name">Markets4you</span> An­da da­pat meng­hu­bung­kan be­be­ra­pa akun per­da­gang­an de­ng­an jum­lah de­po­sit in­di­vi­du dan per­ka­li­an sa­lin­an.</p>
+<p>Un­tuk se­ti­ap akun, ada atur­an pe­nya­li­nan yang ber­be­da.</p>
 </div></details>
 <details name="faq-topic-2"><summary><span>Apakah harus terhubung ke <span class="protected-name">bot Telegram</span> <span class="protected-name">T-Capital</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Tidak, penyalinan transaksi dilakukan di pihak broker dan tidak bergantung pada penggunaan <span class="protected-name">bot Telegram</span>.</p>
-<p><span class="protected-name">Bot Telegram</span> menyediakan akses ke instruksi koneksi, strategi trading, monitoring, FAQ, dan konsultan AI.</p>
+<p>Ti­dak, pe­nya­li­nan tran­s­ak­si di­la­ku­kan di pi­hak bro­ker dan ti­dak ber­gan­tung pa­da peng­gu­na­an <span class="protected-name">bot Telegram</span>.</p>
+<p><span class="protected-name">Bot Telegram</span> me­nye­di­a­kan ak­ses ke in­struk­si ko­nek­si, stra­te­gi tra­ding, mo­ni­to­r­ing, FAQ, dan kon­sul­tan AI.</p>
 </div></details>
 <details name="faq-topic-2"><summary><span>Kapan perdagangan dimulai setelah koneksi?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Setelah membuat aturan penyalinan dan mengisi akun perdagangan, penyalinan transaksi baru akan dimulai secara otomatis.</p>
-<p>Operasi perdagangan pertama mungkin tidak segera muncul karena posisi hanya terbuka ketika kondisi pasar yang tepat terjadi.</p>
+<p>Se­te­lah mem­bu­at atur­an pe­nya­li­nan dan meng­i­si akun per­da­gang­an, pe­nya­li­nan tran­s­ak­si ba­ru akan di­mu­lai se­ca­ra oto­ma­tis.</p>
+<p>Ope­ra­si per­da­gang­an per­ta­ma mung­kin ti­dak se­ge­ra mun­cul ka­re­na po­si­si ha­nya ter­bu­ka ke­ti­ka kon­di­si pa­sar yang te­pat ter­ja­di.</p>
 </div></details>
 <details name="faq-topic-2"><summary><span>Bagaimana kita bisa memastikan bahwa koneksi sudah berjalan dengan benar?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Di akun pribadi <span class="protected-name">Markets4you</span>, buka bagian Copytrading → Peraturan copy.</p>
-<p>Dalam daftar harus ada aturan penyalinan yang dibuat dengan nama Rule No....</p>
-<p>Pastikan aturan itu aktif, berlaku untuk pemimpin <span class="protected-name">T-Capital</span> dan terhubung ke akun trading yang tepat.</p>
+<p>Di akun pri­ba­di <span class="protected-name">Markets4you</span>, bu­ka ba­gi­an Cop­y­tra­ding → Per­a­tur­an copy.</p>
+<p>Da­lam daf­tar ha­rus ada atur­an pe­nya­li­nan yang di­bu­at de­ng­an na­ma Ru­le No....</p>
+<p>Pas­ti­kan atur­an itu ak­tif, ber­la­ku un­tuk pe­mim­pin <span class="protected-name">T-Capital</span> dan ter­hu­bung ke akun tra­ding yang te­pat.</p>
 </div></details>
 <details name="faq-topic-2"><summary><span>Ke mana harus menghubungi jika ada masalah dengan koneksi?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Untuk mendaftar, mengisi akun perdagangan, dan sistem penyaluran, Anda harus menghubungi layanan dukungan broker <span class="protected-name">Markets4you</span>.</p>
-<p>Untuk pertanyaan yang terkait langsung dengan proyek <span class="protected-name">T-Capital</span>, gunakan bagian Tanya-Tanya , konsultan AI <span class="protected-name">Telegram</span>-bot atau email support@vladimir1.com.</p>
-<p>Keputusan tentang rekening dan layanan broker dibuat oleh broker.</p>
+<p>Un­tuk men­daf­tar, meng­i­si akun per­da­gang­an, dan sis­tem pe­nya­lur­an, An­da ha­rus meng­hu­bungi la­yan­an du­kung­an bro­ker <span class="protected-name">Markets4you</span>.</p>
+<p>Un­tuk per­ta­nya­an yang ter­ka­it lang­sung de­ng­an pro­yek <span class="protected-name">T-Capital</span>, gu­na­kan ba­gi­an Tanya-Tanya , kon­sul­tan AI <span class="protected-name">Telegram</span>-bot atau email support@vladimir1.com.</p>
+<p>Ke­pu­tus­an ten­tang re­ke­ning dan la­yan­an bro­ker di­bu­at oleh bro­ker.</p>
 </div></details>
 </div></details>
 <details class="faq-topic" name="faq-topics"><summary><span>Verifikasi</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="faq-questions">
 <details name="faq-topic-3"><summary><span>Apa itu verifikasi dan mengapa diperlukan?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Verifikasi prosedur konfirmasi identitas dan alamat tinggal klien yang dilakukan oleh broker <span class="protected-name">Markets4you</span> sesuai dengan persyaratan peraturan yang berlaku.</p>
-<p>Pemeriksaan dokumen dan pengambilan keputusan berdasarkan hasil verifikasi berada dalam kompetensi broker saja.</p>
+<p>Ve­ri­fi­ka­si pro­se­dur kon­fir­ma­si iden­ti­tas dan ala­mat ting­gal kli­en yang di­la­ku­kan oleh bro­ker <span class="protected-name">Markets4you</span> se­su­ai de­ng­an per­sya­rat­an per­a­tur­an yang ber­la­ku.</p>
+<p>Pe­me­rik­sa­an do­ku­men dan peng­am­bil­an ke­pu­tus­an ber­da­sar­kan ha­sil ve­ri­fi­ka­si ber­a­da da­lam kom­pe­ten­si bro­ker sa­ja.</p>
 </div></details>
 <details name="faq-topic-3"><summary><span>Dokumen apa yang diperlukan untuk mendapatkan verifikasi?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Untuk melakukan verifikasi , perlu memberikan dua dokumen:</p>
+<p>Un­tuk me­la­ku­kan ve­ri­fi­ka­si , per­lu mem­be­ri­kan dua do­ku­men:</p>
 <ul>
-<li>Dokumen identitas yang berisi foto, nama, nama dan nama ayah, jika ada. Ini bisa menjadi paspor, kartu identitas, surat izin tinggal atau hak tinggal permanen.</li>
-<li>Dokumen yang membuktikan alamat tempat tinggal, yang berisi nama dan alamat Anda.</li>
+<li>Do­ku­men iden­ti­tas yang ber­isi fo­to, na­ma, na­ma dan na­ma ayah, ji­ka ada. Ini bi­sa men­ja­di pas­por, kar­tu iden­ti­tas, su­rat izin ting­gal atau hak ting­gal per­ma­nen.</li>
+<li>Do­ku­men yang mem­buk­ti­kan ala­mat tem­pat ting­gal, yang ber­isi na­ma dan ala­mat An­da.</li>
 </ul>
-<p>Gambar dari kedua dokumen harus diberikan tanpa mengedit.</p>
-<p>Dalam beberapa kasus, broker dapat meminta dokumen atau informasi tambahan.</p>
+<p>Gam­bar da­ri ke­dua do­ku­men ha­rus di­be­ri­kan tan­pa meng­e­dit.</p>
+<p>Da­lam be­be­ra­pa ka­sus, bro­ker da­pat me­min­ta do­ku­men atau in­for­ma­si tam­ba­han.</p>
 </div></details>
 <details name="faq-topic-3"><summary><span>Dokumen apa yang cocok untuk membuktikan alamat tempat tinggal?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Untuk mengkonfirmasi alamat tinggal dapat digunakan:</p>
+<p>Un­tuk meng­kon­fir­ma­si ala­mat ting­gal da­pat di­gu­na­kan:</p>
 <ul>
-<li>Halaman paspor dengan alamat pendaftaran.</li>
-<li>Faktur utilitas.</li>
-<li>Biaya internet atau telepon.</li>
-<li>Catatan bank.</li>
-<li>Kontrak sewa apartemen.</li>
-<li>Dokumen serupa lainnya.</li>
+<li>Ha­laman pas­por de­ng­an ala­mat pen­daf­tar­an.</li>
+<li>Fak­tur uti­li­tas.</li>
+<li>Bi­a­ya in­ter­net atau te­le­pon.</li>
+<li>Ca­tat­an bank.</li>
+<li>Kon­trak se­wa apar­te­men.</li>
+<li>Do­ku­men se­ru­pa la­in­nya.</li>
 </ul>
-<p>Syarat utama dokumen harus berisi nama dan alamat tempat tinggal Anda.</p>
+<p>Sya­rat uta­ma do­ku­men ha­rus ber­isi na­ma dan ala­mat tem­pat ting­gal An­da.</p>
 </div></details>
 <details name="faq-topic-3"><summary><span>Apa yang harus dilakukan jika tagihan utilitas dibuat untuk orang lain?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Dalam hal ini, Anda dapat memberikan kontrak sewa apartemen atau dokumen serupa lainnya yang membuktikan alamat tempat tinggal Anda.</p>
+<p>Da­lam hal ini, An­da da­pat mem­be­ri­kan kon­trak se­wa apar­te­men atau do­ku­men se­ru­pa la­in­nya yang mem­buk­ti­kan ala­mat tem­pat ting­gal An­da.</p>
 </div></details>
 <details name="faq-topic-3"><summary><span>Bagaimana jika alamat tempat tinggal yang sebenarnya berbeda dengan alamat pendaftaran di paspor?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Saat melakukan verifikasi, Anda harus menunjukkan informasi yang benar tentang tempat tinggal dan mengkonfirmasi dengan dokumen yang relevan.</p>
-<p>Opsi konfirmasi alamat yang diizinkan ditentukan oleh persyaratan broker.</p>
+<p>Sa­at me­la­ku­kan ve­ri­fi­ka­si, An­da ha­rus me­nun­juk­kan in­for­ma­si yang be­nar ten­tang tem­pat ting­gal dan meng­kon­fir­ma­si de­ng­an do­ku­men yang re­le­van.</p>
+<p>Op­si kon­fir­ma­si ala­mat yang di­i­zin­kan di­ten­tu­kan oleh per­sya­rat­an bro­ker.</p>
 </div></details>
 <details name="faq-topic-3"><summary><span>Bagaimana jika negara saya tidak terdaftar?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Hubungi layanan dukungan <span class="protected-name">Markets4you</span> untuk informasi tentang pendaftaran dan layanan pelanggan di negara Anda.</p>
-<p>Pada saat mendaftar, Anda harus menunjukkan informasi yang akurat tentang negara tempat tinggal.</p>
+<p>Hu­bungi la­yan­an du­kung­an <span class="protected-name">Markets4you</span> un­tuk in­for­ma­si ten­tang pen­daf­tar­an dan la­yan­an pe­lang­gan di ne­ga­ra An­da.</p>
+<p>Pa­da sa­at men­daf­tar, An­da ha­rus me­nun­juk­kan in­for­ma­si yang aku­rat ten­tang ne­ga­ra tem­pat ting­gal.</p>
 </div></details>
 <details name="faq-topic-3"><summary><span>Berapa lama waktu untuk verifikasi?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Panjang pemeriksaan tergantung pada negara tempat tinggal, dokumen yang diberikan, jumlah layanan verifikasi dan kebutuhan pemeriksaan tambahan.</p>
-<p>Waktu verifikasi ditentukan oleh broker dan tidak dapat dijamin oleh <span class="protected-name">T-Capital</span>.</p>
+<p>Pan­jang pe­me­rik­sa­an ter­gan­tung pa­da ne­ga­ra tem­pat ting­gal, do­ku­men yang di­be­ri­kan, jum­lah la­yan­an ve­ri­fi­ka­si dan ke­bu­tuh­an pe­me­rik­sa­an tam­ba­han.</p>
+<p>Wak­tu ve­ri­fi­ka­si di­ten­tu­kan oleh bro­ker dan ti­dak da­pat di­ja­min oleh <span class="protected-name">T-Capital</span>.</p>
 </div></details>
 <details name="faq-topic-3"><summary><span>Bagaimana jika broker menolak dokumen saya?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Cari tahu alasan penolakan di kantor pribadi broker dan selesaikan kekurangan tersebut.</p>
-<p>Alasan penolakan dapat menjadi kualitas gambar yang kurang, data yang tidak lengkap, ketidakcocokan data pribadi atau kedaluwarsa dokumen.</p>
-<p>Jika alasan penolakan tidak jelas, hubungi layanan dukungan <span class="protected-name">Markets4you</span>.</p>
+<p>Ca­ri ta­hu alas­an pe­no­lak­an di kan­tor pri­ba­di bro­ker dan se­le­sai­kan ke­ku­rang­an ter­se­but.</p>
+<p>Alas­an pe­no­lak­an da­pat men­ja­di ku­a­li­tas gam­bar yang ku­rang, da­ta yang ti­dak leng­kap, ke­ti­dak­co­cok­an da­ta pri­ba­di atau ke­da­lu­war­sa do­ku­men.</p>
+<p>Ji­ka alas­an pe­no­lak­an ti­dak je­las, hu­bungi la­yan­an du­kung­an <span class="protected-name">Markets4you</span>.</p>
 </div></details>
 <details name="faq-topic-3"><summary><span>Haruskah saya menyerahkan dokumen ke <span class="protected-name">T-Capital</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Tidak, semua dokumen hanya diberikan melalui antarmuka resmi broker <span class="protected-name">Markets4you</span>.</p>
-<p>Penulis proyek tidak meminta dokumen identitas, kata sandi dari kantor pribadi atau kode konfirmasi.</p>
+<p>Ti­dak, se­mua do­ku­men ha­nya di­be­ri­kan me­la­lui an­tar­mu­ka res­mi bro­ker <span class="protected-name">Markets4you</span>.</p>
+<p>Pe­nu­lis pro­yek ti­dak me­min­ta do­ku­men iden­ti­tas, ka­ta san­di da­ri kan­tor pri­ba­di atau ko­de kon­fir­ma­si.</p>
 </div></details>
 <details name="faq-topic-3"><summary><span>Di mana harus mendapatkan bantuan saat melakukan verifikasi?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Untuk memeriksa dokumen dan persyaratan, hubungi layanan dukungan <span class="protected-name">Markets4you</span> secara langsung.</p>
-<p>Informasi lebih lanjut dapat Anda dapatkan dari konsultan AI <span class="protected-name">T-Capital</span> atau melalui support@vladimir1.com.</p>
-<p>Dalam beberapa kasus, dapat membantu mempercepat peninjauan melalui saluran komunikasi tambahan dengan perwakilan broker.</p>
-<p>Bantuan semacam itu tidak berarti mewakili kepentingan broker, memiliki kewenangan untuk membuat keputusan atau menjamin penyelesaian masalah.</p>
+<p>Un­tuk me­me­rik­sa do­ku­men dan per­sya­rat­an, hu­bungi la­yan­an du­kung­an <span class="protected-name">Markets4you</span> se­ca­ra lang­sung.</p>
+<p>In­for­ma­si le­bih lan­jut da­pat An­da da­pat­kan da­ri kon­sul­tan AI <span class="protected-name">T-Capital</span> atau me­la­lui support@vladimir1.com.</p>
+<p>Da­lam be­be­ra­pa ka­sus, da­pat mem­ban­tu mem­per­ce­pat pe­nin­jau­an me­la­lui sa­lur­an ko­mu­ni­ka­si tam­ba­han de­ng­an per­wa­kil­an bro­ker.</p>
+<p>Ban­tu­an se­ma­cam itu ti­dak ber­ar­ti me­wa­kili ke­pen­ting­an bro­ker, me­mi­l­iki ke­we­nang­an un­tuk mem­bu­at ke­pu­tus­an atau men­ja­min pe­nye­le­sai­an ma­sa­lah.</p>
 </div></details>
 </div></details>
 <details class="faq-topic" name="faq-topics"><summary><span>Hasil trading</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="faq-questions">
 <details name="faq-topic-4"><summary><span>Di mana saya bisa melihat hasil perdagangan <span class="protected-name">T-Capital</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Hasil perdagangan <span class="protected-name">T-Capital</span> tersedia secara terbuka.</p>
-<p>Untuk mempelajari statistik perdagangan, sejarah transaksi, pendapatan, dan perjalanannya sendiri, layanan monitoring independen <span class="protected-name">Myfxbook</span> digunakan.</p>
-<p>Pemantauan dapat diakses di bagian yang sesuai dari <span class="protected-name">bot Telegram</span> dan di situs proyek.</p>
+<p>Ha­sil per­da­gang­an <span class="protected-name">T-Capital</span> ter­se­dia se­ca­ra ter­bu­ka.</p>
+<p>Un­tuk mem­pel­a­jari sta­tis­tik per­da­gang­an, se­ja­rah tran­s­ak­si, pen­da­pat­an, dan per­ja­lan­an­nya sen­di­ri, la­yan­an mo­ni­to­r­ing in­de­pen­den <span class="protected-name">Myfxbook</span> di­gu­na­kan.</p>
+<p>Pe­man­tau­an da­pat di­ak­ses di ba­gi­an yang se­su­ai da­ri <span class="protected-name">bot Telegram</span> dan di si­tus pro­yek.</p>
 </div></details>
 <details name="faq-topic-4"><summary><span>Apa hasil <span class="protected-name">T-Capital</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Pendapatan yang sebenarnya tergantung pada kondisi pasar dan adanya peluang perdagangan yang tepat.</p>
-<p>Indikator pendapatan yang tetap dan diprediksi tidak ditetapkan.</p>
-<p>Hasil perdagangan terkini tersedia di <span class="protected-name">Myfxbook</span>.</p>
+<p>Pen­da­pat­an yang se­be­nar­nya ter­gan­tung pa­da kon­di­si pa­sar dan ada­nya pe­lu­ang per­da­gang­an yang te­pat.</p>
+<p>In­di­ka­tor pen­da­pat­an yang te­tap dan di­pre­dik­si ti­dak di­te­tap­kan.</p>
+<p>Ha­sil per­da­gang­an ter­ki­ni ter­se­dia di <span class="protected-name">Myfxbook</span>.</p>
 </div></details>
 <details name="faq-topic-4"><summary><span>Pada periode berapa sejarah perdagangan?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p><span class="protected-name">Myfxbook</span> memantau sejarah perdagangan nyata sejak Oktober 2026, ketika <span class="protected-name">T-Capital</span> mulai menyalin transaksi perdagangan publik.</p>
+<p><span class="protected-name">Myfxbook</span> me­man­tau se­ja­rah per­da­gang­an nya­ta se­jak Ok­to­ber 2026, ke­ti­ka <span class="protected-name">T-Capital</span> mu­lai me­nya­lin tran­s­ak­si per­da­gang­an pub­lik.</p>
 </div></details>
 <details name="faq-topic-4"><summary><span>Bagaimana cara menghitung keuntungan dengan mempertimbangkan penghargaan penulis?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Perhatikan contoh kondisional:</p>
+<p>Per­ha­ti­kan con­toh kon­di­si­o­nal:</p>
 <ul>
-<li>Keuntungan perdagangan <span class="protected-name" data-money-keep>$100</span>.</li>
-<li>Penghargaan penulis (<span class="protected-name" data-money-keep>30%</span>) <span class="protected-name" data-money-keep>$30</span>.</li>
-<li>Pendapatan setelah penghargaan penulis <span class="protected-name" data-money-keep>$70</span>.</li>
+<li>Ke­un­tung­an per­da­gang­an <span class="protected-name" data-money-keep>$100</span>.</li>
+<li>Peng­har­ga­an pe­nu­lis (<span class="protected-name" data-money-keep>30%</span>) <span class="protected-name" data-money-keep>$30</span>.</li>
+<li>Pen­da­pat­an se­te­lah peng­har­ga­an pe­nu­lis <span class="protected-name" data-money-keep>$70</span>.</li>
 </ul>
-<p>Perhitungan digunakan dengan syarat bahwa semua keuntungan yang diperoleh adalah keuntungan baru sesuai dengan prinsip High-Water Mark.</p>
-<p>Contoh di atas tidak memperhitungkan kewajiban pajak individu peserta dan tidak merupakan prediksi pendapatan.</p>
+<p>Per­hi­tung­an di­gu­na­kan de­ng­an sya­rat bah­wa se­mua ke­un­tung­an yang di­per­o­leh ada­lah ke­un­tung­an ba­ru se­su­ai de­ng­an prin­sip High-Water Mark.</p>
+<p>Con­toh di atas ti­dak mem­per­hi­tung­kan ke­wa­ji­b­an pa­jak in­di­vi­du pe­ser­ta dan ti­dak me­ru­pa­kan pre­dik­si pen­da­pat­an.</p>
 </div></details>
 <details name="faq-topic-4"><summary><span>Mengapa hasil akun saya mungkin berbeda dengan hasil <span class="protected-name">T-Capital</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Perbedaan dalam hasil perdagangan dapat disebabkan oleh faktor-faktor berikut:</p>
+<p>Per­be­da­an da­lam ha­sil per­da­gang­an da­pat di­se­bab­kan oleh faktor-faktor ber­i­kut:</p>
 <ul>
-<li>Ukuran deposit perdagangan.</li>
-<li>Diperkirakan oleh copying multiplier.</li>
-<li>Saat terhubung ke copying.</li>
-<li>Khususnya adalah pelaksanaan transaksi perdagangan.</li>
-<li>Pembayaran dan pengurangan dana.</li>
-<li>Menghitung hadiah penulis.</li>
+<li>Ukur­an de­po­sit per­da­gang­an.</li>
+<li>Di­per­ki­ra­kan oleh cop­ying mul­tip­li­er.</li>
+<li>Sa­at ter­hu­bung ke cop­ying.</li>
+<li>Khu­sus­nya ada­lah pe­lak­sa­na­an tran­s­ak­si per­da­gang­an.</li>
+<li>Pem­ba­yar­an dan pe­ngu­rang­an da­na.</li>
+<li>Meng­hi­tung ha­di­ah pe­nu­lis.</li>
 </ul>
-<p>Oleh karena itu, hasil akun perdagangan setiap peserta harus dipertimbangkan secara individual.</p>
+<p>Oleh ka­re­na itu, ha­sil akun per­da­gang­an se­ti­ap pe­ser­ta ha­rus di­per­tim­bang­kan se­ca­ra in­di­vi­du­al.</p>
 </div></details>
 <details name="faq-topic-4"><summary><span>Mengapa ada kecurigaan dalam proses perdagangan?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Penanaman adalah akibat alami dari perubahan harga pasar dan timbulnya transaksi perdagangan yang merugikan.</p>
-<p>Strategi perdagangan <span class="protected-name">T-Capital</span> mengatur penggunaan Stop Loss yang wajib dan membatasi risiko perhitungan untuk setiap transaksi dan jumlah posisi terbuka.</p>
-<p>Kehadiran pembatasan risiko yang ditetapkan tidak menghalangi timbulnya urutan transaksi rugi dan penurunan modal perdagangan.</p>
-<p>Dalam penilaian hasil, tidak hanya harus mempertimbangkan keuntungan, tetapi juga kedalaman, durasi dan dinamika pemulihan.</p>
+<p>Pe­na­nam­an ada­lah aki­bat ala­mi da­ri per­u­ba­han har­ga pa­sar dan tim­bul­nya tran­s­ak­si per­da­gang­an yang me­ru­gi­kan.</p>
+<p>Stra­te­gi per­da­gang­an <span class="protected-name">T-Capital</span> meng­a­tur peng­gu­na­an Stop Loss yang wa­jib dan mem­ba­tasi ri­si­ko per­hi­tung­an un­tuk se­ti­ap tran­s­ak­si dan jum­lah po­si­si ter­bu­ka.</p>
+<p>Ke­ha­dir­an pem­ba­tas­an ri­si­ko yang di­te­tap­kan ti­dak meng­ha­langi tim­bul­nya urut­an tran­s­ak­si ru­gi dan pe­nu­run­an mo­dal per­da­gang­an.</p>
+<p>Da­lam pe­ni­lai­an ha­sil, ti­dak ha­nya ha­rus mem­per­tim­bang­kan ke­un­tung­an, te­ta­pi ju­ga ke­da­lam­an, du­ra­si dan di­na­mi­ka pe­mu­lih­an.</p>
 </div></details>
 <details name="faq-topic-4"><summary><span>Apakah hasil sebelumnya menjamin keuntungan di masa depan?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Tidak, hasil perdagangan di periode sebelumnya tidak menjamin hasil yang sama di masa depan.</p>
-<p>Perdagangan di pasar keuangan terkait dengan risiko kehilangan sebagian atau seluruh modal perdagangan.</p>
+<p>Ti­dak, ha­sil per­da­gang­an di pe­ri­o­de se­be­lum­nya ti­dak men­ja­min ha­sil yang sa­ma di ma­sa de­pan.</p>
+<p>Per­da­gang­an di pa­sar ke­u­ang­an ter­ka­it de­ng­an ri­si­ko ke­hi­lang­an se­ba­gi­an atau se­lu­r­uh mo­dal per­da­gang­an.</p>
 </div></details>
 </div></details>
 <details class="faq-topic" name="faq-topics"><summary><span>Copy trading</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="faq-questions">
 <details name="faq-topic-5"><summary><span>Apa itu copytrading dan bagaimana cara kerjanya?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Kopitering penyalinan otomatis transaksi perdagangan dari satu akun perdagangan ke akun lain.</p>
-<p>Di bawah <span class="protected-name">T-Capital</span>, penyalinan dilakukan melalui sistem <span class="protected-name">Share4you</span> dari broker <span class="protected-name">Markets4you</span>.</p>
-<p>Operasi perdagangan dari akun pribadi penulis secara otomatis diputarkan pada akun perdagangan yang terhubung dengan mengingat ukuran deposit perdagangan dan kelipatan penyalinan yang ditetapkan.</p>
+<p>Ko­pi­te­ring pe­nya­li­nan oto­ma­tis tran­s­ak­si per­da­gang­an da­ri sa­tu akun per­da­gang­an ke akun la­in.</p>
+<p>Di ba­wah <span class="protected-name">T-Capital</span>, pe­nya­li­nan di­la­ku­kan me­la­lui sis­tem <span class="protected-name">Share4you</span> da­ri bro­ker <span class="protected-name">Markets4you</span>.</p>
+<p>Ope­ra­si per­da­gang­an da­ri akun pri­ba­di pe­nu­lis se­ca­ra oto­ma­tis di­pu­tar­kan pa­da akun per­da­gang­an yang ter­hu­bung de­ng­an meng­i­ng­at ukur­an de­po­sit per­da­gang­an dan ke­li­pa­t­an pe­nya­li­nan yang di­te­tap­kan.</p>
 </div></details>
 <details name="faq-topic-5"><summary><span>Apa itu copying multiplier?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Saat menyalin transaksi perdagangan, volume posisi yang dibuka secara otomatis dihitung proporsional dengan rasio deposito perdagangan pemimpin dan peserta proyek.</p>
-<p>Perkalian salinan memungkinkan untuk mengurangi atau meningkatkan volume yang diperhitungkan secara proporsional.</p>
-<p>Misalnya, deposit perdagangan pemimpin adalah <span class="protected-name" data-money-keep>$ 1.000</span>, dan deposit perdagangan Anda adalah <span class="protected-name" data-money-keep>$ 5.000</span>.</p>
-<p>Jika pemimpin membuka posisi perdagangan dengan volume 1 lot di akun Anda, jumlah perhitungan akan menjadi:</p>
+<p>Sa­at me­nya­lin tran­s­ak­si per­da­gang­an, vo­lu­me po­si­si yang di­bu­ka se­ca­ra oto­ma­tis di­hi­tung pro­por­si­o­nal de­ng­an ra­sio de­po­si­to per­da­gang­an pe­mim­pin dan pe­ser­ta pro­yek.</p>
+<p>Per­ka­li­an sa­lin­an me­mung­kin­kan un­tuk me­ngu­rangi atau me­ning­kat­kan vo­lu­me yang di­per­hi­tung­kan se­ca­ra pro­por­si­o­nal.</p>
+<p>Mi­sal­nya, de­po­sit per­da­gang­an pe­mim­pin ada­lah <span class="protected-name" data-money-keep>$ 1.000</span>, dan de­po­sit per­da­gang­an An­da ada­lah <span class="protected-name" data-money-keep>$ 5.000</span>.</p>
+<p>Ji­ka pe­mim­pin mem­bu­ka po­si­si per­da­gang­an de­ng­an vo­lu­me 1 lot di akun An­da, jum­lah per­hi­tung­an akan men­ja­di:</p>
 <ul>
-<li>Multiplikator 0,5 2,5 lot.</li>
-<li>Perkalian 1 5 lot.</li>
-<li>Perkalian 1,5 7,5 lot.</li>
-<li>Multiplikator 2 10 lot.</li>
+<li>Mul­tip­li­ka­tor 0,5 2,5 lot.</li>
+<li>Per­ka­li­an 1 5 lot.</li>
+<li>Per­ka­li­an 1,5 7,5 lot.</li>
+<li>Mul­tip­li­ka­tor 2 10 lot.</li>
 </ul>
-<p>Perkalian 1 adalah nilai dasar perhitungan. Dengan nilai ini, akan tetap ada proporsi yang ditentukan oleh strategi perdagangan antara jumlah deposit perdagangan dan volume operasi perdagangan.</p>
-<p>Multiplikator kurang dari 1 mengurangi beban perdagangan, dan perkalian lebih dari 1 meningkatkannya.</p>
+<p>Per­ka­li­an 1 ada­lah ni­lai da­sar per­hi­tung­an. De­ng­an ni­lai ini, akan te­tap ada pro­por­si yang di­ten­tu­kan oleh stra­te­gi per­da­gang­an an­ta­ra jum­lah de­po­sit per­da­gang­an dan vo­lu­me ope­ra­si per­da­gang­an.</p>
+<p>Mul­tip­li­ka­tor ku­rang da­ri 1 me­ngu­rangi be­ban per­da­gang­an, dan per­ka­li­an le­bih da­ri 1 me­ning­kat­kan­nya.</p>
 </div></details>
 <details name="faq-topic-5"><summary><span>Apa yang disarankan untuk diinstal?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Rekomendasi copying multiplier 1.</p>
-<p>Dengan deposit perdagangan <span class="protected-name" data-money-keep>$1000</span>, nilai ini dimaksudkan untuk menyimpan parameter perhitungan manajemen risiko yang diatur dalam strategi perdagangan <span class="protected-name">T-Capital</span>.</p>
-<p>Multiplikator kurang dari 1 mengurangi beban perdagangan.</p>
-<p>Menggunakan perkalian lebih dari 1 meningkatkan risiko perdagangan dan tidak dianjurkan.</p>
+<p>Re­ko­men­da­si cop­ying mul­tip­li­er 1.</p>
+<p>De­ng­an de­po­sit per­da­gang­an <span class="protected-name" data-money-keep>$1000</span>, ni­lai ini di­mak­sud­kan un­tuk me­nyim­pan pa­ra­me­ter per­hi­tung­an ma­na­je­men ri­si­ko yang di­a­tur da­lam stra­te­gi per­da­gang­an <span class="protected-name">T-Capital</span>.</p>
+<p>Mul­tip­li­ka­tor ku­rang da­ri 1 me­ngu­rangi be­ban per­da­gang­an.</p>
+<p>Meng­gu­na­kan per­ka­li­an le­bih da­ri 1 me­ning­kat­kan ri­si­ko per­da­gang­an dan ti­dak di­an­jur­kan.</p>
 </div></details>
 <details name="faq-topic-5"><summary><span>Bisakah saya mengubah copying multiplier setelah terhubung?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Ya. Pengali penyalinan dapat diubah tanpa memutus koneksi ke <span class="protected-name">T-Capital</span>.</p>
-<p>Untuk melakukan ini, Anda perlu membuka bagian Copytrading → Peraturan copy di akun pribadi <span class="protected-name">Markets4you</span>, memilih aturan yang sesuai dan mengubah nilai perkalian.</p>
-<p>Tidak dianjurkan untuk mengubah perkalian dasar tanpa memahami konsekuensi dari keputusan tersebut.</p>
-<p>Peningkatan perkalian meningkatkan beban perdagangan dan dapat menyebabkan batas risiko di akun trading Anda melebihi yang ditentukan oleh strategi.</p>
+<p>Ya. Peng­a­li pe­nya­li­nan da­pat di­u­bah tan­pa me­mu­tus ko­nek­si ke <span class="protected-name">T-Capital</span>.</p>
+<p>Un­tuk me­la­ku­kan ini, An­da per­lu mem­bu­ka ba­gi­an Cop­y­tra­ding → Per­a­tur­an copy di akun pri­ba­di <span class="protected-name">Markets4you</span>, me­mi­l­ih atur­an yang se­su­ai dan meng­u­bah ni­lai per­ka­li­an.</p>
+<p>Ti­dak di­an­jur­kan un­tuk meng­u­bah per­ka­li­an da­sar tan­pa me­ma­hami kon­se­ku­en­si da­ri ke­pu­tus­an ter­se­but.</p>
+<p>Pe­ning­kat­an per­ka­li­an me­ning­kat­kan be­ban per­da­gang­an dan da­pat me­nye­bab­kan ba­tas ri­si­ko di akun tra­ding An­da me­le­bihi yang di­ten­tu­kan oleh stra­te­gi.</p>
 </div></details>
 <details name="faq-topic-5"><summary><span>Mengapa perlu skala perdagangan otomatis?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Skalasi otomatis memungkinkan sistem penyalinan untuk menghitung kembali rasio deposito perdagangan peserta dan pemimpin setelah penutupan transaksi perdagangan pemimpin.</p>
-<p>Hal ini memastikan untuk menyimpan perkalian salinan yang ditetapkan saat ukuran deposit perdagangan berubah dalam proses perdagangan.</p>
-<p>Saat terhubung ke <span class="protected-name">T-Capital</span>, perlu mengaktifkan skala otomatis setelah penutupan transaksi pemimpin.</p>
+<p>Ska­lasi oto­ma­tis me­mung­kin­kan sis­tem pe­nya­li­nan un­tuk meng­hi­tung kem­ba­li ra­sio de­po­si­to per­da­gang­an pe­ser­ta dan pe­mim­pin se­te­lah pe­nu­tup­an tran­s­ak­si per­da­gang­an pe­mim­pin.</p>
+<p>Hal ini me­mas­ti­kan un­tuk me­nyim­pan per­ka­li­an sa­lin­an yang di­te­tap­kan sa­at ukur­an de­po­sit per­da­gang­an be­ru­bah da­lam pro­ses per­da­gang­an.</p>
+<p>Sa­at ter­hu­bung ke <span class="protected-name">T-Capital</span>, per­lu meng­ak­tif­kan ska­la oto­ma­tis se­te­lah pe­nu­tup­an tran­s­ak­si pe­mim­pin.</p>
 </div></details>
 <details name="faq-topic-5"><summary><span>Apakah Anda perlu menyalin posisi perdagangan yang sudah terbuka saat terhubung?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Tidak, ketika Anda terhubung, Anda hanya perlu memilih untuk menyalin transaksi baru.</p>
-<p>Penyalinan posisi yang sebelumnya terbuka dilakukan pada harga pasar saat ini, yang dapat sangat berbeda dari harga pembukaan awal transaksi, yang dapat menyebabkan perbedaan dalam hasil perdagangan.</p>
+<p>Ti­dak, ke­ti­ka An­da ter­hu­bung, An­da ha­nya per­lu me­mi­l­ih un­tuk me­nya­lin tran­s­ak­si ba­ru.</p>
+<p>Pe­nya­li­nan po­si­si yang se­be­lum­nya ter­bu­ka di­la­ku­kan pa­da har­ga pa­sar sa­at ini, yang da­pat sa­ngat ber­be­da da­ri har­ga pem­bu­ka­an awal tran­s­ak­si, yang da­pat me­nye­bab­kan per­be­da­an da­lam ha­sil per­da­gang­an.</p>
 </div></details>
 <details name="faq-topic-5"><summary><span>Mengapa tidak ada posisi perdagangan di akun saya setelah saya terhubung?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Intensitas perdagangan <span class="protected-name">T-Capital</span> adalah 5 hingga 20 transaksi per bulan tergantung pada situasi pasar.</p>
-<p>Operasi perdagangan dapat tidak ada selama beberapa hari atau lebih lama.</p>
-<p>Tidak adanya posisi terbuka tidak menunjukkan bahwa proyek telah berhenti atau sistem penyalinan tidak berfungsi.</p>
-<p>Pastikan akun trading Anda penuh, dan aturan penyaluran aktif.</p>
-<p>Jika transaksi baru muncul di akun <span class="protected-name">T-Capital</span> tetapi tidak disalin ke akun trading Anda, hubungi layanan dukungan <span class="protected-name">Markets4you</span>.</p>
+<p>In­ten­si­tas per­da­gang­an <span class="protected-name">T-Capital</span> ada­lah 5 hing­ga 20 tran­s­ak­si per bu­lan ter­gan­tung pa­da si­tu­a­si pa­sar.</p>
+<p>Ope­ra­si per­da­gang­an da­pat ti­dak ada se­la­ma be­be­ra­pa ha­ri atau le­bih la­ma.</p>
+<p>Ti­dak ada­nya po­si­si ter­bu­ka ti­dak me­nun­juk­kan bah­wa pro­yek te­lah ber­hen­ti atau sis­tem pe­nya­li­nan ti­dak ber­fung­si.</p>
+<p>Pas­ti­kan akun tra­ding An­da pe­nuh, dan atur­an pe­nya­lur­an ak­tif.</p>
+<p>Ji­ka tran­s­ak­si ba­ru mun­cul di akun <span class="protected-name">T-Capital</span> te­ta­pi ti­dak di­sa­lin ke akun tra­ding An­da, hu­bungi la­yan­an du­kung­an <span class="protected-name">Markets4you</span>.</p>
 </div></details>
 <details name="faq-topic-5"><summary><span>Bisakah kita berhenti menyalin setiap saat?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Ya, Anda bisa berhenti menyalin transaksi perdagangan kapan saja.</p>
-<p>Pada saat penutupan, perlu dipertimbangkan prosedur penutupan posisi perdagangan tertulis terbuka dan penentuan hasil keuangan saat ini sesuai dengan aturan broker.</p>
-<p>Sebelum penutupan, dianjurkan untuk mengevaluasi status posisi terbuka dan hasil keuangan saat ini.</p>
+<p>Ya, An­da bi­sa ber­hen­ti me­nya­lin tran­s­ak­si per­da­gang­an ka­p­an sa­ja.</p>
+<p>Pa­da sa­at pe­nu­tup­an, per­lu di­per­tim­bang­kan pro­se­dur pe­nu­tup­an po­si­si per­da­gang­an ter­tu­lis ter­bu­ka dan pe­nen­tu­an ha­sil ke­u­ang­an sa­at ini se­su­ai de­ng­an atur­an bro­ker.</p>
+<p>Se­be­lum pe­nu­tup­an, di­an­jur­kan un­tuk meng­e­va­lu­asi sta­tus po­si­si ter­bu­ka dan ha­sil ke­u­ang­an sa­at ini.</p>
 </div></details>
 <details name="faq-topic-5"><summary><span>Bisakah saya terhubung kembali setelah mati?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Ya, jumlah koneksi ulang ke <span class="protected-name">T-Capital</span> tidak terbatas.</p>
-<p>Untuk memulai kembali penyaluran, Anda harus terhubung kembali ke pemimpin melalui sistem <span class="protected-name">Share4you</span> dengan menetapkan pengaturan penyaluran yang diperlukan.</p>
-<p>Pendaftaran dan verifikasi ulang dari broker tidak diperlukan saat menggunakan kantor pribadi yang telah diverifikasi.</p>
+<p>Ya, jum­lah ko­nek­si ulang ke <span class="protected-name">T-Capital</span> ti­dak ter­ba­tas.</p>
+<p>Un­tuk me­mu­lai kem­ba­li pe­nya­lur­an, An­da ha­rus ter­hu­bung kem­ba­li ke pe­mim­pin me­la­lui sis­tem <span class="protected-name">Share4you</span> de­ng­an me­ne­tap­kan peng­a­tur­an pe­nya­lur­an yang di­per­lu­kan.</p>
+<p>Pen­daf­tar­an dan ve­ri­fi­ka­si ulang da­ri bro­ker ti­dak di­per­lu­kan sa­at meng­gu­na­kan kan­tor pri­ba­di yang te­lah di­ve­ri­fi­ka­si.</p>
 </div></details>
 <details name="faq-topic-5"><summary><span>Bisakah kita menarik keuntungan tanpa berhenti menyalin?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Ya. Dua kali dalam sebulan, pada malam Sabtu hingga Minggu, broker <span class="protected-name">Markets4you</span> melakukan perhitungan antara peserta sistem copying dan pemimpin.</p>
-<p>Setelah berakhirnya perhitungan bersama dan sebelum awal minggu perdagangan berikutnya, kemungkinan menarik keuntungan tanpa mematikan dari penyalinan dan penutupan paksa posisi perdagangan terbuka.</p>
-<p>Ketersediaan transaksi dan jumlah yang tersedia untuk ditarik harus diperiksa di kantor pribadi broker.</p>
+<p>Ya. Dua ka­li da­lam se­bu­lan, pa­da ma­lam Sab­tu hing­ga Ming­gu, bro­ker <span class="protected-name">Markets4you</span> me­la­ku­kan per­hi­tung­an an­ta­ra pe­ser­ta sis­tem cop­ying dan pe­mim­pin.</p>
+<p>Se­te­lah ber­a­khir­nya per­hi­tung­an ber­sa­ma dan se­be­lum awal ming­gu per­da­gang­an ber­i­kut­nya, ke­mung­kin­an me­na­rik ke­un­tung­an tan­pa me­ma­ti­kan da­ri pe­nya­li­nan dan pe­nu­tup­an pak­sa po­si­si per­da­gang­an ter­bu­ka.</p>
+<p>Ke­ter­se­di­a­an tran­s­ak­si dan jum­lah yang ter­se­dia un­tuk di­ta­rik ha­rus di­pe­rik­sa di kan­tor pri­ba­di bro­ker.</p>
 </div></details>
 <details name="faq-topic-5"><summary><span>Bagaimana biaya penulisan?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Penghargaan penulis adalah <span class="protected-name" data-money-keep>30%</span> dari keuntungan baru dan dihitung berdasarkan prinsip High-Water Mark.</p>
-<p>Misalnya, jika akun trading mencatat laba <span class="protected-name" data-money-keep>$100</span> lalu mengalami kerugian <span class="protected-name" data-money-keep>$40</span>, pemulihan <span class="protected-name" data-money-keep>$40</span> tersebut tidak menimbulkan imbalan tambahan bagi penggagas proyek.</p>
-<p>Pendapatan baru hanya akan dihitung pada keuntungan yang melebihi hasil keuangan maksimal yang sebelumnya dicapai.</p>
-<p>Semua perhitungan dan penghitungan hadiah penulis dilakukan secara otomatis oleh broker.</p>
+<p>Peng­har­ga­an pe­nu­lis ada­lah <span class="protected-name" data-money-keep>30%</span> da­ri ke­un­tung­an ba­ru dan di­hi­tung ber­da­sar­kan prin­sip High-Water Mark.</p>
+<p>Mi­sal­nya, ji­ka akun tra­ding men­ca­tat la­ba <span class="protected-name" data-money-keep>$100</span> la­lu meng­a­lami ke­ru­gi­an <span class="protected-name" data-money-keep>$40</span>, pe­mu­lih­an <span class="protected-name" data-money-keep>$40</span> ter­se­but ti­dak me­nim­bul­kan im­bal­an tam­ba­han ba­gi peng­ga­gas pro­yek.</p>
+<p>Pen­da­pat­an ba­ru ha­nya akan di­hi­tung pa­da ke­un­tung­an yang me­le­bihi ha­sil ke­u­ang­an mak­si­mal yang se­be­lum­nya di­ca­pai.</p>
+<p>Se­mua per­hi­tung­an dan peng­hi­tung­an ha­di­ah pe­nu­lis di­la­ku­kan se­ca­ra oto­ma­tis oleh bro­ker.</p>
 </div></details>
 </div></details>
 <details class="faq-topic" name="faq-topics"><summary><span>Strategi trading</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="faq-questions">
 <details name="faq-topic-6"><summary><span>Prinsip apa yang mendasari strategi perdagangan <span class="protected-name">T-Capital</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Strategi perdagangan didasarkan pada pendekatan kompleks yang menggabungkan analisis grafis, analisis struktur pasar, penentuan zona likuiditas dan elemen-elemen konsep Smart Money.</p>
-<p>Keputusan perdagangan dibuat berdasarkan sejumlah faktor dan situasi pasar saat ini.</p>
-<p>Keutamaan adalah mematuhi disiplin perdagangan dan mengontrol risiko, bukan jumlah transaksi yang dilakukan.</p>
+<p>Stra­te­gi per­da­gang­an di­da­sar­kan pa­da pen­de­kat­an kom­p­leks yang meng­ga­bung­kan ana­li­sis gra­fis, ana­li­sis struk­tur pa­sar, pe­nen­tu­an zo­na li­ku­i­di­tas dan elemen-elemen kon­sep Smart Mo­ney.</p>
+<p>Ke­pu­tus­an per­da­gang­an di­bu­at ber­da­sar­kan se­jum­lah fak­tor dan si­tu­a­si pa­sar sa­at ini.</p>
+<p>Ke­u­ta­ma­an ada­lah me­ma­tu­hi di­sip­lin per­da­gang­an dan me­ngon­trol ri­si­ko, bu­kan jum­lah tran­s­ak­si yang di­la­ku­kan.</p>
 </div></details>
 <details name="faq-topic-6"><summary><span>Instrumen perdagangan apa yang diperdagangkan <span class="protected-name">T-Capital</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Instrumen perdagangan utama:</p>
+<p>In­stru­men per­da­gang­an uta­ma:</p>
 <ul>
-<li><span class="protected-name">EUR/USD</span> euro / dolar AS.</li>
-<li>GBP/USD Pound Inggris / Dollar AS.</li>
-<li>USD/CAD dolar AS / dolar Kanada.</li>
+<li><span class="protected-name">EUR/USD</span> eu­ro / do­lar AS.</li>
+<li>GBP/USD Po­und Ing­gris / Dol­lar AS.</li>
+<li>USD/CAD do­lar AS / do­lar Ka­na­da.</li>
 </ul>
 </div></details>
 <details name="faq-topic-6"><summary><span>Berapa risiko maksimum yang akan diberikan untuk satu transaksi?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Risiko perhitungan maksimum untuk satu transaksi adalah <span class="protected-name" data-money-keep>1%</span> dari modal perdagangan.</p>
-<p>Ukuran posisi perdagangan ditentukan dengan mempertimbangkan jarak hingga Stop Loss yang ditetapkan.</p>
-<p>Untuk mematuhi parameter manajemen risiko yang ditetapkan saat menyalin, sangat dianjurkan untuk menggunakan deposit perdagangan setidaknya <span class="protected-name" data-money-keep>$ 1.000</span> dan perkalian copy 1 atau kurang.</p>
+<p>Ri­si­ko per­hi­tung­an mak­si­mum un­tuk sa­tu tran­s­ak­si ada­lah <span class="protected-name" data-money-keep>1%</span> da­ri mo­dal per­da­gang­an.</p>
+<p>Ukur­an po­si­si per­da­gang­an di­ten­tu­kan de­ng­an mem­per­tim­bang­kan ja­rak hing­ga Stop Loss yang di­te­tap­kan.</p>
+<p>Un­tuk me­ma­tu­hi pa­ra­me­ter ma­na­je­men ri­si­ko yang di­te­tap­kan sa­at me­nya­lin, sa­ngat di­an­jur­kan un­tuk meng­gu­na­kan de­po­sit per­da­gang­an se­ti­dak­nya <span class="protected-name" data-money-keep>$ 1.000</span> dan per­ka­li­an copy 1 atau ku­rang.</p>
 </div></details>
 <details name="faq-topic-6"><summary><span>Berapa banyak transaksi yang bisa dibuka sekaligus?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Maksimal tiga transaksi dapat dibuka sekaligus, di luar posisi yang sudah dipindahkan ke titik impas.</p>
+<p>Mak­si­mal ti­ga tran­s­ak­si da­pat di­bu­ka se­ka­li­gus, di lu­ar po­si­si yang su­dah di­pin­dah­kan ke ti­tik im­pas.</p>
 </div></details>
 <details name="faq-topic-6"><summary><span>Apa risiko total maksimum yang disediakan untuk posisi terbuka?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Risiko total perhitungan maksimum untuk posisi perdagangan terbuka adalah <span class="protected-name" data-money-keep>3%</span> dari modal perdagangan.</p>
-<p>Pembatasan tersebut berlaku untuk akun perdagangan penulis. Risiko aktual di akun peserta dapat berbeda tergantung pada ukuran deposit perdagangan, setup copying multiplier dan karakteristik pelaksanaan transaksi perdagangan.</p>
+<p>Ri­si­ko to­tal per­hi­tung­an mak­si­mum un­tuk po­si­si per­da­gang­an ter­bu­ka ada­lah <span class="protected-name" data-money-keep>3%</span> da­ri mo­dal per­da­gang­an.</p>
+<p>Pem­ba­tas­an ter­se­but ber­la­ku un­tuk akun per­da­gang­an pe­nu­lis. Ri­si­ko ak­tu­al di akun pe­ser­ta da­pat ber­be­da ter­gan­tung pa­da ukur­an de­po­sit per­da­gang­an, se­tup cop­ying mul­tip­li­er dan ka­rak­ter­is­tik pe­lak­sa­na­an tran­s­ak­si per­da­gang­an.</p>
 </div></details>
 <details name="faq-topic-6"><summary><span>Apakah Stop Loss selalu digunakan?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Ya, setiap transaksi harus disertai dengan Stop Loss.</p>
-<p>Stop Loss dimaksudkan untuk membatasi potensi kerugian pada posisi perdagangan. Pada saat harga pasar berubah drastis, harga eksekusi sebenarnya bisa berbeda dari tingkat yang ditetapkan.</p>
+<p>Ya, se­ti­ap tran­s­ak­si ha­rus di­ser­tai de­ng­an Stop Loss.</p>
+<p>Stop Loss di­mak­sud­kan un­tuk mem­ba­tasi po­ten­si ke­ru­gi­an pa­da po­si­si per­da­gang­an. Pa­da sa­at har­ga pa­sar be­ru­bah dras­tis, har­ga ek­se­ku­si se­be­nar­nya bi­sa ber­be­da da­ri ting­kat yang di­te­tap­kan.</p>
 </div></details>
 <details name="faq-topic-6"><summary><span>Dalam kasus apa perdagangan ditunda?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Setelah Stop Loss terpicu tiga kali dalam sehari, trading dihentikan hingga hari berikutnya.</p>
-<p>Aturan ini merupakan bagian dari sistem manajemen risiko perdagangan dan kepatuhan disiplin perdagangan.</p>
+<p>Se­te­lah Stop Loss ter­pi­cu ti­ga ka­li da­lam se­ha­ri, tra­ding di­hen­ti­kan hing­ga ha­ri ber­i­kut­nya.</p>
+<p>Atur­an ini me­ru­pa­kan ba­gi­an da­ri sis­tem ma­na­je­men ri­si­ko per­da­gang­an dan ke­pa­tuh­an di­sip­lin per­da­gang­an.</p>
 </div></details>
 <details name="faq-topic-6"><summary><span>Seberapa sering transaksi perdagangan dilakukan?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Intensitas perdagangan biasa adalah 5 hingga 20 transaksi per bulan.</p>
-<p>Jumlah transaksi perdagangan tergantung pada kondisi pasar dan adanya peluang yang tepat untuk masuk ke pasar.</p>
+<p>In­ten­si­tas per­da­gang­an bi­a­sa ada­lah 5 hing­ga 20 tran­s­ak­si per bu­lan.</p>
+<p>Jum­lah tran­s­ak­si per­da­gang­an ter­gan­tung pa­da kon­di­si pa­sar dan ada­nya pe­lu­ang yang te­pat un­tuk ma­suk ke pa­sar.</p>
 </div></details>
 <details name="faq-topic-6"><summary><span>Apa arti memindahkan transaksi ke titik impas?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Memindahkan transaksi ke titik impas berarti menggeser Stop Loss ke harga pembukaan posisi atau ke tingkat yang dapat menutup biaya trading yang diperkirakan.</p>
-<p>Tujuan dari tindakan ini adalah untuk mengecualikan atau meminimalkan kerugian perhitungan pada posisi yang sebelumnya terbuka.</p>
-<p>Hasil penutupan yang sebenarnya tergantung pada biaya perdagangan dan kondisi pelaksanaan pesanan.</p>
+<p>Me­min­dah­kan tran­s­ak­si ke ti­tik im­pas ber­ar­ti meng­ge­ser Stop Loss ke har­ga pem­bu­ka­an po­si­si atau ke ting­kat yang da­pat me­nu­tup bi­a­ya tra­ding yang di­per­ki­ra­kan.</p>
+<p>Tu­ju­an da­ri tin­dak­an ini ada­lah un­tuk me­nge­cu­a­li­kan atau me­mi­ni­mal­kan ke­ru­gi­an per­hi­tung­an pa­da po­si­si yang se­be­lum­nya ter­bu­ka.</p>
+<p>Ha­sil pe­nu­tup­an yang se­be­nar­nya ter­gan­tung pa­da bi­a­ya per­da­gang­an dan kon­di­si pe­lak­sa­na­an pe­san­an.</p>
 </div></details>
 <details name="faq-topic-6"><summary><span>Mengapa leverage 1:2000 digunakan?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Leverage yang tinggi mengurangi margin yang dibutuhkan untuk membuka dan mempertahankan posisi trading.</p>
-<p>Pada volume trading yang sama, besarnya leverage tidak berdampak langsung pada jumlah laba atau rugi akibat perubahan harga pasar.</p>
-<p>Manajemen risiko perdagangan di <span class="protected-name">T-Capital</span> dilakukan dengan menentukan volume posisi perdagangan, mengatur Stop Loss, dan membatasi beban perdagangan keseluruhan.</p>
+<p>Le­vera­ge yang ting­gi me­ngu­rangi mar­gin yang di­bu­tuh­kan un­tuk mem­bu­ka dan mem­per­ta­han­kan po­si­si tra­ding.</p>
+<p>Pa­da vo­lu­me tra­ding yang sa­ma, be­sar­nya le­vera­ge ti­dak ber­dam­pak lang­sung pa­da jum­lah la­ba atau ru­gi aki­bat per­u­ba­han har­ga pa­sar.</p>
+<p>Ma­na­je­men ri­si­ko per­da­gang­an di <span class="protected-name">T-Capital</span> di­la­ku­kan de­ng­an me­nen­tu­kan vo­lu­me po­si­si per­da­gang­an, meng­a­tur Stop Loss, dan mem­ba­tasi be­ban per­da­gang­an ke­se­lu­r­uh­an.</p>
 </div></details>
 <details name="faq-topic-6"><summary><span>Pada hari dan jam berapa perdagangan?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Tidak ada jadwal perdagangan yang tetap. Operasi perdagangan hanya dilakukan ketika kondisi pasar yang sesuai terjadi pada jam kerja pasar keuangan yang relevan.</p>
-<p>Tidak ada transaksi terbuka tidak berarti berhenti bekerja atau analisis pasar.</p>
-<p>Jika tidak ada kesempatan yang tepat, posisi baru tidak akan dibuka.</p>
+<p>Ti­dak ada jad­wal per­da­gang­an yang te­tap. Ope­ra­si per­da­gang­an ha­nya di­la­ku­kan ke­ti­ka kon­di­si pa­sar yang se­su­ai ter­ja­di pa­da jam ker­ja pa­sar ke­u­ang­an yang re­le­van.</p>
+<p>Ti­dak ada tran­s­ak­si ter­bu­ka ti­dak ber­ar­ti ber­hen­ti be­ker­ja atau ana­li­sis pa­sar.</p>
+<p>Ji­ka ti­dak ada ke­sem­pat­an yang te­pat, po­si­si ba­ru ti­dak akan di­bu­ka.</p>
 </div></details>
 </div></details>
 <details class="faq-topic" name="faq-topics"><summary><span><span class="protected-name">Markets4you</span></span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="faq-questions">
 <details name="faq-topic-7"><summary><span>Apa itu broker <span class="protected-name">Markets4you</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p><span class="protected-name">Markets4you</span>, sebelumnya Forex4you, broker internasional yang menyediakan layanan akses ke pasar keuangan dan penyalinan otomatis transaksi perdagangan melalui sistem <span class="protected-name">Share4you</span>.</p>
-<p>Dalam sambungan standar ke <span class="protected-name">T-Capital</span>, broker memastikan pelaksanaan transaksi perdagangan, pelayanan akun perdagangan, melakukan transaksi keuangan, dan menghitung imbalan penulis secara otomatis.</p>
+<p><span class="protected-name">Markets4you</span>, se­be­lum­nya Forex4you, bro­ker in­ter­na­si­o­nal yang me­nye­di­a­kan la­yan­an ak­ses ke pa­sar ke­u­ang­an dan pe­nya­li­nan oto­ma­tis tran­s­ak­si per­da­gang­an me­la­lui sis­tem <span class="protected-name">Share4you</span>.</p>
+<p>Da­lam sam­bung­an stan­dar ke <span class="protected-name">T-Capital</span>, bro­ker me­mas­ti­kan pe­lak­sa­na­an tran­s­ak­si per­da­gang­an, pe­la­yan­an akun per­da­gang­an, me­la­ku­kan tran­s­ak­si ke­u­ang­an, dan meng­hi­tung im­bal­an pe­nu­lis se­ca­ra oto­ma­tis.</p>
 </div></details>
 <details name="faq-topic-7"><summary><span>Siapa yang mengatur kegiatan broker <span class="protected-name">Markets4you</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>E-Global Trade &amp; Finance Group, Inc., yang beroperasi di bawah merek <span class="protected-name">Markets4you</span>, memiliki lisensi dari Komisi Layanan Keuangan Kepulauan Virgin Inggris (BVI FSC).</p>
-<p>Informasi tentang lisensi, badan hukum dan kondisi layanan yang berlaku dapat diakses di situs resmi broker.</p>
+<p>E-Global Tra­de &amp; Fi­nan­ce Gro­up, Inc., yang be­r­o­pe­ra­si di ba­wah me­rek <span class="protected-name">Markets4you</span>, me­mi­l­iki li­sen­si da­ri Ko­mi­si La­yan­an Ke­u­ang­an Ke­pu­lau­an Vir­gin Ing­gris (BVI FSC).</p>
+<p>In­for­ma­si ten­tang li­sen­si, ba­dan hu­kum dan kon­di­si la­yan­an yang ber­la­ku da­pat di­ak­ses di si­tus res­mi bro­ker.</p>
 </div></details>
 <details name="faq-topic-7"><summary><span>Mengapa <span class="protected-name">T-Capital</span> memilih broker <span class="protected-name">Markets4you</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Pemilihan broker didasarkan pada kombinasi kondisi perdagangan dan kemampuan fungsional:</p>
+<p>Pe­mi­l­ih­an bro­ker di­da­sar­kan pa­da kom­bi­na­si kon­di­si per­da­gang­an dan ke­mam­pu­an fung­si­o­nal:</p>
 <ul>
-<li>Memiliki akun perdagangan dolar <span class="protected-name">Classic Pro</span>.</li>
-<li>Dukungan platform perdagangan <span class="protected-name">MetaTrader 4</span>.</li>
-<li>Memiliki sistem penyalinan perdagangan sendiri <span class="protected-name">Share4you</span>.</li>
-<li>Perhitungan otomatis penghargaan penulis berdasarkan prinsip High-Water Mark.</li>
-<li>Kemampuan untuk mentransfer uang tunai secara cepat antara rekening Anda sendiri.</li>
-<li>Ketersediaan layanan broker di wilayah keberadaan proyek.</li>
+<li>Me­mi­l­iki akun per­da­gang­an do­lar <span class="protected-name">Classic Pro</span>.</li>
+<li>Du­kung­an plat­form per­da­gang­an <span class="protected-name">MetaTrader 4</span>.</li>
+<li>Me­mi­l­iki sis­tem pe­nya­li­nan per­da­gang­an sen­di­ri <span class="protected-name">Share4you</span>.</li>
+<li>Per­hi­tung­an oto­ma­tis peng­har­ga­an pe­nu­lis ber­da­sar­kan prin­sip High-Water Mark.</li>
+<li>Ke­mam­pu­an un­tuk men­tran­s­fer uang tu­nai se­ca­ra ce­pat an­ta­ra re­ke­ning An­da sen­di­ri.</li>
+<li>Ke­ter­se­di­a­an la­yan­an bro­ker di wi­la­yah ke­ber­a­da­an pro­yek.</li>
 </ul>
-<p>Kehadiran program mitra dan upah yang disediakan tidak menentukan pilihan broker dan tidak merupakan syarat wajib untuk bekerja sama dengannya.</p>
+<p>Ke­ha­dir­an pro­gram mit­ra dan upah yang di­se­di­a­kan ti­dak me­nen­tu­kan pi­lih­an bro­ker dan ti­dak me­ru­pa­kan sya­rat wa­jib un­tuk be­ker­ja sa­ma de­ng­an­nya.</p>
 </div></details>
 <details name="faq-topic-7"><summary><span>Bagaimana hubungan <span class="protected-name">T-Capital</span> dengan broker <span class="protected-name">Markets4you</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p><span class="protected-name">T-Capital</span> dan <span class="protected-name">Markets4you</span> beroperasi secara independen.</p>
-<p>Kehadiran dan perkembangan proyek <span class="protected-name">T-Capital</span> tidak tergantung pada broker tertentu.</p>
-<p><span class="protected-name">Markets4you</span> dipilih sebagai infrastruktur teknis untuk menghubungkan peserta proyek secara standar karena kondisi perdagangan dan fungsionalitas yang disediakan.</p>
-<p>Semua uang peserta berada di rekening mereka sendiri di broker.</p>
-<p>Penulis proyek tidak menerima uang peserta, tidak memiliki akses ke kantor pribadi mereka dan tidak dapat mengatur uang mereka.</p>
-<p><span class="protected-name">T-Capital</span> tidak mewakili broker dan tidak berpartisipasi dalam pengambilan keputusan yang berkaitan dengan kegiatannya.</p>
+<p><span class="protected-name">T-Capital</span> dan <span class="protected-name">Markets4you</span> be­r­o­pe­ra­si se­ca­ra in­de­pen­den.</p>
+<p>Ke­ha­dir­an dan per­kem­bang­an pro­yek <span class="protected-name">T-Capital</span> ti­dak ter­gan­tung pa­da bro­ker ter­ten­tu.</p>
+<p><span class="protected-name">Markets4you</span> di­pi­lih se­ba­gai in­fra­struk­tur tek­nis un­tuk meng­hu­bung­kan pe­ser­ta pro­yek se­ca­ra stan­dar ka­re­na kon­di­si per­da­gang­an dan fung­si­o­na­li­tas yang di­se­di­a­kan.</p>
+<p>Se­mua uang pe­ser­ta ber­a­da di re­ke­ning me­re­ka sen­di­ri di bro­ker.</p>
+<p>Pe­nu­lis pro­yek ti­dak me­ne­ri­ma uang pe­ser­ta, ti­dak me­mi­l­iki ak­ses ke kan­tor pri­ba­di me­re­ka dan ti­dak da­pat meng­a­tur uang me­re­ka.</p>
+<p><span class="protected-name">T-Capital</span> ti­dak me­wa­kili bro­ker dan ti­dak ber­par­ti­si­pa­si da­lam peng­am­bil­an ke­pu­tus­an yang ber­ka­it­an de­ng­an ke­gi­at­an­nya.</p>
 </div></details>
 <details name="faq-topic-7"><summary><span>Bagaimana Anda bisa mengisi rekening perdagangan dan mengeluarkan uang?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Broker <span class="protected-name">Markets4you</span> menyediakan berbagai cara untuk melakukan transaksi keuangan:</p>
+<p>Bro­ker <span class="protected-name">Markets4you</span> me­nye­di­a­kan ber­ba­gai ca­ra un­tuk me­la­ku­kan tran­s­ak­si ke­u­ang­an:</p>
 <ul>
-<li>Kartu bank.</li>
-<li>Transfer bank.</li>
-<li>Sistem pembayaran elektronik.</li>
-<li>Cryptocurrency.</li>
-<li>Sistem pembayaran regional lainnya.</li>
+<li>Kar­tu bank.</li>
+<li>Tran­s­fer bank.</li>
+<li>Sis­tem pem­ba­yar­an elek­tro­nik.</li>
+<li>Cr­y­p­to­cur­ren­cy.</li>
+<li>Sis­tem pem­ba­yar­an re­gi­o­nal la­in­nya.</li>
 </ul>
-<p>Ketersediaan metode pembayaran dan penarikan uang tergantung pada negara tempat Anda tinggal.</p>
-<p>Semua cara yang tersedia untuk Anda ditampilkan di kantor pribadi broker.</p>
+<p>Ke­ter­se­di­a­an me­to­de pem­ba­yar­an dan pe­na­ri­kan uang ter­gan­tung pa­da ne­ga­ra tem­pat An­da ting­gal.</p>
+<p>Se­mua ca­ra yang ter­se­dia un­tuk An­da di­tam­pil­kan di kan­tor pri­ba­di bro­ker.</p>
 </div></details>
 <details name="faq-topic-7"><summary><span>Apakah broker mengenakan komisi untuk mengisi dan menarik dana?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Ukuran komisi tergantung pada cara yang dipilih untuk melakukan transaksi keuangan, kondisi broker dan sistem pembayaran yang sesuai.</p>
-<p>Informasi tentang komisi, jumlah minimum dan jumlah maksimum transaksi dapat diakses di akun pribadi <span class="protected-name">Markets4you</span> saat memilih metode pembayaran yang sesuai.</p>
+<p>Ukur­an ko­mi­si ter­gan­tung pa­da ca­ra yang di­pi­lih un­tuk me­la­ku­kan tran­s­ak­si ke­u­ang­an, kon­di­si bro­ker dan sis­tem pem­ba­yar­an yang se­su­ai.</p>
+<p>In­for­ma­si ten­tang ko­mi­si, jum­lah mi­ni­mum dan jum­lah mak­si­mum tran­s­ak­si da­pat di­ak­ses di akun pri­ba­di <span class="protected-name">Markets4you</span> sa­at me­mi­l­ih me­to­de pem­ba­yar­an yang se­su­ai.</p>
 </div></details>
 <details name="faq-topic-7"><summary><span>Biaya apa yang timbul dalam proses perdagangan?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Dalam proses perdagangan dapat timbul biaya sebagai berikut:</p>
+<p>Da­lam pro­ses per­da­gang­an da­pat tim­bul bi­a­ya se­ba­gai ber­i­kut:</p>
 <ul>
-<li>Pred (Spread) perbedaan antara harga pembelian dan harga penjualan instrumen perdagangan.</li>
-<li>Komisi Perdagangan (Commission) biaya broker untuk melakukan transaksi perdagangan.</li>
-<li>Swap (Swap) penagihan atau pengesahan dana saat memindahkan posisi perdagangan ke hari perdagangan berikutnya.</li>
+<li>Pred (Sp­re­ad) per­be­da­an an­ta­ra har­ga pem­be­li­an dan har­ga pen­ju­al­an in­stru­men per­da­gang­an.</li>
+<li>Ko­mi­si Per­da­gang­an (Com­mis­si­on) bi­a­ya bro­ker un­tuk me­la­ku­kan tran­s­ak­si per­da­gang­an.</li>
+<li>Swap (Swap) pe­na­gih­an atau pe­nge­sah­an da­na sa­at me­min­dah­kan po­si­si per­da­gang­an ke ha­ri per­da­gang­an ber­i­kut­nya.</li>
 </ul>
-<p>Ukuran pengeluaran perdagangan ditentukan oleh ketentuan broker dan diperhitungkan dalam membentuk hasil keuangan operasi perdagangan.</p>
+<p>Ukur­an pe­nge­lu­ar­an per­da­gang­an di­ten­tu­kan oleh ke­ten­tu­an bro­ker dan di­per­hi­tung­kan da­lam mem­ben­tuk ha­sil ke­u­ang­an ope­ra­si per­da­gang­an.</p>
 </div></details>
 <details name="faq-topic-7"><summary><span>Apa itu Margin Call dan Stop Out?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Margin Call tingkat peringatan yang ditetapkan oleh broker, menunjukkan penurunan cukupnya jaminan margin posisi perdagangan.</p>
-<p>Stop Out tingkat di mana broker mulai memaksa menutup posisi perdagangan terbuka karena tidak memiliki jaminan margin yang cukup.</p>
-<p>Untuk akun perdagangan <span class="protected-name">Classic Pro</span> , nilai dasar berikut:</p>
+<p>Mar­gin Call ting­kat per­i­ng­at­an yang di­te­tap­kan oleh bro­ker, me­nun­juk­kan pe­nu­run­an cu­kup­nya ja­min­an mar­gin po­si­si per­da­gang­an.</p>
+<p>Stop Out ting­kat di ma­na bro­ker mu­lai me­mak­sa me­nu­tup po­si­si per­da­gang­an ter­bu­ka ka­re­na ti­dak me­mi­l­iki ja­min­an mar­gin yang cu­kup.</p>
+<p>Un­tuk akun per­da­gang­an <span class="protected-name">Classic Pro</span> , ni­lai da­sar ber­i­kut:</p>
 <ul>
-<li>Margin Call <span class="protected-name" data-money-keep>100%</span>.</li>
+<li>Mar­gin Call <span class="protected-name" data-money-keep>100%</span>.</li>
 <li>Stop Out <span class="protected-name" data-money-keep>20%</span></li>
 </ul>
-<p>Indikator ini menggambarkan tingkat margin (Margin Level), bukan ukuran penempatan akun perdagangan saat ini.</p>
+<p>In­di­ka­tor ini meng­gam­bar­kan ting­kat mar­gin (Mar­gin Le­vel), bu­kan ukur­an pe­nem­pat­an akun per­da­gang­an sa­at ini.</p>
 </div></details>
 <details name="faq-topic-7"><summary><span>Bagaimana jika uang tidak masuk ke akun perdagangan atau timbul masalah dengan pengeluaran?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Hubungi layanan dukungan <span class="protected-name">Markets4you</span> secara langsung.</p>
-<p>Broker memiliki informasi tentang status transaksi keuangan, penyebab keterlambatan dan persyaratan sistem pembayaran yang relevan.</p>
-<p>Dalam beberapa kasus, jika Anda tidak berhasil dengan menghubungi layanan dukungan broker secara mandiri, Anda dapat mengirim permintaan ke support@vladimir1.com.</p>
-<p>Melalui saluran komunikasi tambahan dengan perwakilan broker, bisa membantu mempercepat proses perundingan.</p>
-<p>Dalam hal ini, pengambilan keputusan, waktu dan hasil pertimbangan permohonan hanya berada dalam kompetensi broker.</p>
+<p>Hu­bungi la­yan­an du­kung­an <span class="protected-name">Markets4you</span> se­ca­ra lang­sung.</p>
+<p>Bro­ker me­mi­l­iki in­for­ma­si ten­tang sta­tus tran­s­ak­si ke­u­ang­an, pe­nye­bab ke­ter­lam­bat­an dan per­sya­rat­an sis­tem pem­ba­yar­an yang re­le­van.</p>
+<p>Da­lam be­be­ra­pa ka­sus, ji­ka An­da ti­dak ber­ha­sil de­ng­an meng­hu­bungi la­yan­an du­kung­an bro­ker se­ca­ra man­di­ri, An­da da­pat me­ngir­im per­min­ta­an ke support@vladimir1.com.</p>
+<p>Me­la­lui sa­lur­an ko­mu­ni­ka­si tam­ba­han de­ng­an per­wa­kil­an bro­ker, bi­sa mem­ban­tu mem­per­ce­pat pro­ses pe­run­ding­an.</p>
+<p>Da­lam hal ini, peng­am­bil­an ke­pu­tus­an, wak­tu dan ha­sil per­tim­bang­an per­mo­hon­an ha­nya ber­a­da da­lam kom­pe­ten­si bro­ker.</p>
 </div></details>
 <details name="faq-topic-7"><summary><span>Bagaimana cara menghubungi layanan dukungan <span class="protected-name">Markets4you</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Layanan dukungan broker <span class="protected-name">Markets4you</span> tersedia sepanjang waktu, setiap hari (24/7).</p>
-<p>Anda dapat menghubungi layanan dukungan melalui obrolan online di situs resmi broker, dan juga melalui email support@markets4you.com.</p>
+<p>La­yan­an du­kung­an bro­ker <span class="protected-name">Markets4you</span> ter­se­dia se­pan­jang wak­tu, se­ti­ap ha­ri (24/7).</p>
+<p>An­da da­pat meng­hu­bungi la­yan­an du­kung­an me­la­lui ob­ro­lan on­li­ne di si­tus res­mi bro­ker, dan ju­ga me­la­lui email support@markets4you.com.</p>
 </div></details>
 </div></details>
 <details class="faq-topic" name="faq-topics"><summary><span><span class="protected-name">MetaTrader 4</span></span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="faq-questions">
 <details name="faq-topic-8"><summary><span>Apa itu <span class="protected-name">MetaTrader 4</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p><span class="protected-name">MetaTrader 4</span> (<span class="protected-name">MT4</span>) platform perdagangan untuk melakukan transaksi perdagangan dan mengawasi keadaan akun perdagangan.</p>
-<p>Peserta <span class="protected-name">T-Capital</span> dianjurkan untuk masuk menggunakan kata sandi investor.</p>
-<p>Ini mengecualikan kemungkinan membuka atau menutup transaksi secara acak dan memungkinkan untuk mengawasi transaksi perdagangan bahkan tanpa pengalaman perdagangan.</p>
+<p><span class="protected-name">MetaTrader 4</span> (<span class="protected-name">MT4</span>) plat­form per­da­gang­an un­tuk me­la­ku­kan tran­s­ak­si per­da­gang­an dan meng­a­wasi ke­a­da­an akun per­da­gang­an.</p>
+<p>Pe­ser­ta <span class="protected-name">T-Capital</span> di­an­jur­kan un­tuk ma­suk meng­gu­na­kan ka­ta san­di in­ves­tor.</p>
+<p>Ini me­nge­cu­a­li­kan ke­mung­kin­an mem­bu­ka atau me­nu­tup tran­s­ak­si se­ca­ra acak dan me­mung­kin­kan un­tuk meng­a­wasi tran­s­ak­si per­da­gang­an bah­kan tan­pa peng­a­lam­an per­da­gang­an.</p>
 </div></details>
 <details name="faq-topic-8"><summary><span>Apakah <span class="protected-name">MetaTrader 4</span> harus diinstal?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Tidak. Salin perdagangan dilakukan secara otomatis di pihak broker dan tidak bergantung pada adanya <span class="protected-name">MetaTrader 4</span> di perangkat Anda.</p>
-<p>Penginstalan terminal perdagangan dianjurkan untuk mengontrol status rekening perdagangan dan mengawasi operasi perdagangan secara mandiri.</p>
+<p>Ti­dak. Sa­lin per­da­gang­an di­la­ku­kan se­ca­ra oto­ma­tis di pi­hak bro­ker dan ti­dak ber­gan­tung pa­da ada­nya <span class="protected-name">MetaTrader 4</span> di pe­rang­kat An­da.</p>
+<p>Pe­ngin­stal­an ter­mi­nal per­da­gang­an di­an­jur­kan un­tuk me­ngon­trol sta­tus re­ke­ning per­da­gang­an dan meng­a­wasi ope­ra­si per­da­gang­an se­ca­ra man­di­ri.</p>
 </div></details>
 <details name="faq-topic-8"><summary><span>Pada perangkat mana Anda dapat menginstal <span class="protected-name">MetaTrader 4</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p><span class="protected-name">MetaTrader 4</span> tersedia untuk komputer yang dioperasikan Windows dan macOS, serta untuk smartphone dan tablet yang dioperasikan Android dan iOS.</p>
-<p>Anda dapat mengunduh terminal perdagangan dari situs resmi <span class="protected-name">MetaTrader 4</span>, situs broker <span class="protected-name">Markets4you</span>, atau toko aplikasi yang sesuai.</p>
+<p><span class="protected-name">MetaTrader 4</span> ter­se­dia un­tuk kom­pu­ter yang di­o­pe­ra­si­kan Win­dows dan ma­cOS, ser­ta un­tuk smar­t­p­ho­ne dan tab­let yang di­o­pe­ra­si­kan An­d­ro­id dan iOS.</p>
+<p>An­da da­pat meng­un­duh ter­mi­nal per­da­gang­an da­ri si­tus res­mi <span class="protected-name">MetaTrader 4</span>, si­tus bro­ker <span class="protected-name">Markets4you</span>, atau to­ko ap­li­ka­si yang se­su­ai.</p>
 </div></details>
 <details name="faq-topic-8"><summary><span>Bagaimana cara menghubungkan akun trading Anda ke <span class="protected-name">MetaTrader 4</span> di komputer?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Untuk menghubungkan data ini harus digunakan:</p>
+<p>Un­tuk meng­hu­bung­kan da­ta ini ha­rus di­gu­na­kan:</p>
 <ul>
-<li>Nomor rekening perdagangan (Login).</li>
-<li>Nama server perdagangan (Server).</li>
-<li>Kata sandi investor (Investor Password).</li>
+<li>No­mor re­ke­ning per­da­gang­an (Lo­gin).</li>
+<li>Na­ma se­r­ver per­da­gang­an (Se­r­ver).</li>
+<li>Ka­ta san­di in­ves­tor (In­ves­tor Pas­s­word).</li>
 </ul>
-<p>Data rekening perdagangan dapat diakses di kantor pribadi broker atau dalam email yang diterima saat membuat akun.</p>
-<p>Serangkaian koneksi:</p>
+<p>Da­ta re­ke­ning per­da­gang­an da­pat di­ak­ses di kan­tor pri­ba­di bro­ker atau da­lam email yang di­te­ri­ma sa­at mem­bu­at akun.</p>
+<p>Se­rang­kai­an ko­nek­si:</p>
 <ol>
-<li>Masukkan dan jalankan terminal perdagangan.</li>
-<li>Di menu atas, pilih File → Sambung ke akun trading.</li>
-<li>Di kolom Login, masukkan nomor rekening perdagangan Anda.</li>
-<li>Masukkan kata sandi investor di kolom Password.</li>
-<li>Di kolom Server, pilih atau ketik nama server perdagangan yang ditunjukkan oleh broker.</li>
-<li>Tekan Entry.</li>
+<li>Ma­suk­kan dan ja­lan­kan ter­mi­nal per­da­gang­an.</li>
+<li>Di me­nu atas, pi­lih Fi­le → Sam­bung ke akun tra­ding.</li>
+<li>Di ko­lom Lo­gin, ma­suk­kan no­mor re­ke­ning per­da­gang­an An­da.</li>
+<li>Ma­suk­kan ka­ta san­di in­ves­tor di ko­lom Pas­s­word.</li>
+<li>Di ko­lom Se­r­ver, pi­lih atau ke­tik na­ma se­r­ver per­da­gang­an yang di­tun­juk­kan oleh bro­ker.</li>
+<li>Te­kan En­try.</li>
 </ol>
-<p>Jika server yang dibutuhkan tidak ada dalam daftar, buka File → Open account, cari server broker dan pilih koneksi ke akun trading yang ada.</p>
-<p>Setelah berhasil terhubung, tab Trading akan menampilkan status akun perdagangan dan posisi perdagangan terbuka jika ada.</p>
-<p>Nama-nama setiap item menu mungkin sedikit berbeda tergantung pada versi aplikasi dan bahasa antarmuka yang ditetapkan.</p>
+<p>Ji­ka se­r­ver yang di­bu­tuh­kan ti­dak ada da­lam daf­tar, bu­ka Fi­le → Open ac­co­unt, ca­ri se­r­ver bro­ker dan pi­lih ko­nek­si ke akun tra­ding yang ada.</p>
+<p>Se­te­lah ber­ha­sil ter­hu­bung, tab Tra­ding akan me­nam­pil­kan sta­tus akun per­da­gang­an dan po­si­si per­da­gang­an ter­bu­ka ji­ka ada.</p>
+<p>Nama-nama se­ti­ap item me­nu mung­kin se­di­kit ber­be­da ter­gan­tung pa­da ver­si ap­li­ka­si dan ba­ha­sa an­tar­mu­ka yang di­te­tap­kan.</p>
 </div></details>
 <details name="faq-topic-8"><summary><span>Bagaimana cara menghubungkan akun trading Anda ke <span class="protected-name">MetaTrader 4</span> di Android?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Untuk menghubungkan data ini harus digunakan:</p>
+<p>Un­tuk meng­hu­bung­kan da­ta ini ha­rus di­gu­na­kan:</p>
 <ul>
-<li>Nomor rekening perdagangan (Login).</li>
-<li>Nama server perdagangan (Server).</li>
-<li>Kata sandi investor (Investor Password).</li>
+<li>No­mor re­ke­ning per­da­gang­an (Lo­gin).</li>
+<li>Na­ma se­r­ver per­da­gang­an (Se­r­ver).</li>
+<li>Ka­ta san­di in­ves­tor (In­ves­tor Pas­s­word).</li>
 </ul>
-<p>Data rekening perdagangan dapat diakses di kantor pribadi broker atau dalam email yang diterima saat membuat akun.</p>
-<p>Serangkaian koneksi:</p>
+<p>Da­ta re­ke­ning per­da­gang­an da­pat di­ak­ses di kan­tor pri­ba­di bro­ker atau da­lam email yang di­te­ri­ma sa­at mem­bu­at akun.</p>
+<p>Se­rang­kai­an ko­nek­si:</p>
 <ol>
-<li>Masukkan aplikasi <span class="protected-name">MetaTrader 4</span> dari pengembang MetaQuotes.</li>
-<li>Buka aplikasi.</li>
-<li>Buka menu samping di sudut atas kiri.</li>
-<li>Pilih Manajemen akun.</li>
-<li>Klik tombol +.</li>
-<li>Pilih Pilih akun yang sudah ada.</li>
-<li>Ketik <span class="protected-name">Markets4you</span> atau nama server perdagangan Anda.</li>
-<li>Pilih server yang dibutuhkan.</li>
-<li>Masukkan nomor rekening perdagangan dan kata sandi investor.</li>
-<li>Tekan Entry.</li>
-<li>Pergi ke tab Trading untuk melihat status akun perdagangan.</li>
+<li>Ma­suk­kan ap­li­ka­si <span class="protected-name">MetaTrader 4</span> da­ri pe­ngem­bang Me­ta­Qu­o­tes.</li>
+<li>Bu­ka ap­li­ka­si.</li>
+<li>Bu­ka me­nu sam­ping di su­dut atas ki­ri.</li>
+<li>Pi­lih Ma­na­je­men akun.</li>
+<li>Klik tom­bol +.</li>
+<li>Pi­lih Pi­lih akun yang su­dah ada.</li>
+<li>Ke­tik <span class="protected-name">Markets4you</span> atau na­ma se­r­ver per­da­gang­an An­da.</li>
+<li>Pi­lih se­r­ver yang di­bu­tuh­kan.</li>
+<li>Ma­suk­kan no­mor re­ke­ning per­da­gang­an dan ka­ta san­di in­ves­tor.</li>
+<li>Te­kan En­try.</li>
+<li>Per­gi ke tab Tra­ding un­tuk me­li­hat sta­tus akun per­da­gang­an.</li>
 </ol>
-<p>Nama-nama setiap item menu mungkin sedikit berbeda tergantung pada versi aplikasi dan bahasa antarmuka yang ditetapkan.</p>
+<p>Nama-nama se­ti­ap item me­nu mung­kin se­di­kit ber­be­da ter­gan­tung pa­da ver­si ap­li­ka­si dan ba­ha­sa an­tar­mu­ka yang di­te­tap­kan.</p>
 </div></details>
 <details name="faq-topic-8"><summary><span>Bagaimana cara menghubungkan akun trading Anda ke <span class="protected-name">MetaTrader 4</span> di iOS?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Untuk menghubungkan data ini harus digunakan:</p>
+<p>Un­tuk meng­hu­bung­kan da­ta ini ha­rus di­gu­na­kan:</p>
 <ul>
-<li>Nomor rekening perdagangan (Login).</li>
-<li>Nama server perdagangan (Server).</li>
-<li>Kata sandi investor (Investor Password).</li>
+<li>No­mor re­ke­ning per­da­gang­an (Lo­gin).</li>
+<li>Na­ma se­r­ver per­da­gang­an (Se­r­ver).</li>
+<li>Ka­ta san­di in­ves­tor (In­ves­tor Pas­s­word).</li>
 </ul>
-<p>Data rekening perdagangan dapat diakses di kantor pribadi broker atau dalam email yang diterima saat membuat akun.</p>
-<p>Serangkaian koneksi:</p>
+<p>Da­ta re­ke­ning per­da­gang­an da­pat di­ak­ses di kan­tor pri­ba­di bro­ker atau da­lam email yang di­te­ri­ma sa­at mem­bu­at akun.</p>
+<p>Se­rang­kai­an ko­nek­si:</p>
 <ol>
-<li>Instal aplikasi <span class="protected-name">MetaTrader 4</span> dari pengembang MetaQuotes di App Store.</li>
-<li>Buka aplikasi.</li>
-<li>Pergi ke tab Setting.</li>
-<li>Pilih akun baru.</li>
-<li>Pilih Pilih akun yang sudah ada.</li>
-<li>Ketik <span class="protected-name">Markets4you</span> atau nama server perdagangan Anda.</li>
-<li>Pilih server yang dibutuhkan.</li>
-<li>Masukkan nomor rekening perdagangan dan kata sandi investor.</li>
-<li>Tekan Entry.</li>
-<li>Pergi ke tab Trading untuk melihat status akun perdagangan.</li>
+<li>In­stal ap­li­ka­si <span class="protected-name">MetaTrader 4</span> da­ri pe­ngem­bang Me­ta­Qu­o­tes di App Sto­re.</li>
+<li>Bu­ka ap­li­ka­si.</li>
+<li>Per­gi ke tab Se­t­ting.</li>
+<li>Pi­lih akun ba­ru.</li>
+<li>Pi­lih Pi­lih akun yang su­dah ada.</li>
+<li>Ke­tik <span class="protected-name">Markets4you</span> atau na­ma se­r­ver per­da­gang­an An­da.</li>
+<li>Pi­lih se­r­ver yang di­bu­tuh­kan.</li>
+<li>Ma­suk­kan no­mor re­ke­ning per­da­gang­an dan ka­ta san­di in­ves­tor.</li>
+<li>Te­kan En­try.</li>
+<li>Per­gi ke tab Tra­ding un­tuk me­li­hat sta­tus akun per­da­gang­an.</li>
 </ol>
-<p>Nama-nama setiap item menu mungkin sedikit berbeda tergantung pada versi aplikasi dan bahasa antarmuka yang ditetapkan.</p>
+<p>Nama-nama se­ti­ap item me­nu mung­kin se­di­kit ber­be­da ter­gan­tung pa­da ver­si ap­li­ka­si dan ba­ha­sa an­tar­mu­ka yang di­te­tap­kan.</p>
 </div></details>
 <details name="faq-topic-8"><summary><span>Bagaimana kata sandi investor berbeda dari kata sandi perdagangan utama?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Kata sandi perdagangan utama memberikan akses untuk melakukan transaksi perdagangan.</p>
-<p>Kata sandi investor hanya memberikan akses dalam mode penelusuran.</p>
-<p>Dengan menggunakan kata sandi investor Anda dapat melihat posisi terbuka, sejarah transaksi perdagangan dan status keuangan akun, tetapi Anda tidak dapat membuka, mengubah atau menutup posisi perdagangan sendiri.</p>
+<p>Ka­ta san­di per­da­gang­an uta­ma mem­be­ri­kan ak­ses un­tuk me­la­ku­kan tran­s­ak­si per­da­gang­an.</p>
+<p>Ka­ta san­di in­ves­tor ha­nya mem­be­ri­kan ak­ses da­lam mo­de pe­ne­lu­sur­an.</p>
+<p>De­ng­an meng­gu­na­kan ka­ta san­di in­ves­tor An­da da­pat me­li­hat po­si­si ter­bu­ka, se­ja­rah tran­s­ak­si per­da­gang­an dan sta­tus ke­u­ang­an akun, te­ta­pi An­da ti­dak da­pat mem­bu­ka, meng­u­bah atau me­nu­tup po­si­si per­da­gang­an sen­di­ri.</p>
 </div></details>
 <details name="faq-topic-8"><summary><span>Apa indikator akun perdagangan yang ditampilkan di <span class="protected-name">MetaTrader 4</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Indikator keuangan utama:</p>
+<p>In­di­ka­tor ke­u­ang­an uta­ma:</p>
 <ul>
-<li>Balance saldo rekening perdagangan.</li>
-<li>Equity dana saat ini dengan mempertimbangkan hasil keuangan posisi terbuka.</li>
-<li>Margin jaminan posisi perdagangan terbuka.</li>
-<li>Free Margin margin bebas.</li>
-<li>Margin Level tingkat margin dalam persentase.</li>
+<li>Ba­lan­ce sal­do re­ke­ning per­da­gang­an.</li>
+<li>Equ­ity da­na sa­at ini de­ng­an mem­per­tim­bang­kan ha­sil ke­u­ang­an po­si­si ter­bu­ka.</li>
+<li>Mar­gin ja­min­an po­si­si per­da­gang­an ter­bu­ka.</li>
+<li>Free Mar­gin mar­gin be­bas.</li>
+<li>Mar­gin Le­vel ting­kat mar­gin da­lam per­sen­tase.</li>
 </ul>
-<p>Selain itu, di terminal perdagangan tersedia informasi tentang posisi perdagangan terbuka dan tertutup, volume mereka, harga pembukaan dan penutupan, pengeluaran perdagangan dan hasil keuangan.</p>
+<p>Se­la­in itu, di ter­mi­nal per­da­gang­an ter­se­dia in­for­ma­si ten­tang po­si­si per­da­gang­an ter­bu­ka dan ter­tu­tup, vo­lu­me me­re­ka, har­ga pem­bu­ka­an dan pe­nu­tup­an, pe­nge­lu­ar­an per­da­gang­an dan ha­sil ke­u­ang­an.</p>
 </div></details>
 <details name="faq-topic-8"><summary><span>Bagaimana cara menentukan penempatan akun perdagangan Anda saat ini di <span class="protected-name">MetaTrader 4</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Untuk menentukan penurunan dana saat ini terhadap neraca, perlu dibandingkan dua indikator: Balance dan Equity.</p>
-<p>Misalnya:</p>
+<p>Un­tuk me­nen­tu­kan pe­nu­run­an da­na sa­at ini ter­ha­dap ne­ra­ca, per­lu di­ban­ding­kan dua in­di­ka­tor: Ba­lan­ce dan Equ­ity.</p>
+<p>Mi­sal­nya:</p>
 <ul>
-<li>Saldo <span class="protected-name" data-money-keep>$ 1.000</span>.</li>
-<li>Equity <span class="protected-name" data-money-keep>$980</span>.</li>
-<li>Perkebunan yang mengalir saat ini <span class="protected-name" data-money-keep>2%</span>.</li>
+<li>Sal­do <span class="protected-name" data-money-keep>$ 1.000</span>.</li>
+<li>Equ­ity <span class="protected-name" data-money-keep>$980</span>.</li>
+<li>Per­ke­bun­an yang meng­a­lir sa­at ini <span class="protected-name" data-money-keep>2%</span>.</li>
 </ul>
-<p>Perpindahan arus terhadap neraca tidak harus bingung dengan perpindahan sejarah modal perdagangan atau indikator Margin Level.</p>
+<p>Per­pin­dah­an arus ter­ha­dap ne­ra­ca ti­dak ha­rus bi­ngung de­ng­an per­pin­dah­an se­ja­rah mo­dal per­da­gang­an atau in­di­ka­tor Mar­gin Le­vel.</p>
 </div></details>
 <details name="faq-topic-8"><summary><span>Bisakah Anda mengamati beberapa akun trading dalam satu aplikasi <span class="protected-name">MetaTrader 4</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p><span class="protected-name">MetaTrader 4</span> memungkinkan Anda menyimpan data dari beberapa akun perdagangan dan beralih di antara mereka.</p>
-<p>Saat beralih akun perdagangan di terminal, penyalinan transaksi perdagangan tidak berhenti di salah satu akun yang terhubung.</p>
+<p><span class="protected-name">MetaTrader 4</span> me­mung­kin­kan An­da me­nyim­pan da­ta da­ri be­be­ra­pa akun per­da­gang­an dan ber­a­lih di an­ta­ra me­re­ka.</p>
+<p>Sa­at ber­a­lih akun per­da­gang­an di ter­mi­nal, pe­nya­li­nan tran­s­ak­si per­da­gang­an ti­dak ber­hen­ti di sa­lah sa­tu akun yang ter­hu­bung.</p>
 </div></details>
 <details name="faq-topic-8"><summary><span>Bagaimana jika <span class="protected-name">MetaTrader 4</span> tidak terhubung ke akun perdagangan?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Perlu diperiksa:</p>
+<p>Per­lu di­pe­rik­sa:</p>
 <ul>
-<li>Memiliki koneksi internet.</li>
-<li>Kebenaran nomor rekening perdagangan.</li>
-<li>Kekuatan kata sandi.</li>
-<li>Server perdagangan yang dipilih sesuai dengan data akun perdagangan Anda.</li>
+<li>Me­mi­l­iki ko­nek­si in­ter­net.</li>
+<li>Ke­be­nar­an no­mor re­ke­ning per­da­gang­an.</li>
+<li>Ke­ku­at­an ka­ta san­di.</li>
+<li>Se­r­ver per­da­gang­an yang di­pi­lih se­su­ai de­ng­an da­ta akun per­da­gang­an An­da.</li>
 </ul>
-<p>Jika Anda tidak dapat menyelesaikan masalah sendiri, hubungi layanan dukungan <span class="protected-name">Markets4you</span>.</p>
+<p>Ji­ka An­da ti­dak da­pat me­nye­le­sai­kan ma­sa­lah sen­di­ri, hu­bungi la­yan­an du­kung­an <span class="protected-name">Markets4you</span>.</p>
 </div></details>
 </div></details>
 <details class="faq-topic" name="faq-topics"><summary><span><span class="protected-name">Myfxbook</span></span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="faq-questions">
 <details name="faq-topic-9"><summary><span>Apa itu <span class="protected-name">Myfxbook</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p><span class="protected-name">Myfxbook</span> adalah layanan independen untuk memantau dan menganalisis hasil perdagangan di pasar keuangan.</p>
-<p>Layanan ini memungkinkan untuk mempelajari statistik perdagangan, sejarah operasi perdagangan, pendapatan, penanaman dan indikator lain dari efisiensi sistem perdagangan.</p>
-<p>Di proyek <span class="protected-name">T-Capital</span>, <span class="protected-name">Myfxbook</span> digunakan untuk menunjukkan hasil perdagangan mandiri penulis secara publik.</p>
+<p><span class="protected-name">Myfxbook</span> ada­lah la­yan­an in­de­pen­den un­tuk me­man­tau dan meng­a­na­li­sis ha­sil per­da­gang­an di pa­sar ke­u­ang­an.</p>
+<p>La­yan­an ini me­mung­kin­kan un­tuk mem­pel­a­jari sta­tis­tik per­da­gang­an, se­ja­rah ope­ra­si per­da­gang­an, pen­da­pat­an, pe­na­nam­an dan in­di­ka­tor la­in da­ri efi­si­en­si sis­tem per­da­gang­an.</p>
+<p>Di pro­yek <span class="protected-name">T-Capital</span>, <span class="protected-name">Myfxbook</span> di­gu­na­kan un­tuk me­nun­juk­kan ha­sil per­da­gang­an man­di­ri pe­nu­lis se­ca­ra pub­lik.</p>
 </div></details>
 <details name="faq-topic-9"><summary><span>Apa saja indikator keuangan utama yang tersedia di <span class="protected-name">Myfxbook</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
 <ul>
-<li>Balance (balanse) jumlah dana di akun perdagangan dengan rekening transaksi perdagangan tertutup, pelengkap dan kesimpulan, tanpa memperhitungkan hasil keuangan posisi terbuka.</li>
-<li>Equity (medan) keadaan arus modal perdagangan dengan perhitungan keuntungan atau kerugian pada posisi perdagangan terbuka.</li>
-<li>Highest (balansi maksimum) nilai terdaftar terbesar dari saldo rekening perdagangan.</li>
-<li>Profit (keuntungan) hasil keuangan dari operasi perdagangan untuk periode yang diperhitungkan dalam bentuk uang.</li>
-<li>Deposits (penambahan) jumlah total dana yang dimasukkan ke rekening perdagangan.</li>
-<li>Withdrawals (pengeluaran) jumlah total dana yang ditarik dari akun perdagangan.</li>
+<li>Ba­lan­ce (ba­lanse) jum­lah da­na di akun per­da­gang­an de­ng­an re­ke­ning tran­s­ak­si per­da­gang­an ter­tu­tup, pe­leng­kap dan ke­sim­pul­an, tan­pa mem­per­hi­tung­kan ha­sil ke­u­ang­an po­si­si ter­bu­ka.</li>
+<li>Equ­ity (me­dan) ke­a­da­an arus mo­dal per­da­gang­an de­ng­an per­hi­tung­an ke­un­tung­an atau ke­ru­gi­an pa­da po­si­si per­da­gang­an ter­bu­ka.</li>
+<li>Highest (ba­lansi mak­si­mum) ni­lai ter­daf­tar ter­be­sar da­ri sal­do re­ke­ning per­da­gang­an.</li>
+<li>Pro­fit (ke­un­tung­an) ha­sil ke­u­ang­an da­ri ope­ra­si per­da­gang­an un­tuk pe­ri­o­de yang di­per­hi­tung­kan da­lam ben­tuk uang.</li>
+<li>De­po­sits (pe­nam­ba­han) jum­lah to­tal da­na yang di­ma­suk­kan ke re­ke­ning per­da­gang­an.</li>
+<li>Wit­h­d­ra­wals (pe­nge­lu­ar­an) jum­lah to­tal da­na yang di­ta­rik da­ri akun per­da­gang­an.</li>
 </ul>
 </div></details>
 <details name="faq-topic-9"><summary><span>Apa perbedaan antara Gain dan Absolute Gain?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Gain adalah indikator keuntungan rekening perdagangan yang dihitung dengan waktu masuk dan keluar dana.</p>
-<p>Absolute Gain adalah indikasi hubungan laba perdagangan yang diperoleh dengan jumlah modal bersih yang dimasukkan tanpa memperhitungkan waktu pengisian dan kesimpulan.</p>
-<p>Perbedaan antara indikator ini dapat terjadi karena mengisi rekening perdagangan dan menarik dana dalam proses perdagangan.</p>
+<p>Gain ada­lah in­di­ka­tor ke­un­tung­an re­ke­ning per­da­gang­an yang di­hi­tung de­ng­an wak­tu ma­suk dan ke­lu­ar da­na.</p>
+<p>Ab­so­lu­te Gain ada­lah in­di­ka­si hu­bung­an la­ba per­da­gang­an yang di­per­o­leh de­ng­an jum­lah mo­dal ber­sih yang di­ma­suk­kan tan­pa mem­per­hi­tung­kan wak­tu peng­i­si­an dan ke­sim­pul­an.</p>
+<p>Per­be­da­an an­ta­ra in­di­ka­tor ini da­pat ter­ja­di ka­re­na meng­i­si re­ke­ning per­da­gang­an dan me­na­rik da­na da­lam pro­ses per­da­gang­an.</p>
 </div></details>
 <details name="faq-topic-9"><summary><span>Apa yang dimaksud dengan Daily dan Monthly?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Daily dan Monthly menggambarkan rata-rata pendapatan harian dan bulanan sistem perdagangan selama periode yang sedang diperhatikan dengan peratusan yang kompleks.</p>
-<p>Indikator ini dihitung berdasarkan hasil perdagangan yang sebenarnya selama periode sebelumnya.</p>
-<p>Ini tidak berarti bahwa strategi perdagangan setiap hari atau setiap bulan menghasilkan keuntungan yang sama.</p>
+<p>Daily dan Mon­t­h­ly meng­gam­bar­kan rata-rata pen­da­pat­an ha­ri­an dan bu­lan­an sis­tem per­da­gang­an se­la­ma pe­ri­o­de yang se­dang di­per­ha­ti­kan de­ng­an pe­ra­tus­an yang kom­p­leks.</p>
+<p>In­di­ka­tor ini di­hi­tung ber­da­sar­kan ha­sil per­da­gang­an yang se­be­nar­nya se­la­ma pe­ri­o­de se­be­lum­nya.</p>
+<p>Ini ti­dak ber­ar­ti bah­wa stra­te­gi per­da­gang­an se­ti­ap ha­ri atau se­ti­ap bu­lan meng­ha­sil­kan ke­un­tung­an yang sa­ma.</p>
 </div></details>
 <details name="faq-topic-9"><summary><span>Apa artinya Drawdown dan bagaimana cara menilai penempatan dengan benar?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Drawdown indikator penempatan yang mencerminkan penurunan nilai modal perdagangan atau indikator laba atas maksimum yang sebelumnya dicapai.</p>
-<p>Dalam statistik <span class="protected-name">Myfxbook</span> utama, ditampilkan penempatan akun perdagangan terdaftar maksimum.</p>
-<p>Saat menilai perkebunan, tidak hanya perlu memperhitungkan kedalaman maksimumnya, tetapi juga durasi dan kecepatan pemulihan modal perdagangan selanjutnya.</p>
-<p>Indikator sejarah penanaman maksimum tidak menentukan penanaman maksimum di masa depan.</p>
+<p>Draw­down in­di­ka­tor pe­nem­pat­an yang men­cer­min­kan pe­nu­run­an ni­lai mo­dal per­da­gang­an atau in­di­ka­tor la­ba atas mak­si­mum yang se­be­lum­nya di­ca­pai.</p>
+<p>Da­lam sta­tis­tik <span class="protected-name">Myfxbook</span> uta­ma, di­tam­pil­kan pe­nem­pat­an akun per­da­gang­an ter­daf­tar mak­si­mum.</p>
+<p>Sa­at me­ni­lai per­ke­bun­an, ti­dak ha­nya per­lu mem­per­hi­tung­kan ke­da­lam­an mak­si­mum­nya, te­ta­pi ju­ga du­ra­si dan ke­ce­pat­an pe­mu­lih­an mo­dal per­da­gang­an se­lan­jut­nya.</p>
+<p>In­di­ka­tor se­ja­rah pe­na­nam­an mak­si­mum ti­dak me­nen­tu­kan pe­na­nam­an mak­si­mum di ma­sa de­pan.</p>
 </div></details>
 <details name="faq-topic-9"><summary><span>Mengapa Drawdown di <span class="protected-name">Myfxbook</span> berbeda dari penarikan akun perdagangan saya saat ini?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p><span class="protected-name">Myfxbook</span> memaparkan indikator sejarah penempatan akun perdagangan <span class="protected-name">T-Capital</span>.</p>
-<p>Penanaman floating current trading account Anda ditentukan secara individual berdasarkan perbandingan saldo saat ini (Balance) dan dana saat ini (Equity).</p>
-<p>Selain itu, indikator akun trading Anda mungkin berbeda dari <span class="protected-name">T-Capital</span> karena setup copying multiplier, saat koneksi, dan kondisi individu lainnya.</p>
+<p><span class="protected-name">Myfxbook</span> me­ma­par­kan in­di­ka­tor se­ja­rah pe­nem­pat­an akun per­da­gang­an <span class="protected-name">T-Capital</span>.</p>
+<p>Pe­na­nam­an flo­a­ting cur­rent tra­ding ac­co­unt An­da di­ten­tu­kan se­ca­ra in­di­vi­du­al ber­da­sar­kan per­ban­ding­an sal­do sa­at ini (Ba­lan­ce) dan da­na sa­at ini (Equ­ity).</p>
+<p>Se­la­in itu, in­di­ka­tor akun tra­ding An­da mung­kin ber­be­da da­ri <span class="protected-name">T-Capital</span> ka­re­na se­tup cop­ying mul­tip­li­er, sa­at ko­nek­si, dan kon­di­si in­di­vi­du la­in­nya.</p>
 </div></details>
 <details name="faq-topic-9"><summary><span>Apa artinya Track Record Verified dan Trading Privileges Verified?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Track Record Verified konfirmasi bahwa layanan sejarah perdagangan yang tersedia sesuai dengan data akun perdagangan dari broker.</p>
-<p>Trading Privileges Verified konfirmasi bahwa pemilik monitoring memiliki kontrol atas akun perdagangan yang relevan.</p>
-<p>Catatan ini adalah hasil dari prosedur pemeriksaan yang disediakan oleh layanan <span class="protected-name">Myfxbook</span>.</p>
+<p>Track Re­cord Ve­ri­fi­ed kon­fir­ma­si bah­wa la­yan­an se­ja­rah per­da­gang­an yang ter­se­dia se­su­ai de­ng­an da­ta akun per­da­gang­an da­ri bro­ker.</p>
+<p>Tra­ding Pri­vi­le­ges Ve­ri­fi­ed kon­fir­ma­si bah­wa pe­mi­l­ik mo­ni­to­r­ing me­mi­l­iki kon­trol atas akun per­da­gang­an yang re­le­van.</p>
+<p>Ca­tat­an ini ada­lah ha­sil da­ri pro­se­dur pe­me­rik­sa­an yang di­se­di­a­kan oleh la­yan­an <span class="protected-name">Myfxbook</span>.</p>
 </div></details>
 </div></details>
 <details class="faq-topic" name="faq-topics"><summary><span>Perpajakan</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="faq-questions">
 <details name="faq-topic-10"><summary><span>Apakah kita harus membayar pajak atas pendapatan dari perdagangan kopi?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Pajak penghasilan dari copytrading dilakukan sesuai dengan undang-undang negara tempat Anda tinggal pajak.</p>
+<p>Pa­jak peng­ha­sil­an da­ri cop­y­tra­ding di­la­ku­kan se­su­ai de­ng­an undang-undang ne­ga­ra tem­pat An­da ting­gal pa­jak.</p>
 </div></details>
 <details name="faq-topic-10"><summary><span>Apakah broker <span class="protected-name">Markets4you</span> menahan pajak secara otomatis?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Tidak, Anda sendiri yang membuat deklarasi pendapatan dan membayar pajak.</p>
+<p>Ti­dak, An­da sen­di­ri yang mem­bu­at dek­la­ra­si pen­da­pat­an dan mem­ba­yar pa­jak.</p>
 </div></details>
 <details name="faq-topic-10"><summary><span>Apakah imbalan <span class="protected-name" data-money-keep>30%</span> untuk penggagas proyek merupakan pajak?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Tidak, biaya penulisan adalah biaya Anda.</p>
+<p>Ti­dak, bi­a­ya pe­nu­lis­an ada­lah bi­a­ya An­da.</p>
 </div></details>
 <details name="faq-topic-10"><summary><span>Bagaimana cara mengetahui jumlah pajak dan prosedur pembayaran?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Hubungi badan pajak negara tempat tinggal Anda.</p>
+<p>Hu­bungi ba­dan pa­jak ne­ga­ra tem­pat ting­gal An­da.</p>
 </div></details>
 </div></details>
 </section>

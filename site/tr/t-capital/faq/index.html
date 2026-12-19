@@ -22,602 +22,1351 @@
 
 
 <link rel="stylesheet" href="../../../assets/fonts/faq-cold-5-6.css">
-<link rel="stylesheet" href="../../../src/site.css?v=typography-clean-20261219">
-<script type="module" blocking="render" src="../../../src/prose-spacing.js?v=typography-clean-20261219"></script>
+<link rel="stylesheet" href="../../../src/site.css?v=typography-final-20261220">
+
 <link rel="stylesheet" href="../../../src/t-capital-faq.css?v=visual-26">
-<link rel="stylesheet" href="../../../src/t-capital-telegram-mode.css?v=typography-clean-20261219"></head>
+<link rel="stylesheet" href="../../../src/t-capital-telegram-mode.css?v=typography-clean-20261219"><script type="module" blocking="render">const atomic = '.protected-name,.keep-words,.long-word';
+const controls = 'script,style,input,select,textarea,[contenteditable],p[role=status],.home p[data-home-intro],[aria-hidden=true],.step-toggle .step-number';
+const nameSeparator = '[\\s\\u00a0]*';
+const names = /Fast[\s\u00a0]+Money[\s\u00a0]+Bot|MetaTrader[\s\u00a0]*4|Classic[\s\u00a0]+Pro|Markets4you|Vladimir1\.com|T[-‑]Capital|Myfxbook|Telegram(?:[-‑](?:бот|канал)[а-яё]*)?|YouTube|Google\s*\/\s*Facebook|Google|Facebook|Share4you|e-mail|\b(?:ID|IP)[-‑][\p{L}\p{M}]+|(?:стоп[-‑]лосс[\p{L}\p{M}]*|stop[-‑]loss(?:[-‑]nya)?|proof[-‑]of[-‑]address)/giu;
+const number = '\\d+(?:[.,]\\d+)?';
+const units = '(?:минут[а-яё]*|час[а-яё]*|секунд[а-яё]*|км|кг|мин\\.|minutes?|hours?|seconds?|km|kg|minutos?|horas?|segundos?|menit|minit|jam|dakika|saat|phút|giờ|นาที|ชั่วโมง|मिनट|घंट[ेा]|USD|EUR|USDT)';
+const values = '[$€£]'+nameSeparator+number+'|'+number+nameSeparator+'%|\\d+\\s*[:–—−-]\\s*\\d+|'+number+nameSeparator+units+'(?![\\p{L}\\p{M}])';
+// Export the same matchers used by the formatter for corpus and regression checks.
+export const protectionRegistry = {
+  brands: /Fast\s+Money\s+Bot|T[-‑]Capital|MetaTrader\s*4|Markets4you|Classic\s+Pro|Myfxbook|Vladimir1\.com|YouTube|Google\s*\/\s*Facebook|Google|Facebook|Share4you|Bot\s+Telegram|Telegram(?:\s+ID|[-‑](?:бот(?:а|е|у)?|канал(?:а|е|у)?))?/iu,
+  terms: /стоп[-‑]лосс(?:ов|а|ом|е|ы)?|stop[-‑]loss(?:es|[-‑]nya)?|स्टॉप[-‑]लॉस|proof[-‑]of[-‑]address|e-mail|ID[-‑]карт[ауые]|IP[-‑]адрес(?:а|ов|е|ом)?/iu,
+  values: new RegExp('[$€£]'+nameSeparator+number+'|'+number+nameSeparator+'(?:[%$€£]|руб\\.|'+units+')|'+number+'\\s*[:–—−-]\\s*'+number, 'iu')
+};
+// Article tables and charts also display standalone and locale-grouped numbers.
+const grouped = '(?:\\d{1,3}(?:[ .,  ]\\d{2,3})*[ .,  ]\\d{3}(?:[.,]\\d+)?|'+number+')';
+const sign = '[+−-]?[≈~]?';
+const signed = sign+grouped;
+const articleUnits = '(?:'+units+'|ч|мин|сек|h|min|sec|seg|s|oras|detik|giây|sekund[ae]?|सेकंड|वินาที|(?:sa|dk|sn|ชม)\\.)';
+const articleValues = sign+'(?:[%$€£]'+nameSeparator+')?'+grouped+
+  '(?:\\s*[:–—−-]\\s*'+signed+'|'+nameSeparator+'(?:[%$€£]|руб\\.|'+articleUnits+'))?';
+const homeAtoms = new RegExp(names.source+'|'+values,'giu');
+const wordEdge = '[\\p{L}\\p{M}\\p{N}_]';
+const guideAtoms = new RegExp('(?<!'+wordEdge+')('+Object.values(protectionRegistry).map(r=>r.source).join('|')+')(?!'+wordEdge+')','giu');
+const articleAtoms = new RegExp('(?<!'+wordEdge+')('+protectionRegistry.brands.source+'|'+
+  protectionRegistry.terms.source+'|'+articleValues+')(?!'+wordEdge+')','giu');
+const quotedText = /«[^»]+»|“[^”]+”|„[^“]+“|"[^"\n]+"/gu;
+const compoundWord = /[\p{L}\p{M}\p{N}]+(?:[-‐‑][\p{L}\p{M}\p{N}]+)+/gu;
+
+const language = document.documentElement.lang;
+const segmenter = new Intl.Segmenter(language,{granularity:'word'});
+const sentenceSegmenter = new Intl.Segmenter(language,{granularity:'sentence'});
+const prose = 'main:not(.placeholder), dialog .legal-copy, dialog [data-panel=leader]';
+const articleMenuLabel = '.fmb-article-links > a > span:first-child';
+const textBlocks = 'p,li,blockquote,figcaption,dd,td,h1,h2,h3,h4,h5,h6,summary,.button,.step-toggle,'+
+  '.fmb-articles :is(th,[data-prose-block]),'+articleMenuLabel;
+const blocks = [...new Set([...document.querySelectorAll(prose)].flatMap(e=>[...e.querySelectorAll(textBlocks)]))].filter(e=>!e.closest(controls));
+const technicalLinks = 'a[href^="mailto:"],a[href^="tel:"]';
+const noHyphens = 'h1,h2,h3,h4,h5,h6,strong,b,button,.button';
+const scrollTabStops = new WeakSet();
+const prepared = new WeakSet();
+
+function nodesOf(block) {
+  const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  for (let node=walker.nextNode(); node; node=walker.nextNode()) {
+    const parent=node.parentElement;
+    if (parent.closest(textBlocks)===block && !parent.closest(controls)) nodes.push(node);
+  }
+  return nodes;
+}
+
+function textMap(nodes) {
+  let text='';
+  const segments=[];
+  for (const node of nodes) {
+    const from=text.length, offsets=[];
+    for(let i=0;i<node.length;i++){
+      if(node.data[i]==='\u00ad'||node.data[i]==='\u2060')continue;
+      offsets.push(i);
+      text+=node.data[i];
+    }
+    if(offsets.length)segments.push({node,from,to:text.length,offsets});
+  }
+  const point=i=>{
+    const s=segments.find(entry=>entry.from<=i&&i<entry.to);
+    return s&&{node:s.node,offset:s.offsets[i-s.from]};
+  };
+  return {text,segments,point};
+}
+
+const graphemes = new Intl.Segmenter(language);
+
+function sentencePairs(text,home,control) {
+  const starts=new Set([...sentenceSegmenter.segment(text)].slice(1).map(x=>x.index));
+  if(!home)starts.add(0);
+  // Quoted endings are not segmented uniformly in all engines.
+  for(const m of text.matchAll(/(?:\.[»”"’')\]]*\s+|[!?।॥。！？][»”"’')\]]*\s*)(?=[¿¡«“„"‘'(\[]*[\p{Lu}\p{Script=Thai}\p{Script=Devanagari}])/gu)){
+    starts.add(m.index+m[0].length);
+  }
+  if(!home)for(const m of text.matchAll(/…[»”"'’)\]]*\s+(?=[¿¡«“„"'(\[]*[\p{Lu}\p{Script=Thai}\p{Script=Devanagari}])/gu))starts.add(m.index+m[0].length);
+  const abbrev=/(?:^|[^\p{L}])(?:т\.\s*[едкпнч]|г|ул|им|рис|стр|см|др|пр|мин|макс|руб|mr|mrs|ms|dr|prof|jr|sr|no|fig|vs|etc|e\.g|i\.e|p\. ej|p\. ex|srta|ud|dra|örn|bkz|vb|mis|dll|dsb|v\.v)\.$/iu;
+  const words=[...segmenter.segment(text)].filter(x=>x.isWordLike),pairs=new Map();
+  for(const start of starts){
+    const previous=text.slice(0,start).trimEnd().replace(/[»”"’')\]]+$/u,'');
+    if(start&&(!/[.!?…。।॥！？]$/u.test(previous)||abbrev.test(previous)||/(?:^|\s)\p{Lu}\.$/u.test(previous)))continue;
+    const i=words.findIndex(w=>w.index>=start);
+    if(i<0||i+1>=words.length)continue;
+    const [first,next]=words.slice(i,i+2),size=(first.segment.normalize('NFC').match(/\p{L}/gu)||[]).length;
+    if(!size||size>4||!/^\p{L}[\p{L}\p{M}]*$/u.test(first.segment)||!/\p{L}/u.test(next.segment))continue;
+    if(!/^[\s¿¡«“„"‘'(\[]*$/u.test(text.slice(start,first.index)))continue;
+    const separator=text.slice(first.index+first.segment.length,next.index);
+    if(!/^\s*$/u.test(separator))continue;
+    // Spaced text needs protection only through the existing separator.
+    // In unspaced scripts include the next grapheme to cover the boundary.
+    if(!separator&&!home&&!control)continue;
+    const boundary=next.index+(separator?0:graphemes.segment(next.segment).containing(0).segment.length);
+    pairs.set(first.index,{from:first.index,boundary,to:next.index+next.segment.length});
+  }
+  return [...pairs.values()];
+}
+
+function edgeThroughInline(block,node,offset,start) {
+  while(node.parentNode!==block && node.parentElement?.matches('span,b,strong,em,i,small,a') &&
+    (start?offset===0&&!node.previousSibling:offset===(node.nodeType===3?node.length:node.childNodes.length)&&!node.nextSibling)){
+    node=node.parentNode;
+    offset=start?0:node.childNodes.length;
+  }
+  return {node,offset};
+}
+
+function protect(block,map,from,to) {
+  const first=map.point(from),last=map.point(to-1);
+  if(!first||!last||first.node.parentElement.closest(technicalLinks)||last.node.parentElement.closest(technicalLinks))return;
+  // Keep the explicit internal breakpoints of responsive article phrases and dates.
+  if(first.node.parentElement.closest('.fmb-prose-keep')||last.node.parentElement.closest('.fmb-prose-keep'))return;
+  if(first.node.parentElement.closest(atomic)?.contains(last.node))return;
+  const a=edgeThroughInline(block,first.node,first.offset,true);
+  const b=edgeThroughInline(block,last.node,last.offset+1,false);
+  const range=document.createRange();
+  range.setStart(a.node,a.offset);
+  range.setEnd(b.node,b.offset);
+  if(a.node.nodeType===1&&a.node!==range.commonAncestorContainer)range.setStartBefore(a.node);
+  if(b.node.nodeType===1&&b.node!==range.commonAncestorContainer)range.setEndAfter(b.node);
+  // Static currency units are indivisible. A live match may cover only part of one.
+  if(!block.closest('.home')&&[...block.querySelectorAll('[data-money-keep]')].some(atom=>range.intersectsNode(atom)))return;
+  const common=range.commonAncestorContainer;
+  // Preserve link elements and handlers when a match straddles only part of a link.
+  if([...block.querySelectorAll('a')].some(link=>!link.contains(common)&&
+    (link.contains(range.startContainer)||link.contains(range.endContainer)))){
+    for(const wbr of block.querySelectorAll('wbr'))if(range.intersectsNode(wbr))wbr.remove();
+    for(const part of [...map.segments].reverse()){
+      const start=Math.max(from,part.from),end=Math.min(to,part.to);
+      if(start>=end)continue;
+      for(let i=end-1;i>=start;i--){
+        const offset=part.offsets[i-part.from];
+        if(i<to-1&&(i===part.to-1||/[\s\-‐/]/u.test(part.node.data[offset])))part.node.insertData(offset+1,'\u2060');
+      }
+    }
+    return;
+  }
+  const contents=range.extractContents();
+  for(const wbr of contents.querySelectorAll('wbr'))wbr.remove();
+  for(const nested of contents.querySelectorAll('.protected-name'))nested.classList.remove('protected-name');
+  const walk=document.createTreeWalker(contents,NodeFilter.SHOW_TEXT);
+  for(let n=walk.nextNode();n;n=walk.nextNode())if(n.data.includes('\u00ad'))n.data=n.data.replaceAll('\u00ad','');
+  const span=document.createElement('span');
+  span.className='protected-name';
+  span.append(contents);
+  if(!block.closest('.home')&&span.textContent.toLowerCase()==='vladimir1.com')span.classList.add('protected-domain');
+  range.insertNode(span);
+}
+
+function prepare(block) {
+  if(prepared.has(block))return;
+  prepared.add(block);
+  const clean=textMap(nodesOf(block));
+  const home=block.closest('.home');
+  // Normal project prose follows the language's line-breaking rules.
+  // Keep the approved separate homepage and control/figure policies intact.
+  const ordinaryProse=!home&&block.matches('p,li,blockquote,dd')&&
+    !block.closest('figure,table,nav,form,button,summary,.button,.step-toggle,.support-card');
+  const quotes=ordinaryProse?[]:[...clean.text.matchAll(quotedText)].map(m=>[m.index,m.index+m[0].length]);
+  const matcher=block.closest('.fmb-articles')?articleAtoms:home?homeAtoms:guideAtoms;
+  const hits=[...clean.text.matchAll(matcher)].map(m=>[m.index,m.index+m[0].length]);
+  for (const [from,to] of quotes) {
+    for (const word of segmenter.segment(clean.text.slice(from,to))) {
+      if (word.isWordLike) hits.push([from+word.index, from+word.index+word.segment.length]);
+    }
+  }
+  const sentences=home&&block.matches('p,li,blockquote,figcaption,dd,td,summary,h1,h2,h3,h4,h5,h6,'+articleMenuLabel)
+    ?sentencePairs(clean.text,home,block.matches('summary,button,.button,'+articleMenuLabel)):[];
+  // The approved home layout already forbids hyphenation within all words.
+  if(home)hits.push(...sentences.map(({from,to})=>[from,to]));
+  for(const m of clean.text.matchAll(compoundWord)){
+    const end=m.index+m[0].length;
+    if(home||(!ordinaryProse&&clean.point(m.index)?.node.parentElement.closest(noHyphens))||quotes.some(([a,b])=>a<=m.index&&m.index<b)||
+       (home&&hits.some(([a,b])=>a<end&&m.index<b)))hits.push([m.index,end]);
+  }
+  for(const e of home?block.querySelectorAll(atomic):[]){
+    const segments=clean.segments.filter(x=>e.contains(x.node));
+    if(!segments.length)continue;
+    const from=segments[0].from,to=segments.at(-1).to;
+    if(hits.some(([a,b])=>a<to&&from<b))hits.push([from,to]);
+  }
+  const merged=[];
+  for(const [a,b] of hits.sort((x,y)=>x[0]-y[0]||y[1]-x[1])){
+    const last=merged.at(-1);
+    if(last&&a<last[1]){if(home)last[1]=Math.max(last[1],b);}
+    else merged.push([a,b]);
+  }
+  for(const [a,b] of merged.reverse())protect(block,clean,a,b);
+
+}
+
+const context=document.createElement('canvas').getContext('2d');
+const lineReserve=.25;
+const spaceReserve=1/16;
+
+function textPieces(block, spaceWidths) {
+  return nodesOf(block).flatMap(node=>{
+    const fontSpace=node.parentElement.closest('.guide-inline-scroll')?0:normalSpace(node.parentElement, spaceWidths);
+    const parts=[];
+    for(const match of node.data.matchAll(/ +|[^ ]+/g)){
+      const start=match.index,end=start+match[0].length;
+      parts.push({node,start,end,space:match[0][0]===' ',normal:fontSpace});
+    }
+    return parts;
+  });
+}
+
+function normalSpace(element, spaceWidths) {
+  const font=getComputedStyle(element).font;
+  if(!spaceWidths.has(font)){
+    context.font=font;
+    spaceWidths.set(font,context.measureText(' ').width);
+  }
+  return spaceWidths.get(font);
+}
+
+function lineLayout(pieces,start=0) {
+  const range=document.createRange(),lines=[];
+  for(let index=start;index<pieces.length;index++){
+    const piece=pieces[index];
+    range.setStart(piece.node,piece.start);
+    range.setEnd(piece.node,piece.end);
+    const fragments=[...range.getClientRects()].filter(rect=>rect.width>.02&&rect.height);
+    for(const rect of fragments){
+      const middle=(rect.top+rect.bottom)/2;
+      let line=lines.at(-1);
+      if(!line||Math.abs(line.middle-middle)>=Math.min(line.height,rect.height)*.5){
+        line={middle,height:rect.height,left:Infinity,right:-Infinity,firstWord:-1,word:-1,fragment:0,gaps:[]};
+        lines.push(line);
+      }
+      if(piece.space){
+        line.gaps.push({piece,rect});
+      }else if(piece.node.data.trim()){
+        line.left=Math.min(line.left,rect.left);
+        line.right=Math.max(line.right,rect.right);
+        if(line.firstWord<0)line.firstWord=index;
+        line.word=index;
+        line.fragment=rect.width;
+        line.split=fragments.length>1;
+      }
+    }
+  }
+  return lines.filter(line=>line.word>=0);
+}
+
+function planSpacing(block,pieces,retry=false,start=0) {
+  const css=getComputedStyle(block);
+  const box=block.getBoundingClientRect();
+  const edge=box.right-parseFloat(css.borderRightWidth)-parseFloat(css.paddingRight);
+  const width=edge-box.left-parseFloat(css.borderLeftWidth)-parseFloat(css.paddingLeft);
+  const lines=lineLayout(pieces,start),changes=new Map();
+  for(const line of lines.slice(0,-1)){
+    const slack=edge-line.right-(retry?3:lineReserve);
+    if(slack<=0)continue;
+    const gaps=line.gaps.filter(({rect})=>rect.left>line.left&&rect.right<line.right);
+    const room=gaps.map(({piece,rect})=>Math.max(0,piece.normal*1.5-rect.width-(retry ? .1875 : spaceReserve)));
+    const total=room.reduce((sum,value)=>sum+value,0);
+    if(!total)continue;
+    const share=Math.min(1,slack/total);
+    for(const [index,{piece}] of gaps.entries()){
+      const pixels=Math.floor(64*room[index]*share)/64;
+      if(pixels>0)changes.set(piece,pixels+'px');
+    }
+  }
+  return {block,pieces,lines,changes,edge,width};
+}
+
+function sameEnding(a,b) {
+  return a.word===b.word&&a.split===b.split&&(!a.split||Math.abs(a.fragment-b.fragment)<1.5);
+}
+
+function lastFragment(piece,line) {
+  const value=piece.node.data.slice(piece.start,piece.end);
+  const units=[...graphemes.segment(value)];
+  const range=document.createRange();
+  let from=0,to=units.length;
+  while(from<to){
+    const i=(from+to)>>1;
+    const offset=piece.start+units[i].index;
+    range.setStart(piece.node,offset);
+    range.setEnd(piece.node,offset+units[i].segment.length);
+    const box=range.getBoundingClientRect();
+    if(box.top+box.height/2<line.middle-line.height*.5)from=i+1;
+    else to=i;
+  }
+  return value.slice(units[from]?.index??value.length);
+}
+
+function ending({lines,pieces}) {
+  if(lines.length<2)return {single:false,short:false};
+  const last=lines.at(-1);
+  if(last.gaps.some(({rect})=>rect.left>last.left&&rect.right<last.right))return {single:false,short:false};
+  const first=pieces[last.firstWord];
+  const previousWord=lines.at(-2).word;
+  const splitPiece=previousWord===last.firstWord;
+  const continuation=splitPiece;
+  const piecesOnLast=pieces.slice(last.firstWord,last.word+1);
+  const text=piecesOnLast.map((piece,i)=>i===0&&splitPiece?lastFragment(piece,last):piece.node.data.slice(piece.start,piece.end)).join('');
+  let words=0,letters=0;
+  for(const part of segmenter.segment(text)){
+    if(!part.isWordLike)continue;
+    if(++words>1)return {single:false,short:false};
+    letters=(part.segment.normalize('NFC').match(/\p{L}/gu)||[]).length;
+  }
+  return {single:words===1,short:words===1&&continuation&&letters<4&&language!=='vi'&&
+    /^[\p{Script=Latin}\p{Script=Cyrillic}\p{M}\p{P}]+$/u.test(text)&&
+    !first.node.parentElement.closest(atomic+','+noHyphens+','+technicalLinks)};
+}
+
+function remainingGap(plan,line) {
+  const extra=line.gaps.reduce((total,{piece})=>total+(parseFloat(plan.changes.get(piece))||0),0);
+  return Math.max(0,plan.edge-line.right-extra);
+}
+
+function layoutScore(plan) {
+  const gaps=plan.lines.slice(0,-1).map(line=>remainingGap(plan,line));
+  let score=0;
+  const limit=.15*plan.width;
+  for(const gap of gaps)score+=gap+2*Math.max(0,gap-limit);
+  return {score,worst:Math.max(0,...gaps),gaps};
+}
+
+const tailGaps=new WeakMap();
+
+function resetTail(block) {
+  const gap=tailGaps.get(block);
+  if(!gap)return;
+  gap.inserted[0].replaceWith(gap.original);
+  for(const node of gap.inserted.slice(1))node.remove();
+  tailGaps.delete(block);
+}
+
+function holdPiece({block,pieces},index,start,end) {
+  const target=pieces[index],node=target.node;
+  const span=document.createElement('span');
+  span.style.whiteSpace='nowrap';
+  span.textContent=node.data.slice(start,end);
+  const inserted=[document.createTextNode(node.data.slice(0,start)),span,document.createTextNode(node.data.slice(end))];
+  node.replaceWith(...inserted);
+  tailGaps.set(block,{original:node,inserted});
+  return pieces.map(piece=>{
+    if(piece.node!==node)return piece;
+    if(piece===target)return {...piece,node:span.firstChild,start:0,end:end-start};
+    if(piece.end<=start)return {...piece,node:inserted[0]};
+    return {...piece,node:inserted[2],start:piece.start-end,end:piece.end-end};
+  });
+}
+
+function betterEnding(plan,next,row,original) {
+  if(!next.lines.length||next.lines.length>plan.lines.length||
+    next.lines.some(line=>line.right>next.edge+.5))return false;
+  if(!plan.lines.slice(0,row).every((line,i)=>next.lines[i]&&sameEnding(line,next.lines[i])))return false;
+  const after=ending(next);
+  if(after.short&&!original.short)return false;
+  const beforeScore=layoutScore(plan),afterScore=layoutScore(next);
+  const limit=Math.max(.15*plan.width,beforeScore.worst+.03*plan.width);
+  const repairedShort=original.short&&!after.short;
+  const lastBefore=plan.lines.at(-1),lastAfter=next.lines.at(-1);
+  const repairedTiny=lastBefore.right-lastBefore.left<.12*plan.width&&lastAfter.right-lastAfter.left>=.12*next.width;
+  if(afterScore.worst>limit)return false;
+  if(repairedShort&&afterScore.gaps.some((gap,i)=>gap>beforeScore.gaps[i]+.02*plan.width))return false;
+  const cost=afterScore.score-beforeScore.score-(plan.lines.length-next.lines.length)*.1*plan.width;
+  if(cost<-.5)return true;
+  return (repairedShort||repairedTiny)&&cost<=.17*plan.width;
+}
+
+function trialBoundaries(plan,original,quality) {
+  const rows=plan.lines;
+  if(rows.length<2)return [];
+  const last=rows.length-1;
+  const worst=quality.gaps.indexOf(quality.worst)+1;
+  // Restrict the search to two plausible local changes.
+  const indices=original.single?[last,Math.max(1,last-1)]:[worst];
+  const boundaries=[...new Set(indices)].flatMap(i=>{
+    const first=rows[i].firstWord;
+    if(rows[i-1].word===first&&!original.short)return [];
+    const index=first-1;
+    const gap=plan.pieces[index];
+    if(!gap?.space||gap.node.parentElement.closest(atomic))return [];
+    return [{index,start:gap.start,end:gap.end,row:Math.max(0,i-2)}];
+  });
+  return boundaries;
+}
+
+function improveEndings(plans) {
+  let pending=[];
+  for(const [index,plan] of plans.entries()){
+    // Contact links may wrap internally as an emergency fallback. Do not force them
+    // onto the previous line using a temporary join elsewhere in the paragraph.
+    if(plan.lines.length<2||plan.block.querySelector(technicalLinks+',.typography-address,.address'))continue;
+    const original=ending(plan),quality=layoutScore(plan);
+    const lastLine=plan.lines.at(-1);
+    if(!original.short&&(!original.single||lastLine.right-lastLine.left>=.12*plan.width))continue;
+    const boundaries=trialBoundaries(plan,original,quality);
+    if(boundaries.length)pending.push({index,plan,original,boundaries});
+  }
+  for(let attempt=0;attempt<2&&pending.length;attempt++){
+    const trials=pending.flatMap(entry=>{
+      const boundary=entry.boundaries[attempt];
+      if(!boundary)return [];
+      const pieces=holdPiece(entry.plan,boundary.index,boundary.start,boundary.end);
+      return [{...entry,boundary,pieces}];
+    });
+    pending=[];
+    for(const {index,plan,original,boundaries,boundary,pieces} of trials){
+      let row=boundary.row;
+      // Validate a short suffix window first. Earlier rows are retained in the full check.
+      while(row>0&&plan.lines[row-1].word===plan.lines[row].firstWord)row--;
+      if(row){
+        const tail=planSpacing(plan.block,pieces,false,plan.lines[row].firstWord);
+        if(!betterEnding({...plan,lines:plan.lines.slice(row)},tail,0,original)){
+          pending.push({index,plan,original,boundaries});
+          continue;
+        }
+      }
+      const next=planSpacing(plan.block,pieces);
+      if(betterEnding(plan,next,row,original))plans[index]=next;
+      else pending.push({index,plan,original,boundaries});
+    }
+    for(const {plan:{block}} of pending)resetTail(block);
+  }
+  return plans;
+}
+
+// Trial only the existing breakpoints adjacent to an extremely short final
+// line. No dictionary breakpoint is removed from the source.
+const tailEdits=new WeakMap();
+function restoreLocalTail(block){
+  for(const [node,offset,char] of tailEdits.get(block)||[])if(node.isConnected)node.replaceData(offset,1,char);
+  tailEdits.delete(block);
+}
+function localTail(plan,spaceWidths){
+  if(plan.lines.length<2||plan.block.querySelector(technicalLinks+',.typography-address,.address'))return plan;
+  const last=plan.lines.at(-1),prev=plan.lines.at(-2);
+  if(last.right-last.left>=.12*plan.width&&!ending(plan).short)return plan;
+  const before=layoutScore(plan),range=document.createRange(),candidates=[];
+  const from=Math.max(0,prev.firstWord),to=Math.min(plan.pieces.length-1,last.firstWord);
+  for(let i=to;i>=from&&candidates.length<7;i--){
+    const piece=plan.pieces[i],node=piece.node;
+    if(node.parentElement.closest(atomic+','+technicalLinks))continue;
+    for(let j=piece.end-1;j>=piece.start&&candidates.length<7;j--){
+      const char=node.data[j];
+      if(char!==' '&&char!=='\u00ad')continue;
+      range.setStart(node,j);range.setEnd(node,j+1);
+      const rect=[...range.getClientRects()].filter(r=>r.height).at(-1);
+      const atBoundary=piece.space&&i>prev.word&&i<last.firstWord;
+      if(!atBoundary&&(!rect||Math.abs(rect.y+rect.height/2-prev.middle)>prev.height*.5))continue;
+      candidates.push([node,j,char,char===' '?'\u00a0':'\u2060']);
+    }
+  }
+  let best=null;
+  for(const mark of candidates){
+    const [node,offset,char,replacement]=mark;
+    node.replaceData(offset,1,replacement);
+    const next=planSpacing(plan.block,textPieces(plan.block,spaceWidths)),after=layoutScore(next),end=next.lines.at(-1);
+    const gain=end?(end.right-end.left)/next.width:0;
+    const cost=(after.score-before.score)/plan.width;
+    const earlier=plan.lines.slice(0,-2);
+    const sameEarlier=earlier.every((line,i)=>{const n=next.lines[i];return n&&Math.abs(line.right-n.right)<1&&Math.abs(line.left-n.left)<1;});
+    if(next.lines.length<=plan.lines.length&&sameEarlier&&next.lines.every(l=>l.right<=next.edge+.5)&&
+       !ending(next).short&&gain>=.12&&after.worst<=Math.max(.20*plan.width,before.worst+.10*plan.width)&&cost<=.24){
+      const rank=cost-Math.min(gain,.25)*.35;
+      if(!best||rank<best.rank)best={mark,rank};
+    }
+    node.replaceData(offset,1,char);
+  }
+  if(!best)return plan;
+  const [node,offset,char,replacement]=best.mark;
+  node.replaceData(offset,1,replacement);
+  tailEdits.set(plan.block,[[node,offset,char]]);
+  return planSpacing(plan.block,textPieces(plan.block,spaceWidths));
+}
+
+function preservesLines(plan) {
+  const after=lineLayout(plan.pieces);
+  return plan.lines.length===after.length&&after.every((line,i)=>
+    sameEnding(line,plan.lines[i])&&
+    line.gaps.every(({piece,rect})=>!piece.normal||rect.width<=1.5*piece.normal+.001));
+}
+
+function fitAtoms(blocksToFit) {
+  const atoms = [];
+  for (const {block} of blocksToFit) {
+    const style = getComputedStyle(block);
+    const width = block.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight);
+    if (width <= 0) continue;
+    for (const span of block.querySelectorAll(atomic)) {
+      if (span.closest('a[href^="mailto:"]') || span.matches('.typography-address,.address') || span.parentElement.closest(textBlocks)!==block) continue;
+      atoms.push({span,width});
+    }
+  }
+  for (const {span} of atoms) {
+    if (span.classList.contains('guide-inline-scroll')) span.classList.remove('guide-inline-scroll');
+  }
+  const oversizedAtoms = atoms.map(({span,width}) => Math.max(span.getBoundingClientRect().width,span.scrollWidth) > width + .5);
+  atoms.forEach(({span},index) => {
+    const oversized = oversizedAtoms[index];
+    span.classList.toggle('guide-inline-scroll', oversized);
+    if (oversized && !span.hasAttribute('tabindex')) { span.tabIndex=0; scrollTabStops.add(span); }
+    else if (!oversized && scrollTabStops.has(span)) { span.removeAttribute('tabindex'); scrollTabStops.delete(span); }
+  });
+}
+
+
+// Keep the original Text nodes so each resize starts with native line breaking.
+const formatted=new WeakMap();
+const applied=new WeakMap(),deferred=new Set();
+function hideSpacing(block) {
+  if(!block.classList.contains('prose-line-spaced'))return;
+  block.classList.remove('prose-line-spaced');
+  if(!block.classList.length)block.removeAttribute('class');
+}
+
+function restoreSpacing(block) {
+  hideSpacing(block);
+  for(const {original,inserted} of applied.get(block)??[]){
+    inserted[0].replaceWith(original);
+    for(const node of inserted.slice(1))node.remove();
+  }
+  applied.delete(block);
+}
+
+function applySpacing({block,pieces,changes}) {
+  const records=[];
+  applied.set(block,records);
+  for(let i=0;i<pieces.length;){
+    const original=pieces[i].node;
+    let j=i+1;
+    while(j<pieces.length&&pieces[j].node===original)j++;
+    const group=pieces.slice(i,j);
+    i=j;
+    if(!group.some(piece=>changes.has(piece)))continue;
+    const fragment=document.createDocumentFragment();
+    const inserted=[];
+    for(let k=0;k<group.length;){
+      const first=group[k],extra=changes.get(first);
+      let next=k+1;
+      if(!extra)while(next<group.length&&!changes.has(group[next]))next++;
+      const offset=first.start;
+      const text=document.createTextNode(original.data.slice(offset,group[next-1].end));
+      let inline=text;
+      if(extra){
+        inline=document.createElement('span');
+        inline.className='prose-space';
+        inline.style.setProperty('--prose-gap',extra);
+        inline.append(text);
+      }
+      fragment.append(inline);
+      inserted.push(inline);
+      for(const piece of group.slice(k,next)){
+        piece.node=text;
+        piece.start-=offset;
+        piece.end-=offset;
+      }
+      k=next;
+    }
+    original.replaceWith(fragment);
+    records.push({original,inserted});
+  }
+  block.classList.add('prose-line-spaced');
+}
+
+const boundedPrePaintAvailable = document.createElement('script').blocking?.supports?.('render') === true;
+
+// A real dictionary supplies every optional breakpoint. Prefer at most two
+// consecutive visible hyphens; keep a third if suppressing it would create
+// a large hole. Trials happen only as part of the existing pre-paint pass.
+const suppressedHyphens=new WeakMap();
+function restoreHyphens(block){
+  for(const [node,offset] of suppressedHyphens.get(block)||[]){
+    if(node.isConnected&&node.data[offset]==='\u2060')node.replaceData(offset,1,'\u00ad');
+  }
+  suppressedHyphens.delete(block);
+}
+function limitHyphenRuns(block,spaceWidths){
+  if(!block.textContent.includes('\u00ad'))return;
+  const kept=[],range=document.createRange(),limit=3;
+  function state(){
+    const pieces=textPieces(block,spaceWidths),lines=lineLayout(pieces);
+    const marks=new Map();
+    for(const piece of pieces){
+      if(piece.space||!piece.node.data.slice(piece.start,piece.end).includes('\u00ad'))continue;
+      for(let i=piece.start;i<piece.end;i++)if(piece.node.data[i]==='\u00ad'){
+        range.setStart(piece.node,i);range.setEnd(piece.node,i+1);
+        const rect=[...range.getClientRects()].find(q=>q.width>.1&&q.height);
+        if(!rect)continue;
+        let j=lines.findIndex(line=>Math.abs(line.middle-(rect.y+rect.height/2))<Math.min(line.height,rect.height)*.5);
+        if(j>=0)marks.set(j,{piece,offset:i});
+      }
+    }
+    let run=0,worst=0,total=0,candidate=null;
+    for(let i=0;i<lines.length-1;i++){
+      if(marks.has(i)){run++;worst=Math.max(worst,run);if(run>2){total++;if(!candidate)candidate={i,...marks.get(i)}}}else run=0;
+    }
+    return {lines,marks,worst,total,candidate};
+  }
+  const width=block.getBoundingClientRect().width;
+  function quality(st){const plan=planSpacing(block,textPieces(block,spaceWidths));const value=layoutScore(plan);return {worst:value.worst,score:value.score,tail:ending(plan),length:plan.lines.length};}
+  for(let pass=0;pass<limit;pass++){
+    const before=state();if(!before.candidate)break;
+    const original=quality(before),idx=before.candidate.i;
+    const candidates=[idx,idx-1,idx-2].map(i=>before.marks.get(i)).filter(Boolean);
+    let best=null;
+    for(const {piece,offset} of candidates){
+      const node=piece.node;
+      for(const mode of ['point','word']){
+        const changes=[];
+        for(let j=piece.start;j<piece.end;j++)if(node.data[j]==='\u00ad'&&(mode==='word'||j===offset)){node.replaceData(j,1,'\u2060');changes.push([node,j]);}
+        if(!changes.length)continue;
+        const next=state(),q=quality(next),bad=q.worst>Math.max(width*.27,original.worst+width*.12)||q.length>original.length+1||q.tail.short&&!original.tail.short;
+        const cost=(q.score-original.score)/width+(q.length-original.length)*.2+(q.tail.single&&!original.tail.single ? .15 : 0)+next.total*.45;
+        if(!bad&&next.total<before.total&&(!best||cost<best.cost))best={changes,cost};
+        for(const [n,j] of changes)n.replaceData(j,1,'\u00ad');
+      }
+    }
+    if(!best)break;
+    for(const [n,j] of best.changes)n.replaceData(j,1,'\u2060');kept.push(...best.changes);
+  }
+  if(kept.length)suppressedHyphens.set(block,kept);
+}
+
+function refreshSpacing(candidates) {
+  const pending=[],selection=document.getSelection();
+  const selected=selection&&!selection.isCollapsed&&selection.rangeCount?selection.getRangeAt(0):null;
+  const visible=[...candidates].filter(block=>{
+    const scope=block.matches('summary')?block.parentElement.parentElement:block;
+    return !scope?.closest('details:not([open])')&&block.getClientRects().length;
+  });
+  for(const block of visible){
+    if(!block.closest('.legal-copy,.fmb-articles')&&!prepared.has(block)&&!selected?.intersectsNode(block))prepare(block);
+  }
+  for(const block of visible){
+    const css=getComputedStyle(block);
+    const text=block.closest('.home')?block.textContent:block.textContent.replace(/[\u00ad\u2060]/g,'');
+    context.font=css.font;
+    const {width,actualBoundingBoxAscent,actualBoundingBoxDescent}=context.measureText(text);
+    const key=JSON.stringify([block.getBoundingClientRect().width,devicePixelRatio,css.font,
+      width,actualBoundingBoxAscent,actualBoundingBoxDescent,text]);
+    if(formatted.get(block)===key)continue;
+    if(selected?.intersectsNode(block)){
+      hideSpacing(block);
+      deferred.add(block);
+      continue;
+    }
+    deferred.delete(block);
+    const eligible=boundedPrePaintAvailable&&block.matches('p,li,blockquote,dd')&&!block.closest('.home,nav,form,button,code,pre,figure,table,.support-card,.guide-footer,.progress,.actions,[role=status]')&&!block.matches(':lang(th)')&&
+      !block.querySelector('p,li,blockquote,figcaption,dd,td')&&/^(start|left)$/.test(css.textAlign);
+    pending.push({block,key,eligible});
+  }
+  for(const {block} of pending){
+    if(applied.has(block))restoreSpacing(block);
+    resetTail(block);
+    restoreLocalTail(block);
+    restoreHyphens(block);
+  }
+  fitAtoms(pending.filter(({block})=>!block.closest('.legal-copy,.fmb-articles')));
+  const spaceWidths=new Map();
+  const layouts=pending.filter(({eligible})=>eligible).map(({block})=>{limitHyphenRuns(block,spaceWidths);return planSpacing(block,textPieces(block, spaceWidths));});
+  const plans=improveEndings(layouts.map(plan=>localTail(plan,spaceWidths))).filter(plan=>plan.changes.size);
+  for(const plan of plans)applySpacing(plan);
+  const rejected=plans.filter(plan=>!preservesLines(plan));
+  for(const {block} of rejected)restoreSpacing(block);
+  // When engine rounding changes a break, retry with more room at the edge.
+  const retried=rejected.map(({block})=>planSpacing(block,textPieces(block, spaceWidths),true)).filter(plan=>plan.changes.size);
+  for(const plan of retried)applySpacing(plan);
+  const unsafe=retried.filter(plan=>!preservesLines(plan));
+  for(const {block} of unsafe)restoreSpacing(block);
+  for(const {block,key} of pending)formatted.set(block,key);
+}
+// Roll back reversible layout trials if a measurement fails mid-pass.
+function safelyRefresh(candidates) {
+  try {
+    refreshSpacing(candidates);
+  } catch (error) {
+    for(const block of candidates){
+      if(applied.has(block))restoreSpacing(block);
+      resetTail(block);
+      restoreLocalTail(block);
+      restoreHyphens(block);
+      formatted.delete(block);
+    }
+    console.error(error);
+  }
+}
+const initialized=Symbol.for('vladimir1.prose-spacing');
+if(!document[initialized]){
+  document[initialized]=true;
+  const registered=new Set(blocks),widths=new WeakMap();
+  safelyRefresh(blocks);
+
+  document.addEventListener('selectionchange',()=>{
+    if(deferred.size&&document.getSelection()?.isCollapsed)safelyRefresh(deferred);
+  });
+  const observer=new ResizeObserver(entries=>{
+    const changed=[];
+    for(const {target,borderBoxSize,contentRect} of entries){
+      const width=borderBoxSize?.[0]?.inlineSize??contentRect.width;
+      if(width&&width!==widths.get(target))changed.push(target);
+      widths.set(target,width);
+    }
+    if(changed.length)safelyRefresh(changed);
+  });
+  const projectLayout=document.body.matches('.fmb,.trading,.fmb-guide,.tc-guide');
+  for(const block of blocks){
+    if(projectLayout){
+      const width=block.getBoundingClientRect().width;
+      if(width)widths.set(block,width);
+    }
+    observer.observe(block,{box:'border-box'});
+  }
+
+  // Disclosures become measurable in the mutation microtask before the next paint.
+  const visibility=new MutationObserver(records=>{
+    const shown=new Set();
+    for(const {target} of records){
+      if(!target.matches||target.hidden||target.matches('details:not([open]),dialog:not([open])'))continue;
+      if(target.closest('.legal-copy,[data-legal-doc]')||target.matches('dialog, #faq details')){
+        const late=[...target.querySelectorAll('p,li,blockquote,dd')].filter(e=>e.closest('.legal-copy,[data-legal-doc]'));
+        for(const e of late){ if(!registered.has(e)){registered.add(e);observer.observe(e,{box:'border-box'});} shown.add(e);}
+      }
+      if(registered.has(target))shown.add(target);
+      for(const block of target.querySelectorAll(textBlocks)){
+        if(registered.has(block))shown.add(block);
+      }
+    }
+    if(shown.size)safelyRefresh(shown);
+  });
+  for(const el of document.querySelectorAll('dialog,dialog [data-panel],dialog .legal-copy,#faq details,.step-content,#completion')){
+    visibility.observe(el,{attributes:true,attributeFilter:['open','hidden'],childList:el.matches('.legal-copy,[data-legal-doc]')});
+  }
+
+  const familyName=name=>name.trim().replace(/^['"]|['"]$/g,'').toLowerCase();
+  if(!projectLayout)document.fonts.addEventListener('loadingdone',event=>{
+    const families=new Set(event.fontfaces.map(face=>familyName(face.family)));
+    if(!families.size)return;
+    const affected=blocks.filter(block=>block.getClientRects().length&&
+      getComputedStyle(block).fontFamily.split(',').some(name=>families.has(familyName(name))));
+    if(affected.length)safelyRefresh(affected);
+  });
+  let pixelRatio=devicePixelRatio;
+  window.addEventListener('resize',()=>{
+    if(pixelRatio===devicePixelRatio)return;
+    pixelRatio=devicePixelRatio;
+    safelyRefresh(blocks);
+  });
+}
+</script></head>
 <body class="guide fmb-guide tc-guide faq-page" data-page="fmb-faq"><script>if(new URLSearchParams(location.search).get('view')==='telegram'){document.documentElement.dataset.tcTelegram='';document.body.classList.add('telegram-guide');}</script>
 <main class="panel"><nav class="internal-nav mini-app-nav" aria-label="Ana sayfa"><a class="back" href="/tr/t-capital/" aria-label="Alım satım"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M14 8H2.5m4-4-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="back" href="/tr/" aria-label="Ana sayfa"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 7.5 8 2l6 5.5V14h-4V9.5H6V14H2Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><details class="language-picker"><summary aria-label="Dil seçimi"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#e30a17" d="M0 0h24v16H0z"/><circle cx="10" cy="8" r="5" fill="#fff"/><circle cx="11.5" cy="8" r="4" fill="#e30a17"/><path fill="#fff" d="m17 5 .8 2.1H20l-1.8 1.3.7 2.2L17 9.2l-1.9 1.4.7-2.2L14 7.1h2.2z"/></svg><span>TR</span></summary><nav class="language-menu"><div><a href="/ru/t-capital/faq/" lang="ru" hreflang="ru" data-lang="ru"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="5.33333" fill="#fff"/><rect y="5.33333" width="24" height="5.33333" fill="#0039a6"/><rect y="10.6667" width="24" height="5.33333" fill="#d52b1e"/></svg><span>Русский</span></a><a href="/en/t-capital/faq/" lang="en" hreflang="en" data-lang="en"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#012169" d="M0 0h24v16H0z"/><path d="m0 0 24 16M24 0 0 16" stroke="#fff" stroke-width="4"/><path d="m0 0 24 16M24 0 0 16" stroke="#c8102e" stroke-width="1.5"/><path d="M12 0v16M0 8h24" stroke="#fff" stroke-width="6"/><path d="M12 0v16M0 8h24" stroke="#c8102e" stroke-width="3"/></svg><span>English</span></a><a href="/es/t-capital/faq/" lang="es" hreflang="es" data-lang="es"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#aa151b" d="M0 0h24v16H0z"/><path fill="#f1bf00" d="M0 4h24v8H0z"/></svg><span>Español</span></a><a href="/pt-BR/t-capital/faq/" lang="pt-BR" hreflang="pt-BR" data-lang="pt-BR"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#009b3a" d="M0 0h24v16H0z"/><path fill="#ffdf00" d="m12 2 10 6-10 6L2 8z"/><circle cx="12" cy="8" r="4" fill="#002776"/><path d="M8.3 6.6q4 .1 7.4 3" fill="none" stroke="#fff" stroke-width="1"/></svg><span>Português (Brasil)</span></a><a href="/tr/t-capital/faq/" lang="tr" hreflang="tr" data-lang="tr" aria-current="page"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#e30a17" d="M0 0h24v16H0z"/><circle cx="10" cy="8" r="5" fill="#fff"/><circle cx="11.5" cy="8" r="4" fill="#e30a17"/><path fill="#fff" d="m17 5 .8 2.1H20l-1.8 1.3.7 2.2L17 9.2l-1.9 1.4.7-2.2L14 7.1h2.2z"/></svg><span>Türkçe</span></a><a href="/fil/t-capital/faq/" lang="fil" hreflang="fil" data-lang="fil"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="8" fill="#0038a8"/><rect y="8" width="24" height="8" fill="#ce1126"/><path fill="#fff" d="m0 0 13 8L0 16z"/><circle cx="4.5" cy="8" r="2" fill="#fcd116"/><path d="M4.5 5v6m-3-3h6m-5-2 4 4m0-4-4 4" stroke="#fcd116" stroke-width=".6"/><path fill="#fcd116" d="m1.5 2 .8 1.8H.7zM1.5 12l.8 1.8H.7zM10 7l.8 1.8H9.2z"/></svg><span>Filipino</span></a><a href="/id/t-capital/faq/" lang="id" hreflang="id" data-lang="id"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="8" fill="#ff0000"/><rect y="8" width="24" height="8" fill="#fff"/></svg><span>Bahasa Indonesia</span></a><a href="/ms/t-capital/faq/" lang="ms" hreflang="ms" data-lang="ms"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="1.14286" fill="#cc0001"/><rect y="1.14286" width="24" height="1.14286" fill="#fff"/><rect y="2.28571" width="24" height="1.14286" fill="#cc0001"/><rect y="3.42857" width="24" height="1.14286" fill="#fff"/><rect y="4.57143" width="24" height="1.14286" fill="#cc0001"/><rect y="5.71429" width="24" height="1.14286" fill="#fff"/><rect y="6.85714" width="24" height="1.14286" fill="#cc0001"/><rect y="8" width="24" height="1.14286" fill="#fff"/><rect y="9.14286" width="24" height="1.14286" fill="#cc0001"/><rect y="10.2857" width="24" height="1.14286" fill="#fff"/><rect y="11.4286" width="24" height="1.14286" fill="#cc0001"/><rect y="12.5714" width="24" height="1.14286" fill="#fff"/><rect y="13.7143" width="24" height="1.14286" fill="#cc0001"/><rect y="14.8571" width="24" height="1.14286" fill="#fff"/><path fill="#010066" d="M0 0h13v9H0z"/><circle cx="5" cy="4.5" r="3.2" fill="#fc0"/><circle cx="6" cy="4" r="2.7" fill="#010066"/><path fill="#fc0" d="m9 1.5.6 1.8 1.8-.6-1 1.6 1.7 1-2-.1-.2 2-.9-1.7-1.6 1 .6-1.8L6.3 4l1.9-.2z"/></svg><span>Bahasa Melayu</span></a><a href="/th/t-capital/faq/" lang="th" hreflang="th" data-lang="th"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="2.66667" fill="#a51931"/><rect y="2.66667" width="24" height="2.66667" fill="#fff"/><rect y="5.33333" width="24" height="2.66667" fill="#2d2a4a"/><rect y="8" width="24" height="2.66667" fill="#2d2a4a"/><rect y="10.6667" width="24" height="2.66667" fill="#fff"/><rect y="13.3333" width="24" height="2.66667" fill="#a51931"/></svg><span>ไทย</span></a><a href="/vi/t-capital/faq/" lang="vi" hreflang="vi" data-lang="vi"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#da251d" d="M0 0h24v16H0z"/><path fill="#ff0" d="m12 3 1.2 3.8h4L14 9.1l1.2 3.8-3.2-2.4-3.2 2.4L10 9.1 6.8 6.8h4z"/></svg><span>Tiếng Việt</span></a><a href="/hi/t-capital/faq/" lang="hi" hreflang="hi" data-lang="hi"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="5.33333" fill="#ff9933"/><rect y="5.33333" width="24" height="5.33333" fill="#fff"/><rect y="10.6667" width="24" height="5.33333" fill="#138808"/><circle cx="12" cy="8" r="2.1" fill="none" stroke="#000080" stroke-width=".5"/><path d="M12 6v4m-2-2h4m-3.4-1.4 2.8 2.8m0-2.8-2.8 2.8" stroke="#000080" stroke-width=".35"/></svg><span>हिन्दी</span></a></div></nav></details></nav>
 <h1><span class="protected-name">T-Capital</span> hakkında sıkça sorulan sorular</h1>
 <section id="faq">
 <details class="faq-topic" name="faq-topics"><summary><span>Proje hakkında</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="faq-questions">
 <details name="faq-topic-1"><summary><span><span class="protected-name">T-Capital</span> nedir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p><span class="protected-name">T-Capital</span>, yazarın finansal piyasalarda ticaret yapma konusundaki kişisel ilgisine dayanan bir kopyalama projesi.</p>
-<p>Proje sahibi, kapsamlı piyasa analizi ve belirlenmiş sermaye yönetimi ilkeleri doğrultusunda kendi parasıyla işlem yapar.</p>
-<p>Projenin halka açık kısmı, ticaret sonuçlarını göstermek ve ortak fikirlilerin kopya ticareti sistemi aracılığıyla ticaret işlemlerini kendi başlarına gerçekleştirmelerini sağlamak için tasarlanmıştır.</p>
+<p><span class="protected-name">T-Capital</span>, ya­za­rın fi­nan­sal pi­ya­sa­lar­da ti­ca­ret yap­ma ko­nu­sun­da­ki ki­şi­sel il­gi­si­ne da­ya­nan bir kop­ya­la­ma pro­je­si.</p>
+<p>Pro­je sa­hi­bi, kap­sam­lı pi­ya­sa ana­li­zi ve be­lir­len­miş ser­ma­ye yö­ne­ti­mi il­ke­le­ri doğ­rul­tu­sun­da ken­di pa­ra­sıy­la iş­lem ya­par.</p>
+<p>Pro­je­nin hal­ka açık kıs­mı, ti­ca­ret so­nuç­la­rı­nı gös­ter­mek ve or­tak fi­kir­li­le­rin kop­ya ti­ca­re­ti sis­te­mi ara­cı­lı­ğıy­la ti­ca­ret iş­lem­le­ri­ni ken­di baş­la­rı­na ger­çek­leş­tir­me­le­ri­ni sağ­la­mak için ta­sar­lan­mış­tır.</p>
 </div></details>
 <details name="faq-topic-1"><summary><span><span class="protected-name">T-Capital</span> diğer projelerden nasıl farklı?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p><span class="protected-name">T-Capital</span>'ın temel farkı projenin felsefesindedir:</p>
+<p><span class="protected-name">T-Capital</span>'ın te­mel far­kı pro­je­nin fel­se­fe­sin­de­dir:</p>
 <ul>
-<li>Proje, katılımcıların sayısına, sermayesine, ücretlerine ve belirli bir brokerle işbirliğine bağlı değildir.</li>
-<li>Ticaret, yazarın kendi parasına ve çıkarlarına bağlıdır.</li>
-<li>Ticaret sonuçlarının halka açık gösterisi bilgi ve tanıtım niteliğindedir.</li>
-<li>Bağlantı girişimi sadece ilgilenenlerden geliyor.</li>
-<li>Ödüllendirme, projeyi oluşturma amacının değil, yazarın kişisel ilgisiyle sonuçlanır.</li>
+<li>Pro­je, ka­tı­lım­cı­la­rın sa­yı­sı­na, ser­ma­ye­si­ne, üc­ret­le­ri­ne ve be­lir­li bir bro­ker­le iş­bir­li­ği­ne bağ­lı de­ğil­dir.</li>
+<li>Ti­ca­ret, ya­za­rın ken­di pa­ra­sı­na ve çı­kar­la­rı­na bağ­lı­dır.</li>
+<li>Ti­ca­ret so­nuç­la­rı­nın hal­ka açık gös­te­ri­si bil­gi ve ta­nı­tım ni­te­li­ğin­de­dir.</li>
+<li>Bağ­lan­tı gi­ri­şi­mi sa­de­ce il­gi­le­nen­ler­den ge­li­yor.</li>
+<li>Ödül­len­dir­me, pro­je­yi oluş­tur­ma ama­cı­nın de­ğil, ya­za­rın ki­şi­sel il­gi­siy­le so­nuç­la­nır.</li>
 </ul>
 </div></details>
 <details name="faq-topic-1"><summary><span>Neden %30'luk bir yazarlık ödülü var?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Yazar ödülleri, yazarın entelektüel çalışması ve ticari faaliyetinin sonuçlarını pratik olarak kullanma fırsatı için öngörülmüştür.</p>
-<p>Bu, sunucu altyapısı, yazılım, yapay zeka ve diğer teknolojik hizmetler maliyetleri dahil olmak üzere projenin işleyişini sürdürmeye ve daha fazla gelişmeye katkıda bulunur.</p>
-<p>Ödüllendirme, projeyi oluşturma amacının değil, yazarın kişisel ilgisiyle sonuçlanır. <span class="protected-name">T-Capital</span>'ın varlığı ve gelişimi böyle bir ödül almayı temin etmez.</p>
+<p>Ya­zar ödül­le­ri, ya­za­rın en­te­lek­tü­el ça­lış­ma­sı ve ti­ca­ri fa­ali­ye­ti­nin so­nuç­la­rı­nı pra­tik ola­rak kul­lan­ma fır­sa­tı için ön­gö­rül­müş­tür.</p>
+<p>Bu, su­nu­cu alt­ya­pı­sı, ya­zı­lım, ya­pay ze­ka ve di­ğer tek­no­lo­jik hiz­met­ler ma­li­yet­le­ri da­hil ol­mak üze­re pro­je­nin iş­le­yi­şi­ni sür­dür­me­ye ve da­ha faz­la ge­liş­me­ye kat­kı­da bu­lu­nur.</p>
+<p>Ödül­len­dir­me, pro­je­yi oluş­tur­ma ama­cı­nın de­ğil, ya­za­rın ki­şi­sel il­gi­siy­le so­nuç­la­nır. <span class="protected-name">T-Capital</span>'ın var­lı­ğı ve ge­li­şi­mi böy­le bir ödül al­ma­yı te­min et­mez.</p>
 </div></details>
 <details name="faq-topic-1"><summary><span>Ticari işlemlerin kopyalanması nasıl yapılır?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Ticaret işlemlerini kopyalamak <span class="protected-name">Markets4you</span>'nun <span class="protected-name">Share4you</span> sistemi ile gerçekleştirilir.</p>
-<p>Yazarın kendi hesabında gerçekleştirilen ticaret işlemleri, ticaret sermayesi miktarını ve sizin belirlediğiniz kopyalama katlayıcısını göz önünde bulundurarak otomatik olarak Ticaret Hesabınızda tekrarlanır.</p>
-<p>Kopya ticareti sisteminin kullanımı, ortak fikirlilerin yazarın entelektüel mülkiyetini ve kamuoyunun dışındaki ticari yöntemleri açığa çıkarmadan ticaret işlemlerini kendiliğinden gerçekleştirmelerine olanak sağlar.</p>
+<p>Ti­ca­ret iş­lem­le­ri­ni kop­ya­la­mak <span class="protected-name">Markets4you</span>'nun <span class="protected-name">Share4you</span> sis­te­mi ile ger­çek­leş­ti­ri­lir.</p>
+<p>Ya­za­rın ken­di he­sa­bın­da ger­çek­leş­ti­ri­len ti­ca­ret iş­lem­le­ri, ti­ca­ret ser­ma­ye­si mik­ta­rı­nı ve si­zin be­lir­le­di­ği­niz kop­ya­la­ma kat­la­yı­cı­sı­nı göz önün­de bu­lun­du­ra­rak oto­ma­tik ola­rak Ti­ca­ret He­sa­bı­nız­da tek­rar­la­nır.</p>
+<p>Kop­ya ti­ca­re­ti sis­te­mi­nin kul­la­nı­mı, or­tak fi­kir­li­le­rin ya­za­rın en­te­lek­tü­el mül­ki­ye­ti­ni ve ka­mu­oyu­nun dı­şın­da­ki ti­ca­ri yön­tem­le­ri açı­ğa çı­kar­ma­dan ti­ca­ret iş­lem­le­ri­ni ken­di­li­ğin­den ger­çek­leş­tir­me­le­ri­ne ola­nak sağ­lar.</p>
 </div></details>
 <details name="faq-topic-1"><summary><span><span class="protected-name">T-Capital</span>'e bağlanmak için ne şartlar var?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Bağlantı ücretsizdir ve bağlantı, abonelik veya proje yazarına doğrudan ödemeler için ücret ödemeleri öngörülmez.</p>
-<p>Yararlı bir finansal sonuç elde edildiğinde tek başına yeni kârlardan %30'luk bir yazarlık ödülü öngörülmüştür.</p>
-<p>Hesaplaşmalar, High-Water Mark ilkesine göre aracı kurum tarafından otomatik olarak yapılır. Önceki ticaret kayıplarının geri kazanılması, yazarlık ödülünün tekrar hesaplanması ile eşleşmez.</p>
+<p>Bağ­lan­tı üc­ret­siz­dir ve bağ­lan­tı, abo­ne­lik ve­ya pro­je ya­za­rı­na doğ­ru­dan öde­me­ler için üc­ret öde­me­le­ri ön­gö­rül­mez.</p>
+<p>Ya­rar­lı bir fi­nan­sal so­nuç el­de edil­di­ğin­de tek ba­şı­na ye­ni kâr­lar­dan %30'luk bir ya­zar­lık ödü­lü ön­gö­rül­müş­tür.</p>
+<p>He­sap­laş­ma­lar, High-Water Mark il­ke­si­ne gö­re ara­cı ku­rum ta­ra­fın­dan oto­ma­tik ola­rak ya­pı­lır. Ön­ce­ki ti­ca­ret ka­yıp­la­rı­nın ge­ri ka­za­nıl­ma­sı, ya­zar­lık ödü­lü­nün tek­rar he­sap­lan­ma­sı ile eş­leş­mez.</p>
 </div></details>
 <details name="faq-topic-1"><summary><span>Ticaret başlatmak için önerilen miktar nedir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Yazarın ticari sermayesi <span class="protected-name" data-money-keep>1.000 dolar</span>.</p>
-<p>Ticaret stratejisinde belirtilen risk yönetimi parametrelerine uymak için, en az <span class="protected-name" data-money-keep>$1000</span>'lik bir ticaret depozitosu ve 1 veya daha az bir kopya çarpı kullanılması tavsiye edilir.</p>
-<p>Bu koşullar, işlem başına hesaplanan riskin işlem sermayesinin %1’ini, açık pozisyonlardaki toplam riskin ise %3’ünü aşmamasını sağlamak için belirlenmiştir.</p>
-<p>Daha küçük bir depozit kullanıldığında, en az ticaret pozisyonunun kısıtlamaları nedeniyle oranlı kopyalama doğruluğu bozulabilir.</p>
+<p>Ya­za­rın ti­ca­ri ser­ma­ye­si <span class="protected-name" data-money-keep>1.000 dolar</span>.</p>
+<p>Ti­ca­ret st­ra­te­ji­sin­de be­lir­ti­len risk yö­ne­ti­mi pa­ra­met­re­le­ri­ne uy­mak için, en az <span class="protected-name" data-money-keep>$1000</span>'lik bir ti­ca­ret de­po­zi­to­su ve 1 ve­ya da­ha az bir kop­ya çar­pı kul­la­nıl­ma­sı tav­si­ye edi­lir.</p>
+<p>Bu ko­şul­lar, iş­lem ba­şı­na he­sap­la­nan ris­kin iş­lem ser­ma­ye­si­nin %1’ini, açık po­zis­yon­lar­da­ki top­lam ris­kin ise %3’ünü aş­ma­ma­sı­nı sağ­la­mak için be­lir­len­miş­tir.</p>
+<p>Da­ha kü­çük bir de­po­zit kul­la­nıl­dı­ğın­da, en az ti­ca­ret po­zis­yo­nu­nun kı­sıt­la­ma­la­rı ne­de­niy­le oran­lı kop­ya­la­ma doğ­ru­lu­ğu bo­zu­la­bi­lir.</p>
 </div></details>
 <details name="faq-topic-1"><summary><span>Param nerede olacak ve onu kim yönetecek?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Tüm paranız <span class="protected-name">Markets4you</span>'daki kişisel hesaplarınızdadır.</p>
-<p>Projenin yazarına para aktarmak gerekmez. Ticaret işlemleri yalnızca yazarın kendi hesabında yapılır ve kopyalama sistemi aracılığıyla broker'ın teknik araçlarıyla işlemlerin kopyalama işlemleri sizin ticaret hesabınızda yapılır.</p>
-<p>Sermaye yönetimi, ticaret yükünü seçmek ve finansal riskleri kontrol etmek sizin yetkiniz.</p>
-<p>Projenin yazarının kişisel ticaret hesaplarına ve paralarına erişimi yok.</p>
-<p>Broker ticaret hesaplarına hizmet verir, ticaret işlemlerini yerine getirir ve finansal işlemler yapar. Projenin yazarı bir broker'ı temsil etmez ve onun adına karar vermez.</p>
+<p>Tüm pa­ra­nız <span class="protected-name">Markets4you</span>'da­ki ki­şi­sel he­sap­la­rı­nız­da­dır.</p>
+<p>Pro­je­nin ya­za­rı­na pa­ra ak­tar­mak ge­rek­mez. Ti­ca­ret iş­lem­le­ri yal­nız­ca ya­za­rın ken­di he­sa­bın­da ya­pı­lır ve kop­ya­la­ma sis­te­mi ara­cı­lı­ğıy­la bro­ker'ın tek­nik araç­la­rıy­la iş­lem­le­rin kop­ya­la­ma iş­lem­le­ri si­zin ti­ca­ret he­sa­bı­nız­da ya­pı­lır.</p>
+<p>Ser­ma­ye yö­ne­ti­mi, ti­ca­ret yü­kü­nü seç­mek ve fi­nan­sal risk­le­ri kont­rol et­mek si­zin yet­ki­niz.</p>
+<p>Pro­je­nin ya­za­rı­nın ki­şi­sel ti­ca­ret he­sap­la­rı­na ve pa­ra­la­rı­na eri­şi­mi yok.</p>
+<p>Bro­ker ti­ca­ret he­sap­la­rı­na hiz­met ve­rir, ti­ca­ret iş­lem­le­ri­ni ye­ri­ne ge­ti­rir ve fi­nan­sal iş­lem­ler ya­par. Pro­je­nin ya­za­rı bir bro­ker'ı tem­sil et­mez ve onun adı­na ka­rar ver­mez.</p>
 </div></details>
 <details name="faq-topic-1"><summary><span>Kendiliğinden ticaret yapmak zorunda mıyız?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Hayır. Tüm işlemler aracı kurumun sisteminde otomatik olarak kopyalanır.</p>
-<p>Pazarı kendiliğinden analiz etmenize, işlemleri açmanıza ve kapatmanıza veya bilgisayarınızı sürekli çalıştırmanıza gerek yok.</p>
+<p>Ha­yır. Tüm iş­lem­ler ara­cı ku­ru­mun sis­te­min­de oto­ma­tik ola­rak kop­ya­la­nır.</p>
+<p>Pa­za­rı ken­di­li­ğin­den ana­liz et­me­ni­ze, iş­lem­le­ri aç­ma­nı­za ve ka­pat­ma­nı­za ve­ya bil­gi­sa­ya­rı­nı­zı sü­rek­li ça­lış­tır­ma­nı­za ge­rek yok.</p>
 </div></details>
 <details name="faq-topic-1"><summary><span><span class="protected-name">T-Capital</span>'da nasıl ticaret yapılır?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Ticaret, finansal pazarın kompleks analizi temelinde el ile yürütülür.</p>
-<p>Ticaret pozisyonlarının açılması, takip edilmesi ve kapatılması, uygulanan ticaret stratejisine ve sermaye yönetiminin belirlenmiş kurallarına uygun olarak gerçekleştirilir.</p>
-<p>Ticaretin temel ilkeleri, "Türk stratejisi" bölümünde sunulmuştur.</p>
+<p>Ti­ca­ret, fi­nan­sal pa­za­rın komp­leks ana­li­zi te­me­lin­de el ile yü­rü­tü­lür.</p>
+<p>Ti­ca­ret po­zis­yon­la­rı­nın açıl­ma­sı, ta­kip edil­me­si ve ka­pa­tıl­ma­sı, uy­gu­la­nan ti­ca­ret st­ra­te­ji­si­ne ve ser­ma­ye yö­ne­ti­mi­nin be­lir­len­miş ku­ral­la­rı­na uy­gun ola­rak ger­çek­leş­ti­ri­lir.</p>
+<p>Ti­ca­re­tin te­mel il­ke­le­ri, "Türk st­ra­te­ji­si" bö­lü­mün­de su­nul­muş­tur.</p>
 </div></details>
 <details name="faq-topic-1"><summary><span>Projenin yazarı ile bireysel olarak işbirliği yapabilir miyiz?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p><span class="protected-name">T-Capital</span>'in temeli, yazarın finansal piyasalarda ticaret yapma konusundaki kişisel ilgisi. Bireysel işbirliği projenin ana yönü değildir, ancak ilginç teklifler ayrı ayrı değerlendirilebilir.</p>
-<p>Kişiye özel iş birliği imkânı, en az <span class="protected-name" data-money-keep>$50.000</span> tutarında kendi işlem sermayesine sahip kişiler için değerlendirilir.</p>
-<p>Teklifleri support@vladimir1.com adresine gönderebilirsiniz.</p>
-<p>Teklifin değerlendirilmesi, işbirliğine zorunlu bir onay vermeyi gerektirmez ve yazarın parayı vermesini veya katılımcıların sermayesini yönetmeyi öngörmez.</p>
+<p><span class="protected-name">T-Capital</span>'in te­me­li, ya­za­rın fi­nan­sal pi­ya­sa­lar­da ti­ca­ret yap­ma ko­nu­sun­da­ki ki­şi­sel il­gi­si. Bi­rey­sel iş­bir­li­ği pro­je­nin ana yö­nü de­ğil­dir, an­cak il­ginç tek­lif­ler ay­rı ay­rı de­ğer­len­di­ri­le­bi­lir.</p>
+<p>Ki­şi­ye özel iş bir­li­ği im­kâ­nı, en az <span class="protected-name" data-money-keep>$50.000</span> tu­ta­rın­da ken­di iş­lem ser­ma­ye­si­ne sa­hip ki­şi­ler için de­ğer­len­di­ri­lir.</p>
+<p>Tek­lif­le­ri support@vladimir1.com ad­re­si­ne gön­de­re­bi­lir­si­niz.</p>
+<p>Tek­li­fin de­ğer­len­di­ril­me­si, iş­bir­li­ği­ne zo­run­lu bir onay ver­me­yi ge­rek­tir­mez ve ya­za­rın pa­ra­yı ver­me­si­ni ve­ya ka­tı­lım­cı­la­rın ser­ma­ye­si­ni yö­net­me­yi ön­gör­mez.</p>
 </div></details>
 </div></details>
 <details class="faq-topic" name="faq-topics"><summary><span>Bağlantı</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="faq-questions">
 <details name="faq-topic-2"><summary><span><span class="protected-name">T-Capital</span>'a nasıl bağlanabilirim?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Bağlantı için üç aşamayı yapmalısınız:</p>
+<p>Bağ­lan­tı için üç aşa­ma­yı yap­ma­lı­sı­nız:</p>
 <ul>
-<li><span class="protected-name">Markets4you</span>'da kayıtlı olun.</li>
-<li>Verifikasyonu geçelim.</li>
-<li>Kopyalama kurallarını ayarlayın, ticaret hesabı oluşturun ve kolay bir şekilde tamamlayın.</li>
+<li><span class="protected-name">Markets4you</span>'da ka­yıt­lı olun.</li>
+<li>Ve­ri­fi­kas­yo­nu ge­çe­lim.</li>
+<li>Kop­ya­la­ma ku­ral­la­rı­nı ayar­la­yın, ti­ca­ret he­sa­bı oluş­tu­run ve ko­lay bir şe­kil­de ta­mam­la­yın.</li>
 </ul>
-<p>Ayrıntılı adım adım talimatları, web sitesi ve <span class="protected-name">Telegram botundaki</span> Açışın bölümünde bulunur.</p>
+<p>Ay­rın­tı­lı adım adım ta­li­mat­la­rı, web si­te­si ve <span class="protected-name">Telegram botundaki</span> Açı­şın bö­lü­mün­de bu­lu­nur.</p>
 </div></details>
 <details name="faq-topic-2"><summary><span>Var olan <span class="protected-name">Markets4you</span> hesabını kullanabilir miyim?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Evet, <span class="protected-name">Markets4you</span>'da zaten kişisel bir ofisiniz varsa yeniden kayıt yapmanız gerekmez.</p>
-<p>Geçerli hesabınıza giriş yapın ve talimatlara göre bağlantıyı sürdürün.</p>
+<p>Evet, <span class="protected-name">Markets4you</span>'da za­ten ki­şi­sel bir ofi­si­niz var­sa ye­ni­den ka­yıt yap­ma­nız ge­rek­mez.</p>
+<p>Ge­çer­li he­sa­bı­nı­za gi­riş ya­pın ve ta­li­mat­la­ra gö­re bağ­lan­tı­yı sür­dü­rün.</p>
 </div></details>
 <details name="faq-topic-2"><summary><span>Başka bir brokerle bağlantı kurabilir miyim?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Evet. Başka bir broker aracılığıyla bağlantı kurma imkanı, kendi ticaret sermayesi <span class="protected-name" data-money-keep>50 000 $</span>'dan itibaren bireysel etkileşim çerçevesinde değerlendirilir.</p>
-<p>Teknik imkanlar ve koşullar bireysel olarak tartışılır.</p>
+<p>Evet. Baş­ka bir bro­ker ara­cı­lı­ğıy­la bağ­lan­tı kur­ma im­ka­nı, ken­di ti­ca­ret ser­ma­ye­si <span class="protected-name" data-money-keep>50 000 $</span>'dan iti­ba­ren bi­rey­sel et­ki­le­şim çer­çe­ve­sin­de de­ğer­len­di­ri­lir.</p>
+<p>Tek­nik im­kan­lar ve ko­şul­lar bi­rey­sel ola­rak tar­tı­şı­lır.</p>
 </div></details>
 <details name="faq-topic-2"><summary><span><span class="protected-name">T-Capital</span>'da hangi ticaret hesabı kullanılır?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>İşlemler, 1:2000 kaldıraçlı ve ABD doları cinsinden bir <span class="protected-name">Classic Pro</span> işlem hesabı üzerinden kopyalanır.</p>
-<p>İhtiyaclı hesap türü kopyalanmaya bağlanırken oluşturulur.</p>
-<p>Tavsiye edilen ticaret depozitosu 1000 dolardan.</p>
+<p>İş­lem­ler, 1:2000 kal­dı­raç­lı ve ABD do­la­rı cin­sin­den bir <span class="protected-name">Classic Pro</span> iş­lem he­sa­bı üze­rin­den kop­ya­la­nır.</p>
+<p>İh­ti­yac­lı he­sap tü­rü kop­ya­lan­ma­ya bağ­la­nır­ken oluş­tu­ru­lur.</p>
+<p>Tav­si­ye edi­len ti­ca­ret de­po­zi­to­su 1000 do­lar­dan.</p>
 </div></details>
 <details name="faq-topic-2"><summary><span>Birkaç ticaret hesabını bağlayabilir miyim?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Evet. <span class="protected-name">Markets4you</span>'nin tek bir kişisel kabininde, farklı para yatırma ve kopyalama katılıkları ile birden fazla ticaret hesabını bağlayabilirsiniz.</p>
-<p>Her hesap için özel bir kopyalama kuralı oluşturulur.</p>
+<p>Evet. <span class="protected-name">Markets4you</span>'nin tek bir ki­şi­sel ka­bi­nin­de, fark­lı pa­ra ya­tır­ma ve kop­ya­la­ma ka­tı­lık­la­rı ile bir­den faz­la ti­ca­ret he­sa­bı­nı bağ­la­ya­bi­lir­si­niz.</p>
+<p>Her he­sap için özel bir kop­ya­la­ma ku­ra­lı oluş­tu­ru­lur.</p>
 </div></details>
 <details name="faq-topic-2"><summary><span><span class="protected-name">T-Capital</span>'ın <span class="protected-name">Telegram botuna</span> bağlanmak zorunda mıyım?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Ticaret işlemlerini kopyalamak bir broker tarafından yapılır ve <span class="protected-name">Telegram botundan</span> bağımsızdır.</p>
-<p><span class="protected-name">Telegram bot</span> bağlantı talimatlarına, ticaret stratejisine, izlemeye, sık sorulara ve bir AI danışmanına erişim sağlar.</p>
+<p>Ti­ca­ret iş­lem­le­ri­ni kop­ya­la­mak bir bro­ker ta­ra­fın­dan ya­pı­lır ve <span class="protected-name">Telegram botundan</span> ba­ğım­sız­dır.</p>
+<p><span class="protected-name">Telegram bot</span> bağ­lan­tı ta­li­mat­la­rı­na, ti­ca­ret st­ra­te­ji­si­ne, iz­le­me­ye, sık so­ru­la­ra ve bir AI da­nış­ma­nı­na eri­şim sağ­lar.</p>
 </div></details>
 <details name="faq-topic-2"><summary><span>İşletme ne zaman başlayacak?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Ticaret hesabını kopyalama ve doldurma kuralları oluşturulduğunda yeni işlemlerin kopyalanması otomatik olarak başlar.</p>
-<p>İlk ticaret işlemleri hemen ortaya çıkmayabilir, çünkü pozisyonlar yalnızca uygun piyasa koşulları olduğunda açılır.</p>
+<p>Ti­ca­ret he­sa­bı­nı kop­ya­la­ma ve dol­dur­ma ku­ral­la­rı oluş­tu­rul­du­ğun­da ye­ni iş­lem­le­rin kop­ya­lan­ma­sı oto­ma­tik ola­rak baş­lar.</p>
+<p>İlk ti­ca­ret iş­lem­le­ri he­men or­ta­ya çık­ma­ya­bi­lir, çün­kü po­zis­yon­lar yal­nız­ca uy­gun pi­ya­sa ko­şul­la­rı ol­du­ğun­da açı­lır.</p>
 </div></details>
 <details name="faq-topic-2"><summary><span>Bağlantının doğru olduğundan nasıl emin olabiliriz?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p><span class="protected-name">Markets4you</span>'nun kişisel bünyesinde Kopyalama kuralları bölümünü açın.</p>
-<p>Bu listede Rule No... isimli bir kopyalama kuralı bulunmalıdır.</p>
-<p>Kuralın aktif olduğundan emin olun, <span class="protected-name">T-Capital</span>'ın liderine bağlı ve doğru ticaret hesabına bağlanmıştır.</p>
+<p><span class="protected-name">Markets4you</span>'nun ki­şi­sel bün­ye­sin­de Kop­ya­la­ma ku­ral­la­rı bö­lü­mü­nü açın.</p>
+<p>Bu lis­te­de Ru­le No... isim­li bir kop­ya­la­ma ku­ra­lı bu­lun­ma­lı­dır.</p>
+<p>Ku­ra­lın ak­tif ol­du­ğun­dan emin olun, <span class="protected-name">T-Capital</span>'ın li­de­ri­ne bağ­lı ve doğ­ru ti­ca­ret he­sa­bı­na bağ­lan­mış­tır.</p>
 </div></details>
 <details name="faq-topic-2"><summary><span>Eğer bağlantı sorunları varsa nereye gidelim?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Kayıt, ticaret hesabını doldurmak ve kopyalama sisteminin teknik çalışmaları için <span class="protected-name">Markets4you</span> Broker Destek Hizmetine başvurun.</p>
-<p><span class="protected-name">T-Capital</span> ile doğrudan bağlantılı sorular için Sık sorular bölümünü kullanın, İT danışmanı <span class="protected-name">Telegram bot</span> veya support@vladimir1.com e-posta adresine gönderin.</p>
-<p>Broker'ın hesapları ve hizmetleri konusunda kararlar broker tarafından verilir.</p>
+<p>Ka­yıt, ti­ca­ret he­sa­bı­nı dol­dur­mak ve kop­ya­la­ma sis­te­mi­nin tek­nik ça­lış­ma­la­rı için <span class="protected-name">Markets4you</span> Bro­ker Des­tek Hiz­me­ti­ne baş­vu­run.</p>
+<p><span class="protected-name">T-Capital</span> ile doğ­ru­dan bağ­lan­tı­lı so­ru­lar için Sık so­ru­lar bö­lü­mü­nü kul­la­nın, İT da­nış­ma­nı <span class="protected-name">Telegram bot</span> ve­ya support@vladimir1.com e-posta ad­re­si­ne gön­de­rin.</p>
+<p>Bro­ker'ın he­sap­la­rı ve hiz­met­le­ri ko­nu­sun­da ka­rar­lar bro­ker ta­ra­fın­dan ve­ri­lir.</p>
 </div></details>
 </div></details>
 <details class="faq-topic" name="faq-topics"><summary><span>Kimlik doğrulama</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="faq-questions">
 <details name="faq-topic-3"><summary><span>Doğrulama nedir ve neden gereklidir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p><span class="protected-name">Markets4you</span> tarafından uygulanabilir düzenlemel gereksinimlere uygun olarak gerçekleştirilen müşteri kimliği ve adresinin doğrulanması prosedürü.</p>
-<p>Belgelerin kontrol edilmesi ve doğrulama sonuçları üzerine kararlar verilmesi sadece broker'ın yetkisindedir.</p>
+<p><span class="protected-name">Markets4you</span> ta­ra­fın­dan uy­gu­la­na­bi­lir dü­zen­le­mel ge­rek­si­nim­le­re uy­gun ola­rak ger­çek­leş­ti­ri­len müş­te­ri kim­li­ği ve ad­re­si­nin doğ­ru­lan­ma­sı pro­se­dü­rü.</p>
+<p>Bel­ge­le­rin kont­rol edil­me­si ve doğ­ru­la­ma so­nuç­la­rı üze­ri­ne ka­rar­lar ve­ril­me­si sa­de­ce bro­ker'ın yet­ki­sin­de­dir.</p>
 </div></details>
 <details name="faq-topic-3"><summary><span>Doğrulama için hangi belgeler gereklidir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Doğrulama işleminden geçmek için iki belge verilmelidir:</p>
+<p>Doğ­ru­la­ma iş­le­min­den geç­mek için iki bel­ge ve­ril­me­li­dir:</p>
 <ul>
-<li>Fotoğraf, soyad, isim ve isminin bulunduğu kişilik belgesi. Bu pasaport, kimlik kartı, ikamet izni veya kalıcı yaşama hakkı belgesi olabilir.</li>
-<li>Yaşama adresini doğrulayan bir belge, adınız ve adresinizle birlikte.</li>
+<li>Fo­toğ­raf, so­yad, isim ve is­mi­nin bu­lun­du­ğu ki­şi­lik bel­ge­si. Bu pa­sa­port, kim­lik kar­tı, ika­met iz­ni ve­ya ka­lı­cı ya­şa­ma hak­kı bel­ge­si ola­bi­lir.</li>
+<li>Ya­şa­ma ad­re­si­ni doğ­ru­la­yan bir bel­ge, adı­nız ve ad­re­si­niz­le bir­lik­te.</li>
 </ul>
-<p>Her iki belgenin de resimleri düzenlenmeden sunulmalıdır.</p>
-<p>Bazı durumlarda broker ek belgeler veya bilgi isteyebilir.</p>
+<p>Her iki bel­ge­nin de re­sim­le­ri dü­zen­len­me­den su­nul­ma­lı­dır.</p>
+<p>Ba­zı du­rum­lar­da bro­ker ek bel­ge­ler ve­ya bil­gi is­te­ye­bi­lir.</p>
 </div></details>
 <details name="faq-topic-3"><summary><span>Yaşama adresini doğrulamak için hangi belgeler uygundur?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Yaşama adresini doğrulamak için:</p>
+<p>Ya­şa­ma ad­re­si­ni doğ­ru­la­mak için:</p>
 <ul>
-<li>Pasaportun kayıt adresi ile sayfası.</li>
-<li>İletişim faturaları.</li>
-<li>İnternet veya telefon hesabı.</li>
-<li>Banka notu.</li>
-<li>Konut kirası.</li>
-<li>Diğer benzer belgeler.</li>
+<li>Pa­sa­por­tun ka­yıt ad­re­si ile say­fa­sı.</li>
+<li>İle­ti­şim fa­tu­ra­la­rı.</li>
+<li>İn­ter­net ve­ya te­le­fon he­sa­bı.</li>
+<li>Ban­ka no­tu.</li>
+<li>Ko­nut ki­ra­sı.</li>
+<li>Di­ğer ben­zer bel­ge­ler.</li>
 </ul>
-<p>Temel talep Belge aynı zamanda adınızı ve yaşadığınız yeri de içermelidir.</p>
+<p>Te­mel ta­lep Bel­ge ay­nı za­man­da adı­nı­zı ve ya­şa­dı­ğı­nız ye­ri de içer­me­li­dir.</p>
 </div></details>
 <details name="faq-topic-3"><summary><span>Peki ya kamu hizmeti faturaları başka bir kişiye ait ise?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Bu durumda, konut kirası sözleşmesi veya yaşadığınız yeri doğrulayan başka bir belge verebilirsiniz.</p>
+<p>Bu du­rum­da, ko­nut ki­ra­sı söz­leş­me­si ve­ya ya­şa­dı­ğı­nız ye­ri doğ­ru­la­yan baş­ka bir bel­ge ve­re­bi­lir­si­niz.</p>
 </div></details>
 <details name="faq-topic-3"><summary><span>Peki ya gerçek oturum adresinin pasaportda kayıtlı adresten farklı olması durumunda ne yapılır?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Doğrulama sırasında, yaşama yeri hakkında doğru bilgiler gösterilmeli ve bunları ilgili belgelerle onaylanmalıdır.</p>
-<p>Adres doğrultusunun kabul edilebilir seçenekleri broker tarafından belirlenir.</p>
+<p>Doğ­ru­la­ma sı­ra­sın­da, ya­şa­ma ye­ri hak­kın­da doğ­ru bil­gi­ler gös­te­ril­me­li ve bun­la­rı il­gi­li bel­ge­ler­le onay­lan­ma­lı­dır.</p>
+<p>Ad­res doğ­rul­tu­su­nun ka­bul edi­le­bi­lir se­çe­nek­le­ri bro­ker ta­ra­fın­dan be­lir­le­nir.</p>
 </div></details>
 <details name="faq-topic-3"><summary><span>Peki ya ülkem kayıtta bulunmazsa?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p><span class="protected-name">Markets4you</span> desteği ile ilgili bilgi almak için kendi ülkenizden müşterilere kayıt yaptırma ve hizmet verme imkanlarını öğrenin.</p>
-<p>Kayıt sırasında yaşadığınız ülke hakkında doğru bilgiler göstermelisiniz.</p>
+<p><span class="protected-name">Markets4you</span> des­te­ği ile il­gi­li bil­gi al­mak için ken­di ül­ke­niz­den müş­te­ri­le­re ka­yıt yap­tır­ma ve hiz­met ver­me im­kan­la­rı­nı öğ­re­nin.</p>
+<p>Ka­yıt sı­ra­sın­da ya­şa­dı­ğı­nız ül­ke hak­kın­da doğ­ru bil­gi­ler gös­ter­me­li­si­niz.</p>
 </div></details>
 <details name="faq-topic-3"><summary><span>Doğrulama ne kadar sürer?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Soruşturmanın süresi, yaşadığınız ülkeye, gönderilen belgelere, doğrulama hizmetinin yüklenmesine ve ek bir kontrolün gerekliliğine bağlıdır.</p>
-<p>Doğrulama süreleri broker tarafından belirlenir ve <span class="protected-name">T-Capital</span> tarafından garanti edilemez.</p>
+<p>So­ruş­tur­ma­nın sü­re­si, ya­şa­dı­ğı­nız ül­ke­ye, gön­de­ri­len bel­ge­le­re, doğ­ru­la­ma hiz­me­ti­nin yük­len­me­si­ne ve ek bir kont­ro­lün ge­rek­li­li­ği­ne bağ­lı­dır.</p>
+<p>Doğ­ru­la­ma sü­re­le­ri bro­ker ta­ra­fın­dan be­lir­le­nir ve <span class="protected-name">T-Capital</span> ta­ra­fın­dan ga­ran­ti edi­le­mez.</p>
 </div></details>
 <details name="faq-topic-3"><summary><span>Peki ya bir broker benim belgeleri kabul etmezse?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Broker'in özel ofisinde reddedilme sebebini öğrenin ve belirtilen eksiklikleri ortadan kaldırın.</p>
-<p>İptal edilmesinin nedenleri, yeterli görüntü kalitesi, eksik veriler, kişisel bilgilerin uygunsuzluğu veya belgenin geçerliliğinin son bulması olabilir.</p>
-<p>İptal nedenleri anlaşılmazsa, <span class="protected-name">Markets4you</span> desteğine başvurun.</p>
+<p>Bro­ker'in özel ofi­sin­de red­de­dil­me se­be­bi­ni öğ­re­nin ve be­lir­ti­len ek­sik­lik­le­ri or­ta­dan kal­dı­rın.</p>
+<p>İp­tal edil­me­si­nin ne­den­le­ri, ye­ter­li gö­rün­tü ka­li­te­si, ek­sik ve­ri­ler, ki­şi­sel bil­gi­le­rin uy­gun­suz­lu­ğu ve­ya bel­ge­nin ge­çer­li­li­ği­nin son bul­ma­sı ola­bi­lir.</p>
+<p>İp­tal ne­den­le­ri an­la­şıl­maz­sa, <span class="protected-name">Markets4you</span> des­te­ği­ne baş­vu­run.</p>
 </div></details>
 <details name="faq-topic-3"><summary><span>Belgeleri <span class="protected-name">T-Capital</span>'a teslim etmeli miyim?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Hayır, tüm belgeler sadece <span class="protected-name">Markets4you</span>'nin resmi arayüzü üzerinden verilir.</p>
-<p>Projenin yazarı, kimlik belgeleri, şifreleri veya onay kodlarını kişisel kabininden istemez.</p>
+<p>Ha­yır, tüm bel­ge­ler sa­de­ce <span class="protected-name">Markets4you</span>'nin res­mi ara­yü­zü üze­rin­den ve­ri­lir.</p>
+<p>Pro­je­nin ya­za­rı, kim­lik bel­ge­le­ri, şif­re­le­ri ve­ya onay kod­la­rı­nı ki­şi­sel ka­bi­nin­den is­te­mez.</p>
 </div></details>
 <details name="faq-topic-3"><summary><span>Doğrulama işleminde yardım için nereye başvurabilirim?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Belgelerin doğrulanması ve talepleri için doğrudan <span class="protected-name">Markets4you</span> desteği servisine başvurun.</p>
-<p>Daha fazla bilgi için <span class="protected-name">T-Capital</span>'ın AI danışmanlarından veya support@vladimir1.com adresinden bilgi edinebilirsiniz.</p>
-<p>Ayrı durumlarda, brojer temsilcileri ile bağlantı kanalları aracılığıyla başvurunun hızlandırılmasına yardımcı olmak mümkündür.</p>
-<p>Böyle bir yardım, bir brokerin çıkarlarını temsil etmeyi, karar verme yetkisinin olması ya da bir meseleyi çözme güvencesi anlamına gelmez.</p>
+<p>Bel­ge­le­rin doğ­ru­lan­ma­sı ve ta­lep­le­ri için doğ­ru­dan <span class="protected-name">Markets4you</span> des­te­ği ser­vi­si­ne baş­vu­run.</p>
+<p>Da­ha faz­la bil­gi için <span class="protected-name">T-Capital</span>'ın AI da­nış­man­la­rın­dan ve­ya support@vladimir1.com ad­re­sin­den bil­gi edi­ne­bi­lir­si­niz.</p>
+<p>Ay­rı du­rum­lar­da, bro­jer tem­sil­ci­le­ri ile bağ­lan­tı ka­nal­la­rı ara­cı­lı­ğıy­la baş­vu­ru­nun hız­lan­dı­rıl­ma­sı­na yar­dım­cı ol­mak müm­kün­dür.</p>
+<p>Böy­le bir yar­dım, bir bro­ke­rin çı­kar­la­rı­nı tem­sil et­me­yi, ka­rar ver­me yet­ki­si­nin ol­ma­sı ya da bir me­se­le­yi çöz­me gü­ven­ce­si an­la­mı­na gel­mez.</p>
 </div></details>
 </div></details>
 <details class="faq-topic" name="faq-topics"><summary><span>İşlem sonuçları</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="faq-questions">
 <details name="faq-topic-4"><summary><span><span class="protected-name">T-Capital</span>'ın ticaret sonuçlarını nerede bulabilirim?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p><span class="protected-name">T-Capital</span>'ın işlem sonuçları açık.</p>
-<p>Ticaret istatistiklerini, işlemlerin geçmişini, kârlılığını ve sonuçlarını kendiliğinden incelemek için <span class="protected-name">Myfxbook</span> bağımsız izleme hizmetini kullanılır.</p>
-<p>Monitoring, <span class="protected-name">Telegram botunun</span> uygun bölümünde ve proje web sitesinde bulunur.</p>
+<p><span class="protected-name">T-Capital</span>'ın iş­lem so­nuç­la­rı açık.</p>
+<p>Ti­ca­ret is­ta­tis­tik­le­ri­ni, iş­lem­le­rin geç­mi­şi­ni, kâr­lı­lı­ğı­nı ve so­nuç­la­rı­nı ken­di­li­ğin­den in­ce­le­mek için <span class="protected-name">Myfxbook</span> ba­ğım­sız iz­le­me hiz­me­ti­ni kul­la­nı­lır.</p>
+<p>Mo­ni­to­ring, <span class="protected-name">Telegram botunun</span> uy­gun bö­lü­mün­de ve pro­je web si­te­sin­de bu­lu­nur.</p>
 </div></details>
 <details name="faq-topic-4"><summary><span><span class="protected-name">T-Capital</span>'ın kazanç oranı nedir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Gerçek gelir, pazar koşullarına ve uygun ticaret fırsatlarına bağlıdır.</p>
-<p>Kaynaklı ve öngörülen gelir oranları belirlenmez.</p>
-<p>Güncel ticaret sonuçları <span class="protected-name">Myfxbook</span> kamu izlemesinde mevcuttur.</p>
+<p>Ger­çek ge­lir, pa­zar ko­şul­la­rı­na ve uy­gun ti­ca­ret fır­sat­la­rı­na bağ­lı­dır.</p>
+<p>Kay­nak­lı ve ön­gö­rü­len ge­lir oran­la­rı be­lir­len­mez.</p>
+<p>Gün­cel ti­ca­ret so­nuç­la­rı <span class="protected-name">Myfxbook</span> ka­mu iz­le­me­sin­de mev­cut­tur.</p>
 </div></details>
 <details name="faq-topic-4"><summary><span>Ticaret tarihinin ne dönemde olduğu anlatılıyor?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p><span class="protected-name">Myfxbook</span> izlemesi, <span class="protected-name">T-Capital</span>'ın ticaret işlemlerinin halka açık kopyasını başlattığı Ekim 2026'dan bu yana gerçek ticaret tarihini sunar.</p>
+<p><span class="protected-name">Myfxbook</span> iz­le­me­si, <span class="protected-name">T-Capital</span>'ın ti­ca­ret iş­lem­le­ri­nin hal­ka açık kop­ya­sı­nı baş­lat­tı­ğı Ekim 2026'dan bu ya­na ger­çek ti­ca­ret ta­ri­hi­ni su­nar.</p>
 </div></details>
 <details name="faq-topic-4"><summary><span>Yazarlık ödülünü göz önüne alarak nasıl hesaplanabilir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Şartlı bir örneğe bakalım:</p>
+<p>Şart­lı bir ör­ne­ğe ba­ka­lım:</p>
 <ul>
-<li>Ticaret karı <span class="protected-name" data-money-keep>$100</span>.</li>
-<li>Yazarlık ödülü (<span class="protected-name" data-money-keep>30%</span>) <span class="protected-name" data-money-keep>$30</span>.</li>
-<li>Yazarlık ödülünden sonra kâr <span class="protected-name" data-money-keep>$70</span>.</li>
+<li>Ti­ca­ret ka­rı <span class="protected-name" data-money-keep>$100</span>.</li>
+<li>Ya­zar­lık ödü­lü (<span class="protected-name" data-money-keep>30%</span>) <span class="protected-name" data-money-keep>$30</span>.</li>
+<li>Ya­zar­lık ödü­lün­den son­ra kâr <span class="protected-name" data-money-keep>$70</span>.</li>
 </ul>
-<p>Hesaplama, elde edilen tüm kazançların High-Water Mark prensibine göre yeni kazanç olduğu şartıyla uygulanır.</p>
-<p>Bu örnek katılımcının bireysel vergi yükümlülüklerini göz önünde bulundurmaz ve gelir tahminidir.</p>
+<p>He­sap­la­ma, el­de edi­len tüm ka­zanç­la­rın High-Water Mark pren­si­bi­ne gö­re ye­ni ka­zanç ol­du­ğu şar­tıy­la uy­gu­la­nır.</p>
+<p>Bu ör­nek ka­tı­lım­cı­nın bi­rey­sel ver­gi yü­küm­lü­lük­le­ri­ni göz önün­de bu­lun­dur­maz ve ge­lir tah­mi­ni­dir.</p>
 </div></details>
 <details name="faq-topic-4"><summary><span>Hesabımdaki sonuçlar neden <span class="protected-name">T-Capital</span>'dan farklı olabilir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Ticaret sonuçlarındaki farklılıklar aşağıdaki faktörlerle neden olabilir:</p>
+<p>Ti­ca­ret so­nuç­la­rın­da­ki fark­lı­lık­lar aşa­ğı­da­ki fak­tör­ler­le ne­den ola­bi­lir:</p>
 <ul>
-<li>Ticaret depozitosu miktarı.</li>
-<li>Kopyalanma çarpı tarafından belirlenmiş.</li>
-<li>Kopyalanmaya bağlanırken.</li>
-<li>Ticaret işlemlerinin yapılmasındaki özellikler.</li>
-<li>Para eklemeleri ve çekimleri.</li>
-<li>Yazarlık ödülünü hesaplamak.</li>
+<li>Ti­ca­ret de­po­zi­to­su mik­ta­rı.</li>
+<li>Kop­ya­lan­ma çar­pı ta­ra­fın­dan be­lir­len­miş.</li>
+<li>Kop­ya­lan­ma­ya bağ­la­nır­ken.</li>
+<li>Ti­ca­ret iş­lem­le­ri­nin ya­pıl­ma­sın­da­ki özel­lik­ler.</li>
+<li>Pa­ra ek­le­me­le­ri ve çe­kim­le­ri.</li>
+<li>Ya­zar­lık ödü­lü­nü he­sap­la­mak.</li>
 </ul>
-<p>Bu nedenle, her katılımcının ticaret hesabı sonuçları bireysel olarak değerlendirilmelidir.</p>
+<p>Bu ne­den­le, her ka­tı­lım­cı­nın ti­ca­ret he­sa­bı so­nuç­la­rı bi­rey­sel ola­rak de­ğer­len­di­ril­me­li­dir.</p>
 </div></details>
 <details name="faq-topic-4"><summary><span>Neden ticaret sürecinde engeller oluyor?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Satış, piyasa fiyatlarının değişmesinin ve zararlı ticaret işlemlerinin doğal bir sonucu.</p>
-<p><span class="protected-name">T-Capital</span>'ın ticaret stratejisi Stop Loss'un zorunlu kullanılması ve her işlem ve açık pozisyonların toplamı için hesaplama riskinin sınırlandırılmasını öngörüyor.</p>
-<p>Riskin belirlenmiş kısıtlamalarının olması, zararlı işlemlerin ardıcıllığını ve ticaret sermayesinin düşmesini engellemez.</p>
-<p>Sonuçları değerlendirirken, sadece verimlilik değil, aynı zamanda yerleşimlerin derinliği, süresi ve iyileşme dinamikleri de dikkate alınmalıdır.</p>
+<p>Sa­tış, pi­ya­sa fi­yat­la­rı­nın de­ğiş­me­si­nin ve za­rar­lı ti­ca­ret iş­lem­le­ri­nin do­ğal bir so­nu­cu.</p>
+<p><span class="protected-name">T-Capital</span>'ın ti­ca­ret st­ra­te­ji­si Stop Loss'un zo­run­lu kul­la­nıl­ma­sı ve her iş­lem ve açık po­zis­yon­la­rın top­la­mı için he­sap­la­ma ris­ki­nin sı­nır­lan­dı­rıl­ma­sı­nı ön­gö­rü­yor.</p>
+<p>Ris­kin be­lir­len­miş kı­sıt­la­ma­la­rı­nın ol­ma­sı, za­rar­lı iş­lem­le­rin ar­dı­cıl­lı­ğı­nı ve ti­ca­ret ser­ma­ye­si­nin düş­me­si­ni en­gel­le­mez.</p>
+<p>So­nuç­la­rı de­ğer­len­di­rir­ken, sa­de­ce ve­rim­li­lik de­ğil, ay­nı za­man­da yer­le­şim­le­rin de­rin­li­ği, sü­re­si ve iyi­leş­me di­na­mik­le­ri de dik­ka­te alın­ma­lı­dır.</p>
 </div></details>
 <details name="faq-topic-4"><summary><span>Önceki sonuçlar gelecekte kâr sağlayabilir mi?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Hayır, önceki dönemlerdeki ticaret sonuçları gelecekte benzer sonuçlar sağlamaz.</p>
-<p>Finansal piyasalarda ticaret, ticaret sermayesinin kısmen veya tamamen kaybolması riski ile ilişkilidir.</p>
+<p>Ha­yır, ön­ce­ki dö­nem­ler­de­ki ti­ca­ret so­nuç­la­rı ge­le­cek­te ben­zer so­nuç­lar sağ­la­maz.</p>
+<p>Fi­nan­sal pi­ya­sa­lar­da ti­ca­ret, ti­ca­ret ser­ma­ye­si­nin kıs­men ve­ya ta­ma­men kay­bol­ma­sı ris­ki ile iliş­ki­li­dir.</p>
 </div></details>
 </div></details>
 <details class="faq-topic" name="faq-topics"><summary><span>Kopya işlemler</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="faq-questions">
 <details name="faq-topic-5"><summary><span>Kopya ticareti nedir ve nasıl çalışır?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Kopytredging Bir ticaret hesabından diğerlerine otomatik olarak kopyalama işlemleri.</p>
-<p><span class="protected-name">T-Capital</span> çerçevesinde kopyalama, <span class="protected-name">Markets4you</span>'nun <span class="protected-name">Share4you</span> sisteminin üzerinden gerçekleştirilir.</p>
-<p>Yazarın kendi hesabından yapılan ticaret işlemleri otomatik olarak, bağlantılı ticaret hesaplarında, ticaret depozitosunun büyüklüğünü ve kopyalanma çoğaltıcısını göz önünde bulundurarak tekrarlanır.</p>
+<p>Kopyt­red­ging Bir ti­ca­ret he­sa­bın­dan di­ğer­le­ri­ne oto­ma­tik ola­rak kop­ya­la­ma iş­lem­le­ri.</p>
+<p><span class="protected-name">T-Capital</span> çer­çe­ve­sin­de kop­ya­la­ma, <span class="protected-name">Markets4you</span>'nun <span class="protected-name">Share4you</span> sis­te­mi­nin üze­rin­den ger­çek­leş­ti­ri­lir.</p>
+<p>Ya­za­rın ken­di he­sa­bın­dan ya­pı­lan ti­ca­ret iş­lem­le­ri oto­ma­tik ola­rak, bağ­lan­tı­lı ti­ca­ret he­sap­la­rın­da, ti­ca­ret de­po­zi­to­su­nun bü­yük­lü­ğü­nü ve kop­ya­lan­ma ço­ğal­tı­cı­sı­nı göz önün­de bu­lun­du­ra­rak tek­rar­la­nır.</p>
 </div></details>
 <details name="faq-topic-5"><summary><span>Kopyalanma katı nedir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Ticaret işlemlerini kopyaladığınızda açılan pozisyonların hacmi otomatik olarak liderin ve proje katılımcısının ticari depoları oranına göre hesaplanır.</p>
-<p>Kopyalama çoğalayıcısı bu oranla hesaplanan miktarı daha da azaltmak veya artırmak için kullanılır.</p>
-<p>Örneğin, liderin ticaret depozitosu <span class="protected-name" data-money-keep>1000 dolar</span>, sizin ticaret depozitonuz ise <span class="protected-name" data-money-keep>5000 dolar</span>.</p>
-<p>Lider tarafından 1 lot ticaret pozisyonu açıldığında hesaplama hacmi:</p>
+<p>Ti­ca­ret iş­lem­le­ri­ni kop­ya­la­dı­ğı­nız­da açı­lan po­zis­yon­la­rın hac­mi oto­ma­tik ola­rak li­de­rin ve pro­je ka­tı­lım­cı­sı­nın ti­ca­ri de­po­la­rı ora­nı­na gö­re he­sap­la­nır.</p>
+<p>Kop­ya­la­ma ço­ğa­la­yı­cı­sı bu oran­la he­sap­la­nan mik­ta­rı da­ha da azalt­mak ve­ya ar­tır­mak için kul­la­nı­lır.</p>
+<p>Ör­ne­ğin, li­de­rin ti­ca­ret de­po­zi­to­su <span class="protected-name" data-money-keep>1000 dolar</span>, si­zin ti­ca­ret de­po­zi­to­nuz ise <span class="protected-name" data-money-keep>5000 dolar</span>.</p>
+<p>Li­der ta­ra­fın­dan 1 lot ti­ca­ret po­zis­yo­nu açıl­dı­ğın­da he­sap­la­ma hac­mi:</p>
 <ul>
-<li>0,5 2,5 lot çarpı.</li>
-<li>1 5 lot çarpı.</li>
-<li>1,5 7,5 lot çarpı.</li>
-<li>2 10 lot çarpı.</li>
+<li>0,5 2,5 lot çar­pı.</li>
+<li>1 5 lot çar­pı.</li>
+<li>1,5 7,5 lot çar­pı.</li>
+<li>2 10 lot çar­pı.</li>
 </ul>
-<p>1 katı, temel hesaplama değeridir. Bu anlamda, ticaret stratejisinde belirtilen ticaret depozitosu ve ticaret işlemlerinin hacmi arasındaki oran korunmaktadır.</p>
-<p>1'den küçük bir çarpı hesaplama ticaret yükünü azaltır, 1 'den büyük bir çarpı ise onu arttırır.</p>
+<p>1 ka­tı, te­mel he­sap­la­ma de­ğe­ri­dir. Bu an­lam­da, ti­ca­ret st­ra­te­ji­sin­de be­lir­ti­len ti­ca­ret de­po­zi­to­su ve ti­ca­ret iş­lem­le­ri­nin hac­mi ara­sın­da­ki oran ko­run­mak­ta­dır.</p>
+<p>1'den kü­çük bir çar­pı he­sap­la­ma ti­ca­ret yü­kü­nü azal­tır, 1 'den bü­yük bir çar­pı ise onu art­tı­rır.</p>
 </div></details>
 <details name="faq-topic-5"><summary><span>Hangi kopyalı katı kurulması tavsiye edilir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Önerilen kopyalama katı 1.</p>
-<p><span class="protected-name">T-Capital</span>'ın 1000 dolarlık bir ticaret depozitosu için bu değer, <span class="protected-name">T-Capital</span>'in ticaret stratejisinde belirtilen risk yönetimi hesaplama parametrelerini korumak için kullanılır.</p>
-<p>1'den az bir katı hesaplama ticaret yükünü azaltır.</p>
-<p>1'den fazla katlayıcının kullanılması ticaret risklerini arttırır ve tavsiye edilmez.</p>
+<p>Öne­ri­len kop­ya­la­ma ka­tı 1.</p>
+<p><span class="protected-name">T-Capital</span>'ın 1000 do­lar­lık bir ti­ca­ret de­po­zi­to­su için bu de­ğer, <span class="protected-name">T-Capital</span>'in ti­ca­ret st­ra­te­ji­sin­de be­lir­ti­len risk yö­ne­ti­mi he­sap­la­ma pa­ra­met­re­le­ri­ni ko­ru­mak için kul­la­nı­lır.</p>
+<p>1'den az bir ka­tı he­sap­la­ma ti­ca­ret yü­kü­nü azal­tır.</p>
+<p>1'den faz­la kat­la­yı­cı­nın kul­la­nıl­ma­sı ti­ca­ret risk­le­ri­ni art­tı­rır ve tav­si­ye edil­mez.</p>
 </div></details>
 <details name="faq-topic-5"><summary><span>Bağlandıktan sonra kopyalama çoğaltıcısını değiştirebilir miyim?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Evet, <span class="protected-name">T-Capital</span>'dan çıkmadan kopyalı katılamayı değiştirebilirsiniz.</p>
-<p>Bunun için, <span class="protected-name">Markets4you</span>'nun kişisel bünyesinde Kopitreading → Kopitreading bölümünü açıp, uygun kural seçin ve katlayıcının değerini değiştirin.</p>
-<p>Böyle bir kararın sonuçlarını anlamadan temel katılamayı değiştirmek tavsiye edilmez.</p>
-<p>Karıştırıcı artışı ticaret yükünü arttırır ve stratejide belirtilen risk sınırlamalarının ticaret hesabınızda aşılmasına neden olabilir.</p>
+<p>Evet, <span class="protected-name">T-Capital</span>'dan çık­ma­dan kop­ya­lı ka­tı­la­ma­yı de­ğiş­ti­re­bi­lir­si­niz.</p>
+<p>Bu­nun için, <span class="protected-name">Markets4you</span>'nun ki­şi­sel bün­ye­sin­de Ko­pit­re­ading → Ko­pit­re­ading bö­lü­mü­nü açıp, uy­gun ku­ral se­çin ve kat­la­yı­cı­nın de­ğe­ri­ni de­ğiş­ti­rin.</p>
+<p>Böy­le bir ka­ra­rın so­nuç­la­rı­nı an­la­ma­dan te­mel ka­tı­la­ma­yı de­ğiş­tir­mek tav­si­ye edil­mez.</p>
+<p>Ka­rış­tı­rı­cı ar­tı­şı ti­ca­ret yü­kü­nü art­tı­rır ve st­ra­te­ji­de be­lir­ti­len risk sı­nır­la­ma­la­rı­nın ti­ca­ret he­sa­bı­nız­da aşıl­ma­sı­na ne­den ola­bi­lir.</p>
 </div></details>
 <details name="faq-topic-5"><summary><span>Neden otomatik olarak ticaret işlemlerini büyütmek gerekiyor?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Otomatik ölçeklendirme, kopyalama sistemine liderin ticaret işlemlerini kapattıktan sonra katılımcı ve liderin ticaret depozitosu oranını yeniden hesaplamayı sağlar.</p>
-<p>Bu, ticaret sürecinde ticari depoların büyüklüğünün değişmesi durumunda kopyalanma çoğaltıcısının korunmasını sağlar.</p>
-<p><span class="protected-name">T-Capital</span>'e bağlandığınızda lider işlemlerini kapattıktan sonra otomatik ölçeklendirmeyi etkinleştirmelisiniz.</p>
+<p>Oto­ma­tik öl­çek­len­dir­me, kop­ya­la­ma sis­te­mi­ne li­de­rin ti­ca­ret iş­lem­le­ri­ni ka­pat­tık­tan son­ra ka­tı­lım­cı ve li­de­rin ti­ca­ret de­po­zi­to­su ora­nı­nı ye­ni­den he­sap­la­ma­yı sağ­lar.</p>
+<p>Bu, ti­ca­ret sü­re­cin­de ti­ca­ri de­po­la­rın bü­yük­lü­ğü­nün de­ğiş­me­si du­ru­mun­da kop­ya­lan­ma ço­ğal­tı­cı­sı­nın ko­run­ma­sı­nı sağ­lar.</p>
+<p><span class="protected-name">T-Capital</span>'e bağ­lan­dı­ğı­nız­da li­der iş­lem­le­ri­ni ka­pat­tık­tan son­ra oto­ma­tik öl­çek­len­dir­me­yi et­kin­leş­tir­me­li­si­niz.</p>
 </div></details>
 <details name="faq-topic-5"><summary><span>Bağlantıda açılmış ticaret pozisyonlarını kopyalamak zorunda mıyım?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Hayır, bağlantı kurduğunuzda sadece yeni ticaret işlemlerini kopyalamayı seçmelisiniz.</p>
-<p>Önceden açılan pozisyonların kopyalanması, işlemlerin başlangıç açılış fiyatlarından önemli ölçüde farklı olabilecek mevcut piyasa fiyatları ile yapılır ve bu da ticaret sonuçlarında farklılıklara neden olabilir.</p>
+<p>Ha­yır, bağ­lan­tı kur­du­ğu­nuz­da sa­de­ce ye­ni ti­ca­ret iş­lem­le­ri­ni kop­ya­la­ma­yı seç­me­li­si­niz.</p>
+<p>Ön­ce­den açı­lan po­zis­yon­la­rın kop­ya­lan­ma­sı, iş­lem­le­rin baş­lan­gıç açı­lış fi­yat­la­rın­dan önem­li öl­çü­de fark­lı ola­bi­lecek mev­cut pi­ya­sa fi­yat­la­rı ile ya­pı­lır ve bu da ti­ca­ret so­nuç­la­rın­da fark­lı­lık­la­ra ne­den ola­bi­lir.</p>
 </div></details>
 <details name="faq-topic-5"><summary><span>Hesabım bağlantıya geçtiğinde neden ticaret pozisyonları açılmıyor?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p><span class="protected-name">T-Capital</span>'ın işlem yoğunluğu, piyasa durumuna bağlı olarak ayda 5 ila 20 işlem arasında değişir.</p>
-<p>Ticaret işlemleri birkaç gün veya daha uzun bir süre için yok olabilir.</p>
-<p>Açık pozisyonların olmaması, proje çalışmasının sona ermesinden ya da kopyalım sisteminin bozukluğundan söz etmez.</p>
-<p>Ticaret hesabınızın dolduğunu ve kopyalama kuralının aktif olduğundan emin olun.</p>
-<p>Eğer <span class="protected-name">T-Capital</span> hesabınızda yeni işlemler varsa, ancak işlem hesabınıza kopyalanmıyorsa, <span class="protected-name">Markets4you</span> desteği servisi ile iletişime geçin.</p>
+<p><span class="protected-name">T-Capital</span>'ın iş­lem yo­ğun­lu­ğu, pi­ya­sa du­ru­mu­na bağ­lı ola­rak ay­da 5 ila 20 iş­lem ara­sın­da de­ği­şir.</p>
+<p>Ti­ca­ret iş­lem­le­ri bir­kaç gün ve­ya da­ha uzun bir sü­re için yok ola­bi­lir.</p>
+<p>Açık po­zis­yon­la­rın ol­ma­ma­sı, pro­je ça­lış­ma­sı­nın so­na er­me­sin­den ya da kop­ya­lım sis­te­mi­nin bo­zuk­lu­ğun­dan söz et­mez.</p>
+<p>Ti­ca­ret he­sa­bı­nı­zın dol­du­ğu­nu ve kop­ya­la­ma ku­ra­lı­nın ak­tif ol­du­ğun­dan emin olun.</p>
+<p>Eğer <span class="protected-name">T-Capital</span> he­sa­bı­nız­da ye­ni iş­lem­ler var­sa, an­cak iş­lem he­sa­bı­nı­za kop­ya­lan­mı­yor­sa, <span class="protected-name">Markets4you</span> des­te­ği ser­vi­si ile ile­ti­şi­me ge­çin.</p>
 </div></details>
 <details name="faq-topic-5"><summary><span>Ne zaman olursa olsun kopyalamayı kapatabilir miyiz?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Evet, herhangi bir zamanda kendiliğinden ticaret işlemlerini kopyalamayı bırakabilirsiniz.</p>
-<p>Açık kopyalanmış ticaret pozisyonlarının kapatılması ve broker kurallarına uygun olarak mevcut finansal sonuçlarının kaydedilmesi, kapatıldığında dikkate alınmalıdır.</p>
-<p>Açık pozisyonların durumunu ve mevcut finansal sonuçlarını kapatmadan önce değerlendirmek tavsiye edilir.</p>
+<p>Evet, her­han­gi bir za­man­da ken­di­li­ğin­den ti­ca­ret iş­lem­le­ri­ni kop­ya­la­ma­yı bı­ra­ka­bi­lir­si­niz.</p>
+<p>Açık kop­ya­lan­mış ti­ca­ret po­zis­yon­la­rı­nın ka­pa­tıl­ma­sı ve bro­ker ku­ral­la­rı­na uy­gun ola­rak mev­cut fi­nan­sal so­nuç­la­rı­nın kay­de­dil­me­si, ka­pa­tıl­dı­ğın­da dik­ka­te alın­ma­lı­dır.</p>
+<p>Açık po­zis­yon­la­rın du­ru­mu­nu ve mev­cut fi­nan­sal so­nuç­la­rı­nı ka­pat­ma­dan ön­ce de­ğer­len­dir­mek tav­si­ye edi­lir.</p>
 </div></details>
 <details name="faq-topic-5"><summary><span>Kesildikten sonra tekrar bağlanabilir miyiz?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Evet, <span class="protected-name">T-Capital</span>'e tekrar bağlantıların sayısı sınırlı değil.</p>
-<p>Kopyalanmayı yeniden başlatmak için <span class="protected-name">Share4you</span> sistemi ile liderle tekrar bağlantı kurmanız ve gerekli kopyalanma ayarlarını ayarlamanız gerekir.</p>
-<p>Broker'ın tekrar kayıt yapılması ve doğrulanması geçerli doğrulanmış kişisel kabin kullanırken gerekmez.</p>
+<p>Evet, <span class="protected-name">T-Capital</span>'e tek­rar bağ­lan­tı­la­rın sa­yı­sı sı­nır­lı de­ğil.</p>
+<p>Kop­ya­lan­ma­yı ye­ni­den baş­lat­mak için <span class="protected-name">Share4you</span> sis­te­mi ile li­der­le tek­rar bağ­lan­tı kur­ma­nız ve ge­rek­li kop­ya­lan­ma ayar­la­rı­nı ayar­la­ma­nız ge­re­kir.</p>
+<p>Bro­ker'ın tek­rar ka­yıt ya­pıl­ma­sı ve doğ­ru­lan­ma­sı ge­çer­li doğ­ru­lan­mış ki­şi­sel ka­bin kul­la­nır­ken ge­rek­mez.</p>
 </div></details>
 <details name="faq-topic-5"><summary><span>Kopyalanmadan kâr çıkarmak mümkün mü?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Evet. Haftada iki kez, Cumartesi ile Pazar gecesinde, <span class="protected-name">Markets4you</span> brokerleri kopyalı sistem katılımcıları ve liderler arasında karşılıklı hesaplar yaparlar.</p>
-<p>Karşılıklı hesaplamalar sona erdiğinde ve önümüzdeki ticaret haftası başlamadan önce, kopyalama ve açık ticaret pozisyonlarını zorla kapatmadan kâr çıkarma imkanı öngörülmüştür.</p>
-<p>İşlemin mevcut olup olmadığını ve para çekmek için mevcut olan miktarı, broker'ın kişisel ofisinde kontrol etmeniz gerekir.</p>
+<p>Evet. Haf­ta­da iki kez, Cu­mar­te­si ile Pa­zar ge­ce­sin­de, <span class="protected-name">Markets4you</span> bro­ker­le­ri kop­ya­lı sis­tem ka­tı­lım­cı­la­rı ve li­der­ler ara­sın­da kar­şı­lık­lı he­sap­lar ya­par­lar.</p>
+<p>Kar­şı­lık­lı he­sap­la­ma­lar so­na er­di­ğin­de ve önü­müz­de­ki ti­ca­ret haf­ta­sı baş­la­ma­dan ön­ce, kop­ya­la­ma ve açık ti­ca­ret po­zis­yon­la­rı­nı zor­la ka­pat­ma­dan kâr çı­kar­ma im­ka­nı ön­gö­rül­müş­tür.</p>
+<p>İş­le­min mev­cut olup ol­ma­dı­ğı­nı ve pa­ra çek­mek için mev­cut olan mik­ta­rı, bro­ker'ın ki­şi­sel ofi­sin­de kont­rol et­me­niz ge­re­kir.</p>
 </div></details>
 <details name="faq-topic-5"><summary><span>Yazarlık ödülü nasıl hesaplanır?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Yazarlık ödülü, yalnızca yeni kazançtan %30'dur ve High-Water Mark prensibi ile hesaplanır.</p>
-<p>Örneğin işlem hesabında <span class="protected-name" data-money-keep>$100</span> kârın ardından <span class="protected-name" data-money-keep>$40</span> zarar oluşursa, bu <span class="protected-name" data-money-keep>$40</span> tutarındaki zararın sonradan telafi edilmesi proje sahibine yeniden ücret ödenmesini gerektirmez.</p>
-<p>Ödül sadece daha önce elde edilen en yüksek finansal sonuçtan büyük bir kâr için yeniden hesaplanır.</p>
-<p>Yazarlık ödüllerinin tüm hesaplamaları ve hesaplamaları broker tarafından otomatik olarak gerçekleştirilir.</p>
+<p>Ya­zar­lık ödü­lü, yal­nız­ca ye­ni ka­zanç­tan %30'dur ve High-Water Mark pren­si­bi ile he­sap­la­nır.</p>
+<p>Ör­ne­ğin iş­lem he­sa­bın­da <span class="protected-name" data-money-keep>$100</span> kâ­rın ar­dın­dan <span class="protected-name" data-money-keep>$40</span> za­rar olu­şur­sa, bu <span class="protected-name" data-money-keep>$40</span> tu­ta­rın­da­ki za­ra­rın son­ra­dan te­la­fi edil­me­si pro­je sa­hi­bi­ne ye­ni­den üc­ret öden­me­si­ni ge­rek­tir­mez.</p>
+<p>Ödül sa­de­ce da­ha ön­ce el­de edi­len en yük­sek fi­nan­sal so­nuç­tan bü­yük bir kâr için ye­ni­den he­sap­la­nır.</p>
+<p>Ya­zar­lık ödül­le­ri­nin tüm he­sap­la­ma­la­rı ve he­sap­la­ma­la­rı bro­ker ta­ra­fın­dan oto­ma­tik ola­rak ger­çek­leş­ti­ri­lir.</p>
 </div></details>
 </div></details>
 <details class="faq-topic" name="faq-topics"><summary><span>İşlem stratejisi</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="faq-questions">
 <details name="faq-topic-6"><summary><span><span class="protected-name">T-Capital</span>'ın ticaret stratejisi hangi ilkelere dayanır?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Ticaret stratejisinin temeli, grafik analizi, piyasa yapısı analizi, likidite alanlarının tanımlanması ve Smart Money kavramının ayrı unsurlarını birleştiren kompleks bir yaklaşımdır.</p>
-<p>Ticaret kararları, faktörlerin toplamına ve mevcut piyasa durumuna dayanarak alınır.</p>
-<p>İşlemlerin sayısının yerine ticaret disiplini ve risk kontrolü önceliklidir.</p>
+<p>Ti­ca­ret st­ra­te­ji­si­nin te­me­li, gra­fik ana­li­zi, pi­ya­sa ya­pı­sı ana­li­zi, li­ki­di­te alan­la­rı­nın ta­nım­lan­ma­sı ve Smart Mo­ney kav­ra­mı­nın ay­rı un­sur­la­rı­nı bir­leş­ti­ren komp­leks bir yak­la­şım­dır.</p>
+<p>Ti­ca­ret ka­rar­la­rı, fak­tör­le­rin top­la­mı­na ve mev­cut pi­ya­sa du­ru­mu­na da­ya­na­rak alı­nır.</p>
+<p>İş­lem­le­rin sa­yı­sı­nın ye­ri­ne ti­ca­ret di­sip­li­ni ve risk kont­ro­lü ön­ce­lik­li­dir.</p>
 </div></details>
 <details name="faq-topic-6"><summary><span><span class="protected-name">T-Capital</span> hangi ticaret araçlarını satıyor?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Temel ticaret araçları:</p>
+<p>Te­mel ti­ca­ret araç­la­rı:</p>
 <ul>
-<li><span class="protected-name">EUR/USD</span> Euro / ABD Doları.</li>
-<li>GBP/USD İngiliz sterlin / ABD doları.</li>
-<li>USD/CAD ABD doları / Kanada doları.</li>
+<li><span class="protected-name">EUR/USD</span> Euro / ABD Do­la­rı.</li>
+<li>GBP/USD İn­gi­liz ster­lin / ABD do­la­rı.</li>
+<li>USD/CAD ABD do­la­rı / Ka­na­da do­la­rı.</li>
 </ul>
 </div></details>
 <details name="faq-topic-6"><summary><span>Tek bir işlem için maksimum risk nedir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Bir işlem için en fazla hesaplama riski ticaret sermayesinin% 1'idir.</p>
-<p>Ticaret pozisyonunun boyutu, Stop Loss'a kadarki mesafeyi göz önünde bulundurarak belirlenir.</p>
-<p>Kopyalanma risk yönetimi parametrelerine uymak için, en az <span class="protected-name" data-money-keep>$1000</span>'lik bir ticaret depozitosu ve 1 veya daha az bir kopyalanma katı kullanmak tavsiye edilir.</p>
+<p>Bir iş­lem için en faz­la he­sap­la­ma ris­ki ti­ca­ret ser­ma­ye­si­nin% 1'idir.</p>
+<p>Ti­ca­ret po­zis­yo­nu­nun bo­yu­tu, Stop Loss'a ka­dar­ki me­sa­fe­yi göz önün­de bu­lun­du­ra­rak be­lir­le­nir.</p>
+<p>Kop­ya­lan­ma risk yö­ne­ti­mi pa­ra­met­re­le­ri­ne uy­mak için, en az <span class="protected-name" data-money-keep>$1000</span>'lik bir ti­ca­ret de­po­zi­to­su ve 1 ve­ya da­ha az bir kop­ya­lan­ma ka­tı kul­lan­mak tav­si­ye edi­lir.</p>
 </div></details>
 <details name="faq-topic-6"><summary><span>Aynı anda kaç anlaşma yapılabilir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Başabaş noktasına taşınan pozisyonlar hariç, aynı anda en fazla üç işlem açık olabilir.</p>
+<p>Ba­şa­baş nok­ta­sı­na ta­şı­nan po­zis­yon­lar ha­riç, ay­nı an­da en faz­la üç iş­lem açık ola­bi­lir.</p>
 </div></details>
 <details name="faq-topic-6"><summary><span>Açık pozisyonlarda toplam maksimum risk nedir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Açık ticaret pozisyonları için maksimum toplam hesaplama riski, ticaret sermayesinin% 3'ünü oluşturur.</p>
-<p>Bu kısıtlamalar yazarın ticaret hesabına aittir. Katılımcıların hesaplarındaki gerçek risk, ticaret depozitosu büyüklüğüne, kopyalanma katılamasına ve ticaret işlemlerinin yapım özelliklerine bağlı olarak değişebilir.</p>
+<p>Açık ti­ca­ret po­zis­yon­la­rı için mak­si­mum top­lam he­sap­la­ma ris­ki, ti­ca­ret ser­ma­ye­si­nin% 3'ünü oluş­tu­rur.</p>
+<p>Bu kı­sıt­la­ma­lar ya­za­rın ti­ca­ret he­sa­bı­na ait­tir. Ka­tı­lım­cı­la­rın he­sap­la­rın­da­ki ger­çek risk, ti­ca­ret de­po­zi­to­su bü­yük­lü­ğü­ne, kop­ya­lan­ma ka­tı­la­ma­sı­na ve ti­ca­ret iş­lem­le­ri­nin ya­pım özel­lik­le­ri­ne bağ­lı ola­rak de­ği­şe­bi­lir.</p>
 </div></details>
 <details name="faq-topic-6"><summary><span>Stop Loss her zaman kullanılıyor mu?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Evet, her ticaret işleminin Stop Loss kuruluşu olması şarttır.</p>
-<p>Stop Loss, bir ticaret pozisyonunda olabilecek kaybı sınırlamak için tasarlanmıştır. Piyasa fiyatlarında ani değişiklikler olduğunda, gerçek performans fiyatı belirlenmiş seviyeden farklı olabilir.</p>
+<p>Evet, her ti­ca­ret iş­le­mi­nin Stop Loss ku­ru­lu­şu ol­ma­sı şart­tır.</p>
+<p>Stop Loss, bir ti­ca­ret po­zis­yo­nun­da ola­bi­lecek kay­bı sı­nır­la­mak için ta­sar­lan­mış­tır. Pi­ya­sa fi­yat­la­rın­da ani de­ği­şik­lik­ler ol­du­ğun­da, ger­çek per­for­mans fi­ya­tı be­lir­len­miş se­vi­ye­den fark­lı ola­bi­lir.</p>
 </div></details>
 <details name="faq-topic-6"><summary><span>Hangi durumlarda ticaret durdurulur?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Bir gün içinde üç kez Stop Loss tetiklenirse ertesi güne kadar işlem yapılmaz.</p>
-<p>Bu kural, ticaret risklerini yönetme ve ticaret disiplini koruma sisteminin bir parçasıdır.</p>
+<p>Bir gün için­de üç kez Stop Loss te­tik­le­nir­se er­te­si gü­ne ka­dar iş­lem ya­pıl­maz.</p>
+<p>Bu ku­ral, ti­ca­ret risk­le­ri­ni yö­net­me ve ti­ca­ret di­sip­li­ni ko­ru­ma sis­te­mi­nin bir par­ça­sı­dır.</p>
 </div></details>
 <details name="faq-topic-6"><summary><span>Ticaret işlemleri ne sıklıkta yapılır?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Normal ticaret yoğunluğu ayda 5 ila 20 işlem arasındadır.</p>
-<p>Ticaret işlemlerinin sayısı, piyasa koşullarına ve piyasaya girmek için uygun fırsatlara bağlıdır.</p>
+<p>Nor­mal ti­ca­ret yo­ğun­lu­ğu ay­da 5 ila 20 iş­lem ara­sın­da­dır.</p>
+<p>Ti­ca­ret iş­lem­le­ri­nin sa­yı­sı, pi­ya­sa ko­şul­la­rı­na ve pi­ya­sa­ya gir­mek için uy­gun fır­sat­la­ra bağ­lı­dır.</p>
 </div></details>
 <details name="faq-topic-6"><summary><span>Bir işlemi başabaş noktasına taşımak ne anlama gelir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Bir işlemi başabaş noktasına taşımak, Stop Loss seviyesini pozisyonun açılış fiyatına veya öngörülen işlem maliyetlerini karşılayan bir seviyeye çekmek demektir.</p>
-<p>Böyle bir eylemin amacı daha önce açık bir pozisyonda hesap kaybını ortadan kaldırmak veya en aza indirmek.</p>
-<p>Kapamaların gerçek sonucu, ticaret masraflarına ve emir yerine getirme koşullarına bağlıdır.</p>
+<p>Bir iş­le­mi ba­şa­baş nok­ta­sı­na ta­şı­mak, Stop Loss se­vi­ye­si­ni po­zis­yo­nun açı­lış fi­ya­tı­na ve­ya ön­gö­rü­len iş­lem ma­li­yet­le­ri­ni kar­şı­la­yan bir se­vi­ye­ye çek­mek de­mek­tir.</p>
+<p>Böy­le bir ey­le­min ama­cı da­ha ön­ce açık bir po­zis­yon­da he­sap kay­bı­nı or­ta­dan kal­dır­mak ve­ya en aza in­dir­mek.</p>
+<p>Ka­pa­ma­la­rın ger­çek so­nu­cu, ti­ca­ret mas­raf­la­rı­na ve emir ye­ri­ne ge­tir­me ko­şul­la­rı­na bağ­lı­dır.</p>
 </div></details>
 <details name="faq-topic-6"><summary><span>Neden 1:2000 kaldıraç kullanılıyor?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Yüksek kaldıraç, işlem pozisyonlarını açmak ve sürdürmek için gereken teminatı azaltır.</p>
-<p>Aynı işlem hacminde kaldıraç oranı, piyasa fiyatındaki değişimden kaynaklanan kâr veya zarar tutarını doğrudan etkilemez.</p>
-<p><span class="protected-name">T-Capital</span>'da risk yönetimi, ticaret pozisyonlarının miktarını belirlemek, Stop Loss kurmak ve toplam ticaret yükünü sınırlamak yoluyla gerçekleştirilir.</p>
+<p>Yük­sek kal­dı­raç, iş­lem po­zis­yon­la­rı­nı aç­mak ve sür­dür­mek için ge­re­ken te­mi­na­tı azal­tır.</p>
+<p>Ay­nı iş­lem hac­min­de kal­dı­raç ora­nı, pi­ya­sa fi­ya­tın­da­ki de­ği­şim­den kay­nak­la­nan kâr ve­ya za­rar tu­ta­rı­nı doğ­ru­dan et­ki­le­mez.</p>
+<p><span class="protected-name">T-Capital</span>'da risk yö­ne­ti­mi, ti­ca­ret po­zis­yon­la­rı­nın mik­ta­rı­nı be­lir­le­mek, Stop Loss kur­mak ve top­lam ti­ca­ret yü­kü­nü sı­nır­la­mak yo­luy­la ger­çek­leş­ti­ri­lir.</p>
 </div></details>
 <details name="faq-topic-6"><summary><span>Ticaret hangi gün ve saatte yapılır?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Bir ticaret programı yok. Ticaret işlemleri yalnızca uygun finansal pazarların çalışma saatlerinde uygun piyasa koşulları ortaya çıktığında yapılır.</p>
-<p>Açık anlaşmaların olmaması, işlerin durdurulması veya pazar analizi anlamına gelmez.</p>
-<p>Uygun bir fırsat yoksa yeni pozisyonlar açılmaz.</p>
+<p>Bir ti­ca­ret prog­ra­mı yok. Ti­ca­ret iş­lem­le­ri yal­nız­ca uy­gun fi­nan­sal pa­zar­la­rın ça­lış­ma sa­at­le­rin­de uy­gun pi­ya­sa ko­şul­la­rı or­ta­ya çık­tı­ğın­da ya­pı­lır.</p>
+<p>Açık an­laş­ma­la­rın ol­ma­ma­sı, iş­le­rin dur­du­rul­ma­sı ve­ya pa­zar ana­li­zi an­la­mı­na gel­mez.</p>
+<p>Uy­gun bir fır­sat yok­sa ye­ni po­zis­yon­lar açıl­maz.</p>
 </div></details>
 </div></details>
 <details class="faq-topic" name="faq-topics"><summary><span><span class="protected-name">Markets4you</span></span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="faq-questions">
 <details name="faq-topic-7"><summary><span><span class="protected-name">Markets4you</span> aracı nedir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p><span class="protected-name">Markets4you</span>, eskiden Forex4you, bir uluslararası broker, finansal piyasalara erişme ve <span class="protected-name">Share4you</span> sistemi aracılığıyla otomatik olarak işlem kopyalama hizmetleri sağlayan.</p>
-<p><span class="protected-name">T-Capital</span>'e standart bir bağlantı çerçevesinde, broker ticaret işlemlerinin yerine getirilmesini, ticaret hesaplarına hizmet vermesini, finansal işlemlerin yapılmasını ve yazarlık ödülünün otomatik olarak hesaplanmasını sağlar.</p>
+<p><span class="protected-name">Markets4you</span>, es­ki­den Forex4you, bir ulus­la­ra­ra­sı bro­ker, fi­nan­sal pi­ya­sa­la­ra eriş­me ve <span class="protected-name">Share4you</span> sis­te­mi ara­cı­lı­ğıy­la oto­ma­tik ola­rak iş­lem kop­ya­la­ma hiz­met­le­ri sağ­la­yan.</p>
+<p><span class="protected-name">T-Capital</span>'e stan­dart bir bağ­lan­tı çer­çe­ve­sin­de, bro­ker ti­ca­ret iş­lem­le­ri­nin ye­ri­ne ge­ti­ril­me­si­ni, ti­ca­ret he­sap­la­rı­na hiz­met ver­me­si­ni, fi­nan­sal iş­lem­le­rin ya­pıl­ma­sı­nı ve ya­zar­lık ödü­lü­nün oto­ma­tik ola­rak he­sap­lan­ma­sı­nı sağ­lar.</p>
 </div></details>
 <details name="faq-topic-7"><summary><span><span class="protected-name">Markets4you</span>'nun faaliyetlerini kim düzenler?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p><span class="protected-name">Markets4you</span> markası altında çalışan E-Global Trade &amp; Finance Group, Inc., British Virgin Islands Finansal Hizmetler Komisyonu (BVI FSC) tarafından lisanslanmıştır.</p>
-<p>Lisans, hukuki kişilik ve hizmet koşulları hakkında bilgi broker'ın resmi web sitesinde bulunur.</p>
+<p><span class="protected-name">Markets4you</span> mar­ka­sı al­tın­da ça­lı­şan E-Global Tra­de &amp; Fi­nan­ce Gro­up, Inc., Bri­tish Vir­gin Is­lands Fi­nan­sal Hiz­met­ler Ko­mis­yo­nu (BVI FSC) ta­ra­fın­dan li­sans­lan­mış­tır.</p>
+<p>Li­sans, hu­ku­ki ki­şi­lik ve hiz­met ko­şul­la­rı hak­kın­da bil­gi bro­ker'ın res­mi web si­te­sin­de bu­lu­nur.</p>
 </div></details>
 <details name="faq-topic-7"><summary><span><span class="protected-name">T-Capital</span> için neden <span class="protected-name">Markets4you</span>'yu seçti?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Broker seçimi ticaret koşullarının ve işlevsel imkanların birleştirilmesinden kaynaklanıyor:</p>
+<p>Bro­ker se­çi­mi ti­ca­ret ko­şul­la­rı­nın ve iş­lev­sel im­kan­la­rın bir­leş­ti­ril­me­sin­den kay­nak­la­nı­yor:</p>
 <ul>
-<li><span class="protected-name">Classic Pro</span>'nun dolarlık ticaret hesaplarının olması.</li>
-<li><span class="protected-name">MetaTrader 4</span> ticaret platformunun desteği.</li>
-<li>Kendi <span class="protected-name">Share4you</span> ticaret işlemlerini kopyalama sisteminin olması.</li>
-<li>High-Water Mark prensibiyle yazarlık ödülünün otomatik hesaplanması.</li>
-<li>Kendi hesaplarınız arasında hızlı bir şekilde para transfer etme imkanı.</li>
-<li>Projenin bulunduğu bölgelerde broker hizmetlerinin kullanılabilirliği.</li>
+<li><span class="protected-name">Classic Pro</span>'nun do­lar­lık ti­ca­ret he­sap­la­rı­nın ol­ma­sı.</li>
+<li><span class="protected-name">MetaTrader 4</span> ti­ca­ret plat­for­mu­nun des­te­ği.</li>
+<li>Ken­di <span class="protected-name">Share4you</span> ti­ca­ret iş­lem­le­ri­ni kop­ya­la­ma sis­te­mi­nin ol­ma­sı.</li>
+<li>High-Water Mark pren­si­biy­le ya­zar­lık ödü­lü­nün oto­ma­tik he­sap­lan­ma­sı.</li>
+<li>Ken­di he­sap­la­rı­nız ara­sın­da hız­lı bir şe­kil­de pa­ra trans­fer et­me im­ka­nı.</li>
+<li>Pro­je­nin bu­lun­du­ğu böl­ge­ler­de bro­ker hiz­met­le­ri­nin kul­la­nı­la­bi­lir­li­ği.</li>
 </ul>
-<p>Ortaklık programının olması ve onun ödüllendirilmesi broker'ın seçimini belirlememiştir ve onunla işbirliği yapmanın zorunlu bir şartı değildir.</p>
+<p>Or­tak­lık prog­ra­mı­nın ol­ma­sı ve onun ödül­len­di­ril­me­si bro­ker'ın se­çi­mi­ni be­lir­le­me­miş­tir ve onun­la iş­bir­li­ği yap­ma­nın zo­run­lu bir şar­tı de­ğil­dir.</p>
 </div></details>
 <details name="faq-topic-7"><summary><span><span class="protected-name">T-Capital</span> ve <span class="protected-name">Markets4you</span> arasındaki ilişki nedir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p><span class="protected-name">T-Capital</span> ve <span class="protected-name">Markets4you</span> bağımsız olarak faaliyet göstermektedir.</p>
-<p><span class="protected-name">T-Capital</span> projesinin varlığı ve gelişiminin bir brokerden bağımsız olması gerekmez.</p>
-<p><span class="protected-name">Markets4you</span>, verilen ticaret koşulları ve işlevsel imkanlar sayesinde, proje katılımcılarını standart bir şekilde bağlamak için teknik altyapı olarak seçildi.</p>
-<p>Katılımcıların tüm paraları, kendi hesablarında bir brokerle yatırılır.</p>
-<p>Projenin yazarı katılımcıların paralarını kabul etmez, kişisel ofislerine erişemez ve onların paralarını kullanamaz.</p>
-<p><span class="protected-name">T-Capital</span>, bir broker tarafından temsil edilmez ve onun faaliyetlerine ilişkin kararlara katılmaz.</p>
+<p><span class="protected-name">T-Capital</span> ve <span class="protected-name">Markets4you</span> ba­ğım­sız ola­rak fa­ali­yet gös­ter­mek­te­dir.</p>
+<p><span class="protected-name">T-Capital</span> pro­je­si­nin var­lı­ğı ve ge­li­şi­mi­nin bir bro­ker­den ba­ğım­sız ol­ma­sı ge­rek­mez.</p>
+<p><span class="protected-name">Markets4you</span>, ve­ri­len ti­ca­ret ko­şul­la­rı ve iş­lev­sel im­kan­lar sa­ye­sin­de, pro­je ka­tı­lım­cı­la­rı­nı stan­dart bir şe­kil­de bağ­la­mak için tek­nik alt­ya­pı ola­rak se­çil­di.</p>
+<p>Ka­tı­lım­cı­la­rın tüm pa­ra­la­rı, ken­di he­sab­la­rın­da bir bro­ker­le ya­tı­rı­lır.</p>
+<p>Pro­je­nin ya­za­rı ka­tı­lım­cı­la­rın pa­ra­la­rı­nı ka­bul et­mez, ki­şi­sel ofis­le­ri­ne eri­şe­mez ve on­la­rın pa­ra­la­rı­nı kul­la­na­maz.</p>
+<p><span class="protected-name">T-Capital</span>, bir bro­ker ta­ra­fın­dan tem­sil edil­mez ve onun fa­ali­yet­le­ri­ne iliş­kin ka­rar­la­ra ka­tıl­maz.</p>
 </div></details>
 <details name="faq-topic-7"><summary><span>Ticaret hesabını nasıl doldurabilir ve para çıkarılabilir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p><span class="protected-name">Markets4you</span> Broker finansal işlemlerin çeşitli yollarını öngörüyor:</p>
+<p><span class="protected-name">Markets4you</span> Bro­ker fi­nan­sal iş­lem­le­rin çe­şit­li yol­la­rı­nı ön­gö­rü­yor:</p>
 <ul>
-<li>Banka kartları.</li>
-<li>Banka ödemeleri.</li>
-<li>Elektronik ödeme sistemleri.</li>
-<li>Kripto para.</li>
-<li>Diğer bölgesel ödeme sistemleri.</li>
+<li>Ban­ka kart­la­rı.</li>
+<li>Ban­ka öde­me­le­ri.</li>
+<li>Elekt­ro­nik öde­me sis­tem­le­ri.</li>
+<li>Krip­to pa­ra.</li>
+<li>Di­ğer böl­ge­sel öde­me sis­tem­le­ri.</li>
 </ul>
-<p>Para toplama ve çekme yöntemlerinin erişilebilirliği, yaşadığınız ülkeye bağlıdır.</p>
-<p>Tüm seçenekler, satıcıların kişisel ofislerinde görüntülenir.</p>
+<p>Pa­ra top­la­ma ve çek­me yön­tem­le­ri­nin eri­şi­le­bi­lir­li­ği, ya­şa­dı­ğı­nız ül­ke­ye bağ­lı­dır.</p>
+<p>Tüm se­çe­nek­ler, sa­tı­cı­la­rın ki­şi­sel ofis­le­rin­de gö­rün­tü­le­nir.</p>
 </div></details>
 <details name="faq-topic-7"><summary><span>Broker, paranın doldurulması ve çekilmesi için bir komisyon alır mı?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Komisyonlar, finansal işlemlerin seçilen yöntemine, broker koşullarına ve uygun ödeme sistemine bağlıdır.</p>
-<p>Komisyonlar, en az ve en fazla işlem miktarları hakkında bilgi, uygun ödeme yöntemini seçerken <span class="protected-name">Markets4you</span>'nun kişisel hesabında bulunur.</p>
+<p>Ko­mis­yon­lar, fi­nan­sal iş­lem­le­rin se­çi­len yön­te­mi­ne, bro­ker ko­şul­la­rı­na ve uy­gun öde­me sis­te­mi­ne bağ­lı­dır.</p>
+<p>Ko­mis­yon­lar, en az ve en faz­la iş­lem mik­tar­la­rı hak­kın­da bil­gi, uy­gun öde­me yön­te­mi­ni se­çer­ken <span class="protected-name">Markets4you</span>'nun ki­şi­sel he­sa­bın­da bu­lu­nur.</p>
 </div></details>
 <details name="faq-topic-7"><summary><span>Ticaret işleminde hangi maliyetler oluşur?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Ticaret sürecinde aşağıdaki maliyetler ortaya çıkabilir:</p>
+<p>Ti­ca­ret sü­re­cin­de aşa­ğı­da­ki ma­li­yet­ler or­ta­ya çı­ka­bi­lir:</p>
 <ul>
-<li>Ön (Spread) Ticaret aracı satın alma ve satma fiyatı arasındaki fark.</li>
-<li>Ticaret Komisyonu (Commission) ticaret işlemlerini gerçekleştirdiği için bir broker'a ödeme.</li>
-<li>Swap (Swap) Bir ticaret pozisyonunun bir sonraki ticaret gününe taşınmasında para kaynaklarının hesaplanması veya yazılması.</li>
+<li>Ön (Sp­re­ad) Ti­ca­ret ara­cı sa­tın al­ma ve sat­ma fi­ya­tı ara­sın­da­ki fark.</li>
+<li>Ti­ca­ret Ko­mis­yo­nu (Com­mis­si­on) ti­ca­ret iş­lem­le­ri­ni ger­çek­leş­tir­di­ği için bir bro­ker'a öde­me.</li>
+<li>Swap (Swap) Bir ti­ca­ret po­zis­yo­nu­nun bir son­ra­ki ti­ca­ret gü­nü­ne ta­şın­ma­sın­da pa­ra kay­nak­la­rı­nın he­sap­lan­ma­sı ve­ya ya­zıl­ma­sı.</li>
 </ul>
-<p>Ticaret masraflarının büyüklüğü broker koşullarıyla belirlenir ve ticaret işlemlerinin finansal sonuçlarını oluştururken dikkate alınır.</p>
+<p>Ti­ca­ret mas­raf­la­rı­nın bü­yük­lü­ğü bro­ker ko­şul­la­rıy­la be­lir­le­nir ve ti­ca­ret iş­lem­le­ri­nin fi­nan­sal so­nuç­la­rı­nı oluş­tu­rur­ken dik­ka­te alı­nır.</p>
 </div></details>
 <details name="faq-topic-7"><summary><span>Margin Call ve Stop Out nedir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Margin Call Broker tarafından belirlenen bir uyarı seviyesidir.</p>
-<p>Stop Out Broker'ın, açılmış ticaret pozisyonlarını yeterli marjinal güvence olmaması nedeniyle kapatmaya zorladığı seviyedir.</p>
-<p><span class="protected-name">Classic Pro</span> ticaret hesabı için aşağıdaki temel değerler öngörülmüştür:</p>
+<p>Mar­gin Call Bro­ker ta­ra­fın­dan be­lir­le­nen bir uya­rı se­vi­ye­si­dir.</p>
+<p>Stop Out Bro­ker'ın, açıl­mış ti­ca­ret po­zis­yon­la­rı­nı ye­ter­li mar­ji­nal gü­ven­ce ol­ma­ma­sı ne­de­niy­le ka­pat­ma­ya zor­la­dı­ğı se­vi­ye­dir.</p>
+<p><span class="protected-name">Classic Pro</span> ti­ca­ret he­sa­bı için aşa­ğı­da­ki te­mel de­ğer­ler ön­gö­rül­müş­tür:</p>
 <ul>
-<li>Margin Call %100</li>
+<li>Mar­gin Call %100</li>
 <li>Stop Out %20.</li>
 </ul>
-<p>Bu göstergeler, ticaret hesabının mevcut düşüşünün büyüklüğü değil, marj seviyesini (Margin Level) tanımlar.</p>
+<p>Bu gös­ter­ge­ler, ti­ca­ret he­sa­bı­nın mev­cut dü­şü­şü­nün bü­yük­lü­ğü de­ğil, marj se­vi­ye­si­ni (Mar­gin Le­vel) ta­nım­lar.</p>
 </div></details>
 <details name="faq-topic-7"><summary><span>Peki ya para ticaret hesabına gelmiyorsa veya çekme konusunda sorunlar yaşanıyorsa ne yapmalısınız?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p><span class="protected-name">Markets4you</span> desteği servisine doğrudan başvurun.</p>
-<p>Broker, finansal işlemlerin durumu, gecikme nedenleri ve ilgili ödeme sistemlerinin gereksinimleri hakkında bilgi sahibi olur.</p>
-<p>Bazı durumlarda, kendiliğinden broker desteği hizmetine başvurmak sonuç vermezse, support@vladimir1.com adresine sorgu gönderebilirsiniz.</p>
-<p>Broker temsilcileri ile iletişim kanalları sayesinde başvurunun hızlandırılmasına yardımcı olabilir.</p>
-<p>Bu durumda, kararların alınması, başvuruların gözden geçirilmesinin süresi ve sonuçları sadece broker yetkisindedir.</p>
+<p><span class="protected-name">Markets4you</span> des­te­ği ser­vi­si­ne doğ­ru­dan baş­vu­run.</p>
+<p>Bro­ker, fi­nan­sal iş­lem­le­rin du­ru­mu, ge­cik­me ne­den­le­ri ve il­gi­li öde­me sis­tem­le­ri­nin ge­rek­si­nim­le­ri hak­kın­da bil­gi sa­hi­bi olur.</p>
+<p>Ba­zı du­rum­lar­da, ken­di­li­ğin­den bro­ker des­te­ği hiz­me­ti­ne baş­vur­mak so­nuç ver­mez­se, support@vladimir1.com ad­re­si­ne sor­gu gön­de­re­bi­lir­si­niz.</p>
+<p>Bro­ker tem­sil­ci­le­ri ile ile­ti­şim ka­nal­la­rı sa­ye­sin­de baş­vu­ru­nun hız­lan­dı­rıl­ma­sı­na yar­dım­cı ola­bi­lir.</p>
+<p>Bu du­rum­da, ka­rar­la­rın alın­ma­sı, baş­vu­ru­la­rın göz­den ge­çi­ril­me­si­nin sü­re­si ve so­nuç­la­rı sa­de­ce bro­ker yet­ki­sin­de­dir.</p>
 </div></details>
 <details name="faq-topic-7"><summary><span><span class="protected-name">Markets4you</span> desteğiyle nasıl iletişime geçebilirim?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p><span class="protected-name">Markets4you</span> aracı kurumunun destek hizmeti haftanın her günü, günün her saati açıktır (24/7).</p>
-<p>Destek hizmeti için broker'ın resmi web sitesinde çevrimiçi sohbet ve support@markets4you.com e-posta yoluyla başvurabilirsiniz.</p>
+<p><span class="protected-name">Markets4you</span> ara­cı ku­ru­mu­nun des­tek hiz­me­ti haf­ta­nın her gü­nü, gü­nün her sa­ati açık­tır (24/7).</p>
+<p>Des­tek hiz­me­ti için bro­ker'ın res­mi web si­te­sin­de çev­ri­mi­çi soh­bet ve support@markets4you.com e-posta yo­luy­la baş­vu­ra­bi­lir­si­niz.</p>
 </div></details>
 </div></details>
 <details class="faq-topic" name="faq-topics"><summary><span><span class="protected-name">MetaTrader 4</span></span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="faq-questions">
 <details name="faq-topic-8"><summary><span><span class="protected-name">MetaTrader 4</span> nedir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p><span class="protected-name">MetaTrader 4</span> (<span class="protected-name">MT4</span>) Ticaret işlemlerini gerçekleştirmek ve ticaret hesabının durumunu izlemek için bir ticaret platformu.</p>
-<p><span class="protected-name">T-Capital</span> katılımcılarına yatırımcı parolalarını kullanarak giriş yapmaları tavsiye edilir.</p>
-<p>Bu işlemlerin rastgele açılmasını veya kapanmasını engeller ve ticaret deneyiminin olmamasında bile ticaret işlemlerini izlememizi sağlar.</p>
+<p><span class="protected-name">MetaTrader 4</span> (<span class="protected-name">MT4</span>) Ti­ca­ret iş­lem­le­ri­ni ger­çek­leş­tir­mek ve ti­ca­ret he­sa­bı­nın du­ru­mu­nu iz­le­mek için bir ti­ca­ret plat­for­mu.</p>
+<p><span class="protected-name">T-Capital</span> ka­tı­lım­cı­la­rı­na ya­tı­rım­cı pa­ro­la­la­rı­nı kul­la­na­rak gi­riş yap­ma­la­rı tav­si­ye edi­lir.</p>
+<p>Bu iş­lem­le­rin rast­ge­le açıl­ma­sı­nı ve­ya ka­pan­ma­sı­nı en­gel­ler ve ti­ca­ret de­ne­yi­mi­nin ol­ma­ma­sın­da bi­le ti­ca­ret iş­lem­le­ri­ni iz­le­me­mi­zi sağ­lar.</p>
 </div></details>
 <details name="faq-topic-8"><summary><span><span class="protected-name">MetaTrader 4</span>'i kurmak zorunda mıyım?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Hayır. Ticaret işlemlerinin kopyalanması otomatik olarak broker tarafından yapılır ve <span class="protected-name">MetaTrader 4</span>'ün cihazınızda olması gerekmez.</p>
-<p>Ticaret hesabının durumunu bağımsız olarak kontrol etmek ve ticaret işlemlerini izlemek için bir ticaret terminali kurulması önerilir.</p>
+<p>Ha­yır. Ti­ca­ret iş­lem­le­ri­nin kop­ya­lan­ma­sı oto­ma­tik ola­rak bro­ker ta­ra­fın­dan ya­pı­lır ve <span class="protected-name">MetaTrader 4</span>'ün ci­ha­zı­nız­da ol­ma­sı ge­rek­mez.</p>
+<p>Ti­ca­ret he­sa­bı­nın du­ru­mu­nu ba­ğım­sız ola­rak kont­rol et­mek ve ti­ca­ret iş­lem­le­ri­ni iz­le­mek için bir ti­ca­ret ter­mi­na­li ku­rul­ma­sı öne­ri­lir.</p>
 </div></details>
 <details name="faq-topic-8"><summary><span><span class="protected-name">MetaTrader 4</span> hangi cihazlara yüklenebilir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p><span class="protected-name">MetaTrader 4</span> Windows ve macOS çalışan bilgisayarlar, Android ve iOS çalışan akıllı telefonlar ve tabletler için kullanılabilir.</p>
-<p><span class="protected-name">MetaTrader 4</span> resmi web sitesinden, <span class="protected-name">Markets4you</span>'nin resmi web sitesinden veya ilgili uygulama mağazasından ticaret terminalini indirebilirsiniz.</p>
+<p><span class="protected-name">MetaTrader 4</span> Win­do­ws ve ma­cOS ça­lı­şan bil­gi­sa­yar­lar, And­ro­id ve iOS ça­lı­şan akıl­lı te­le­fon­lar ve tab­let­ler için kul­la­nı­la­bi­lir.</p>
+<p><span class="protected-name">MetaTrader 4</span> res­mi web si­te­sin­den, <span class="protected-name">Markets4you</span>'nin res­mi web si­te­sin­den ve­ya il­gi­li uy­gu­la­ma ma­ğa­za­sın­dan ti­ca­ret ter­mi­na­li­ni in­di­re­bi­lir­si­niz.</p>
 </div></details>
 <details name="faq-topic-8"><summary><span>Ticaret hesabınızı <span class="protected-name">MetaTrader 4</span>'e nasıl bağlayabilirsiniz?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Bağlantı için aşağıdaki verileri kullanmanız gerekir:</p>
+<p>Bağ­lan­tı için aşa­ğı­da­ki ve­ri­le­ri kul­lan­ma­nız ge­re­kir:</p>
 <ul>
-<li>Ticaret hesabı numarası (Login).</li>
-<li>Ticaret sunucusunun adı (Server).</li>
-<li>Yatırımcı Parolesi (Investor Password).</li>
+<li>Ti­ca­ret he­sa­bı nu­ma­ra­sı (Lo­gin).</li>
+<li>Ti­ca­ret su­nu­cu­su­nun adı (Ser­ver).</li>
+<li>Ya­tı­rım­cı Pa­ro­le­si (In­ves­tor Pas­s­word).</li>
 </ul>
-<p>Ticaret hesabının verileri, broker'ın kişisel ofisinde veya kurulduğunda elde edilen e-postada bulunur.</p>
-<p>Bağlantı sırası:</p>
+<p>Ti­ca­ret he­sa­bı­nın ve­ri­le­ri, bro­ker'ın ki­şi­sel ofi­sin­de ve­ya ku­rul­du­ğun­da el­de edi­len e-postada bu­lu­nur.</p>
+<p>Bağ­lan­tı sı­ra­sı:</p>
 <ol>
-<li>Ticaret terminalini kurup çalıştırın.</li>
-<li>Yukarıdaki menüde Fayl → Trade hesabına bağlanın.</li>
-<li>Login alanında ticaret hesabınızın numarasını belirtin.</li>
-<li>Parola alanında yatırımcı parolasını girin.</li>
-<li>Server alanında broker tarafından belirtilen ticaret sunucusunun adını seçin veya girin.</li>
-<li>Giriş'e tıklayın.</li>
+<li>Ti­ca­ret ter­mi­na­li­ni ku­rup ça­lış­tı­rın.</li>
+<li>Yu­ka­rı­da­ki me­nü­de Fayl → Tra­de he­sa­bı­na bağ­la­nın.</li>
+<li>Lo­gin ala­nın­da ti­ca­ret he­sa­bı­nı­zın nu­ma­ra­sı­nı be­lir­tin.</li>
+<li>Pa­ro­la ala­nın­da ya­tı­rım­cı pa­ro­la­sı­nı gi­rin.</li>
+<li>Ser­ver ala­nın­da bro­ker ta­ra­fın­dan be­lir­ti­len ti­ca­ret su­nu­cu­su­nun adı­nı se­çin ve­ya gi­rin.</li>
+<li>Gi­riş'e tık­la­yın.</li>
 </ol>
-<p>Eğer listede gerekli sunucu bulunmuyorsa, File → Konteyi açın, broker sunucusu arayın ve mevcut ticaret hesabına bağlanmayı seçin.</p>
-<p>Başarılı bir bağlantıdan sonra, Trading sekmesinde ticaret hesabının durumu ve mevcutsa açık ticaret pozisyonları görüntülenir.</p>
-<p>Menü noktalarının isimleri uygulamanın versiyonuna ve kurulan arayüz diline bağlı olarak biraz değişebilir.</p>
+<p>Eğer lis­te­de ge­rek­li su­nu­cu bu­lun­mu­yor­sa, Fi­le → Kon­te­yi açın, bro­ker su­nu­cu­su ara­yın ve mev­cut ti­ca­ret he­sa­bı­na bağ­lan­ma­yı se­çin.</p>
+<p>Ba­şa­rı­lı bir bağ­lan­tı­dan son­ra, Tra­ding sek­me­sin­de ti­ca­ret he­sa­bı­nın du­ru­mu ve mev­cut­sa açık ti­ca­ret po­zis­yon­la­rı gö­rün­tü­le­nir.</p>
+<p>Me­nü nok­ta­la­rı­nın isim­le­ri uy­gu­la­ma­nın ver­si­yo­nu­na ve ku­ru­lan ara­yüz di­li­ne bağ­lı ola­rak bi­raz de­ği­şe­bi­lir.</p>
 </div></details>
 <details name="faq-topic-8"><summary><span>Android'de <span class="protected-name">MetaTrader 4</span> ticaret hesabınızı nasıl bağlayabilirsiniz?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Bağlantı için aşağıdaki verileri kullanmanız gerekir:</p>
+<p>Bağ­lan­tı için aşa­ğı­da­ki ve­ri­le­ri kul­lan­ma­nız ge­re­kir:</p>
 <ul>
-<li>Ticaret hesabı numarası (Login).</li>
-<li>Ticaret sunucusunun adı (Server).</li>
-<li>Yatırımcı Parolesi (Investor Password).</li>
+<li>Ti­ca­ret he­sa­bı nu­ma­ra­sı (Lo­gin).</li>
+<li>Ti­ca­ret su­nu­cu­su­nun adı (Ser­ver).</li>
+<li>Ya­tı­rım­cı Pa­ro­le­si (In­ves­tor Pas­s­word).</li>
 </ul>
-<p>Ticaret hesabının verileri, broker'ın kişisel ofisinde veya kurulduğunda elde edilen e-postada bulunur.</p>
-<p>Bağlantı sırası:</p>
+<p>Ti­ca­ret he­sa­bı­nın ve­ri­le­ri, bro­ker'ın ki­şi­sel ofi­sin­de ve­ya ku­rul­du­ğun­da el­de edi­len e-postada bu­lu­nur.</p>
+<p>Bağ­lan­tı sı­ra­sı:</p>
 <ol>
-<li>MetaQuotes geliştiricisinden <span class="protected-name">MetaTrader 4</span> uygulamasını yükleyin.</li>
-<li>Uygulamayı başlatın.</li>
-<li>Sol üst köşede yan menüyü açın.</li>
-<li>Seçim: Hesap yönetimi</li>
-<li>+ simgesini tıklayın.</li>
-<li>Kullanılan Hesabı Seçin</li>
-<li>Arama satırında <span class="protected-name">Markets4you</span> veya ticaret sunucunuzun tam adını girin.</li>
-<li>İhtiyacınız olan sunucuyu seçin.</li>
-<li>Ticari hesap numarasını ve yatırımcı parolasını girin.</li>
-<li>Giriş'e tıklayın.</li>
-<li>Ticaret hesabının durumunu izlemek için Trading dizinine geçin.</li>
+<li>Me­ta­Qu­otes ge­liş­ti­ri­ci­sin­den <span class="protected-name">MetaTrader 4</span> uy­gu­la­ma­sı­nı yük­le­yin.</li>
+<li>Uy­gu­la­ma­yı baş­la­tın.</li>
+<li>Sol üst kö­şe­de yan me­nü­yü açın.</li>
+<li>Se­çim: He­sap yö­ne­ti­mi</li>
+<li>+ sim­ge­si­ni tık­la­yın.</li>
+<li>Kul­la­nı­lan He­sa­bı Se­çin</li>
+<li>Ara­ma sa­tı­rın­da <span class="protected-name">Markets4you</span> ve­ya ti­ca­ret su­nu­cu­nu­zun tam adı­nı gi­rin.</li>
+<li>İh­ti­ya­cı­nız olan su­nu­cu­yu se­çin.</li>
+<li>Ti­ca­ri he­sap nu­ma­ra­sı­nı ve ya­tı­rım­cı pa­ro­la­sı­nı gi­rin.</li>
+<li>Gi­riş'e tık­la­yın.</li>
+<li>Ti­ca­ret he­sa­bı­nın du­ru­mu­nu iz­le­mek için Tra­ding di­zi­ni­ne ge­çin.</li>
 </ol>
-<p>Menü noktalarının isimleri uygulamanın versiyonuna ve kurulan arayüz diline bağlı olarak biraz değişebilir.</p>
+<p>Me­nü nok­ta­la­rı­nın isim­le­ri uy­gu­la­ma­nın ver­si­yo­nu­na ve ku­ru­lan ara­yüz di­li­ne bağ­lı ola­rak bi­raz de­ği­şe­bi­lir.</p>
 </div></details>
 <details name="faq-topic-8"><summary><span>IOS'ta <span class="protected-name">MetaTrader 4</span> ticaret hesabınızı nasıl bağlayabilirsiniz?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Bağlantı için aşağıdaki verileri kullanmanız gerekir:</p>
+<p>Bağ­lan­tı için aşa­ğı­da­ki ve­ri­le­ri kul­lan­ma­nız ge­re­kir:</p>
 <ul>
-<li>Ticaret hesabı numarası (Login).</li>
-<li>Ticaret sunucusunun adı (Server).</li>
-<li>Yatırımcı Parolesi (Investor Password).</li>
+<li>Ti­ca­ret he­sa­bı nu­ma­ra­sı (Lo­gin).</li>
+<li>Ti­ca­ret su­nu­cu­su­nun adı (Ser­ver).</li>
+<li>Ya­tı­rım­cı Pa­ro­le­si (In­ves­tor Pas­s­word).</li>
 </ul>
-<p>Ticaret hesabının verileri, broker'ın kişisel ofisinde veya kurulduğunda elde edilen e-postada bulunur.</p>
-<p>Bağlantı sırası:</p>
+<p>Ti­ca­ret he­sa­bı­nın ve­ri­le­ri, bro­ker'ın ki­şi­sel ofi­sin­de ve­ya ku­rul­du­ğun­da el­de edi­len e-postada bu­lu­nur.</p>
+<p>Bağ­lan­tı sı­ra­sı:</p>
 <ol>
-<li>MetaQuotes geliştiricisinin <span class="protected-name">MetaTrader 4</span> uygulamasını App Store'dan yükleyin.</li>
-<li>Uygulamayı başlatın.</li>
-<li>Yapılandırmalar dizinine git.</li>
-<li>Yeni Hesap seçin.</li>
-<li>Kullanılan Hesabı Seçin</li>
-<li>Arama satırında <span class="protected-name">Markets4you</span> veya ticaret sunucunuzun tam adını girin.</li>
-<li>İhtiyacınız olan sunucuyu seçin.</li>
-<li>Ticari hesap numarasını ve yatırımcı parolasını girin.</li>
-<li>Giriş'e tıklayın.</li>
-<li>Ticaret hesabının durumunu izlemek için Trading dizinine geçin.</li>
+<li>Me­ta­Qu­otes ge­liş­ti­ri­ci­si­nin <span class="protected-name">MetaTrader 4</span> uy­gu­la­ma­sı­nı App Sto­re'dan yük­le­yin.</li>
+<li>Uy­gu­la­ma­yı baş­la­tın.</li>
+<li>Ya­pı­lan­dır­ma­lar di­zi­ni­ne git.</li>
+<li>Ye­ni He­sap se­çin.</li>
+<li>Kul­la­nı­lan He­sa­bı Se­çin</li>
+<li>Ara­ma sa­tı­rın­da <span class="protected-name">Markets4you</span> ve­ya ti­ca­ret su­nu­cu­nu­zun tam adı­nı gi­rin.</li>
+<li>İh­ti­ya­cı­nız olan su­nu­cu­yu se­çin.</li>
+<li>Ti­ca­ri he­sap nu­ma­ra­sı­nı ve ya­tı­rım­cı pa­ro­la­sı­nı gi­rin.</li>
+<li>Gi­riş'e tık­la­yın.</li>
+<li>Ti­ca­ret he­sa­bı­nın du­ru­mu­nu iz­le­mek için Tra­ding di­zi­ni­ne ge­çin.</li>
 </ol>
-<p>Menü noktalarının isimleri uygulamanın versiyonuna ve kurulan arayüz diline bağlı olarak biraz değişebilir.</p>
+<p>Me­nü nok­ta­la­rı­nın isim­le­ri uy­gu­la­ma­nın ver­si­yo­nu­na ve ku­ru­lan ara­yüz di­li­ne bağ­lı ola­rak bi­raz de­ği­şe­bi­lir.</p>
 </div></details>
 <details name="faq-topic-8"><summary><span>Yatırımcı parolaları, temel ticaret parolalarından nasıl farklıdır?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Ana ticaret şifresi ticaret işlemlerine erişim sağlar.</p>
-<p>Yatırımcı parolası yalnızca izleme modunda erişimi sağlar.</p>
-<p>Yatırımcı parolalarını kullanırken açık pozisyonları, ticaret geçmişini ve hesabın finansal durumunu izleyebilirsiniz, ancak ticaret pozisyonlarını kendiliğinden açamazsınız, değiştiremezsiniz veya kapatamazsınız.</p>
+<p>Ana ti­ca­ret şif­re­si ti­ca­ret iş­lem­le­ri­ne eri­şim sağ­lar.</p>
+<p>Ya­tı­rım­cı pa­ro­la­sı yal­nız­ca iz­le­me mo­dun­da eri­şi­mi sağ­lar.</p>
+<p>Ya­tı­rım­cı pa­ro­la­la­rı­nı kul­la­nır­ken açık po­zis­yon­la­rı, ti­ca­ret geç­mi­şi­ni ve he­sa­bın fi­nan­sal du­ru­mu­nu iz­le­ye­bi­lir­si­niz, an­cak ti­ca­ret po­zis­yon­la­rı­nı ken­di­li­ğin­den aça­maz­sı­nız, de­ğiş­ti­re­mez­si­niz ve­ya ka­pa­ta­maz­sı­nız.</p>
 </div></details>
 <details name="faq-topic-8"><summary><span><span class="protected-name">MetaTrader 4</span>'te hangi ticaret hesabı göstergeleri görüntülenir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Ana finansal göstergeler:</p>
+<p>Ana fi­nan­sal gös­ter­ge­ler:</p>
 <ul>
-<li>Balance ticaret hesabının dengesi.</li>
-<li>Equity Açık pozisyonların finansal sonuçlarını göz önünde bulundurarak mevcut fonlar.</li>
-<li>Margin açık ticaret pozisyonlarının teminatı.</li>
-<li>Free Margin serbest marj.</li>
-<li>Margin Level yüzde açısından marj seviyesi.</li>
+<li>Ba­lan­ce ti­ca­ret he­sa­bı­nın den­ge­si.</li>
+<li>Equ­ity Açık po­zis­yon­la­rın fi­nan­sal so­nuç­la­rı­nı göz önün­de bu­lun­du­ra­rak mev­cut fon­lar.</li>
+<li>Mar­gin açık ti­ca­ret po­zis­yon­la­rı­nın te­mi­na­tı.</li>
+<li>Free Mar­gin ser­best marj.</li>
+<li>Mar­gin Le­vel yüz­de açı­sın­dan marj se­vi­ye­si.</li>
 </ul>
-<p>Ayrıca, ticaret terminali açık ve kapalı ticaret pozisyonları, onların hacmi, açılış ve kapanış fiyatları, ticaret harcamaları ve finansal sonuçlar hakkında bilgi alabilir.</p>
+<p>Ay­rı­ca, ti­ca­ret ter­mi­na­li açık ve ka­pa­lı ti­ca­ret po­zis­yon­la­rı, on­la­rın hac­mi, açı­lış ve ka­pa­nış fi­yat­la­rı, ti­ca­ret har­ca­ma­la­rı ve fi­nan­sal so­nuç­lar hak­kın­da bil­gi ala­bi­lir.</p>
 </div></details>
 <details name="faq-topic-8"><summary><span><span class="protected-name">MetaTrader 4</span>'te işlem hesabınızın mevcut yerleşimini nasıl belirleyebilirsiniz?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Balansa ilişkin mevcut para düşüşünü belirlemek için iki göstergeyi karşılaştırmak gerekir: Balansa ve Equity.</p>
-<p>Örneğin:</p>
+<p>Ba­lan­sa iliş­kin mev­cut pa­ra dü­şü­şü­nü be­lir­le­mek için iki gös­ter­ge­yi kar­şı­laş­tır­mak ge­re­kir: Ba­lan­sa ve Equ­ity.</p>
+<p>Ör­ne­ğin:</p>
 <ul>
-<li>Balanç: <span class="protected-name" data-money-keep>1000 dolar</span>.</li>
-<li>Equity <span class="protected-name" data-money-keep>980 dolar</span>.</li>
-<li>Şu anki yüzen geçit %2'dir.</li>
+<li>Ba­lanç: <span class="protected-name" data-money-keep>1000 dolar</span>.</li>
+<li>Equ­ity <span class="protected-name" data-money-keep>980 dolar</span>.</li>
+<li>Şu an­ki yü­zen ge­çit %2'dir.</li>
 </ul>
-<p>Geçerli yatırım oranını, ticaret sermayesinin tarihi yatırım oranıyla veya Margin Level'le karıştırmak gerekmez.</p>
+<p>Ge­çer­li ya­tı­rım ora­nı­nı, ti­ca­ret ser­ma­ye­si­nin ta­ri­hi ya­tı­rım ora­nıy­la ve­ya Mar­gin Le­vel'le ka­rış­tır­mak ge­rek­mez.</p>
 </div></details>
 <details name="faq-topic-8"><summary><span>Bir <span class="protected-name">MetaTrader 4</span> uygulamasında birden fazla ticaret hesabını izleyebilir misiniz?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Evet, <span class="protected-name">MetaTrader 4</span> birçok ticaret hesabının verilerini saklamanı ve aralarında geçiş yapmanızı sağlar.</p>
-<p>Terminalde ticaret hesapları değiştirildiğinde, bağlantılı hesaplardan hiçbirinde ticaret işlemlerinin kopyalandırılması durdurulmaz.</p>
+<p>Evet, <span class="protected-name">MetaTrader 4</span> bir­çok ti­ca­ret he­sa­bı­nın ve­ri­le­ri­ni sak­la­ma­nı ve ara­la­rın­da ge­çiş yap­ma­nı­zı sağ­lar.</p>
+<p>Ter­mi­nal­de ti­ca­ret he­sap­la­rı de­ğiş­ti­ril­di­ğin­de, bağ­lan­tı­lı he­sap­lar­dan hiç­bi­rin­de ti­ca­ret iş­lem­le­ri­nin kop­ya­lan­dı­rıl­ma­sı dur­du­rul­maz.</p>
 </div></details>
 <details name="faq-topic-8"><summary><span><span class="protected-name">MetaTrader 4</span> ticaret hesabına bağlanmıyorsa ne yapılır?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Kontrol etmelisiniz:</p>
+<p>Kont­rol et­me­li­si­niz:</p>
 <ul>
-<li>İnternet bağlantısının olması.</li>
-<li>Ticari hesap numarasının doğruluğu.</li>
-<li>Parola doğruluğu.</li>
-<li>Seçili ticaret sunucusunun ticaret hesabınızın verilerine uygun olması.</li>
+<li>İn­ter­net bağ­lan­tı­sı­nın ol­ma­sı.</li>
+<li>Ti­ca­ri he­sap nu­ma­ra­sı­nın doğ­ru­lu­ğu.</li>
+<li>Pa­ro­la doğ­ru­lu­ğu.</li>
+<li>Se­çi­li ti­ca­ret su­nu­cu­su­nun ti­ca­ret he­sa­bı­nı­zın ve­ri­le­ri­ne uy­gun ol­ma­sı.</li>
 </ul>
-<p>Eğer sorun kendi başınıza çözülmezse, <span class="protected-name">Markets4you</span> desteği servisi ile iletişime geçin.</p>
+<p>Eğer so­run ken­di ba­şı­nı­za çö­zül­mez­se, <span class="protected-name">Markets4you</span> des­te­ği ser­vi­si ile ile­ti­şi­me ge­çin.</p>
 </div></details>
 </div></details>
 <details class="faq-topic" name="faq-topics"><summary><span><span class="protected-name">Myfxbook</span></span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="faq-questions">
 <details name="faq-topic-9"><summary><span><span class="protected-name">Myfxbook</span> nedir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p><span class="protected-name">Myfxbook</span> finansal piyasalarda ticaret sonuçlarını izlemek ve analiz etmek için bağımsız bir hizmet.</p>
-<p>Hizmet, ticaret istatistiklerini, ticaret işlemlerinin tarihini, kârlılığı, düşüşleri ve ticaret sistemlerinin etkinliğinin diğer göstergelerini incelememizi sağlar.</p>
-<p><span class="protected-name">T-Capital</span>'in <span class="protected-name">Myfxbook</span> projesinde yazarın kendi ticaretinin sonuçlarını halka açık göstermek için kullanılıyor.</p>
+<p><span class="protected-name">Myfxbook</span> fi­nan­sal pi­ya­sa­lar­da ti­ca­ret so­nuç­la­rı­nı iz­le­mek ve ana­liz et­mek için ba­ğım­sız bir hiz­met.</p>
+<p>Hiz­met, ti­ca­ret is­ta­tis­tik­le­ri­ni, ti­ca­ret iş­lem­le­ri­nin ta­ri­hi­ni, kâr­lı­lı­ğı, dü­şüş­le­ri ve ti­ca­ret sis­tem­le­ri­nin et­kin­li­ği­nin di­ğer gös­ter­ge­le­ri­ni in­ce­le­me­mi­zi sağ­lar.</p>
+<p><span class="protected-name">T-Capital</span>'in <span class="protected-name">Myfxbook</span> pro­je­sin­de ya­za­rın ken­di ti­ca­re­ti­nin so­nuç­la­rı­nı hal­ka açık gös­ter­mek için kul­la­nı­lı­yor.</p>
 </div></details>
 <details name="faq-topic-9"><summary><span><span class="protected-name">Myfxbook</span>'ta hangi temel finansal göstergeler mevcut?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
 <ul>
-<li>Balance (balans) kapalı ticaret işlemleri, doldurmaları ve sonuçları dikkate alarak açık pozisyonların finansal sonuçlarını dikkate almadan ticaret hesabındaki para fonlarının toplamı.</li>
-<li>Equity (yolu) Açık ticaret pozisyonlarındaki kâr veya zararları göz önünde bulundurarak ticaret sermayesinin mevcut durumu.</li>
-<li>Highest (maksimum dengesi) Ticaret hesabı balansının en yüksek kayıtlı değeri.</li>
-<li>Profit (karşılık) değerlendirilmiş dönemde yapılan ticaret işlemlerinin paralı olarak elde edilen finansal sonucu.</li>
-<li>Deposits (tamıl) Ticaret hesabına yatırılan toplam para miktarı.</li>
-<li>Withdrawals Ticaret hesabından çekilen para toplamı.</li>
+<li>Ba­lan­ce (ba­lans) ka­pa­lı ti­ca­ret iş­lem­le­ri, dol­dur­ma­la­rı ve so­nuç­la­rı dik­ka­te ala­rak açık po­zis­yon­la­rın fi­nan­sal so­nuç­la­rı­nı dik­ka­te al­ma­dan ti­ca­ret he­sa­bın­da­ki pa­ra fon­la­rı­nın top­la­mı.</li>
+<li>Equ­ity (yo­lu) Açık ti­ca­ret po­zis­yon­la­rın­da­ki kâr ve­ya za­rar­la­rı göz önün­de bu­lun­du­ra­rak ti­ca­ret ser­ma­ye­si­nin mev­cut du­ru­mu.</li>
+<li>Hig­hest (mak­si­mum den­ge­si) Ti­ca­ret he­sa­bı ba­lan­sı­nın en yük­sek ka­yıt­lı de­ğe­ri.</li>
+<li>Pro­fit (kar­şı­lık) de­ğer­len­di­ril­miş dö­nem­de ya­pı­lan ti­ca­ret iş­lem­le­ri­nin pa­ra­lı ola­rak el­de edi­len fi­nan­sal so­nu­cu.</li>
+<li>De­po­sits (ta­mıl) Ti­ca­ret he­sa­bı­na ya­tı­rı­lan top­lam pa­ra mik­ta­rı.</li>
+<li>Withd­ra­wals Ti­ca­ret he­sa­bın­dan çe­ki­len pa­ra top­la­mı.</li>
 </ul>
 </div></details>
 <details name="faq-topic-9"><summary><span>Gain ve Absolute Gain arasındaki fark nedir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Gain para yatırma ve çekme zamanını göz önüne alarak hesaplanan ticaret hesabının kârlılık göstergesi.</p>
-<p>Absolute Gain , elde edilen ticaret kârının, takviyeler ve sonuçlar zamanını dikkate almadan eklenen net sermayenin toplamına ilişkisinin göstergesi.</p>
-<p>Bu göstergeler arasındaki fark, ticaret hesabının doldurulması ve ticaret sürecinde para çekilmesinden kaynaklanabilir.</p>
+<p>Ga­in pa­ra ya­tır­ma ve çek­me za­ma­nı­nı göz önü­ne ala­rak he­sap­la­nan ti­ca­ret he­sa­bı­nın kâr­lı­lık gös­ter­ge­si.</p>
+<p>Ab­so­lu­te Ga­in , el­de edi­len ti­ca­ret kâ­rı­nın, tak­vi­ye­ler ve so­nuç­lar za­ma­nı­nı dik­ka­te al­ma­dan ek­le­nen net ser­ma­ye­nin top­la­mı­na iliş­ki­si­nin gös­ter­ge­si.</p>
+<p>Bu gös­ter­ge­ler ara­sın­da­ki fark, ti­ca­ret he­sa­bı­nın dol­du­rul­ma­sı ve ti­ca­ret sü­re­cin­de pa­ra çe­kil­me­sin­den kay­nak­la­na­bi­lir.</p>
 </div></details>
 <details name="faq-topic-9"><summary><span>Daily ve Monthly'in anlamı nedir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Daily ve Monthly, günlük ve aylık bir ticaret sisteminin ortalama eşdeğer geliri ile ilgili dönemde karmaşık faizleri göz önünde bulundurarak tanımlar.</p>
-<p>Bu göstergeler, önceki dönemlerdeki gerçek ticaret sonuçlarına dayanarak hesaplanır.</p>
-<p>Bu, ticaret stratejisinin her gün veya her ay aynı kâr getirmesi anlamına gelmez.</p>
+<p>Da­ily ve Monthly, gün­lük ve ay­lık bir ti­ca­ret sis­te­mi­nin or­ta­la­ma eş­de­ğer ge­li­ri ile il­gi­li dö­nem­de kar­ma­şık fa­iz­le­ri göz önün­de bu­lun­du­ra­rak ta­nım­lar.</p>
+<p>Bu gös­ter­ge­ler, ön­ce­ki dö­nem­ler­de­ki ger­çek ti­ca­ret so­nuç­la­rı­na da­ya­na­rak he­sap­la­nır.</p>
+<p>Bu, ti­ca­ret st­ra­te­ji­si­nin her gün ve­ya her ay ay­nı kâr ge­tir­me­si an­la­mı­na gel­mez.</p>
 </div></details>
 <details name="faq-topic-9"><summary><span>Drawdown'un anlamı nedir ve yerleşimleri nasıl değerlendirebiliriz?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Drawdown , ticaret sermayesinin değerinde veya daha önce elde edilen en yüksek değere göre kârlılık oranında düşüşü yansıtan bir düşüş göstergesidir.</p>
-<p><span class="protected-name">Myfxbook</span>'un temel istatistiklerinde en fazla kayıtlı ticaret hesabı kaydedildi.</p>
-<p>Yıkıntıların değerlendirilmesinde sadece en derinliği değil, aynı zamanda uzunluğu ve daha sonra ticaret sermayesinin yeniden kurulmasının hızını da dikkate almak gerekir.</p>
-<p>Tarihsel en yüksek düşüş oranı, gelecekteki en yüksek düşüş oranını belirlemez.</p>
+<p>Dra­w­do­wn , ti­ca­ret ser­ma­ye­si­nin de­ğe­rin­de ve­ya da­ha ön­ce el­de edi­len en yük­sek de­ğe­re gö­re kâr­lı­lık ora­nın­da dü­şü­şü yan­sı­tan bir dü­şüş gös­ter­ge­si­dir.</p>
+<p><span class="protected-name">Myfxbook</span>'un te­mel is­ta­tis­tik­le­rin­de en faz­la ka­yıt­lı ti­ca­ret he­sa­bı kay­de­dil­di.</p>
+<p>Yı­kın­tı­la­rın de­ğer­len­di­ril­me­sin­de sa­de­ce en de­rin­li­ği de­ğil, ay­nı za­man­da uzun­lu­ğu ve da­ha son­ra ti­ca­ret ser­ma­ye­si­nin ye­ni­den ku­rul­ma­sı­nın hı­zı­nı da dik­ka­te al­mak ge­re­kir.</p>
+<p>Ta­rih­sel en yük­sek dü­şüş ora­nı, ge­le­cek­te­ki en yük­sek dü­şüş ora­nı­nı be­lir­le­mez.</p>
 </div></details>
 <details name="faq-topic-9"><summary><span><span class="protected-name">Myfxbook</span>'daki Drawdown oranı neden işlem hesabımın şu anki yükümlülüğünden farklı?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p><span class="protected-name">Myfxbook</span>, <span class="protected-name">T-Capital</span>'ın ticaret hesabının tarihi kaydını gösterir.</p>
-<p>Ticaret Hesabınızın akış açısı , mevcut balans (Balance) ve akış kaynakları (Equity) nispetine göre bireysel olarak belirlenir .</p>
-<p>Ayrıca, <span class="protected-name">T-Capital</span>'ın işlem hesabının oranları, kopyalama çarpı, bağlantı zamanı ve diğer kişisel koşullar nedeniyle farklı olabilir.</p>
+<p><span class="protected-name">Myfxbook</span>, <span class="protected-name">T-Capital</span>'ın ti­ca­ret he­sa­bı­nın ta­ri­hi kay­dı­nı gös­te­rir.</p>
+<p>Ti­ca­ret He­sa­bı­nı­zın akış açı­sı , mev­cut ba­lans (Ba­lan­ce) ve akış kay­nak­la­rı (Equ­ity) nis­pe­ti­ne gö­re bi­rey­sel ola­rak be­lir­le­nir .</p>
+<p>Ay­rı­ca, <span class="protected-name">T-Capital</span>'ın iş­lem he­sa­bı­nın oran­la­rı, kop­ya­la­ma çar­pı, bağ­lan­tı za­ma­nı ve di­ğer ki­şi­sel ko­şul­lar ne­de­niy­le fark­lı ola­bi­lir.</p>
 </div></details>
 <details name="faq-topic-9"><summary><span>Track Record Verified ve Trading Privileges Verified notları ne anlama gelir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Track Record Verified Satış tarihi servisinin bir broker tarafından verilişiyle uyumlu olduğunu doğrulayın.</p>
-<p>Trading Privileges Verified Ticaret hesabının sahibi tarafından denetlenmesinin sağlandığı doğrulanması.</p>
-<p>Bu notlar <span class="protected-name">Myfxbook</span> servisinin kontrol prosedürlerinin sonucudur.</p>
+<p>Track Re­cord Ve­ri­fi­ed Sa­tış ta­ri­hi ser­vi­si­nin bir bro­ker ta­ra­fın­dan ve­ri­li­şiy­le uyum­lu ol­du­ğu­nu doğ­ru­la­yın.</p>
+<p>Tra­ding Pri­vi­le­ges Ve­ri­fi­ed Ti­ca­ret he­sa­bı­nın sa­hi­bi ta­ra­fın­dan de­net­len­me­si­nin sağ­lan­dı­ğı doğ­ru­lan­ma­sı.</p>
+<p>Bu not­lar <span class="protected-name">Myfxbook</span> ser­vi­si­nin kont­rol pro­se­dür­le­ri­nin so­nu­cu­dur.</p>
 </div></details>
 </div></details>
 <details class="faq-topic" name="faq-topics"><summary><span>Vergilendirme</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="faq-questions">
 <details name="faq-topic-10"><summary><span>Kopya ticaretinden elde edilen gelir vergisi ödemek zorunda mıyız?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Kopya ticaretinden elde edilen gelirlere vergi, vergi ikamet ettiğiniz ülkenin yasalarına uygun olarak uygulanır.</p>
+<p>Kop­ya ti­ca­re­tin­den el­de edi­len ge­lir­le­re ver­gi, ver­gi ika­met et­ti­ği­niz ül­ke­nin ya­sa­la­rı­na uy­gun ola­rak uy­gu­la­nır.</p>
 </div></details>
 <details name="faq-topic-10"><summary><span><span class="protected-name">Markets4you</span> aracı otomatik olarak vergi tutar mı?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Hayır. Gelirleri bildirmek ve vergi ödemek sizin kendi başınıza yapılır.</p>
+<p>Ha­yır. Ge­lir­le­ri bil­dir­mek ve ver­gi öde­mek si­zin ken­di ba­şı­nı­za ya­pı­lır.</p>
 </div></details>
 <details name="faq-topic-10"><summary><span>Proje sahibine ödenen %30’luk ücret bir vergi midir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Hayır, yazarlık ödemesi sizin masraflarınızı karşılar.</p>
+<p>Ha­yır, ya­zar­lık öde­me­si si­zin mas­raf­la­rı­nı­zı kar­şı­lar.</p>
 </div></details>
 <details name="faq-topic-10"><summary><span>Vergilerin miktarını ve ödeme düzenini nasıl öğrenebiliriz?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer">
-<p>Vergi ikamet ettiğiniz ülkenin vergi organına başvurun.</p>
+<p>Ver­gi ika­met et­ti­ği­niz ül­ke­nin ver­gi or­ga­nı­na baş­vu­run.</p>
 </div></details>
 </div></details>
 </section>

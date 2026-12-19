@@ -358,11 +358,13 @@ function betterEnding(plan,next,row,original) {
   const beforeScore=layoutScore(plan),afterScore=layoutScore(next);
   const limit=Math.max(.15*plan.width,beforeScore.worst+.03*plan.width);
   const repairedShort=original.short&&!after.short;
+  const lastBefore=plan.lines.at(-1),lastAfter=next.lines.at(-1);
+  const repairedTiny=lastBefore.right-lastBefore.left<.12*plan.width&&lastAfter.right-lastAfter.left>=.12*next.width;
   if(afterScore.worst>limit)return false;
   if(repairedShort&&afterScore.gaps.some((gap,i)=>gap>beforeScore.gaps[i]+.02*plan.width))return false;
   const cost=afterScore.score-beforeScore.score-(plan.lines.length-next.lines.length)*.1*plan.width;
   if(cost<-.5)return true;
-  return repairedShort&&cost<=.17*plan.width;
+  return (repairedShort||repairedTiny)&&cost<=.17*plan.width;
 }
 
 function trialBoundaries(plan,original,quality) {
@@ -390,7 +392,8 @@ function improveEndings(plans) {
     // onto the previous line using a temporary join elsewhere in the paragraph.
     if(plan.lines.length<2||plan.block.querySelector(technicalLinks+',.typography-address,.address'))continue;
     const original=ending(plan),quality=layoutScore(plan);
-    if(!original.short&&quality.worst<.15*plan.width)continue;
+    const lastLine=plan.lines.at(-1);
+    if(!original.short&&(!original.single||lastLine.right-lastLine.left>=.12*plan.width))continue;
     const boundaries=trialBoundaries(plan,original,quality);
     if(boundaries.length)pending.push({index,plan,original,boundaries});
   }
@@ -420,6 +423,55 @@ function improveEndings(plans) {
     for(const {plan:{block}} of pending)resetTail(block);
   }
   return plans;
+}
+
+// Trial only the existing breakpoints adjacent to an extremely short final
+// line. No dictionary breakpoint is removed from the source.
+const tailEdits=new WeakMap();
+function restoreLocalTail(block){
+  for(const [node,offset,char] of tailEdits.get(block)||[])if(node.isConnected)node.replaceData(offset,1,char);
+  tailEdits.delete(block);
+}
+function localTail(plan,spaceWidths){
+  if(plan.lines.length<2||plan.block.querySelector(technicalLinks+',.typography-address,.address'))return plan;
+  const last=plan.lines.at(-1),prev=plan.lines.at(-2);
+  if(last.right-last.left>=.12*plan.width&&!ending(plan).short)return plan;
+  const before=layoutScore(plan),range=document.createRange(),candidates=[];
+  const from=Math.max(0,prev.firstWord),to=Math.min(plan.pieces.length-1,last.firstWord);
+  for(let i=to;i>=from&&candidates.length<7;i--){
+    const piece=plan.pieces[i],node=piece.node;
+    if(node.parentElement.closest(atomic+','+technicalLinks))continue;
+    for(let j=piece.end-1;j>=piece.start&&candidates.length<7;j--){
+      const char=node.data[j];
+      if(char!==' '&&char!=='\u00ad')continue;
+      range.setStart(node,j);range.setEnd(node,j+1);
+      const rect=[...range.getClientRects()].filter(r=>r.height).at(-1);
+      const atBoundary=piece.space&&i>prev.word&&i<last.firstWord;
+      if(!atBoundary&&(!rect||Math.abs(rect.y+rect.height/2-prev.middle)>prev.height*.5))continue;
+      candidates.push([node,j,char,char===' '?'\u00a0':'\u2060']);
+    }
+  }
+  let best=null;
+  for(const mark of candidates){
+    const [node,offset,char,replacement]=mark;
+    node.replaceData(offset,1,replacement);
+    const next=planSpacing(plan.block,textPieces(plan.block,spaceWidths)),after=layoutScore(next),end=next.lines.at(-1);
+    const gain=end?(end.right-end.left)/next.width:0;
+    const cost=(after.score-before.score)/plan.width;
+    const earlier=plan.lines.slice(0,-2);
+    const sameEarlier=earlier.every((line,i)=>{const n=next.lines[i];return n&&Math.abs(line.right-n.right)<1&&Math.abs(line.left-n.left)<1;});
+    if(next.lines.length<=plan.lines.length&&sameEarlier&&next.lines.every(l=>l.right<=next.edge+.5)&&
+       !ending(next).short&&gain>=.12&&after.worst<=Math.max(.20*plan.width,before.worst+.10*plan.width)&&cost<=.24){
+      const rank=cost-Math.min(gain,.25)*.35;
+      if(!best||rank<best.rank)best={mark,rank};
+    }
+    node.replaceData(offset,1,char);
+  }
+  if(!best)return plan;
+  const [node,offset,char,replacement]=best.mark;
+  node.replaceData(offset,1,replacement);
+  tailEdits.set(plan.block,[[node,offset,char]]);
+  return planSpacing(plan.block,textPieces(plan.block,spaceWidths));
 }
 
 function preservesLines(plan) {
@@ -511,6 +563,65 @@ function applySpacing({block,pieces,changes}) {
   block.classList.add('prose-line-spaced');
 }
 
+const boundedPrePaintAvailable = document.createElement('script').blocking?.supports?.('render') === true;
+
+// A real dictionary supplies every optional breakpoint. Prefer at most two
+// consecutive visible hyphens; keep a third if suppressing it would create
+// a large hole. Trials happen only as part of the existing pre-paint pass.
+const suppressedHyphens=new WeakMap();
+function restoreHyphens(block){
+  for(const [node,offset] of suppressedHyphens.get(block)||[]){
+    if(node.isConnected&&node.data[offset]==='\u2060')node.replaceData(offset,1,'\u00ad');
+  }
+  suppressedHyphens.delete(block);
+}
+function limitHyphenRuns(block,spaceWidths){
+  if(!block.textContent.includes('\u00ad'))return;
+  const kept=[],range=document.createRange(),limit=3;
+  function state(){
+    const pieces=textPieces(block,spaceWidths),lines=lineLayout(pieces);
+    const marks=new Map();
+    for(const piece of pieces){
+      if(piece.space||!piece.node.data.slice(piece.start,piece.end).includes('\u00ad'))continue;
+      for(let i=piece.start;i<piece.end;i++)if(piece.node.data[i]==='\u00ad'){
+        range.setStart(piece.node,i);range.setEnd(piece.node,i+1);
+        const rect=[...range.getClientRects()].find(q=>q.width>.1&&q.height);
+        if(!rect)continue;
+        let j=lines.findIndex(line=>Math.abs(line.middle-(rect.y+rect.height/2))<Math.min(line.height,rect.height)*.5);
+        if(j>=0)marks.set(j,{piece,offset:i});
+      }
+    }
+    let run=0,worst=0,total=0,candidate=null;
+    for(let i=0;i<lines.length-1;i++){
+      if(marks.has(i)){run++;worst=Math.max(worst,run);if(run>2){total++;if(!candidate)candidate={i,...marks.get(i)}}}else run=0;
+    }
+    return {lines,marks,worst,total,candidate};
+  }
+  const width=block.getBoundingClientRect().width;
+  function quality(st){const plan=planSpacing(block,textPieces(block,spaceWidths));const value=layoutScore(plan);return {worst:value.worst,score:value.score,tail:ending(plan),length:plan.lines.length};}
+  for(let pass=0;pass<limit;pass++){
+    const before=state();if(!before.candidate)break;
+    const original=quality(before),idx=before.candidate.i;
+    const candidates=[idx,idx-1,idx-2].map(i=>before.marks.get(i)).filter(Boolean);
+    let best=null;
+    for(const {piece,offset} of candidates){
+      const node=piece.node;
+      for(const mode of ['point','word']){
+        const changes=[];
+        for(let j=piece.start;j<piece.end;j++)if(node.data[j]==='\u00ad'&&(mode==='word'||j===offset)){node.replaceData(j,1,'\u2060');changes.push([node,j]);}
+        if(!changes.length)continue;
+        const next=state(),q=quality(next),bad=q.worst>Math.max(width*.27,original.worst+width*.12)||q.length>original.length+1||q.tail.short&&!original.tail.short;
+        const cost=(q.score-original.score)/width+(q.length-original.length)*.2+(q.tail.single&&!original.tail.single ? .15 : 0)+next.total*.45;
+        if(!bad&&next.total<before.total&&(!best||cost<best.cost))best={changes,cost};
+        for(const [n,j] of changes)n.replaceData(j,1,'\u00ad');
+      }
+    }
+    if(!best)break;
+    for(const [n,j] of best.changes)n.replaceData(j,1,'\u2060');kept.push(...best.changes);
+  }
+  if(kept.length)suppressedHyphens.set(block,kept);
+}
+
 function refreshSpacing(candidates) {
   const pending=[],selection=document.getSelection();
   const selected=selection&&!selection.isCollapsed&&selection.rangeCount?selection.getRangeAt(0):null;
@@ -519,11 +630,11 @@ function refreshSpacing(candidates) {
     return !scope?.closest('details:not([open])')&&block.getClientRects().length;
   });
   for(const block of visible){
-    if(!prepared.has(block)&&!selected?.intersectsNode(block))prepare(block);
+    if(!block.closest('.legal-copy,.fmb-articles')&&!prepared.has(block)&&!selected?.intersectsNode(block))prepare(block);
   }
   for(const block of visible){
     const css=getComputedStyle(block);
-    const text=block.textContent;
+    const text=block.closest('.home')?block.textContent:block.textContent.replace(/[\u00ad\u2060]/g,'');
     context.font=css.font;
     const {width,actualBoundingBoxAscent,actualBoundingBoxDescent}=context.measureText(text);
     const key=JSON.stringify([block.getBoundingClientRect().width,devicePixelRatio,css.font,
@@ -535,18 +646,20 @@ function refreshSpacing(candidates) {
       continue;
     }
     deferred.delete(block);
-    const eligible=block.matches('p,li,blockquote,figcaption,dd,td')&&!block.closest('.home,nav,form,button,code,pre')&&!block.matches(':lang(th)')&&
+    const eligible=boundedPrePaintAvailable&&block.matches('p,li,blockquote,dd')&&!block.closest('.home,nav,form,button,code,pre,figure,table,.support-card,.guide-footer,.progress,.actions,[role=status]')&&!block.matches(':lang(th)')&&
       !block.querySelector('p,li,blockquote,figcaption,dd,td')&&/^(start|left)$/.test(css.textAlign);
     pending.push({block,key,eligible});
   }
   for(const {block} of pending){
     if(applied.has(block))restoreSpacing(block);
     resetTail(block);
+    restoreLocalTail(block);
+    restoreHyphens(block);
   }
-  fitAtoms(pending);
+  fitAtoms(pending.filter(({block})=>!block.closest('.legal-copy,.fmb-articles')));
   const spaceWidths=new Map();
-  const layouts=pending.filter(({eligible})=>eligible).map(({block})=>planSpacing(block,textPieces(block, spaceWidths)));
-  const plans=improveEndings(layouts).filter(plan=>plan.changes.size);
+  const layouts=pending.filter(({eligible})=>eligible).map(({block})=>{limitHyphenRuns(block,spaceWidths);return planSpacing(block,textPieces(block, spaceWidths));});
+  const plans=improveEndings(layouts.map(plan=>localTail(plan,spaceWidths))).filter(plan=>plan.changes.size);
   for(const plan of plans)applySpacing(plan);
   const rejected=plans.filter(plan=>!preservesLines(plan));
   for(const {block} of rejected)restoreSpacing(block);
@@ -565,6 +678,8 @@ function safelyRefresh(candidates) {
     for(const block of candidates){
       if(applied.has(block))restoreSpacing(block);
       resetTail(block);
+      restoreLocalTail(block);
+      restoreHyphens(block);
       formatted.delete(block);
     }
     console.error(error);
@@ -601,7 +716,11 @@ if(!document[initialized]){
   const visibility=new MutationObserver(records=>{
     const shown=new Set();
     for(const {target} of records){
-      if(target.hidden||target.matches('details:not([open]),dialog:not([open])'))continue;
+      if(!target.matches||target.hidden||target.matches('details:not([open]),dialog:not([open])'))continue;
+      if(target.closest('.legal-copy,[data-legal-doc]')||target.matches('dialog, #faq details')){
+        const late=[...target.querySelectorAll('p,li,blockquote,dd')].filter(e=>e.closest('.legal-copy,[data-legal-doc]'));
+        for(const e of late){ if(!registered.has(e)){registered.add(e);observer.observe(e,{box:'border-box'});} shown.add(e);}
+      }
       if(registered.has(target))shown.add(target);
       for(const block of target.querySelectorAll(textBlocks)){
         if(registered.has(block))shown.add(block);
@@ -610,7 +729,7 @@ if(!document[initialized]){
     if(shown.size)safelyRefresh(shown);
   });
   for(const el of document.querySelectorAll('dialog,dialog [data-panel],dialog .legal-copy,#faq details,.step-content,#completion')){
-    visibility.observe(el,{attributes:true,attributeFilter:['open','hidden']});
+    visibility.observe(el,{attributes:true,attributeFilter:['open','hidden'],childList:el.matches('.legal-copy,[data-legal-doc]')});
   }
 
   const familyName=name=>name.trim().replace(/^['"]|['"]$/g,'').toLowerCase();

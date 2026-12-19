@@ -1,154 +1,903 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Sık sorulan sorular — Fast Money Bot</title><meta name="description" content="Sık sorulan sorular — Fast Money Bot"><link rel="canonical" href="https://www.vladimir1.com/tr/fast-money-bot/faq/"><link rel="alternate" hreflang="ru" href="https://www.vladimir1.com/ru/fast-money-bot/faq/"><link rel="alternate" hreflang="en" href="https://www.vladimir1.com/en/fast-money-bot/faq/"><link rel="alternate" hreflang="es" href="https://www.vladimir1.com/es/fast-money-bot/faq/"><link rel="alternate" hreflang="pt-BR" href="https://www.vladimir1.com/pt-BR/fast-money-bot/faq/"><link rel="alternate" hreflang="tr" href="https://www.vladimir1.com/tr/fast-money-bot/faq/"><link rel="alternate" hreflang="fil" href="https://www.vladimir1.com/fil/fast-money-bot/faq/"><link rel="alternate" hreflang="id" href="https://www.vladimir1.com/id/fast-money-bot/faq/"><link rel="alternate" hreflang="ms" href="https://www.vladimir1.com/ms/fast-money-bot/faq/"><link rel="alternate" hreflang="th" href="https://www.vladimir1.com/th/fast-money-bot/faq/"><link rel="alternate" hreflang="vi" href="https://www.vladimir1.com/vi/fast-money-bot/faq/"><link rel="alternate" hreflang="hi" href="https://www.vladimir1.com/hi/fast-money-bot/faq/"><link rel="alternate" hreflang="x-default" href="https://www.vladimir1.com/en/fast-money-bot/faq/">
 <link rel="icon" href="../../../assets/tabs/fmb.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="../../../assets/shortcuts/fmb-any-192.png">
 
-<meta property="og:type" content="website"><meta property="og:title" content="Sık sorulan sorular — Fast Money Bot"><meta property="og:description" content="Sık sorulan sorular — Fast Money Bot"><meta property="og:url" content="https://www.vladimir1.com/tr/fast-money-bot/faq/"><meta property="og:site_name" content="Vladimir1.com"><meta property="og:locale" content="tr_TR"><meta property="og:image" content="https://www.vladimir1.com/assets/og/tr/fmb-v3.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Sık sorulan sorular — Fast Money Bot"><meta name="twitter:description" content="Sık sorulan sorular — Fast Money Bot"><meta name="twitter:image" content="https://www.vladimir1.com/assets/og/tr/fmb-v3.jpg"><link rel="stylesheet" href="../../../assets/fonts/faq-cold-5-6.css"><link rel="stylesheet" href="../../../src/site.css?v=typography-clean-20261219"><meta name="fmb-timezone-endpoint" content="https://api.vladimir1.com/miniapp/timezone"><script type="module" src="../../../src/fmb-timezone.js?v=visual-262"></script><script type="module" blocking="render" src="../../../src/prose-spacing.js?v=typography-clean-20261219"></script></head><body class="guide fmb fmb-guide telegram-guide faq-page" data-page="fmb-faq"><script>if(new URLSearchParams(location.search).get('view')==='telegram'){document.documentElement.dataset.fmbMiniNav='';document.body.classList.add('telegram-guide','telegram-view');}</script>
+<meta property="og:type" content="website"><meta property="og:title" content="Sık sorulan sorular — Fast Money Bot"><meta property="og:description" content="Sık sorulan sorular — Fast Money Bot"><meta property="og:url" content="https://www.vladimir1.com/tr/fast-money-bot/faq/"><meta property="og:site_name" content="Vladimir1.com"><meta property="og:locale" content="tr_TR"><meta property="og:image" content="https://www.vladimir1.com/assets/og/tr/fmb-v3.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Sık sorulan sorular — Fast Money Bot"><meta name="twitter:description" content="Sık sorulan sorular — Fast Money Bot"><meta name="twitter:image" content="https://www.vladimir1.com/assets/og/tr/fmb-v3.jpg"><link rel="stylesheet" href="../../../assets/fonts/faq-cold-5-6.css"><link rel="stylesheet" href="../../../src/site.css?v=typography-final-20261220"><meta name="fmb-timezone-endpoint" content="https://api.vladimir1.com/miniapp/timezone"><script type="module" src="../../../src/fmb-timezone.js?v=visual-262"></script><script type="module" blocking="render">const atomic = '.protected-name,.keep-words,.long-word';
+const controls = 'script,style,input,select,textarea,[contenteditable],p[role=status],.home p[data-home-intro],[aria-hidden=true],.step-toggle .step-number';
+const nameSeparator = '[\\s\\u00a0]*';
+const names = /Fast[\s\u00a0]+Money[\s\u00a0]+Bot|MetaTrader[\s\u00a0]*4|Classic[\s\u00a0]+Pro|Markets4you|Vladimir1\.com|T[-‑]Capital|Myfxbook|Telegram(?:[-‑](?:бот|канал)[а-яё]*)?|YouTube|Google\s*\/\s*Facebook|Google|Facebook|Share4you|e-mail|\b(?:ID|IP)[-‑][\p{L}\p{M}]+|(?:стоп[-‑]лосс[\p{L}\p{M}]*|stop[-‑]loss(?:[-‑]nya)?|proof[-‑]of[-‑]address)/giu;
+const number = '\\d+(?:[.,]\\d+)?';
+const units = '(?:минут[а-яё]*|час[а-яё]*|секунд[а-яё]*|км|кг|мин\\.|minutes?|hours?|seconds?|km|kg|minutos?|horas?|segundos?|menit|minit|jam|dakika|saat|phút|giờ|นาที|ชั่วโมง|मिनट|घंट[ेा]|USD|EUR|USDT)';
+const values = '[$€£]'+nameSeparator+number+'|'+number+nameSeparator+'%|\\d+\\s*[:–—−-]\\s*\\d+|'+number+nameSeparator+units+'(?![\\p{L}\\p{M}])';
+// Export the same matchers used by the formatter for corpus and regression checks.
+export const protectionRegistry = {
+  brands: /Fast\s+Money\s+Bot|T[-‑]Capital|MetaTrader\s*4|Markets4you|Classic\s+Pro|Myfxbook|Vladimir1\.com|YouTube|Google\s*\/\s*Facebook|Google|Facebook|Share4you|Bot\s+Telegram|Telegram(?:\s+ID|[-‑](?:бот(?:а|е|у)?|канал(?:а|е|у)?))?/iu,
+  terms: /стоп[-‑]лосс(?:ов|а|ом|е|ы)?|stop[-‑]loss(?:es|[-‑]nya)?|स्टॉप[-‑]लॉस|proof[-‑]of[-‑]address|e-mail|ID[-‑]карт[ауые]|IP[-‑]адрес(?:а|ов|е|ом)?/iu,
+  values: new RegExp('[$€£]'+nameSeparator+number+'|'+number+nameSeparator+'(?:[%$€£]|руб\\.|'+units+')|'+number+'\\s*[:–—−-]\\s*'+number, 'iu')
+};
+// Article tables and charts also display standalone and locale-grouped numbers.
+const grouped = '(?:\\d{1,3}(?:[ .,  ]\\d{2,3})*[ .,  ]\\d{3}(?:[.,]\\d+)?|'+number+')';
+const sign = '[+−-]?[≈~]?';
+const signed = sign+grouped;
+const articleUnits = '(?:'+units+'|ч|мин|сек|h|min|sec|seg|s|oras|detik|giây|sekund[ae]?|सेकंड|वินาที|(?:sa|dk|sn|ชม)\\.)';
+const articleValues = sign+'(?:[%$€£]'+nameSeparator+')?'+grouped+
+  '(?:\\s*[:–—−-]\\s*'+signed+'|'+nameSeparator+'(?:[%$€£]|руб\\.|'+articleUnits+'))?';
+const homeAtoms = new RegExp(names.source+'|'+values,'giu');
+const wordEdge = '[\\p{L}\\p{M}\\p{N}_]';
+const guideAtoms = new RegExp('(?<!'+wordEdge+')('+Object.values(protectionRegistry).map(r=>r.source).join('|')+')(?!'+wordEdge+')','giu');
+const articleAtoms = new RegExp('(?<!'+wordEdge+')('+protectionRegistry.brands.source+'|'+
+  protectionRegistry.terms.source+'|'+articleValues+')(?!'+wordEdge+')','giu');
+const quotedText = /«[^»]+»|“[^”]+”|„[^“]+“|"[^"\n]+"/gu;
+const compoundWord = /[\p{L}\p{M}\p{N}]+(?:[-‐‑][\p{L}\p{M}\p{N}]+)+/gu;
+
+const language = document.documentElement.lang;
+const segmenter = new Intl.Segmenter(language,{granularity:'word'});
+const sentenceSegmenter = new Intl.Segmenter(language,{granularity:'sentence'});
+const prose = 'main:not(.placeholder), dialog .legal-copy, dialog [data-panel=leader]';
+const articleMenuLabel = '.fmb-article-links > a > span:first-child';
+const textBlocks = 'p,li,blockquote,figcaption,dd,td,h1,h2,h3,h4,h5,h6,summary,.button,.step-toggle,'+
+  '.fmb-articles :is(th,[data-prose-block]),'+articleMenuLabel;
+const blocks = [...new Set([...document.querySelectorAll(prose)].flatMap(e=>[...e.querySelectorAll(textBlocks)]))].filter(e=>!e.closest(controls));
+const technicalLinks = 'a[href^="mailto:"],a[href^="tel:"]';
+const noHyphens = 'h1,h2,h3,h4,h5,h6,strong,b,button,.button';
+const scrollTabStops = new WeakSet();
+const prepared = new WeakSet();
+
+function nodesOf(block) {
+  const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  for (let node=walker.nextNode(); node; node=walker.nextNode()) {
+    const parent=node.parentElement;
+    if (parent.closest(textBlocks)===block && !parent.closest(controls)) nodes.push(node);
+  }
+  return nodes;
+}
+
+function textMap(nodes) {
+  let text='';
+  const segments=[];
+  for (const node of nodes) {
+    const from=text.length, offsets=[];
+    for(let i=0;i<node.length;i++){
+      if(node.data[i]==='\u00ad'||node.data[i]==='\u2060')continue;
+      offsets.push(i);
+      text+=node.data[i];
+    }
+    if(offsets.length)segments.push({node,from,to:text.length,offsets});
+  }
+  const point=i=>{
+    const s=segments.find(entry=>entry.from<=i&&i<entry.to);
+    return s&&{node:s.node,offset:s.offsets[i-s.from]};
+  };
+  return {text,segments,point};
+}
+
+const graphemes = new Intl.Segmenter(language);
+
+function sentencePairs(text,home,control) {
+  const starts=new Set([...sentenceSegmenter.segment(text)].slice(1).map(x=>x.index));
+  if(!home)starts.add(0);
+  // Quoted endings are not segmented uniformly in all engines.
+  for(const m of text.matchAll(/(?:\.[»”"’')\]]*\s+|[!?।॥。！？][»”"’')\]]*\s*)(?=[¿¡«“„"‘'(\[]*[\p{Lu}\p{Script=Thai}\p{Script=Devanagari}])/gu)){
+    starts.add(m.index+m[0].length);
+  }
+  if(!home)for(const m of text.matchAll(/…[»”"'’)\]]*\s+(?=[¿¡«“„"'(\[]*[\p{Lu}\p{Script=Thai}\p{Script=Devanagari}])/gu))starts.add(m.index+m[0].length);
+  const abbrev=/(?:^|[^\p{L}])(?:т\.\s*[едкпнч]|г|ул|им|рис|стр|см|др|пр|мин|макс|руб|mr|mrs|ms|dr|prof|jr|sr|no|fig|vs|etc|e\.g|i\.e|p\. ej|p\. ex|srta|ud|dra|örn|bkz|vb|mis|dll|dsb|v\.v)\.$/iu;
+  const words=[...segmenter.segment(text)].filter(x=>x.isWordLike),pairs=new Map();
+  for(const start of starts){
+    const previous=text.slice(0,start).trimEnd().replace(/[»”"’')\]]+$/u,'');
+    if(start&&(!/[.!?…。।॥！？]$/u.test(previous)||abbrev.test(previous)||/(?:^|\s)\p{Lu}\.$/u.test(previous)))continue;
+    const i=words.findIndex(w=>w.index>=start);
+    if(i<0||i+1>=words.length)continue;
+    const [first,next]=words.slice(i,i+2),size=(first.segment.normalize('NFC').match(/\p{L}/gu)||[]).length;
+    if(!size||size>4||!/^\p{L}[\p{L}\p{M}]*$/u.test(first.segment)||!/\p{L}/u.test(next.segment))continue;
+    if(!/^[\s¿¡«“„"‘'(\[]*$/u.test(text.slice(start,first.index)))continue;
+    const separator=text.slice(first.index+first.segment.length,next.index);
+    if(!/^\s*$/u.test(separator))continue;
+    // Spaced text needs protection only through the existing separator.
+    // In unspaced scripts include the next grapheme to cover the boundary.
+    if(!separator&&!home&&!control)continue;
+    const boundary=next.index+(separator?0:graphemes.segment(next.segment).containing(0).segment.length);
+    pairs.set(first.index,{from:first.index,boundary,to:next.index+next.segment.length});
+  }
+  return [...pairs.values()];
+}
+
+function edgeThroughInline(block,node,offset,start) {
+  while(node.parentNode!==block && node.parentElement?.matches('span,b,strong,em,i,small,a') &&
+    (start?offset===0&&!node.previousSibling:offset===(node.nodeType===3?node.length:node.childNodes.length)&&!node.nextSibling)){
+    node=node.parentNode;
+    offset=start?0:node.childNodes.length;
+  }
+  return {node,offset};
+}
+
+function protect(block,map,from,to) {
+  const first=map.point(from),last=map.point(to-1);
+  if(!first||!last||first.node.parentElement.closest(technicalLinks)||last.node.parentElement.closest(technicalLinks))return;
+  // Keep the explicit internal breakpoints of responsive article phrases and dates.
+  if(first.node.parentElement.closest('.fmb-prose-keep')||last.node.parentElement.closest('.fmb-prose-keep'))return;
+  if(first.node.parentElement.closest(atomic)?.contains(last.node))return;
+  const a=edgeThroughInline(block,first.node,first.offset,true);
+  const b=edgeThroughInline(block,last.node,last.offset+1,false);
+  const range=document.createRange();
+  range.setStart(a.node,a.offset);
+  range.setEnd(b.node,b.offset);
+  if(a.node.nodeType===1&&a.node!==range.commonAncestorContainer)range.setStartBefore(a.node);
+  if(b.node.nodeType===1&&b.node!==range.commonAncestorContainer)range.setEndAfter(b.node);
+  // Static currency units are indivisible. A live match may cover only part of one.
+  if(!block.closest('.home')&&[...block.querySelectorAll('[data-money-keep]')].some(atom=>range.intersectsNode(atom)))return;
+  const common=range.commonAncestorContainer;
+  // Preserve link elements and handlers when a match straddles only part of a link.
+  if([...block.querySelectorAll('a')].some(link=>!link.contains(common)&&
+    (link.contains(range.startContainer)||link.contains(range.endContainer)))){
+    for(const wbr of block.querySelectorAll('wbr'))if(range.intersectsNode(wbr))wbr.remove();
+    for(const part of [...map.segments].reverse()){
+      const start=Math.max(from,part.from),end=Math.min(to,part.to);
+      if(start>=end)continue;
+      for(let i=end-1;i>=start;i--){
+        const offset=part.offsets[i-part.from];
+        if(i<to-1&&(i===part.to-1||/[\s\-‐/]/u.test(part.node.data[offset])))part.node.insertData(offset+1,'\u2060');
+      }
+    }
+    return;
+  }
+  const contents=range.extractContents();
+  for(const wbr of contents.querySelectorAll('wbr'))wbr.remove();
+  for(const nested of contents.querySelectorAll('.protected-name'))nested.classList.remove('protected-name');
+  const walk=document.createTreeWalker(contents,NodeFilter.SHOW_TEXT);
+  for(let n=walk.nextNode();n;n=walk.nextNode())if(n.data.includes('\u00ad'))n.data=n.data.replaceAll('\u00ad','');
+  const span=document.createElement('span');
+  span.className='protected-name';
+  span.append(contents);
+  if(!block.closest('.home')&&span.textContent.toLowerCase()==='vladimir1.com')span.classList.add('protected-domain');
+  range.insertNode(span);
+}
+
+function prepare(block) {
+  if(prepared.has(block))return;
+  prepared.add(block);
+  const clean=textMap(nodesOf(block));
+  const home=block.closest('.home');
+  // Normal project prose follows the language's line-breaking rules.
+  // Keep the approved separate homepage and control/figure policies intact.
+  const ordinaryProse=!home&&block.matches('p,li,blockquote,dd')&&
+    !block.closest('figure,table,nav,form,button,summary,.button,.step-toggle,.support-card');
+  const quotes=ordinaryProse?[]:[...clean.text.matchAll(quotedText)].map(m=>[m.index,m.index+m[0].length]);
+  const matcher=block.closest('.fmb-articles')?articleAtoms:home?homeAtoms:guideAtoms;
+  const hits=[...clean.text.matchAll(matcher)].map(m=>[m.index,m.index+m[0].length]);
+  for (const [from,to] of quotes) {
+    for (const word of segmenter.segment(clean.text.slice(from,to))) {
+      if (word.isWordLike) hits.push([from+word.index, from+word.index+word.segment.length]);
+    }
+  }
+  const sentences=home&&block.matches('p,li,blockquote,figcaption,dd,td,summary,h1,h2,h3,h4,h5,h6,'+articleMenuLabel)
+    ?sentencePairs(clean.text,home,block.matches('summary,button,.button,'+articleMenuLabel)):[];
+  // The approved home layout already forbids hyphenation within all words.
+  if(home)hits.push(...sentences.map(({from,to})=>[from,to]));
+  for(const m of clean.text.matchAll(compoundWord)){
+    const end=m.index+m[0].length;
+    if(home||(!ordinaryProse&&clean.point(m.index)?.node.parentElement.closest(noHyphens))||quotes.some(([a,b])=>a<=m.index&&m.index<b)||
+       (home&&hits.some(([a,b])=>a<end&&m.index<b)))hits.push([m.index,end]);
+  }
+  for(const e of home?block.querySelectorAll(atomic):[]){
+    const segments=clean.segments.filter(x=>e.contains(x.node));
+    if(!segments.length)continue;
+    const from=segments[0].from,to=segments.at(-1).to;
+    if(hits.some(([a,b])=>a<to&&from<b))hits.push([from,to]);
+  }
+  const merged=[];
+  for(const [a,b] of hits.sort((x,y)=>x[0]-y[0]||y[1]-x[1])){
+    const last=merged.at(-1);
+    if(last&&a<last[1]){if(home)last[1]=Math.max(last[1],b);}
+    else merged.push([a,b]);
+  }
+  for(const [a,b] of merged.reverse())protect(block,clean,a,b);
+
+}
+
+const context=document.createElement('canvas').getContext('2d');
+const lineReserve=.25;
+const spaceReserve=1/16;
+
+function textPieces(block, spaceWidths) {
+  return nodesOf(block).flatMap(node=>{
+    const fontSpace=node.parentElement.closest('.guide-inline-scroll')?0:normalSpace(node.parentElement, spaceWidths);
+    const parts=[];
+    for(const match of node.data.matchAll(/ +|[^ ]+/g)){
+      const start=match.index,end=start+match[0].length;
+      parts.push({node,start,end,space:match[0][0]===' ',normal:fontSpace});
+    }
+    return parts;
+  });
+}
+
+function normalSpace(element, spaceWidths) {
+  const font=getComputedStyle(element).font;
+  if(!spaceWidths.has(font)){
+    context.font=font;
+    spaceWidths.set(font,context.measureText(' ').width);
+  }
+  return spaceWidths.get(font);
+}
+
+function lineLayout(pieces,start=0) {
+  const range=document.createRange(),lines=[];
+  for(let index=start;index<pieces.length;index++){
+    const piece=pieces[index];
+    range.setStart(piece.node,piece.start);
+    range.setEnd(piece.node,piece.end);
+    const fragments=[...range.getClientRects()].filter(rect=>rect.width>.02&&rect.height);
+    for(const rect of fragments){
+      const middle=(rect.top+rect.bottom)/2;
+      let line=lines.at(-1);
+      if(!line||Math.abs(line.middle-middle)>=Math.min(line.height,rect.height)*.5){
+        line={middle,height:rect.height,left:Infinity,right:-Infinity,firstWord:-1,word:-1,fragment:0,gaps:[]};
+        lines.push(line);
+      }
+      if(piece.space){
+        line.gaps.push({piece,rect});
+      }else if(piece.node.data.trim()){
+        line.left=Math.min(line.left,rect.left);
+        line.right=Math.max(line.right,rect.right);
+        if(line.firstWord<0)line.firstWord=index;
+        line.word=index;
+        line.fragment=rect.width;
+        line.split=fragments.length>1;
+      }
+    }
+  }
+  return lines.filter(line=>line.word>=0);
+}
+
+function planSpacing(block,pieces,retry=false,start=0) {
+  const css=getComputedStyle(block);
+  const box=block.getBoundingClientRect();
+  const edge=box.right-parseFloat(css.borderRightWidth)-parseFloat(css.paddingRight);
+  const width=edge-box.left-parseFloat(css.borderLeftWidth)-parseFloat(css.paddingLeft);
+  const lines=lineLayout(pieces,start),changes=new Map();
+  for(const line of lines.slice(0,-1)){
+    const slack=edge-line.right-(retry?3:lineReserve);
+    if(slack<=0)continue;
+    const gaps=line.gaps.filter(({rect})=>rect.left>line.left&&rect.right<line.right);
+    const room=gaps.map(({piece,rect})=>Math.max(0,piece.normal*1.5-rect.width-(retry ? .1875 : spaceReserve)));
+    const total=room.reduce((sum,value)=>sum+value,0);
+    if(!total)continue;
+    const share=Math.min(1,slack/total);
+    for(const [index,{piece}] of gaps.entries()){
+      const pixels=Math.floor(64*room[index]*share)/64;
+      if(pixels>0)changes.set(piece,pixels+'px');
+    }
+  }
+  return {block,pieces,lines,changes,edge,width};
+}
+
+function sameEnding(a,b) {
+  return a.word===b.word&&a.split===b.split&&(!a.split||Math.abs(a.fragment-b.fragment)<1.5);
+}
+
+function lastFragment(piece,line) {
+  const value=piece.node.data.slice(piece.start,piece.end);
+  const units=[...graphemes.segment(value)];
+  const range=document.createRange();
+  let from=0,to=units.length;
+  while(from<to){
+    const i=(from+to)>>1;
+    const offset=piece.start+units[i].index;
+    range.setStart(piece.node,offset);
+    range.setEnd(piece.node,offset+units[i].segment.length);
+    const box=range.getBoundingClientRect();
+    if(box.top+box.height/2<line.middle-line.height*.5)from=i+1;
+    else to=i;
+  }
+  return value.slice(units[from]?.index??value.length);
+}
+
+function ending({lines,pieces}) {
+  if(lines.length<2)return {single:false,short:false};
+  const last=lines.at(-1);
+  if(last.gaps.some(({rect})=>rect.left>last.left&&rect.right<last.right))return {single:false,short:false};
+  const first=pieces[last.firstWord];
+  const previousWord=lines.at(-2).word;
+  const splitPiece=previousWord===last.firstWord;
+  const continuation=splitPiece;
+  const piecesOnLast=pieces.slice(last.firstWord,last.word+1);
+  const text=piecesOnLast.map((piece,i)=>i===0&&splitPiece?lastFragment(piece,last):piece.node.data.slice(piece.start,piece.end)).join('');
+  let words=0,letters=0;
+  for(const part of segmenter.segment(text)){
+    if(!part.isWordLike)continue;
+    if(++words>1)return {single:false,short:false};
+    letters=(part.segment.normalize('NFC').match(/\p{L}/gu)||[]).length;
+  }
+  return {single:words===1,short:words===1&&continuation&&letters<4&&language!=='vi'&&
+    /^[\p{Script=Latin}\p{Script=Cyrillic}\p{M}\p{P}]+$/u.test(text)&&
+    !first.node.parentElement.closest(atomic+','+noHyphens+','+technicalLinks)};
+}
+
+function remainingGap(plan,line) {
+  const extra=line.gaps.reduce((total,{piece})=>total+(parseFloat(plan.changes.get(piece))||0),0);
+  return Math.max(0,plan.edge-line.right-extra);
+}
+
+function layoutScore(plan) {
+  const gaps=plan.lines.slice(0,-1).map(line=>remainingGap(plan,line));
+  let score=0;
+  const limit=.15*plan.width;
+  for(const gap of gaps)score+=gap+2*Math.max(0,gap-limit);
+  return {score,worst:Math.max(0,...gaps),gaps};
+}
+
+const tailGaps=new WeakMap();
+
+function resetTail(block) {
+  const gap=tailGaps.get(block);
+  if(!gap)return;
+  gap.inserted[0].replaceWith(gap.original);
+  for(const node of gap.inserted.slice(1))node.remove();
+  tailGaps.delete(block);
+}
+
+function holdPiece({block,pieces},index,start,end) {
+  const target=pieces[index],node=target.node;
+  const span=document.createElement('span');
+  span.style.whiteSpace='nowrap';
+  span.textContent=node.data.slice(start,end);
+  const inserted=[document.createTextNode(node.data.slice(0,start)),span,document.createTextNode(node.data.slice(end))];
+  node.replaceWith(...inserted);
+  tailGaps.set(block,{original:node,inserted});
+  return pieces.map(piece=>{
+    if(piece.node!==node)return piece;
+    if(piece===target)return {...piece,node:span.firstChild,start:0,end:end-start};
+    if(piece.end<=start)return {...piece,node:inserted[0]};
+    return {...piece,node:inserted[2],start:piece.start-end,end:piece.end-end};
+  });
+}
+
+function betterEnding(plan,next,row,original) {
+  if(!next.lines.length||next.lines.length>plan.lines.length||
+    next.lines.some(line=>line.right>next.edge+.5))return false;
+  if(!plan.lines.slice(0,row).every((line,i)=>next.lines[i]&&sameEnding(line,next.lines[i])))return false;
+  const after=ending(next);
+  if(after.short&&!original.short)return false;
+  const beforeScore=layoutScore(plan),afterScore=layoutScore(next);
+  const limit=Math.max(.15*plan.width,beforeScore.worst+.03*plan.width);
+  const repairedShort=original.short&&!after.short;
+  const lastBefore=plan.lines.at(-1),lastAfter=next.lines.at(-1);
+  const repairedTiny=lastBefore.right-lastBefore.left<.12*plan.width&&lastAfter.right-lastAfter.left>=.12*next.width;
+  if(afterScore.worst>limit)return false;
+  if(repairedShort&&afterScore.gaps.some((gap,i)=>gap>beforeScore.gaps[i]+.02*plan.width))return false;
+  const cost=afterScore.score-beforeScore.score-(plan.lines.length-next.lines.length)*.1*plan.width;
+  if(cost<-.5)return true;
+  return (repairedShort||repairedTiny)&&cost<=.17*plan.width;
+}
+
+function trialBoundaries(plan,original,quality) {
+  const rows=plan.lines;
+  if(rows.length<2)return [];
+  const last=rows.length-1;
+  const worst=quality.gaps.indexOf(quality.worst)+1;
+  // Restrict the search to two plausible local changes.
+  const indices=original.single?[last,Math.max(1,last-1)]:[worst];
+  const boundaries=[...new Set(indices)].flatMap(i=>{
+    const first=rows[i].firstWord;
+    if(rows[i-1].word===first&&!original.short)return [];
+    const index=first-1;
+    const gap=plan.pieces[index];
+    if(!gap?.space||gap.node.parentElement.closest(atomic))return [];
+    return [{index,start:gap.start,end:gap.end,row:Math.max(0,i-2)}];
+  });
+  return boundaries;
+}
+
+function improveEndings(plans) {
+  let pending=[];
+  for(const [index,plan] of plans.entries()){
+    // Contact links may wrap internally as an emergency fallback. Do not force them
+    // onto the previous line using a temporary join elsewhere in the paragraph.
+    if(plan.lines.length<2||plan.block.querySelector(technicalLinks+',.typography-address,.address'))continue;
+    const original=ending(plan),quality=layoutScore(plan);
+    const lastLine=plan.lines.at(-1);
+    if(!original.short&&(!original.single||lastLine.right-lastLine.left>=.12*plan.width))continue;
+    const boundaries=trialBoundaries(plan,original,quality);
+    if(boundaries.length)pending.push({index,plan,original,boundaries});
+  }
+  for(let attempt=0;attempt<2&&pending.length;attempt++){
+    const trials=pending.flatMap(entry=>{
+      const boundary=entry.boundaries[attempt];
+      if(!boundary)return [];
+      const pieces=holdPiece(entry.plan,boundary.index,boundary.start,boundary.end);
+      return [{...entry,boundary,pieces}];
+    });
+    pending=[];
+    for(const {index,plan,original,boundaries,boundary,pieces} of trials){
+      let row=boundary.row;
+      // Validate a short suffix window first. Earlier rows are retained in the full check.
+      while(row>0&&plan.lines[row-1].word===plan.lines[row].firstWord)row--;
+      if(row){
+        const tail=planSpacing(plan.block,pieces,false,plan.lines[row].firstWord);
+        if(!betterEnding({...plan,lines:plan.lines.slice(row)},tail,0,original)){
+          pending.push({index,plan,original,boundaries});
+          continue;
+        }
+      }
+      const next=planSpacing(plan.block,pieces);
+      if(betterEnding(plan,next,row,original))plans[index]=next;
+      else pending.push({index,plan,original,boundaries});
+    }
+    for(const {plan:{block}} of pending)resetTail(block);
+  }
+  return plans;
+}
+
+// Trial only the existing breakpoints adjacent to an extremely short final
+// line. No dictionary breakpoint is removed from the source.
+const tailEdits=new WeakMap();
+function restoreLocalTail(block){
+  for(const [node,offset,char] of tailEdits.get(block)||[])if(node.isConnected)node.replaceData(offset,1,char);
+  tailEdits.delete(block);
+}
+function localTail(plan,spaceWidths){
+  if(plan.lines.length<2||plan.block.querySelector(technicalLinks+',.typography-address,.address'))return plan;
+  const last=plan.lines.at(-1),prev=plan.lines.at(-2);
+  if(last.right-last.left>=.12*plan.width&&!ending(plan).short)return plan;
+  const before=layoutScore(plan),range=document.createRange(),candidates=[];
+  const from=Math.max(0,prev.firstWord),to=Math.min(plan.pieces.length-1,last.firstWord);
+  for(let i=to;i>=from&&candidates.length<7;i--){
+    const piece=plan.pieces[i],node=piece.node;
+    if(node.parentElement.closest(atomic+','+technicalLinks))continue;
+    for(let j=piece.end-1;j>=piece.start&&candidates.length<7;j--){
+      const char=node.data[j];
+      if(char!==' '&&char!=='\u00ad')continue;
+      range.setStart(node,j);range.setEnd(node,j+1);
+      const rect=[...range.getClientRects()].filter(r=>r.height).at(-1);
+      const atBoundary=piece.space&&i>prev.word&&i<last.firstWord;
+      if(!atBoundary&&(!rect||Math.abs(rect.y+rect.height/2-prev.middle)>prev.height*.5))continue;
+      candidates.push([node,j,char,char===' '?'\u00a0':'\u2060']);
+    }
+  }
+  let best=null;
+  for(const mark of candidates){
+    const [node,offset,char,replacement]=mark;
+    node.replaceData(offset,1,replacement);
+    const next=planSpacing(plan.block,textPieces(plan.block,spaceWidths)),after=layoutScore(next),end=next.lines.at(-1);
+    const gain=end?(end.right-end.left)/next.width:0;
+    const cost=(after.score-before.score)/plan.width;
+    const earlier=plan.lines.slice(0,-2);
+    const sameEarlier=earlier.every((line,i)=>{const n=next.lines[i];return n&&Math.abs(line.right-n.right)<1&&Math.abs(line.left-n.left)<1;});
+    if(next.lines.length<=plan.lines.length&&sameEarlier&&next.lines.every(l=>l.right<=next.edge+.5)&&
+       !ending(next).short&&gain>=.12&&after.worst<=Math.max(.20*plan.width,before.worst+.10*plan.width)&&cost<=.24){
+      const rank=cost-Math.min(gain,.25)*.35;
+      if(!best||rank<best.rank)best={mark,rank};
+    }
+    node.replaceData(offset,1,char);
+  }
+  if(!best)return plan;
+  const [node,offset,char,replacement]=best.mark;
+  node.replaceData(offset,1,replacement);
+  tailEdits.set(plan.block,[[node,offset,char]]);
+  return planSpacing(plan.block,textPieces(plan.block,spaceWidths));
+}
+
+function preservesLines(plan) {
+  const after=lineLayout(plan.pieces);
+  return plan.lines.length===after.length&&after.every((line,i)=>
+    sameEnding(line,plan.lines[i])&&
+    line.gaps.every(({piece,rect})=>!piece.normal||rect.width<=1.5*piece.normal+.001));
+}
+
+function fitAtoms(blocksToFit) {
+  const atoms = [];
+  for (const {block} of blocksToFit) {
+    const style = getComputedStyle(block);
+    const width = block.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight);
+    if (width <= 0) continue;
+    for (const span of block.querySelectorAll(atomic)) {
+      if (span.closest('a[href^="mailto:"]') || span.matches('.typography-address,.address') || span.parentElement.closest(textBlocks)!==block) continue;
+      atoms.push({span,width});
+    }
+  }
+  for (const {span} of atoms) {
+    if (span.classList.contains('guide-inline-scroll')) span.classList.remove('guide-inline-scroll');
+  }
+  const oversizedAtoms = atoms.map(({span,width}) => Math.max(span.getBoundingClientRect().width,span.scrollWidth) > width + .5);
+  atoms.forEach(({span},index) => {
+    const oversized = oversizedAtoms[index];
+    span.classList.toggle('guide-inline-scroll', oversized);
+    if (oversized && !span.hasAttribute('tabindex')) { span.tabIndex=0; scrollTabStops.add(span); }
+    else if (!oversized && scrollTabStops.has(span)) { span.removeAttribute('tabindex'); scrollTabStops.delete(span); }
+  });
+}
+
+
+// Keep the original Text nodes so each resize starts with native line breaking.
+const formatted=new WeakMap();
+const applied=new WeakMap(),deferred=new Set();
+function hideSpacing(block) {
+  if(!block.classList.contains('prose-line-spaced'))return;
+  block.classList.remove('prose-line-spaced');
+  if(!block.classList.length)block.removeAttribute('class');
+}
+
+function restoreSpacing(block) {
+  hideSpacing(block);
+  for(const {original,inserted} of applied.get(block)??[]){
+    inserted[0].replaceWith(original);
+    for(const node of inserted.slice(1))node.remove();
+  }
+  applied.delete(block);
+}
+
+function applySpacing({block,pieces,changes}) {
+  const records=[];
+  applied.set(block,records);
+  for(let i=0;i<pieces.length;){
+    const original=pieces[i].node;
+    let j=i+1;
+    while(j<pieces.length&&pieces[j].node===original)j++;
+    const group=pieces.slice(i,j);
+    i=j;
+    if(!group.some(piece=>changes.has(piece)))continue;
+    const fragment=document.createDocumentFragment();
+    const inserted=[];
+    for(let k=0;k<group.length;){
+      const first=group[k],extra=changes.get(first);
+      let next=k+1;
+      if(!extra)while(next<group.length&&!changes.has(group[next]))next++;
+      const offset=first.start;
+      const text=document.createTextNode(original.data.slice(offset,group[next-1].end));
+      let inline=text;
+      if(extra){
+        inline=document.createElement('span');
+        inline.className='prose-space';
+        inline.style.setProperty('--prose-gap',extra);
+        inline.append(text);
+      }
+      fragment.append(inline);
+      inserted.push(inline);
+      for(const piece of group.slice(k,next)){
+        piece.node=text;
+        piece.start-=offset;
+        piece.end-=offset;
+      }
+      k=next;
+    }
+    original.replaceWith(fragment);
+    records.push({original,inserted});
+  }
+  block.classList.add('prose-line-spaced');
+}
+
+const boundedPrePaintAvailable = document.createElement('script').blocking?.supports?.('render') === true;
+
+// A real dictionary supplies every optional breakpoint. Prefer at most two
+// consecutive visible hyphens; keep a third if suppressing it would create
+// a large hole. Trials happen only as part of the existing pre-paint pass.
+const suppressedHyphens=new WeakMap();
+function restoreHyphens(block){
+  for(const [node,offset] of suppressedHyphens.get(block)||[]){
+    if(node.isConnected&&node.data[offset]==='\u2060')node.replaceData(offset,1,'\u00ad');
+  }
+  suppressedHyphens.delete(block);
+}
+function limitHyphenRuns(block,spaceWidths){
+  if(!block.textContent.includes('\u00ad'))return;
+  const kept=[],range=document.createRange(),limit=3;
+  function state(){
+    const pieces=textPieces(block,spaceWidths),lines=lineLayout(pieces);
+    const marks=new Map();
+    for(const piece of pieces){
+      if(piece.space||!piece.node.data.slice(piece.start,piece.end).includes('\u00ad'))continue;
+      for(let i=piece.start;i<piece.end;i++)if(piece.node.data[i]==='\u00ad'){
+        range.setStart(piece.node,i);range.setEnd(piece.node,i+1);
+        const rect=[...range.getClientRects()].find(q=>q.width>.1&&q.height);
+        if(!rect)continue;
+        let j=lines.findIndex(line=>Math.abs(line.middle-(rect.y+rect.height/2))<Math.min(line.height,rect.height)*.5);
+        if(j>=0)marks.set(j,{piece,offset:i});
+      }
+    }
+    let run=0,worst=0,total=0,candidate=null;
+    for(let i=0;i<lines.length-1;i++){
+      if(marks.has(i)){run++;worst=Math.max(worst,run);if(run>2){total++;if(!candidate)candidate={i,...marks.get(i)}}}else run=0;
+    }
+    return {lines,marks,worst,total,candidate};
+  }
+  const width=block.getBoundingClientRect().width;
+  function quality(st){const plan=planSpacing(block,textPieces(block,spaceWidths));const value=layoutScore(plan);return {worst:value.worst,score:value.score,tail:ending(plan),length:plan.lines.length};}
+  for(let pass=0;pass<limit;pass++){
+    const before=state();if(!before.candidate)break;
+    const original=quality(before),idx=before.candidate.i;
+    const candidates=[idx,idx-1,idx-2].map(i=>before.marks.get(i)).filter(Boolean);
+    let best=null;
+    for(const {piece,offset} of candidates){
+      const node=piece.node;
+      for(const mode of ['point','word']){
+        const changes=[];
+        for(let j=piece.start;j<piece.end;j++)if(node.data[j]==='\u00ad'&&(mode==='word'||j===offset)){node.replaceData(j,1,'\u2060');changes.push([node,j]);}
+        if(!changes.length)continue;
+        const next=state(),q=quality(next),bad=q.worst>Math.max(width*.27,original.worst+width*.12)||q.length>original.length+1||q.tail.short&&!original.tail.short;
+        const cost=(q.score-original.score)/width+(q.length-original.length)*.2+(q.tail.single&&!original.tail.single ? .15 : 0)+next.total*.45;
+        if(!bad&&next.total<before.total&&(!best||cost<best.cost))best={changes,cost};
+        for(const [n,j] of changes)n.replaceData(j,1,'\u00ad');
+      }
+    }
+    if(!best)break;
+    for(const [n,j] of best.changes)n.replaceData(j,1,'\u2060');kept.push(...best.changes);
+  }
+  if(kept.length)suppressedHyphens.set(block,kept);
+}
+
+function refreshSpacing(candidates) {
+  const pending=[],selection=document.getSelection();
+  const selected=selection&&!selection.isCollapsed&&selection.rangeCount?selection.getRangeAt(0):null;
+  const visible=[...candidates].filter(block=>{
+    const scope=block.matches('summary')?block.parentElement.parentElement:block;
+    return !scope?.closest('details:not([open])')&&block.getClientRects().length;
+  });
+  for(const block of visible){
+    if(!block.closest('.legal-copy,.fmb-articles')&&!prepared.has(block)&&!selected?.intersectsNode(block))prepare(block);
+  }
+  for(const block of visible){
+    const css=getComputedStyle(block);
+    const text=block.closest('.home')?block.textContent:block.textContent.replace(/[\u00ad\u2060]/g,'');
+    context.font=css.font;
+    const {width,actualBoundingBoxAscent,actualBoundingBoxDescent}=context.measureText(text);
+    const key=JSON.stringify([block.getBoundingClientRect().width,devicePixelRatio,css.font,
+      width,actualBoundingBoxAscent,actualBoundingBoxDescent,text]);
+    if(formatted.get(block)===key)continue;
+    if(selected?.intersectsNode(block)){
+      hideSpacing(block);
+      deferred.add(block);
+      continue;
+    }
+    deferred.delete(block);
+    const eligible=boundedPrePaintAvailable&&block.matches('p,li,blockquote,dd')&&!block.closest('.home,nav,form,button,code,pre,figure,table,.support-card,.guide-footer,.progress,.actions,[role=status]')&&!block.matches(':lang(th)')&&
+      !block.querySelector('p,li,blockquote,figcaption,dd,td')&&/^(start|left)$/.test(css.textAlign);
+    pending.push({block,key,eligible});
+  }
+  for(const {block} of pending){
+    if(applied.has(block))restoreSpacing(block);
+    resetTail(block);
+    restoreLocalTail(block);
+    restoreHyphens(block);
+  }
+  fitAtoms(pending.filter(({block})=>!block.closest('.legal-copy,.fmb-articles')));
+  const spaceWidths=new Map();
+  const layouts=pending.filter(({eligible})=>eligible).map(({block})=>{limitHyphenRuns(block,spaceWidths);return planSpacing(block,textPieces(block, spaceWidths));});
+  const plans=improveEndings(layouts.map(plan=>localTail(plan,spaceWidths))).filter(plan=>plan.changes.size);
+  for(const plan of plans)applySpacing(plan);
+  const rejected=plans.filter(plan=>!preservesLines(plan));
+  for(const {block} of rejected)restoreSpacing(block);
+  // When engine rounding changes a break, retry with more room at the edge.
+  const retried=rejected.map(({block})=>planSpacing(block,textPieces(block, spaceWidths),true)).filter(plan=>plan.changes.size);
+  for(const plan of retried)applySpacing(plan);
+  const unsafe=retried.filter(plan=>!preservesLines(plan));
+  for(const {block} of unsafe)restoreSpacing(block);
+  for(const {block,key} of pending)formatted.set(block,key);
+}
+// Roll back reversible layout trials if a measurement fails mid-pass.
+function safelyRefresh(candidates) {
+  try {
+    refreshSpacing(candidates);
+  } catch (error) {
+    for(const block of candidates){
+      if(applied.has(block))restoreSpacing(block);
+      resetTail(block);
+      restoreLocalTail(block);
+      restoreHyphens(block);
+      formatted.delete(block);
+    }
+    console.error(error);
+  }
+}
+const initialized=Symbol.for('vladimir1.prose-spacing');
+if(!document[initialized]){
+  document[initialized]=true;
+  const registered=new Set(blocks),widths=new WeakMap();
+  safelyRefresh(blocks);
+
+  document.addEventListener('selectionchange',()=>{
+    if(deferred.size&&document.getSelection()?.isCollapsed)safelyRefresh(deferred);
+  });
+  const observer=new ResizeObserver(entries=>{
+    const changed=[];
+    for(const {target,borderBoxSize,contentRect} of entries){
+      const width=borderBoxSize?.[0]?.inlineSize??contentRect.width;
+      if(width&&width!==widths.get(target))changed.push(target);
+      widths.set(target,width);
+    }
+    if(changed.length)safelyRefresh(changed);
+  });
+  const projectLayout=document.body.matches('.fmb,.trading,.fmb-guide,.tc-guide');
+  for(const block of blocks){
+    if(projectLayout){
+      const width=block.getBoundingClientRect().width;
+      if(width)widths.set(block,width);
+    }
+    observer.observe(block,{box:'border-box'});
+  }
+
+  // Disclosures become measurable in the mutation microtask before the next paint.
+  const visibility=new MutationObserver(records=>{
+    const shown=new Set();
+    for(const {target} of records){
+      if(!target.matches||target.hidden||target.matches('details:not([open]),dialog:not([open])'))continue;
+      if(target.closest('.legal-copy,[data-legal-doc]')||target.matches('dialog, #faq details')){
+        const late=[...target.querySelectorAll('p,li,blockquote,dd')].filter(e=>e.closest('.legal-copy,[data-legal-doc]'));
+        for(const e of late){ if(!registered.has(e)){registered.add(e);observer.observe(e,{box:'border-box'});} shown.add(e);}
+      }
+      if(registered.has(target))shown.add(target);
+      for(const block of target.querySelectorAll(textBlocks)){
+        if(registered.has(block))shown.add(block);
+      }
+    }
+    if(shown.size)safelyRefresh(shown);
+  });
+  for(const el of document.querySelectorAll('dialog,dialog [data-panel],dialog .legal-copy,#faq details,.step-content,#completion')){
+    visibility.observe(el,{attributes:true,attributeFilter:['open','hidden'],childList:el.matches('.legal-copy,[data-legal-doc]')});
+  }
+
+  const familyName=name=>name.trim().replace(/^['"]|['"]$/g,'').toLowerCase();
+  if(!projectLayout)document.fonts.addEventListener('loadingdone',event=>{
+    const families=new Set(event.fontfaces.map(face=>familyName(face.family)));
+    if(!families.size)return;
+    const affected=blocks.filter(block=>block.getClientRects().length&&
+      getComputedStyle(block).fontFamily.split(',').some(name=>families.has(familyName(name))));
+    if(affected.length)safelyRefresh(affected);
+  });
+  let pixelRatio=devicePixelRatio;
+  window.addEventListener('resize',()=>{
+    if(pixelRatio===devicePixelRatio)return;
+    pixelRatio=devicePixelRatio;
+    safelyRefresh(blocks);
+  });
+}
+</script></head><body class="guide fmb fmb-guide telegram-guide faq-page" data-page="fmb-faq"><script>if(new URLSearchParams(location.search).get('view')==='telegram'){document.documentElement.dataset.fmbMiniNav='';document.body.classList.add('telegram-guide','telegram-view');}</script>
 <main class="panel"><nav class="internal-nav mini-app-nav" aria-label="Ana sayfa"><a class="back" href="/tr/fast-money-bot/" aria-label="İşlem robotları"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M14 8H2.5m4-4-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="back" href="/tr/" aria-label="Ana sayfa"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 7.5 8 2l6 5.5V14h-4V9.5H6V14H2Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><details class="language-picker"><summary aria-label="Dil seçimi"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#e30a17" d="M0 0h24v16H0z"/><circle cx="10" cy="8" r="5" fill="#fff"/><circle cx="11.5" cy="8" r="4" fill="#e30a17"/><path fill="#fff" d="m17 5 .8 2.1H20l-1.8 1.3.7 2.2L17 9.2l-1.9 1.4.7-2.2L14 7.1h2.2z"/></svg><span>TR</span></summary><nav class="language-menu"><div><a href="/ru/fast-money-bot/faq/" lang="ru" hreflang="ru" data-lang="ru"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="5.33333" fill="#fff"/><rect y="5.33333" width="24" height="5.33333" fill="#0039a6"/><rect y="10.6667" width="24" height="5.33333" fill="#d52b1e"/></svg><span>Русский</span></a><a href="/en/fast-money-bot/faq/" lang="en" hreflang="en" data-lang="en"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#012169" d="M0 0h24v16H0z"/><path d="m0 0 24 16M24 0 0 16" stroke="#fff" stroke-width="4"/><path d="m0 0 24 16M24 0 0 16" stroke="#c8102e" stroke-width="1.5"/><path d="M12 0v16M0 8h24" stroke="#fff" stroke-width="6"/><path d="M12 0v16M0 8h24" stroke="#c8102e" stroke-width="3"/></svg><span>English</span></a><a href="/es/fast-money-bot/faq/" lang="es" hreflang="es" data-lang="es"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#aa151b" d="M0 0h24v16H0z"/><path fill="#f1bf00" d="M0 4h24v8H0z"/></svg><span>Español</span></a><a href="/pt-BR/fast-money-bot/faq/" lang="pt-BR" hreflang="pt-BR" data-lang="pt-BR"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#009b3a" d="M0 0h24v16H0z"/><path fill="#ffdf00" d="m12 2 10 6-10 6L2 8z"/><circle cx="12" cy="8" r="4" fill="#002776"/><path d="M8.3 6.6q4 .1 7.4 3" fill="none" stroke="#fff" stroke-width="1"/></svg><span>Português (Brasil)</span></a><a href="/tr/fast-money-bot/faq/" lang="tr" hreflang="tr" data-lang="tr" aria-current="page"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#e30a17" d="M0 0h24v16H0z"/><circle cx="10" cy="8" r="5" fill="#fff"/><circle cx="11.5" cy="8" r="4" fill="#e30a17"/><path fill="#fff" d="m17 5 .8 2.1H20l-1.8 1.3.7 2.2L17 9.2l-1.9 1.4.7-2.2L14 7.1h2.2z"/></svg><span>Türkçe</span></a><a href="/fil/fast-money-bot/faq/" lang="fil" hreflang="fil" data-lang="fil"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="8" fill="#0038a8"/><rect y="8" width="24" height="8" fill="#ce1126"/><path fill="#fff" d="m0 0 13 8L0 16z"/><circle cx="4.5" cy="8" r="2" fill="#fcd116"/><path d="M4.5 5v6m-3-3h6m-5-2 4 4m0-4-4 4" stroke="#fcd116" stroke-width=".6"/><path fill="#fcd116" d="m1.5 2 .8 1.8H.7zM1.5 12l.8 1.8H.7zM10 7l.8 1.8H9.2z"/></svg><span>Filipino</span></a><a href="/id/fast-money-bot/faq/" lang="id" hreflang="id" data-lang="id"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="8" fill="#ff0000"/><rect y="8" width="24" height="8" fill="#fff"/></svg><span>Bahasa Indonesia</span></a><a href="/ms/fast-money-bot/faq/" lang="ms" hreflang="ms" data-lang="ms"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="1.14286" fill="#cc0001"/><rect y="1.14286" width="24" height="1.14286" fill="#fff"/><rect y="2.28571" width="24" height="1.14286" fill="#cc0001"/><rect y="3.42857" width="24" height="1.14286" fill="#fff"/><rect y="4.57143" width="24" height="1.14286" fill="#cc0001"/><rect y="5.71429" width="24" height="1.14286" fill="#fff"/><rect y="6.85714" width="24" height="1.14286" fill="#cc0001"/><rect y="8" width="24" height="1.14286" fill="#fff"/><rect y="9.14286" width="24" height="1.14286" fill="#cc0001"/><rect y="10.2857" width="24" height="1.14286" fill="#fff"/><rect y="11.4286" width="24" height="1.14286" fill="#cc0001"/><rect y="12.5714" width="24" height="1.14286" fill="#fff"/><rect y="13.7143" width="24" height="1.14286" fill="#cc0001"/><rect y="14.8571" width="24" height="1.14286" fill="#fff"/><path fill="#010066" d="M0 0h13v9H0z"/><circle cx="5" cy="4.5" r="3.2" fill="#fc0"/><circle cx="6" cy="4" r="2.7" fill="#010066"/><path fill="#fc0" d="m9 1.5.6 1.8 1.8-.6-1 1.6 1.7 1-2-.1-.2 2-.9-1.7-1.6 1 .6-1.8L6.3 4l1.9-.2z"/></svg><span>Bahasa Melayu</span></a><a href="/th/fast-money-bot/faq/" lang="th" hreflang="th" data-lang="th"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="2.66667" fill="#a51931"/><rect y="2.66667" width="24" height="2.66667" fill="#fff"/><rect y="5.33333" width="24" height="2.66667" fill="#2d2a4a"/><rect y="8" width="24" height="2.66667" fill="#2d2a4a"/><rect y="10.6667" width="24" height="2.66667" fill="#fff"/><rect y="13.3333" width="24" height="2.66667" fill="#a51931"/></svg><span>ไทย</span></a><a href="/vi/fast-money-bot/faq/" lang="vi" hreflang="vi" data-lang="vi"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#da251d" d="M0 0h24v16H0z"/><path fill="#ff0" d="m12 3 1.2 3.8h4L14 9.1l1.2 3.8-3.2-2.4-3.2 2.4L10 9.1 6.8 6.8h4z"/></svg><span>Tiếng Việt</span></a><a href="/hi/fast-money-bot/faq/" lang="hi" hreflang="hi" data-lang="hi"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="5.33333" fill="#ff9933"/><rect y="5.33333" width="24" height="5.33333" fill="#fff"/><rect y="10.6667" width="24" height="5.33333" fill="#138808"/><circle cx="12" cy="8" r="2.1" fill="none" stroke="#000080" stroke-width=".5"/><path d="M12 6v4m-2-2h4m-3.4-1.4 2.8 2.8m0-2.8-2.8 2.8" stroke="#000080" stroke-width=".35"/></svg><span>हिन्दी</span></a></div></nav></details></nav><h1>Sık sorulan sorular</h1><section id="faq">
 <details class="faq-topic" name="faq-topics"><summary><span>Proje hakkında</span><span class="faq-arrow" aria-hidden="true">▶</span></summary>
 <div class="faq-questions">
-<details name="faq-about-project"><summary><span><span class="protected-name">Fast Money Bot</span> nedir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">Fast Money Bot</span> (<span class="protected-name">FMB</span>), geliştiricisinin algoritmik alım satıma duyduğu kişisel ilgiye dayanan kendi projesidir.</p><p>Geliştirici, kendi ihtiyaçları için alım satım algoritmalarını bağımsız olarak geliştirir, test eder, kullanır ve iyileştirir. Kendi parasıyla ve kendi çıkarları doğrultusunda işlem yapar.</p><p>Projenin herkese açık bölümü, geliştiricinin başarılarını sergilemek ve aynı ilgiyi paylaşan kişilere çalışmalarının sonuçlarını bağımsız olarak deneme imkânı sunmak için oluşturulmuştur.</p></div></details>
-<details name="faq-about-project"><summary><span><span class="protected-name">Fast Money Bot</span>'u diğer projelerden ayıran nedir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">Fast Money Bot</span>’un temel farkı proje felsefesidir:</p><ul><li>Proje, katılımcı sayısından, sermayelerinin büyüklüğünden, alınan ücretten ve belirli bir aracı kurumla iş birliğinden bağımsız olarak varlığını sürdürür.</li><li>Geliştirici kendi parasıyla ve kendi çıkarları doğrultusunda işlem yapar.</li><li>Geliştirilen çözümlerin kamuya gösterilmesi bilgilendirme ve tanıtma amaçlıdır.</li><li>Katılma girişimi yalnızca ilgilenen kişilerden gelir.</li><li>Ücret almak, geliştiricinin uğraşının bir yan sonucudur ve projenin kuruluş amacı değildir.</li></ul></div></details>
-<details name="faq-about-project"><summary><span>Neden %30 oranında geliştirici ücreti öngörülüyor?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Geliştirici ücreti, geliştiricinin fikrî emeğinin sonuçlarını uygulamada kullanabilme imkânı karşılığında öngörülür.</p><p>Sunucu altyapısı, yazılım, yapay zekâ ve diğer teknoloji hizmetlerine ilişkin giderler dahil projenin işlemeye devam etmesine ve gelişmesine katkıda bulunur.</p><p>Ücret almak, geliştiricinin uğraşının bir yan sonucudur ve projenin kuruluş amacı değildir. Proje bu ücretin alınıp alınmamasından bağımsız olarak varlığını sürdürür.</p></div></details>
-<details name="faq-about-project"><summary><span>İşlemler nasıl kopyalanır?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>İşlemler, <span class="protected-name">Markets4you</span> aracı kurumunun <span class="protected-name">Share4you</span> sistemi üzerinden kopyalanır.</p><p>Robot geliştiricinin hesabında işlem yapar. Sistem, sermayenize ve seçtiğiniz kopyalama çarpanına göre işlemleri otomatik olarak hesabınıza yansıtır.</p><p>Kopya işlem sistemi, aynı ilgiyi paylaşan kişilerin kaynak kodu, alım satım algoritmaları ve dahili ayarlar dahil geliştiricinin fikrî mülkiyeti açıklanmadan çalışmalarının sonuçlarını bağımsız olarak denemelerini sağlar.</p></div></details>
-<details name="faq-about-project"><summary><span><span class="protected-name">FMB</span>'ye hangi koşullarda katılabilirim?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Katılım serbesttir ve katılım ücreti, abonelik ücreti veya proje geliştiricisine başka bir doğrudan ödeme gerektirmez.</p><p>İlke basittir: Kullandığınız sistem olumlu mali sonuç doğurursa geliştirici yeni kârın %30'unu alır.</p><p>Aracı kurum, ödemeleri High-Water Mark ilkesine göre otomatik olarak hesaplar. Önceki işlem zararlarının telafisi yeniden ücret doğurmaz.</p></div></details>
-<details name="faq-about-project"><summary><span>İşlem yapmaya başlamak için ne kadar para gerekir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Asgari işlem depozitosu 200 ABD dolarıdır.</p><p>Geliştirici, ek yedek sermaye bulundurmanızı önemle tavsiye eder. Standart çarpan 1 olduğunda önerilen yedek, işlem depozitosunun %100'üdür. Çok istisnai durumlarda biraz daha yüksek bir tutar gerekebilir.</p><p>Önerilen yedek, kopyalama çarpanıyla doğru orantılıdır. Örneğin <span class="protected-name" data-money-keep>200 ABD doları</span> depozito için:</p><ul><li>Çarpan 0,5 — <span class="protected-name" data-money-keep>100 ABD doları</span> yedek.</li><li>Çarpan 1 — <span class="protected-name" data-money-keep>200 ABD doları</span> yedek.</li><li>Çarpan 2 — <span class="protected-name" data-money-keep>400 ABD doları</span> yedek.</li></ul><p>Katıldığınız sırada robotun işlem hesabında yedek sermaye kullanılıyorsa yeni katılımcıların asgari depozitosu daha yüksek olabilir.</p><p>Kendi yedeğinizi ayırmanız önemle tavsiye edilir, ancak katılım şartı değildir. Yedeği ayırıp ayırmayacağınıza ve nasıl kullanacağınıza kendiniz karar verirsiniz.</p></div></details>
-<details name="faq-about-project"><summary><span>Param nerede tutulur ve kim yönetir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Tüm para <span class="protected-name">Markets4you</span>'daki kişisel hesaplarınızda kalır. Geliştiriciye para göndermeniz gerekmez.</p><p>Alım satım algoritması yalnızca geliştiricinin kendi hesabında işlem yapar. Bu işlemler, aracı kurumun işlem kopyalama sistemi aracılığıyla sizin işlem hesabınızda tekrarlanır.</p><p>Sermaye yönetimi, işlem yükünün belirlenmesi, risk kontrolü ve yedek fonların zamanında kullanımı sizin sorumluluğunuzdadır.</p><p>Geliştiricinin kişisel işlem hesaplarınıza veya paranıza erişimi yoktur.</p><p>Hesap hizmetlerini, emirlerin gerçekleşmesini ve finansal işlemleri aracı kurum yürütür. Proje sahibi aracı kurumu temsil etmez veya onun adına karar vermez.</p></div></details>
-<details name="faq-about-project"><summary><span>Kendim işlem yapmak zorunda mıyım?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Hayır. Tüm işlemler aracı kurum tarafından otomatik olarak kopyalanır.</p><p>Piyasayı analiz etmeniz, işlem açıp kapatmanız, robotu kurmanız veya bilgisayarı sürekli açık tutmanız gerekmez.</p></div></details>
-<details name="faq-about-project"><summary><span><span class="protected-name">FMB</span> işlem robotu nasıl çalışır?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">Fast Money Bot</span> otomatik çalışır. Pozisyonlar geliştiricinin algoritmasına göre açılır, yönetilir ve kapatılır.</p><p>Sistem trend yönünde, trende karşı ve dengeleme olmak üzere üç işlem sepetini birleştirir ve geliştiricinin sekiz özgün işlevini içerir.</p><p>Yalnızca <span class="protected-name">EUR/USD</span> döviz çiftinde işlem yapılır.</p><p>Algoritmanın sonuçları kamuya açıktır ve bunları kendiniz inceleyebilirsiniz.</p></div></details>
-<details name="faq-about-project"><summary><span>Projenin geliştiricisiyle doğrudan iş birliği yapabilir miyim?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">Fast Money Bot</span>'un geliştiricisi, algoritmik ticaret ve çalışmalarının pratik uygulamaları konusunda ilgi çekici tekliflere açıktır.</p><p>Bireysel iş birliği için doğrudan <a href="mailto:support@vladimir1.com">support@vladimir1.com</a> adresinden iletişime geçin.</p></div></details>
+<details name="faq-about-project"><summary><span><span class="protected-name">Fast Money Bot</span> nedir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">Fast Money Bot</span> (<span class="protected-name">FMB</span>), ge­liş­ti­ri­ci­si­nin al­go­rit­mik alım sa­tı­ma duy­du­ğu ki­şi­sel il­gi­ye da­ya­nan ken­di pro­je­si­dir.</p><p>Ge­liş­ti­ri­ci, ken­di ih­ti­yaç­la­rı için alım sa­tım al­go­rit­ma­la­rı­nı ba­ğım­sız ola­rak ge­liş­ti­rir, test eder, kul­la­nır ve iyi­leş­ti­rir. Ken­di pa­ra­sıy­la ve ken­di çı­kar­la­rı doğ­rul­tu­sun­da iş­lem ya­par.</p><p>Pro­je­nin her­ke­se açık bö­lü­mü, ge­liş­ti­ri­ci­nin ba­şa­rı­la­rı­nı ser­gi­le­mek ve ay­nı il­gi­yi pay­la­şan ki­şi­le­re ça­lış­ma­la­rı­nın so­nuç­la­rı­nı ba­ğım­sız ola­rak de­ne­me im­kâ­nı sun­mak için oluş­tu­rul­muş­tur.</p></div></details>
+<details name="faq-about-project"><summary><span><span class="protected-name">Fast Money Bot</span>'u diğer projelerden ayıran nedir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">Fast Money Bot</span>’un te­mel far­kı pro­je fel­se­fe­si­dir:</p><ul><li>Pro­je, ka­tı­lım­cı sa­yı­sın­dan, ser­ma­ye­le­ri­nin bü­yük­lü­ğün­den, alı­nan üc­ret­ten ve be­lir­li bir ara­cı ku­rum­la iş bir­li­ğin­den ba­ğım­sız ola­rak var­lı­ğı­nı sür­dü­rür.</li><li>Ge­liş­ti­ri­ci ken­di pa­ra­sıy­la ve ken­di çı­kar­la­rı doğ­rul­tu­sun­da iş­lem ya­par.</li><li>Ge­liş­ti­ri­len çö­züm­le­rin ka­mu­ya gös­te­ril­me­si bil­gi­len­dir­me ve ta­nıt­ma amaç­lı­dır.</li><li>Ka­tıl­ma gi­ri­şi­mi yal­nız­ca il­gi­le­nen ki­şi­ler­den ge­lir.</li><li>Üc­ret al­mak, ge­liş­ti­ri­ci­nin uğ­ra­şı­nın bir yan so­nu­cu­dur ve pro­je­nin ku­ru­luş ama­cı de­ğil­dir.</li></ul></div></details>
+<details name="faq-about-project"><summary><span>Neden %30 oranında geliştirici ücreti öngörülüyor?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Ge­liş­ti­ri­ci üc­re­ti, ge­liş­ti­ri­ci­nin fik­rî eme­ği­nin so­nuç­la­rı­nı uy­gu­la­ma­da kul­la­na­bil­me im­kâ­nı kar­şı­lı­ğın­da ön­gö­rü­lür.</p><p>Su­nu­cu alt­ya­pı­sı, ya­zı­lım, ya­pay ze­kâ ve di­ğer tek­no­lo­ji hiz­met­le­ri­ne iliş­kin gi­der­ler da­hil pro­je­nin iş­le­me­ye de­vam et­me­si­ne ve ge­liş­me­si­ne kat­kı­da bu­lu­nur.</p><p>Üc­ret al­mak, ge­liş­ti­ri­ci­nin uğ­ra­şı­nın bir yan so­nu­cu­dur ve pro­je­nin ku­ru­luş ama­cı de­ğil­dir. Pro­je bu üc­re­tin alı­nıp alın­ma­ma­sın­dan ba­ğım­sız ola­rak var­lı­ğı­nı sür­dü­rür.</p></div></details>
+<details name="faq-about-project"><summary><span>İşlemler nasıl kopyalanır?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>İş­lem­ler, <span class="protected-name">Markets4you</span> ara­cı ku­ru­mu­nun <span class="protected-name">Share4you</span> sis­te­mi üze­rin­den kop­ya­la­nır.</p><p>Ro­bot ge­liş­ti­ri­ci­nin he­sa­bın­da iş­lem ya­par. Sis­tem, ser­ma­ye­ni­ze ve seç­ti­ği­niz kop­ya­la­ma çar­pa­nı­na gö­re iş­lem­le­ri oto­ma­tik ola­rak he­sa­bı­nı­za yan­sı­tır.</p><p>Kop­ya iş­lem sis­te­mi, ay­nı il­gi­yi pay­la­şan ki­şi­le­rin kay­nak ko­du, alım sa­tım al­go­rit­ma­la­rı ve da­hi­li ayar­lar da­hil ge­liş­ti­ri­ci­nin fik­rî mül­ki­ye­ti açık­lan­ma­dan ça­lış­ma­la­rı­nın so­nuç­la­rı­nı ba­ğım­sız ola­rak de­ne­me­le­ri­ni sağ­lar.</p></div></details>
+<details name="faq-about-project"><summary><span><span class="protected-name">FMB</span>'ye hangi koşullarda katılabilirim?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Ka­tı­lım ser­best­tir ve ka­tı­lım üc­re­ti, abo­ne­lik üc­re­ti ve­ya pro­je ge­liş­ti­ri­ci­si­ne baş­ka bir doğ­ru­dan öde­me ge­rek­tir­mez.</p><p>İl­ke ba­sit­tir: Kul­lan­dı­ğı­nız sis­tem olum­lu ma­li so­nuç do­ğu­rur­sa ge­liş­ti­ri­ci ye­ni kâ­rın %30'unu alır.</p><p>Ara­cı ku­rum, öde­me­le­ri High-Water Mark il­ke­si­ne gö­re oto­ma­tik ola­rak he­sap­lar. Ön­ce­ki iş­lem za­rar­la­rı­nın te­la­fi­si ye­ni­den üc­ret do­ğur­maz.</p></div></details>
+<details name="faq-about-project"><summary><span>İşlem yapmaya başlamak için ne kadar para gerekir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>As­ga­ri iş­lem de­po­zi­to­su 200 ABD do­la­rı­dır.</p><p>Ge­liş­ti­ri­ci, ek ye­dek ser­ma­ye bu­lun­dur­ma­nı­zı önem­le tav­si­ye eder. Stan­dart çar­pan 1 ol­du­ğun­da öne­ri­len ye­dek, iş­lem de­po­zi­to­su­nun %100'üdür. Çok is­tis­nai du­rum­lar­da bi­raz da­ha yük­sek bir tu­tar ge­re­ke­bi­lir.</p><p>Öne­ri­len ye­dek, kop­ya­la­ma çar­pa­nıy­la doğ­ru oran­tı­lı­dır. Ör­ne­ğin <span class="protected-name" data-money-keep>200 ABD doları</span> de­po­zi­to için:</p><ul><li>Çar­pan 0,5 — <span class="protected-name" data-money-keep>100 ABD doları</span> ye­dek.</li><li>Çar­pan 1 — <span class="protected-name" data-money-keep>200 ABD doları</span> ye­dek.</li><li>Çar­pan 2 — <span class="protected-name" data-money-keep>400 ABD doları</span> ye­dek.</li></ul><p>Ka­tıl­dı­ğı­nız sı­ra­da ro­bo­tun iş­lem he­sa­bın­da ye­dek ser­ma­ye kul­la­nı­lı­yor­sa ye­ni ka­tı­lım­cı­la­rın as­ga­ri de­po­zi­to­su da­ha yük­sek ola­bi­lir.</p><p>Ken­di ye­de­ği­ni­zi ayır­ma­nız önem­le tav­si­ye edi­lir, an­cak ka­tı­lım şar­tı de­ğil­dir. Ye­de­ği ayı­rıp ayır­ma­ya­ca­ğı­nı­za ve na­sıl kul­la­na­ca­ğı­nı­za ken­di­niz ka­rar ve­rir­si­niz.</p></div></details>
+<details name="faq-about-project"><summary><span>Param nerede tutulur ve kim yönetir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Tüm pa­ra <span class="protected-name">Markets4you</span>'da­ki ki­şi­sel he­sap­la­rı­nız­da ka­lır. Ge­liş­ti­ri­ci­ye pa­ra gön­der­me­niz ge­rek­mez.</p><p>Alım sa­tım al­go­rit­ma­sı yal­nız­ca ge­liş­ti­ri­ci­nin ken­di he­sa­bın­da iş­lem ya­par. Bu iş­lem­ler, ara­cı ku­ru­mun iş­lem kop­ya­la­ma sis­te­mi ara­cı­lı­ğıy­la si­zin iş­lem he­sa­bı­nız­da tek­rar­la­nır.</p><p>Ser­ma­ye yö­ne­ti­mi, iş­lem yü­kü­nün be­lir­len­me­si, risk kont­ro­lü ve ye­dek fon­la­rın za­ma­nın­da kul­la­nı­mı si­zin so­rum­lu­lu­ğu­nuz­da­dır.</p><p>Ge­liş­ti­ri­ci­nin ki­şi­sel iş­lem he­sap­la­rı­nı­za ve­ya pa­ra­nı­za eri­şi­mi yok­tur.</p><p>He­sap hiz­met­le­ri­ni, emir­le­rin ger­çek­leş­me­si­ni ve fi­nan­sal iş­lem­le­ri ara­cı ku­rum yü­rü­tür. Pro­je sa­hi­bi ara­cı ku­ru­mu tem­sil et­mez ve­ya onun adı­na ka­rar ver­mez.</p></div></details>
+<details name="faq-about-project"><summary><span>Kendim işlem yapmak zorunda mıyım?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Ha­yır. Tüm iş­lem­ler ara­cı ku­rum ta­ra­fın­dan oto­ma­tik ola­rak kop­ya­la­nır.</p><p>Pi­ya­sa­yı ana­liz et­me­niz, iş­lem açıp ka­pat­ma­nız, ro­bo­tu kur­ma­nız ve­ya bil­gi­sa­ya­rı sü­rek­li açık tut­ma­nız ge­rek­mez.</p></div></details>
+<details name="faq-about-project"><summary><span><span class="protected-name">FMB</span> işlem robotu nasıl çalışır?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">Fast Money Bot</span> oto­ma­tik ça­lı­şır. Po­zis­yon­lar ge­liş­ti­ri­ci­nin al­go­rit­ma­sı­na gö­re açı­lır, yö­ne­ti­lir ve ka­pa­tı­lır.</p><p>Sis­tem trend yö­nün­de, tren­de kar­şı ve den­ge­le­me ol­mak üze­re üç iş­lem se­pe­ti­ni bir­leş­ti­rir ve ge­liş­ti­ri­ci­nin se­kiz öz­gün iş­le­vi­ni içe­rir.</p><p>Yal­nız­ca <span class="protected-name">EUR/USD</span> dö­viz çif­tin­de iş­lem ya­pı­lır.</p><p>Al­go­rit­ma­nın so­nuç­la­rı ka­mu­ya açık­tır ve bun­la­rı ken­di­niz in­ce­le­ye­bi­lir­si­niz.</p></div></details>
+<details name="faq-about-project"><summary><span>Projenin geliştiricisiyle doğrudan iş birliği yapabilir miyim?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">Fast Money Bot</span>'un ge­liş­ti­ri­ci­si, al­go­rit­mik ti­ca­ret ve ça­lış­ma­la­rı­nın pra­tik uy­gu­la­ma­la­rı ko­nu­sun­da il­gi çe­ki­ci tek­lif­le­re açık­tır.</p><p>Bi­rey­sel iş bir­li­ği için doğ­ru­dan <a href="mailto:support@vladimir1.com">support@vladimir1.com</a> ad­re­sin­den ile­ti­şi­me ge­çin.</p></div></details>
 </div>
 </details>
 <details class="faq-topic" name="faq-topics"><summary><span>Bağlantı</span><span class="faq-arrow" aria-hidden="true">▶</span></summary>
 <div class="faq-questions">
-<details name="faq-connection"><summary><span><span class="protected-name">Fast Money Bot</span>’a nasıl bağlanırım?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Dört adımı tamamlayın: <span class="protected-name">Markets4you</span>’da kayıt olun, doğrulamayı tamamlayın, <span class="protected-name">Fast Money Bot</span>’un önemli bildirimlerini açın ve kopyalama kurallarını ayarlayın. Bağlandığınızda hesap otomatik olarak oluşturulur ve hesabınıza tercih ettiğiniz yöntemle para yatırabilirsiniz. Ayrıntılı adımlar web sitesindeki ve projenin <span class="protected-name">Telegram botundaki</span> “Bağlan” bölümünde yer alır.</p></div></details>
-<details name="faq-connection"><summary><span>Mevcut <span class="protected-name">Markets4you</span> hesabımı kullanabilir miyim?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Evet. <span class="protected-name">Markets4you</span>’da zaten bir müşteri paneliniz varsa yeniden kayıt olmanız gerekmez. Mevcut hesabınıza giriş yapın ve bağlantı adımlarını izleyin.</p></div></details>
-<details name="faq-connection"><summary><span>Başka bir aracı kurum üzerinden bağlanabilir miyim?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">Markets4you</span> ve <span class="protected-name">Share4you</span> kopyalama sistemi, <span class="protected-name">Fast Money Bot</span>’a standart bağlantı için teknik altyapı olarak seçilmiştir. Başka bir aracı kurumla çalışma olanağı proje sahibiyle bire bir iş birliği kapsamında değerlendirilebilir. Koşullar kişiye özel olarak kararlaştırılır.</p></div></details>
-<details name="faq-connection"><summary><span><span class="protected-name">Fast Money Bot</span>’ta hangi işlem hesabı kullanılır?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>İşlemleri kopyalamak için 1:2000 kaldıraçlı Cent Pro cent hesabı kullanılır. Gerekli hesap kopyalamaya bağlandığınızda otomatik olarak açılır. Cent hesabıyla <span class="protected-name" data-money-keep>200 ABD doları</span> yatırarak işlem yapmaya başlayabilirsiniz. Bu tutar işlem hesabında <span class="protected-name" data-money-keep>20.000 cent</span> olarak görünür.</p></div></details>
-<details name="faq-connection"><summary><span>Birden fazla işlem hesabı bağlayabilir miyim?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Evet. Tek <span class="protected-name">Markets4you</span> müşteri panelinden, her biri farklı yatırım tutarına ve kopyalama çarpanına sahip birden fazla işlem hesabı bağlayabilirsiniz. Her hesap için ayrı kopyalama kuralı oluşturulur ve önerilen rezerv sermaye ayrı ayrı hesaplanır.</p></div></details>
-<details name="faq-connection"><summary><span><span class="protected-name">Fast Money Bot</span>’un <span class="protected-name">Telegram botuna</span> bağlanmak zorunlu mu?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Botun temel işlevi, işlem sırasında rezerv sermayeye ihtiyaç duyulduğunda sizi zamanında bilgilendirmektir. Bu bildirimler agresif algoritma ayarları kullanıldığında özellikle önemlidir. Ülkenizde <span class="protected-name">Telegram</span> kullanılamıyorsa önemli bildirimleri başka bir yolla almak için <a href="mailto:support@vladimir1.com">support@vladimir1.com</a> adresine yazabilirsiniz.</p></div></details>
-<details name="faq-connection"><summary><span>Bağlantıdan sonra işlemler ne zaman başlar?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Kopyalama kuralını oluşturup işlem hesabına para yatırdığınızda işlemler otomatik olarak kopyalanmaya başlar. Yeni işlemler hemen görünmeyebilir. Robot ancak algoritmanın öngördüğü piyasa koşulları oluştuğunda pozisyon açar. Hafta içi günün 24 saati işlem yapılır (24/5).</p></div></details>
-<details name="faq-connection"><summary><span>Doğru şekilde bağlandığımı nasıl kontrol ederim?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">Markets4you</span> müşteri panelinde “Kopya İşlem” → “Kopyalama Kuralları” bölümünü açın. Oluşturduğunuz kural “Rule №…” adıyla listelenmelidir. Kuralın etkin olduğunu, <span class="protected-name">Fast Money Bot</span> liderine ait olduğunu ve doğru işlem hesabına bağlandığını kontrol edin.</p></div></details>
-<details name="faq-connection"><summary><span>Bağlantı sorunu yaşarsam kime başvurmalıyım?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Kayıt, işlem hesabına para yatırma ve kopyalama sisteminin teknik işleyişi için <span class="protected-name">Markets4you</span> destek ekibine başvurun. Doğrudan <span class="protected-name">Fast Money Bot</span> projesiyle ilgili sorular için <a href="mailto:support@vladimir1.com">support@vladimir1.com</a> adresine yazın.</p><p>Aracı kurum kendi hesap ve hizmetleriyle ilgili kararları verir.</p></div></details>
+<details name="faq-connection"><summary><span><span class="protected-name">Fast Money Bot</span>’a nasıl bağlanırım?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Dört adı­mı ta­mam­la­yın: <span class="protected-name">Markets4you</span>’da ka­yıt olun, doğ­ru­la­ma­yı ta­mam­la­yın, <span class="protected-name">Fast Money Bot</span>’un önem­li bil­di­rim­le­ri­ni açın ve kop­ya­la­ma ku­ral­la­rı­nı ayar­la­yın. Bağ­lan­dı­ğı­nız­da he­sap oto­ma­tik ola­rak oluş­tu­ru­lur ve he­sa­bı­nı­za ter­cih et­ti­ği­niz yön­tem­le pa­ra ya­tı­ra­bi­lir­si­niz. Ay­rın­tı­lı adım­lar web si­te­sin­de­ki ve pro­je­nin <span class="protected-name">Telegram botundaki</span> “Bağ­lan” bö­lü­mün­de yer alır.</p></div></details>
+<details name="faq-connection"><summary><span>Mevcut <span class="protected-name">Markets4you</span> hesabımı kullanabilir miyim?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Evet. <span class="protected-name">Markets4you</span>’da za­ten bir müş­te­ri pa­ne­li­niz var­sa ye­ni­den ka­yıt ol­ma­nız ge­rek­mez. Mev­cut he­sa­bı­nı­za gi­riş ya­pın ve bağ­lan­tı adım­la­rı­nı iz­le­yin.</p></div></details>
+<details name="faq-connection"><summary><span>Başka bir aracı kurum üzerinden bağlanabilir miyim?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">Markets4you</span> ve <span class="protected-name">Share4you</span> kop­ya­la­ma sis­te­mi, <span class="protected-name">Fast Money Bot</span>’a stan­dart bağ­lan­tı için tek­nik alt­ya­pı ola­rak se­çil­miş­tir. Baş­ka bir ara­cı ku­rum­la ça­lış­ma ola­na­ğı pro­je sa­hi­biy­le bi­re bir iş bir­li­ği kap­sa­mın­da de­ğer­len­di­ri­le­bi­lir. Ko­şul­lar ki­şi­ye özel ola­rak ka­rar­laş­tı­rı­lır.</p></div></details>
+<details name="faq-connection"><summary><span><span class="protected-name">Fast Money Bot</span>’ta hangi işlem hesabı kullanılır?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>İş­lem­le­ri kop­ya­la­mak için 1:2000 kal­dı­raç­lı Cent Pro cent he­sa­bı kul­la­nı­lır. Ge­rek­li he­sap kop­ya­la­ma­ya bağ­lan­dı­ğı­nız­da oto­ma­tik ola­rak açı­lır. Cent he­sa­bıy­la <span class="protected-name" data-money-keep>200 ABD doları</span> ya­tı­ra­rak iş­lem yap­ma­ya baş­la­ya­bi­lir­si­niz. Bu tu­tar iş­lem he­sa­bın­da <span class="protected-name" data-money-keep>20.000 cent</span> ola­rak gö­rü­nür.</p></div></details>
+<details name="faq-connection"><summary><span>Birden fazla işlem hesabı bağlayabilir miyim?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Evet. Tek <span class="protected-name">Markets4you</span> müş­te­ri pa­ne­lin­den, her bi­ri fark­lı ya­tı­rım tu­ta­rı­na ve kop­ya­la­ma çar­pa­nı­na sa­hip bir­den faz­la iş­lem he­sa­bı bağ­la­ya­bi­lir­si­niz. Her he­sap için ay­rı kop­ya­la­ma ku­ra­lı oluş­tu­ru­lur ve öne­ri­len re­zerv ser­ma­ye ay­rı ay­rı he­sap­la­nır.</p></div></details>
+<details name="faq-connection"><summary><span><span class="protected-name">Fast Money Bot</span>’un <span class="protected-name">Telegram botuna</span> bağlanmak zorunlu mu?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Bo­tun te­mel iş­le­vi, iş­lem sı­ra­sın­da re­zerv ser­ma­ye­ye ih­ti­yaç du­yul­du­ğun­da si­zi za­ma­nın­da bil­gi­len­dir­mek­tir. Bu bil­di­rim­ler ag­re­sif al­go­rit­ma ayar­la­rı kul­la­nıl­dı­ğın­da özel­lik­le önem­li­dir. Ül­ke­niz­de <span class="protected-name">Telegram</span> kul­la­nı­la­mı­yor­sa önem­li bil­di­rim­le­ri baş­ka bir yol­la al­mak için <a href="mailto:support@vladimir1.com">support@vladimir1.com</a> ad­re­si­ne ya­za­bi­lir­si­niz.</p></div></details>
+<details name="faq-connection"><summary><span>Bağlantıdan sonra işlemler ne zaman başlar?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Kop­ya­la­ma ku­ra­lı­nı oluş­tu­rup iş­lem he­sa­bı­na pa­ra ya­tır­dı­ğı­nız­da iş­lem­ler oto­ma­tik ola­rak kop­ya­lan­ma­ya baş­lar. Ye­ni iş­lem­ler he­men gö­rün­me­ye­bi­lir. Ro­bot an­cak al­go­rit­ma­nın ön­gör­dü­ğü pi­ya­sa ko­şul­la­rı oluş­tu­ğun­da po­zis­yon açar. Haf­ta içi gü­nün 24 sa­ati iş­lem ya­pı­lır (24/5).</p></div></details>
+<details name="faq-connection"><summary><span>Doğru şekilde bağlandığımı nasıl kontrol ederim?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">Markets4you</span> müş­te­ri pa­ne­lin­de “Kop­ya İş­lem” → “Kop­ya­la­ma Ku­ral­la­rı” bö­lü­mü­nü açın. Oluş­tur­du­ğu­nuz ku­ral “Ru­le №…” adıy­la lis­te­len­me­li­dir. Ku­ra­lın et­kin ol­du­ğu­nu, <span class="protected-name">Fast Money Bot</span> li­de­ri­ne ait ol­du­ğu­nu ve doğ­ru iş­lem he­sa­bı­na bağ­lan­dı­ğı­nı kont­rol edin.</p></div></details>
+<details name="faq-connection"><summary><span>Bağlantı sorunu yaşarsam kime başvurmalıyım?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Ka­yıt, iş­lem he­sa­bı­na pa­ra ya­tır­ma ve kop­ya­la­ma sis­te­mi­nin tek­nik iş­le­yi­şi için <span class="protected-name">Markets4you</span> des­tek eki­bi­ne baş­vu­run. Doğ­ru­dan <span class="protected-name">Fast Money Bot</span> pro­je­siy­le il­gi­li so­ru­lar için <a href="mailto:support@vladimir1.com">support@vladimir1.com</a> ad­re­si­ne ya­zın.</p><p>Ara­cı ku­rum ken­di he­sap ve hiz­met­le­riy­le il­gi­li ka­rar­la­rı ve­rir.</p></div></details>
 </div>
 </details>
 <details class="faq-topic" name="faq-topics"><summary><span>Kimlik ve adres doğrulaması</span><span class="faq-arrow" aria-hidden="true">▶</span></summary>
 <div class="faq-questions">
-<details name="faq-verification"><summary><span>Doğrulama nedir ve neden gereklidir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Doğrulama, <span class="protected-name">Markets4you</span>’nun yürürlükteki düzenleyici gerekliliklere uygun olarak müşterinin kimliğini ve ikamet adresini teyit etmesidir. Süreci aracı kurum doğrudan yürütür. <span class="protected-name">Fast Money Bot</span>’un proje sahibi belge incelemesine veya doğrulama kararına katılmaz.</p></div></details>
-<details name="faq-verification"><summary><span>Doğrulama için hangi belgeler gerekir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>İki belge gerekir: fotoğraf, soyadı, ad ve varsa baba adı içeren bir kimlik belgesi (pasaport, kimlik kartı, ikamet izni veya daimi ikamet hakkı belgesi gibi) ve soyadınızla adresinizi gösteren bir ikamet belgesi. İki belgenin de düzenlenmemiş görüntülerini gönderin. Aracı kurum bazı durumlarda ek belge veya bilgi isteyebilir.</p></div></details>
-<details name="faq-verification"><summary><span>İkamet adresini doğrulamak için hangi belgeler kullanılabilir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Pasaportun kayıtlı adresi gösteren sayfası, elektrik, su veya benzeri hizmet faturası, internet ya da telefon faturası, banka hesap özeti, konut kira sözleşmesi veya benzeri belgeler kullanılabilir. Belgede hem soyadınız hem ikamet adresiniz yer almalıdır.</p></div></details>
-<details name="faq-verification"><summary><span>Faturalar başkasının adına ise ne yapmalıyım?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>İkamet adresinizi gösteren bir konut kira sözleşmesi veya benzer bir belge sunabilirsiniz.</p></div></details>
-<details name="faq-verification"><summary><span>Yaşadığım adres pasaporttaki kayıtlı adresten farklıysa ne yapmalıyım?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Doğrulamada gerçekte nerede yaşadığınızı doğru şekilde bildirin ve bunu ilgili belgelerle kanıtlayın. Aracı kurum hangi adres belgelerinin kabul edileceğini belirler.</p></div></details>
-<details name="faq-verification"><summary><span>Kayıt listesinde ülkem yoksa ne yapmalıyım?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Kayıt sırasında ülkeniz listede yoksa listelenen ülkelerden size en yakın olanı seçin.</p></div></details>
-<details name="faq-verification"><summary><span>Doğrulama ne kadar sürer?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>İnceleme süresi ikamet ülkenize, sunduğunuz belgelere, doğrulama ekibinin iş yüküne ve ek kontrol gerekip gerekmediğine bağlıdır. Doğrulama sürelerini aracı kurum belirler. Proje sahibi bu süreleri belirlemez ve garanti etmez.</p></div></details>
-<details name="faq-verification"><summary><span>Aracı kurum belgelerimi reddederse ne yapmalıyım?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Müşteri panelinde ret gerekçesini okuyun ve belirtilen eksikleri giderin. Kalitesiz görseller, eksik veriler, kişisel bilgilerde tutarsızlık veya belgenin geçerlilik süresinin dolması ret nedeni olabilir. Gerekçe anlaşılmıyorsa <span class="protected-name">Markets4you</span> destek ekibine başvurun.</p></div></details>
-<details name="faq-verification"><summary><span>Belgelerimi <span class="protected-name">Fast Money Bot</span>’un proje sahibine göndermem gerekiyor mu?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Hayır. Tüm belgeler yalnızca <span class="protected-name">Markets4you</span>’nun resmî arayüzünden gönderilir. Proje sahibi kimlik belgesi, müşteri paneli şifresi veya onay kodu istemez.</p></div></details>
-<details name="faq-verification"><summary><span>Doğrulama konusunda kimden yardım alabilirim?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Belge kontrolü ve gereklilikleri için doğrudan <span class="protected-name">Markets4you</span> destek ekibine başvurun. Gerekirse <span class="protected-name">Fast Money Bot</span>’un <span class="protected-name">Telegram</span> destek bölümünden bir operatöre yazın. Proje sahibi bazı durumlarda ek kanalları kullanarak incelemeyi hızlandırmaya yardımcı olabilir. Bu yardım temsil, karar yetkisi veya çözüm garantisi anlamına gelmez.</p></div></details>
+<details name="faq-verification"><summary><span>Doğrulama nedir ve neden gereklidir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Doğ­ru­la­ma, <span class="protected-name">Markets4you</span>’nun yü­rür­lük­te­ki dü­zen­le­yi­ci ge­rek­li­lik­le­re uy­gun ola­rak müş­te­ri­nin kim­li­ği­ni ve ika­met ad­re­si­ni te­yit et­me­si­dir. Sü­re­ci ara­cı ku­rum doğ­ru­dan yü­rü­tür. <span class="protected-name">Fast Money Bot</span>’un pro­je sa­hi­bi bel­ge in­ce­le­me­si­ne ve­ya doğ­ru­la­ma ka­ra­rı­na ka­tıl­maz.</p></div></details>
+<details name="faq-verification"><summary><span>Doğrulama için hangi belgeler gerekir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>İki bel­ge ge­re­kir: fo­toğ­raf, so­ya­dı, ad ve var­sa ba­ba adı içe­ren bir kim­lik bel­ge­si (pa­sa­port, kim­lik kar­tı, ika­met iz­ni ve­ya da­imi ika­met hak­kı bel­ge­si gi­bi) ve so­ya­dı­nız­la ad­re­si­ni­zi gös­te­ren bir ika­met bel­ge­si. İki bel­ge­nin de dü­zen­len­me­miş gö­rün­tü­le­ri­ni gön­de­rin. Ara­cı ku­rum ba­zı du­rum­lar­da ek bel­ge ve­ya bil­gi is­te­ye­bi­lir.</p></div></details>
+<details name="faq-verification"><summary><span>İkamet adresini doğrulamak için hangi belgeler kullanılabilir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Pa­sa­por­tun ka­yıt­lı ad­re­si gös­te­ren say­fa­sı, elekt­rik, su ve­ya ben­ze­ri hiz­met fa­tu­ra­sı, in­ter­net ya da te­le­fon fa­tu­ra­sı, ban­ka he­sap öze­ti, ko­nut ki­ra söz­leş­me­si ve­ya ben­ze­ri bel­ge­ler kul­la­nı­la­bi­lir. Bel­ge­de hem so­ya­dı­nız hem ika­met ad­re­si­niz yer al­ma­lı­dır.</p></div></details>
+<details name="faq-verification"><summary><span>Faturalar başkasının adına ise ne yapmalıyım?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>İka­met ad­re­si­ni­zi gös­te­ren bir ko­nut ki­ra söz­leş­me­si ve­ya ben­zer bir bel­ge su­na­bi­lir­si­niz.</p></div></details>
+<details name="faq-verification"><summary><span>Yaşadığım adres pasaporttaki kayıtlı adresten farklıysa ne yapmalıyım?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Doğ­ru­la­ma­da ger­çek­te ne­re­de ya­şa­dı­ğı­nı­zı doğ­ru şe­kil­de bil­di­rin ve bu­nu il­gi­li bel­ge­ler­le ka­nıt­la­yın. Ara­cı ku­rum han­gi ad­res bel­ge­le­ri­nin ka­bul edi­le­ce­ği­ni be­lir­ler.</p></div></details>
+<details name="faq-verification"><summary><span>Kayıt listesinde ülkem yoksa ne yapmalıyım?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Ka­yıt sı­ra­sın­da ül­ke­niz lis­te­de yok­sa lis­te­le­nen ül­ke­ler­den si­ze en ya­kın ola­nı se­çin.</p></div></details>
+<details name="faq-verification"><summary><span>Doğrulama ne kadar sürer?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>İn­ce­le­me sü­re­si ika­met ül­ke­ni­ze, sun­du­ğu­nuz bel­ge­le­re, doğ­ru­la­ma eki­bi­nin iş yü­kü­ne ve ek kont­rol ge­re­kip ge­rek­me­di­ği­ne bağ­lı­dır. Doğ­ru­la­ma sü­re­le­ri­ni ara­cı ku­rum be­lir­ler. Pro­je sa­hi­bi bu sü­re­le­ri be­lir­le­mez ve ga­ran­ti et­mez.</p></div></details>
+<details name="faq-verification"><summary><span>Aracı kurum belgelerimi reddederse ne yapmalıyım?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Müş­te­ri pa­ne­lin­de ret ge­rek­çe­si­ni oku­yun ve be­lir­ti­len ek­sik­le­ri gi­de­rin. Ka­li­te­siz gör­sel­ler, ek­sik ve­ri­ler, ki­şi­sel bil­gi­ler­de tu­tar­sız­lık ve­ya bel­ge­nin ge­çer­li­lik sü­re­si­nin dol­ma­sı ret ne­de­ni ola­bi­lir. Ge­rek­çe an­la­şıl­mı­yor­sa <span class="protected-name">Markets4you</span> des­tek eki­bi­ne baş­vu­run.</p></div></details>
+<details name="faq-verification"><summary><span>Belgelerimi <span class="protected-name">Fast Money Bot</span>’un proje sahibine göndermem gerekiyor mu?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Ha­yır. Tüm bel­ge­ler yal­nız­ca <span class="protected-name">Markets4you</span>’nun res­mî ara­yü­zün­den gön­de­ri­lir. Pro­je sa­hi­bi kim­lik bel­ge­si, müş­te­ri pa­ne­li şif­re­si ve­ya onay ko­du is­te­mez.</p></div></details>
+<details name="faq-verification"><summary><span>Doğrulama konusunda kimden yardım alabilirim?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Bel­ge kont­ro­lü ve ge­rek­li­lik­le­ri için doğ­ru­dan <span class="protected-name">Markets4you</span> des­tek eki­bi­ne baş­vu­run. Ge­re­kir­se <span class="protected-name">Fast Money Bot</span>’un <span class="protected-name">Telegram</span> des­tek bö­lü­mün­den bir ope­ra­tö­re ya­zın. Pro­je sa­hi­bi ba­zı du­rum­lar­da ek ka­nal­la­rı kul­la­na­rak in­ce­le­me­yi hız­lan­dır­ma­ya yar­dım­cı ola­bi­lir. Bu yar­dım tem­sil, ka­rar yet­ki­si ve­ya çö­züm ga­ran­ti­si an­la­mı­na gel­mez.</p></div></details>
 </div>
 </details>
 <details class="faq-topic" name="faq-topics"><summary><span>İşlem sonuçları</span><span class="faq-arrow" aria-hidden="true">▶</span></summary>
 <div class="faq-questions">
-<details name="faq-trading-results"><summary><span><span class="protected-name">Fast Money Bot</span>’un işlem sonuçlarını nereden görebilirim?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">Fast Money Bot</span>’un işlem sonuçları herkese açıktır. Sonuçları iki kaynaktan inceleyebilirsiniz: <span class="protected-name">MyFxBook</span> işlem istatistiklerini, işlem geçmişini, getirileri ve düşüşleri gösterir; <span class="protected-name">YouTube</span> robotun çalışmasını canlı yayınlar. Her ikisi de <span class="protected-name">Fast Money Bot</span>’un <span class="protected-name">Telegram botundaki</span> “İzleme” bölümünde yer alır.</p></div></details>
-<details name="faq-trading-results"><summary><span><span class="protected-name">Fast Money Bot</span> ne kadar getiri sağlıyor?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Güncel getiri verilerini <span class="protected-name">MyFxBook</span> üzerinden inceleyebilirsiniz. Gerçekleşen getiri piyasa koşullarına, işlem yoğunluğuna ve incelenen dönemin uzunluğuna bağlıdır. Proje sahibi sabit getiri belirlemez ve kâr garanti etmez.</p></div></details>
-<details name="faq-trading-results"><summary><span>İşlem robotunu gerçek zamanlı izleyebilir miyim?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Evet. <span class="protected-name">YouTube</span>’da <span class="protected-name">Fast Money Bot</span>’un çalıştığı <span class="protected-name">MetaTrader 4</span> terminali canlı yayınlanır. Pozisyonların açılmasını, yönetimini ve kapanmasını, hesabın güncel durumunu ve finansal göstergelerdeki değişimleri kasıtlı bir yayın gecikmesi olmadan izleyebilirsiniz.</p></div></details>
-<details name="faq-trading-results"><summary><span>İşlem geçmişi hangi dönemi kapsıyor?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">MyFxBook</span>, algoritmanın Ekim 2026’dan itibaren yaptığı gerçek işlemlerin geçmişini gösterir. <span class="protected-name">Fast Money Bot</span> stratejisinin agresif sürümü 1 Aralık 2026’dan beri aynı hesapta çalışmaktadır.</p></div></details>
-<details name="faq-trading-results"><summary><span>Ön finansal hesaplamalarda hangi getiri kullanılabilir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Yeni stratejinin geçmiş verilerle yapılan testlerine dayanarak tahmini hesaplarda kopyalama çarpanı 1 için aylık %15 getiri kullanılır. Bu oran aracı kurum işlem maliyetlerini kapsar, ancak proje sahibinin ücretini kapsamaz. Bu hesaplama bir referanstır ve getiri garantisi değildir.</p></div></details>
-<details name="faq-trading-results"><summary><span>Proje sahibinin ücretinden sonra potansiyel kâr nasıl hesaplanır?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Kopyalama çarpanı 1 ve tahmini aylık %15 getiriyle varsayımsal örnek: <span class="protected-name" data-money-keep>1.000 ABD doları</span> yatırımla <span class="protected-name" data-money-keep>150 dolar</span> işlem kârı elde edilir. Proje sahibinin %30 ücreti 45 dolardır ve geriye <span class="protected-name" data-money-keep>105 dolar</span> kalır.</p><p>Kârın tamamı High-Water Mark ilkesine göre yeni kâr sayılırsa bu, yatırılan tutarın tahmini %10,5’idir. İşlem hesabı dışında tutulan rezerv hesaba katılmaz.</p><p>Bu hesaplama, katılımcının bireysel vergi yükümlülüklerini hesaba katmaz.</p></div></details>
-<details name="faq-trading-results"><summary><span>Hesabımın sonuçları neden robotunkinden farklı olabilir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Farklılıklar yatırılan tutardan, kopyalama çarpanından, kopyalamaya bağlanma zamanından, para yatırma ve çekme işlemlerinden ve proje sahibinin ücretinden kaynaklanabilir. Her katılımcının hesap sonucu ayrı değerlendirilmelidir.</p></div></details>
-<details name="faq-trading-results"><summary><span>İşlem sırasında neden düşüş oluşur?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Açık pozisyon varken piyasa fiyatlarının değişmesi doğal olarak düşüşe yol açabilir. <span class="protected-name">Fast Money Bot</span> agresif ayarlar kullanır ve bazı dönemlerde açık pozisyonların geçici zararı ciddi boyutlara ulaşabilir.</p><p>Algoritmayı değerlendirirken getiriyle birlikte düşüşün derinliğine, süresine ve toparlanmasına bakın. Hızlı toparlanma değişen piyasa koşullarına uyumun göstergesi olabilir. Bu verileri <span class="protected-name">MyFxBook</span> üzerinden inceleyebilirsiniz.</p></div></details>
-<details name="faq-trading-results"><summary><span>Geçmiş sonuçlar gelecekte kârı garanti eder mi?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Hayır. Geçmiş verilerdeki testler dâhil önceki sonuçlar gelecekte benzer sonuçları garanti etmez. Algoritmik işlemlerde sermayenin bir kısmını veya tamamını kaybetme riski vardır.</p></div></details>
+<details name="faq-trading-results"><summary><span><span class="protected-name">Fast Money Bot</span>’un işlem sonuçlarını nereden görebilirim?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">Fast Money Bot</span>’un iş­lem so­nuç­la­rı her­ke­se açık­tır. So­nuç­la­rı iki kay­nak­tan in­ce­le­ye­bi­lir­si­niz: <span class="protected-name">MyFxBook</span> iş­lem is­ta­tis­tik­le­ri­ni, iş­lem geç­mi­şi­ni, ge­ti­ri­le­ri ve dü­şüş­le­ri gös­te­rir; <span class="protected-name">YouTube</span> ro­bo­tun ça­lış­ma­sı­nı can­lı ya­yın­lar. Her iki­si de <span class="protected-name">Fast Money Bot</span>’un <span class="protected-name">Telegram botundaki</span> “İz­le­me” bö­lü­mün­de yer alır.</p></div></details>
+<details name="faq-trading-results"><summary><span><span class="protected-name">Fast Money Bot</span> ne kadar getiri sağlıyor?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Gün­cel ge­ti­ri ve­ri­le­ri­ni <span class="protected-name">MyFxBook</span> üze­rin­den in­ce­le­ye­bi­lir­si­niz. Ger­çek­le­şen ge­ti­ri pi­ya­sa ko­şul­la­rı­na, iş­lem yo­ğun­lu­ğu­na ve in­ce­le­nen dö­ne­min uzun­lu­ğu­na bağ­lı­dır. Pro­je sa­hi­bi sa­bit ge­ti­ri be­lir­le­mez ve kâr ga­ran­ti et­mez.</p></div></details>
+<details name="faq-trading-results"><summary><span>İşlem robotunu gerçek zamanlı izleyebilir miyim?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Evet. <span class="protected-name">YouTube</span>’da <span class="protected-name">Fast Money Bot</span>’un ça­lış­tı­ğı <span class="protected-name">MetaTrader 4</span> ter­mi­na­li can­lı ya­yın­la­nır. Po­zis­yon­la­rın açıl­ma­sı­nı, yö­ne­ti­mi­ni ve ka­pan­ma­sı­nı, he­sa­bın gün­cel du­ru­mu­nu ve fi­nan­sal gös­ter­ge­ler­de­ki de­ği­şim­le­ri ka­sıt­lı bir ya­yın ge­cik­me­si ol­ma­dan iz­le­ye­bi­lir­si­niz.</p></div></details>
+<details name="faq-trading-results"><summary><span>İşlem geçmişi hangi dönemi kapsıyor?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">MyFxBook</span>, al­go­rit­ma­nın Ekim 2026’dan iti­ba­ren yap­tı­ğı ger­çek iş­lem­le­rin geç­mi­şi­ni gös­te­rir. <span class="protected-name">Fast Money Bot</span> st­ra­te­ji­si­nin ag­re­sif sü­rü­mü 1 Ara­lık 2026’dan be­ri ay­nı he­sap­ta ça­lış­mak­ta­dır.</p></div></details>
+<details name="faq-trading-results"><summary><span>Ön finansal hesaplamalarda hangi getiri kullanılabilir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Ye­ni st­ra­te­ji­nin geç­miş ve­ri­ler­le ya­pı­lan test­le­ri­ne da­ya­na­rak tah­mi­ni he­sap­lar­da kop­ya­la­ma çar­pa­nı 1 için ay­lık %15 ge­ti­ri kul­la­nı­lır. Bu oran ara­cı ku­rum iş­lem ma­li­yet­le­ri­ni kap­sar, an­cak pro­je sa­hi­bi­nin üc­re­ti­ni kap­sa­maz. Bu he­sap­la­ma bir re­fe­rans­tır ve ge­ti­ri ga­ran­ti­si de­ğil­dir.</p></div></details>
+<details name="faq-trading-results"><summary><span>Proje sahibinin ücretinden sonra potansiyel kâr nasıl hesaplanır?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Kop­ya­la­ma çar­pa­nı 1 ve tah­mi­ni ay­lık %15 ge­ti­riy­le var­sa­yım­sal ör­nek: <span class="protected-name" data-money-keep>1.000 ABD doları</span> ya­tı­rım­la <span class="protected-name" data-money-keep>150 dolar</span> iş­lem kâ­rı el­de edi­lir. Pro­je sa­hi­bi­nin %30 üc­re­ti 45 do­lar­dır ve ge­ri­ye <span class="protected-name" data-money-keep>105 dolar</span> ka­lır.</p><p>Kâ­rın ta­ma­mı High-Water Mark il­ke­si­ne gö­re ye­ni kâr sa­yı­lır­sa bu, ya­tı­rı­lan tu­ta­rın tah­mi­ni %10,5’idir. İş­lem he­sa­bı dı­şın­da tu­tu­lan re­zerv he­sa­ba ka­tıl­maz.</p><p>Bu he­sap­la­ma, ka­tı­lım­cı­nın bi­rey­sel ver­gi yü­küm­lü­lük­le­ri­ni he­sa­ba kat­maz.</p></div></details>
+<details name="faq-trading-results"><summary><span>Hesabımın sonuçları neden robotunkinden farklı olabilir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Fark­lı­lık­lar ya­tı­rı­lan tu­tar­dan, kop­ya­la­ma çar­pa­nın­dan, kop­ya­la­ma­ya bağ­lan­ma za­ma­nın­dan, pa­ra ya­tır­ma ve çek­me iş­lem­le­rin­den ve pro­je sa­hi­bi­nin üc­re­tin­den kay­nak­la­na­bi­lir. Her ka­tı­lım­cı­nın he­sap so­nu­cu ay­rı de­ğer­len­di­ril­me­li­dir.</p></div></details>
+<details name="faq-trading-results"><summary><span>İşlem sırasında neden düşüş oluşur?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Açık po­zis­yon var­ken pi­ya­sa fi­yat­la­rı­nın de­ğiş­me­si do­ğal ola­rak dü­şü­şe yol aça­bi­lir. <span class="protected-name">Fast Money Bot</span> ag­re­sif ayar­lar kul­la­nır ve ba­zı dö­nem­ler­de açık po­zis­yon­la­rın ge­çi­ci za­ra­rı cid­di bo­yut­la­ra ula­şa­bi­lir.</p><p>Al­go­rit­ma­yı de­ğer­len­di­rir­ken ge­ti­riy­le bir­lik­te dü­şü­şün de­rin­li­ği­ne, sü­re­si­ne ve to­par­lan­ma­sı­na ba­kın. Hız­lı to­par­lan­ma de­ği­şen pi­ya­sa ko­şul­la­rı­na uyu­mun gös­ter­ge­si ola­bi­lir. Bu ve­ri­le­ri <span class="protected-name">MyFxBook</span> üze­rin­den in­ce­le­ye­bi­lir­si­niz.</p></div></details>
+<details name="faq-trading-results"><summary><span>Geçmiş sonuçlar gelecekte kârı garanti eder mi?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Ha­yır. Geç­miş ve­ri­ler­de­ki test­ler dâ­hil ön­ce­ki so­nuç­lar ge­le­cek­te ben­zer so­nuç­la­rı ga­ran­ti et­mez. Al­go­rit­mik iş­lem­ler­de ser­ma­ye­nin bir kıs­mı­nı ve­ya ta­ma­mı­nı kay­bet­me ris­ki var­dır.</p></div></details>
 </div>
 </details>
 <details class="faq-topic" name="faq-topics"><summary><span>Rezerv sermaye</span><span class="faq-arrow" aria-hidden="true">▶</span></summary>
 <div class="faq-questions">
-<details name="faq-reserve-capital"><summary><span>Rezerv sermaye nedir ve ne işe yarar?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Rezerv sermaye, yüksek oynaklık dönemlerinde algoritmanın çalışmasını desteklemek için ayrılan ek paradır. Piyasa uzun süre tek yönde hareket ederse trend karşıtı sepet açık pozisyon sayısını ve hacmini artırabilir. Rezerv aktarımı serbest marjı artırır ve yeterli marj varsa algoritmanın çalışmasını sürdürmesini sağlar.</p></div></details>
-<details name="faq-reserve-capital"><summary><span>Rezerv sermaye zorunlu mu?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">Fast Money Bot</span>’a bağlanmak için zorunlu değildir. Agresif ayarlar nedeniyle proje sahibi rezervin önceden hazırlanmasını şiddetle tavsiye eder. Rezerv olmaması, yetersiz marj nedeniyle pozisyonların zorla kapatılma riskini önemli ölçüde artırır.</p></div></details>
-<details name="faq-reserve-capital"><summary><span>Gerekli rezerv sermaye nasıl hesaplanır?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Önerilen rezerv yatırılan tutara ve kopyalama çarpanına bağlıdır. Çarpan 1 ise rezerv tutarın %100’üdür ve çarpanla orantılı değişir.</p><p><span class="protected-name" data-money-keep>1.000 ABD doları</span> yatırım için 0,5; 1; 1,5 ve 2 çarpanları sırasıyla 500, 1.000, 1.500 ve <span class="protected-name" data-money-keep>2.000 dolar</span> rezerv gerektirir. Çok istisnai durumlarda daha fazlası gerekebilir.</p></div></details>
-<details name="faq-reserve-capital"><summary><span>Rezerv sermayeyi nerede tutmak daha iyi?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Proje sahibi rezervi <span class="protected-name">Markets4you</span> müşteri panelinde kopyalamaya bağlı olmayan ayrı bir hesapta tutmayı önerir. Böylece kendi hesaplarınız arasında iç transferle ana hesaba hızla para aktarabilirsiniz. Zamanında aktarım yapabildiğiniz sürece rezervi banka hesabında, banka kartında veya başka erişilebilir bir şekilde de tutabilirsiniz.</p></div></details>
-<details name="faq-reserve-capital"><summary><span>Rezerv sermaye ne zaman kullanılmalı?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Proje sahibi, işlem hesabınızdaki güncel düşüş %50’ye ulaştığında rezervi kullanmayı önerir. Örneğin <span class="protected-name" data-money-keep>1.000 ABD doları</span> bakiye (Balance) ve <span class="protected-name" data-money-keep>500 dolar</span> öz kaynak (Equity) %50 düşüş anlamına gelir. Bu düzeyde ayrılan rezervin tamamının hesaba aktarılması önerilir.</p></div></details>
-<details name="faq-reserve-capital"><summary><span>Rezervi ne zaman kullanacağımı ve geri çekeceğimi nasıl öğrenirim?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">Fast Money Bot</span>’un <span class="protected-name">Telegram botu</span>, rezerve ihtiyaç duyulduğunda ve trend karşıtı sepet kapanıp yatırılan rezerv çekilebilir hâle geldiğinde bildirim gönderir. Bildirimler robotun kendi hesabına dayanır. İşlem yükünüz ve finansal göstergeleriniz farklı olabileceğinden kendi hesabınızı ayrıca takip etmelisiniz.</p></div></details>
-<details name="faq-reserve-capital"><summary><span>Rezerv sermayeyi işlem hesabına nasıl aktarırım?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Rezerv ayrı bir <span class="protected-name">Markets4you</span> hesabındaysa müşteri panelindeki iç transfer özelliğini kullanın. Rezerv hesabını kaynak, ana işlem hesabını alıcı olarak seçin ve gereken tutarı aktarın. Rezerv aracı kurum dışında tutuluyorsa uygun bir para yatırma yöntemini kullanın.</p></div></details>
-<details name="faq-reserve-capital"><summary><span>Daha önce aktarılan rezerv sermaye ne zaman çekilebilir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Ek aktarımı gerektiren trend karşıtı sepet kapanana kadar rezervin işlem hesabında tutulması önerilir. Sepetin kapanması ve paranın ayrı hesaba geri aktarılabilmesi <span class="protected-name">Telegram botu</span> üzerinden bildirilir.</p><p>Çekim, aracı kurumun geçerli kurallarına tabidir. Kopyalama süresince rezervi erişilebilir tutmanız önerilir.</p></div></details>
-<details name="faq-reserve-capital"><summary><span>Yatırılan tutar büyüdükçe rezerv de artırılmalı mı?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Evet. Kârı yeniden yatırıma eklediğinizde önerilen rezervi aynı oranda artırın.</p><p>Örneğin çarpan 1 iken başlangıçtaki <span class="protected-name" data-money-keep>200 ABD doları</span> 300 dolara çıkarsa önerilen rezerv de 300 dolara çıkar. Alternatif olarak kârı düzenli çekerek başlangıçtaki yatırım ve rezerv tutarını koruyabilirsiniz.</p></div></details>
-<details name="faq-reserve-capital"><summary><span>Rezerv sermaye paranın güvende olmasını garanti eder mi?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Hayır. Rezerv, işlem riskini yönetmeye yardımcı ek bir araçtır. Zamanında kullanılması pozisyonların marjını artırır, ancak yeni düşüşleri veya özellikle hesapta yeterli para yoksa kısmi ya da tam kaybı engellemez.</p></div></details>
+<details name="faq-reserve-capital"><summary><span>Rezerv sermaye nedir ve ne işe yarar?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Re­zerv ser­ma­ye, yük­sek oy­nak­lık dö­nem­le­rin­de al­go­rit­ma­nın ça­lış­ma­sı­nı des­tek­le­mek için ay­rı­lan ek pa­ra­dır. Pi­ya­sa uzun sü­re tek yön­de ha­re­ket eder­se trend kar­şı­tı se­pet açık po­zis­yon sa­yı­sı­nı ve hac­mi­ni ar­tı­ra­bi­lir. Re­zerv ak­ta­rı­mı ser­best mar­jı ar­tı­rır ve ye­ter­li marj var­sa al­go­rit­ma­nın ça­lış­ma­sı­nı sür­dür­me­si­ni sağ­lar.</p></div></details>
+<details name="faq-reserve-capital"><summary><span>Rezerv sermaye zorunlu mu?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">Fast Money Bot</span>’a bağ­lan­mak için zo­run­lu de­ğil­dir. Ag­re­sif ayar­lar ne­de­niy­le pro­je sa­hi­bi re­zer­vin ön­ce­den ha­zır­lan­ma­sı­nı şid­det­le tav­si­ye eder. Re­zerv ol­ma­ma­sı, ye­ter­siz marj ne­de­niy­le po­zis­yon­la­rın zor­la ka­pa­tıl­ma ris­ki­ni önem­li öl­çü­de ar­tı­rır.</p></div></details>
+<details name="faq-reserve-capital"><summary><span>Gerekli rezerv sermaye nasıl hesaplanır?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Öne­ri­len re­zerv ya­tı­rı­lan tu­ta­ra ve kop­ya­la­ma çar­pa­nı­na bağ­lı­dır. Çar­pan 1 ise re­zerv tu­ta­rın %100’üdür ve çar­pan­la oran­tı­lı de­ği­şir.</p><p><span class="protected-name" data-money-keep>1.000 ABD doları</span> ya­tı­rım için 0,5; 1; 1,5 ve 2 çar­pan­la­rı sı­ra­sıy­la 500, 1.000, 1.500 ve <span class="protected-name" data-money-keep>2.000 dolar</span> re­zerv ge­rek­ti­rir. Çok is­tis­nai du­rum­lar­da da­ha faz­la­sı ge­re­ke­bi­lir.</p></div></details>
+<details name="faq-reserve-capital"><summary><span>Rezerv sermayeyi nerede tutmak daha iyi?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Pro­je sa­hi­bi re­zer­vi <span class="protected-name">Markets4you</span> müş­te­ri pa­ne­lin­de kop­ya­la­ma­ya bağ­lı ol­ma­yan ay­rı bir he­sap­ta tut­ma­yı öne­rir. Böy­le­ce ken­di he­sap­la­rı­nız ara­sın­da iç trans­fer­le ana he­sa­ba hız­la pa­ra ak­ta­ra­bi­lir­si­niz. Za­ma­nın­da ak­ta­rım ya­pa­bil­di­ği­niz sü­re­ce re­zer­vi ban­ka he­sa­bın­da, ban­ka kar­tın­da ve­ya baş­ka eri­şi­le­bi­lir bir şe­kil­de de tu­ta­bi­lir­si­niz.</p></div></details>
+<details name="faq-reserve-capital"><summary><span>Rezerv sermaye ne zaman kullanılmalı?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Pro­je sa­hi­bi, iş­lem he­sa­bı­nız­da­ki gün­cel dü­şüş %50’ye ulaş­tı­ğın­da re­zer­vi kul­lan­ma­yı öne­rir. Ör­ne­ğin <span class="protected-name" data-money-keep>1.000 ABD doları</span> ba­ki­ye (Ba­lan­ce) ve <span class="protected-name" data-money-keep>500 dolar</span> öz kay­nak (Equ­ity) %50 dü­şüş an­la­mı­na ge­lir. Bu dü­zey­de ay­rı­lan re­zer­vin ta­ma­mı­nın he­sa­ba ak­ta­rıl­ma­sı öne­ri­lir.</p></div></details>
+<details name="faq-reserve-capital"><summary><span>Rezervi ne zaman kullanacağımı ve geri çekeceğimi nasıl öğrenirim?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">Fast Money Bot</span>’un <span class="protected-name">Telegram botu</span>, re­zer­ve ih­ti­yaç du­yul­du­ğun­da ve trend kar­şı­tı se­pet ka­pa­nıp ya­tı­rı­lan re­zerv çe­ki­le­bi­lir hâ­le gel­di­ğin­de bil­di­rim gön­de­rir. Bil­di­rim­ler ro­bo­tun ken­di he­sa­bı­na da­ya­nır. İş­lem yü­kü­nüz ve fi­nan­sal gös­ter­ge­le­ri­niz fark­lı ola­bi­le­ce­ğin­den ken­di he­sa­bı­nı­zı ay­rı­ca ta­kip et­me­li­si­niz.</p></div></details>
+<details name="faq-reserve-capital"><summary><span>Rezerv sermayeyi işlem hesabına nasıl aktarırım?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Re­zerv ay­rı bir <span class="protected-name">Markets4you</span> he­sa­bın­day­sa müş­te­ri pa­ne­lin­de­ki iç trans­fer özel­li­ği­ni kul­la­nın. Re­zerv he­sa­bı­nı kay­nak, ana iş­lem he­sa­bı­nı alı­cı ola­rak se­çin ve ge­re­ken tu­ta­rı ak­ta­rın. Re­zerv ara­cı ku­rum dı­şın­da tu­tu­lu­yor­sa uy­gun bir pa­ra ya­tır­ma yön­te­mi­ni kul­la­nın.</p></div></details>
+<details name="faq-reserve-capital"><summary><span>Daha önce aktarılan rezerv sermaye ne zaman çekilebilir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Ek ak­ta­rı­mı ge­rek­ti­ren trend kar­şı­tı se­pet ka­pa­na­na ka­dar re­zer­vin iş­lem he­sa­bın­da tu­tul­ma­sı öne­ri­lir. Se­pe­tin ka­pan­ma­sı ve pa­ra­nın ay­rı he­sa­ba ge­ri ak­ta­rı­la­bil­me­si <span class="protected-name">Telegram botu</span> üze­rin­den bil­di­ri­lir.</p><p>Çe­kim, ara­cı ku­ru­mun ge­çer­li ku­ral­la­rı­na ta­bi­dir. Kop­ya­la­ma sü­re­sin­ce re­zer­vi eri­şi­le­bi­lir tut­ma­nız öne­ri­lir.</p></div></details>
+<details name="faq-reserve-capital"><summary><span>Yatırılan tutar büyüdükçe rezerv de artırılmalı mı?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Evet. Kâ­rı ye­ni­den ya­tı­rı­ma ek­le­di­ği­niz­de öne­ri­len re­zer­vi ay­nı oran­da ar­tı­rın.</p><p>Ör­ne­ğin çar­pan 1 iken baş­lan­gıç­ta­ki <span class="protected-name" data-money-keep>200 ABD doları</span> 300 do­la­ra çı­kar­sa öne­ri­len re­zerv de 300 do­la­ra çı­kar. Al­ter­na­tif ola­rak kâ­rı dü­zen­li çe­ke­rek baş­lan­gıç­ta­ki ya­tı­rım ve re­zerv tu­ta­rı­nı ko­ru­ya­bi­lir­si­niz.</p></div></details>
+<details name="faq-reserve-capital"><summary><span>Rezerv sermaye paranın güvende olmasını garanti eder mi?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Ha­yır. Re­zerv, iş­lem ris­ki­ni yö­net­me­ye yar­dım­cı ek bir araç­tır. Za­ma­nın­da kul­la­nıl­ma­sı po­zis­yon­la­rın mar­jı­nı ar­tı­rır, an­cak ye­ni dü­şüş­le­ri ve­ya özel­lik­le he­sap­ta ye­ter­li pa­ra yok­sa kıs­mi ya da tam kay­bı en­gel­le­mez.</p></div></details>
 </div>
 </details>
 <details class="faq-topic" name="faq-topics"><summary><span>Kopya işlem</span><span class="faq-arrow" aria-hidden="true">▶</span></summary>
 <div class="faq-questions">
-<details name="faq-copy-trading"><summary><span>Kopya işlem nedir ve nasıl çalışır?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Bir işlem hesabındaki işlemlerin başka hesaplara otomatik olarak kopyalanmasıdır. <span class="protected-name">Fast Money Bot</span>, <span class="protected-name">Markets4you</span> aracı kurumunun <span class="protected-name">Share4you</span> sistemini kullanır. Robot proje sahibinin hesabında işlem yapar; sistem bunları yatırılan tutara ve seçilen kopyalama çarpanına göre bağlı hesaplarda otomatik olarak tekrarlar.</p></div></details>
-<details name="faq-copy-trading"><summary><span>Kopyalama çarpanı nedir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Pozisyon hacmi liderin ve katılımcının yatırdığı tutarların oranına göre hesaplanır. Çarpan, bu hacmi artırıp azaltmaya yarar.</p><p>Liderin yatırımı <span class="protected-name" data-money-keep>1.000 ABD doları</span>, sizinki <span class="protected-name" data-money-keep>5.000 dolar</span> ise liderin 1 lotluk işlemi 0,5 çarpanda 2,5 lot, 1’de 5 lot, 1,5’te 7,5 lot, 2’de 10 lot olarak kopyalanır. <span class="protected-name">Fast Money Bot</span>’un temel çarpanı 1’dir; sahibinin öngördüğü yatırım ve hacim oranını korur. 1’in altı hesaplanan işlem yükünü azaltır, 1’in üstü artırır.</p></div></details>
-<details name="faq-copy-trading"><summary><span>Hangi kopyalama çarpanı önerilir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Standart bağlantı için proje sahibi 1 çarpanını önerir. Bu, algoritmanın temel ayarlarına ve yatırılan tutarların oranına uygundur. Kabul ettiğiniz işlem yüküne ve riske göre çarpanı azaltabilir veya artırabilirsiniz.</p></div></details>
-<details name="faq-copy-trading"><summary><span>Bağlandıktan sonra çarpanı değiştirebilir miyim?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Evet, bağlantıyı kesmeden istediğiniz zaman değiştirebilirsiniz. <span class="protected-name">Markets4you</span> müşteri panelinde “Kopya İşlem” → “Kopyalama Kuralları” bölümünü açın, ilgili kuralı seçin ve değeri değiştirin.</p><p>Değişiklik tavsiye edilmez, ancak karar sizindir. Bu ayar, büyük düşüşler dâhil tüm piyasa aşamalarında işlem yükünün hesabı nasıl etkilediğini bilen deneyimli katılımcılara yöneliktir. Çarpanı değiştirirseniz önerilen rezervi de yeniden değerlendirin.</p></div></details>
-<details name="faq-copy-trading"><summary><span>Otomatik işlem ölçeklendirmesi ne işe yarar?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Lider işlemlerini kapattıktan sonra sistemin katılımcı ile robotun yatırımları arasındaki oranı yeniden hesaplamasını sağlar. Böylece yatırımlar değişse de seçilen çarpan korunur. Bağlantı sırasında lider işlemleri kapandıktan sonra otomatik ölçeklendirmeyi etkinleştirmeniz önerilir.</p></div></details>
-<details name="faq-copy-trading"><summary><span>Bağlanırken zaten açık olan pozisyonları kopyalamalı mıyım?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Proje sahibi yalnızca yeni işlemlerin kopyalanmasını önerir. Açık pozisyonlar güncel piyasa fiyatından kopyalanır; bu fiyat robotun giriş fiyatından önemli ölçüde farklı olabilir ve zarara yol açabilir.</p></div></details>
-<details name="faq-copy-trading"><summary><span>Bağlandıktan sonra hesabımda neden pozisyon açılmıyor?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Robot hafta içi günün 24 saati çalışır; cumartesi ve pazar işlem yapmaz. İş günlerinde bile uygun piyasa koşulları oluşana kadar pozisyon açılmayabilir.</p><p>Birkaç saat işlem olmazsa hesabın fonlandığını ve kuralın etkin olduğunu kontrol edin. Her şey doğru olduğu hâlde kopyalama yapılmıyorsa <span class="protected-name">Markets4you</span> desteğine başvurun. Aracı kurumla iletişim için bir <span class="protected-name">FMB</span> operatöründen de yardım isteyebilirsiniz.</p></div></details>
-<details name="faq-copy-trading"><summary><span>Kopyalamayı istediğim zaman durdurabilir miyim?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Evet. Açık kopya pozisyonların tümü güncel piyasa fiyatlarından otomatik olarak kapatılır ve oluşan kâr ya da zarar gerçekleşir. Proje sahibi, pozisyon sonuçlarını değerlendirdikten sonra mümkün olduğunca az açık pozisyon varken bağlantıyı kesmenizi önerir.</p></div></details>
-<details name="faq-copy-trading"><summary><span>Bağlantıyı kestikten sonra tekrar bağlanabilir miyim?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Evet, yeniden bağlanma sayısında sınır yoktur. Kopyalamayı başlatmak için <span class="protected-name">Share4you</span> üzerinden robota yeniden bağlanın ve gerekli ayarları seçin. Geçerli ve doğrulanmış bir müşteri hesabı kullanıyorsanız tekrar kayıt ve doğrulama gerekmez.</p></div></details>
-<details name="faq-copy-trading"><summary><span>Kopyalamayı durdurmadan kâr çekilebilir mi?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Evet. <span class="protected-name">Markets4you</span> ayda iki kez cumartesiyi pazara bağlayan gece katılımcılarla liderler arasındaki hesaplaşmayı yapar.</p><p>Bu işlem tamamlandıktan sonra ve yeni işlem haftası başlamadan önce bağlantıyı kesmeden veya açık pozisyonları zorla kapatmadan kâr çekilebilir. İşlemin mümkün olup olmadığını ve çekilebilir tutarı müşteri panelinden kontrol edin.</p></div></details>
-<details name="faq-copy-trading"><summary><span>Proje sahibinin ücreti nasıl hesaplanır?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>High-Water Mark ilkesine göre sadece yeni kârın %30’u alınır. Hesap <span class="protected-name" data-money-keep>200 ABD doları</span> kâr ettikten sonra <span class="protected-name" data-money-keep>80 dolar</span> kaybederse bu 80 doların geri kazanılması yeniden ücret doğurmaz.</p><p>Ücret ancak önceki en yüksek finansal sonucun üzerindeki kârdan alınır. Aracı kurum hesaplamayı ve ödemeyi otomatik yapar.</p></div></details>
+<details name="faq-copy-trading"><summary><span>Kopya işlem nedir ve nasıl çalışır?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Bir iş­lem he­sa­bın­da­ki iş­lem­le­rin baş­ka he­sap­la­ra oto­ma­tik ola­rak kop­ya­lan­ma­sı­dır. <span class="protected-name">Fast Money Bot</span>, <span class="protected-name">Markets4you</span> ara­cı ku­ru­mu­nun <span class="protected-name">Share4you</span> sis­te­mi­ni kul­la­nır. Ro­bot pro­je sa­hi­bi­nin he­sa­bın­da iş­lem ya­par; sis­tem bun­la­rı ya­tı­rı­lan tu­ta­ra ve se­çi­len kop­ya­la­ma çar­pa­nı­na gö­re bağ­lı he­sap­lar­da oto­ma­tik ola­rak tek­rar­lar.</p></div></details>
+<details name="faq-copy-trading"><summary><span>Kopyalama çarpanı nedir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Po­zis­yon hac­mi li­de­rin ve ka­tı­lım­cı­nın ya­tır­dı­ğı tu­tar­la­rın ora­nı­na gö­re he­sap­la­nır. Çar­pan, bu hac­mi ar­tı­rıp azalt­ma­ya ya­rar.</p><p>Li­de­rin ya­tı­rı­mı <span class="protected-name" data-money-keep>1.000 ABD doları</span>, si­zin­ki <span class="protected-name" data-money-keep>5.000 dolar</span> ise li­de­rin 1 lot­luk iş­le­mi 0,5 çar­pan­da 2,5 lot, 1’de 5 lot, 1,5’te 7,5 lot, 2’de 10 lot ola­rak kop­ya­la­nır. <span class="protected-name">Fast Money Bot</span>’un te­mel çar­pa­nı 1’dir; sa­hi­bi­nin ön­gör­dü­ğü ya­tı­rım ve ha­cim ora­nı­nı ko­rur. 1’in al­tı he­sap­la­nan iş­lem yü­kü­nü azal­tır, 1’in üs­tü ar­tı­rır.</p></div></details>
+<details name="faq-copy-trading"><summary><span>Hangi kopyalama çarpanı önerilir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Stan­dart bağ­lan­tı için pro­je sa­hi­bi 1 çar­pa­nı­nı öne­rir. Bu, al­go­rit­ma­nın te­mel ayar­la­rı­na ve ya­tı­rı­lan tu­tar­la­rın ora­nı­na uy­gun­dur. Ka­bul et­ti­ği­niz iş­lem yü­kü­ne ve ris­ke gö­re çar­pa­nı azal­ta­bi­lir ve­ya ar­tı­ra­bi­lir­si­niz.</p></div></details>
+<details name="faq-copy-trading"><summary><span>Bağlandıktan sonra çarpanı değiştirebilir miyim?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Evet, bağ­lan­tı­yı kes­me­den is­te­di­ği­niz za­man de­ğiş­ti­re­bi­lir­si­niz. <span class="protected-name">Markets4you</span> müş­te­ri pa­ne­lin­de “Kop­ya İş­lem” → “Kop­ya­la­ma Ku­ral­la­rı” bö­lü­mü­nü açın, il­gi­li ku­ra­lı se­çin ve de­ğe­ri de­ğiş­ti­rin.</p><p>De­ği­şik­lik tav­si­ye edil­mez, an­cak ka­rar si­zin­dir. Bu ayar, bü­yük dü­şüş­ler dâ­hil tüm pi­ya­sa aşa­ma­la­rın­da iş­lem yü­kü­nün he­sa­bı na­sıl et­ki­le­di­ği­ni bi­len de­ne­yim­li ka­tı­lım­cı­la­ra yö­ne­lik­tir. Çar­pa­nı de­ğiş­ti­rir­se­niz öne­ri­len re­zer­vi de ye­ni­den de­ğer­len­di­rin.</p></div></details>
+<details name="faq-copy-trading"><summary><span>Otomatik işlem ölçeklendirmesi ne işe yarar?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Li­der iş­lem­le­ri­ni ka­pat­tık­tan son­ra sis­te­min ka­tı­lım­cı ile ro­bo­tun ya­tı­rım­la­rı ara­sın­da­ki ora­nı ye­ni­den he­sap­la­ma­sı­nı sağ­lar. Böy­le­ce ya­tı­rım­lar de­ğiş­se de se­çi­len çar­pan ko­ru­nur. Bağ­lan­tı sı­ra­sın­da li­der iş­lem­le­ri ka­pan­dık­tan son­ra oto­ma­tik öl­çek­len­dir­me­yi et­kin­leş­tir­me­niz öne­ri­lir.</p></div></details>
+<details name="faq-copy-trading"><summary><span>Bağlanırken zaten açık olan pozisyonları kopyalamalı mıyım?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Pro­je sa­hi­bi yal­nız­ca ye­ni iş­lem­le­rin kop­ya­lan­ma­sı­nı öne­rir. Açık po­zis­yon­lar gün­cel pi­ya­sa fi­ya­tın­dan kop­ya­la­nır; bu fi­yat ro­bo­tun gi­riş fi­ya­tın­dan önem­li öl­çü­de fark­lı ola­bi­lir ve za­ra­ra yol aça­bi­lir.</p></div></details>
+<details name="faq-copy-trading"><summary><span>Bağlandıktan sonra hesabımda neden pozisyon açılmıyor?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Ro­bot haf­ta içi gü­nün 24 sa­ati ça­lı­şır; cu­mar­te­si ve pa­zar iş­lem yap­maz. İş gün­le­rin­de bi­le uy­gun pi­ya­sa ko­şul­la­rı olu­şa­na ka­dar po­zis­yon açıl­ma­ya­bi­lir.</p><p>Bir­kaç sa­at iş­lem ol­maz­sa he­sa­bın fon­lan­dı­ğı­nı ve ku­ra­lın et­kin ol­du­ğu­nu kont­rol edin. Her şey doğ­ru ol­du­ğu hâl­de kop­ya­la­ma ya­pıl­mı­yor­sa <span class="protected-name">Markets4you</span> des­te­ği­ne baş­vu­run. Ara­cı ku­rum­la ile­ti­şim için bir <span class="protected-name">FMB</span> ope­ra­tö­rün­den de yar­dım is­te­ye­bi­lir­si­niz.</p></div></details>
+<details name="faq-copy-trading"><summary><span>Kopyalamayı istediğim zaman durdurabilir miyim?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Evet. Açık kop­ya po­zis­yon­la­rın tü­mü gün­cel pi­ya­sa fi­yat­la­rın­dan oto­ma­tik ola­rak ka­pa­tı­lır ve olu­şan kâr ya da za­rar ger­çek­le­şir. Pro­je sa­hi­bi, po­zis­yon so­nuç­la­rı­nı de­ğer­len­dir­dik­ten son­ra müm­kün ol­du­ğun­ca az açık po­zis­yon var­ken bağ­lan­tı­yı kes­me­ni­zi öne­rir.</p></div></details>
+<details name="faq-copy-trading"><summary><span>Bağlantıyı kestikten sonra tekrar bağlanabilir miyim?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Evet, ye­ni­den bağ­lan­ma sa­yı­sın­da sı­nır yok­tur. Kop­ya­la­ma­yı baş­lat­mak için <span class="protected-name">Share4you</span> üze­rin­den ro­bo­ta ye­ni­den bağ­la­nın ve ge­rek­li ayar­la­rı se­çin. Ge­çer­li ve doğ­ru­lan­mış bir müş­te­ri he­sa­bı kul­la­nı­yor­sa­nız tek­rar ka­yıt ve doğ­ru­la­ma ge­rek­mez.</p></div></details>
+<details name="faq-copy-trading"><summary><span>Kopyalamayı durdurmadan kâr çekilebilir mi?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Evet. <span class="protected-name">Markets4you</span> ay­da iki kez cu­mar­te­si­yi pa­za­ra bağ­la­yan ge­ce ka­tı­lım­cı­lar­la li­der­ler ara­sın­da­ki he­sap­laş­ma­yı ya­par.</p><p>Bu iş­lem ta­mam­lan­dık­tan son­ra ve ye­ni iş­lem haf­ta­sı baş­la­ma­dan ön­ce bağ­lan­tı­yı kes­me­den ve­ya açık po­zis­yon­la­rı zor­la ka­pat­ma­dan kâr çe­ki­le­bi­lir. İş­le­min müm­kün olup ol­ma­dı­ğı­nı ve çe­ki­le­bi­lir tu­ta­rı müş­te­ri pa­ne­lin­den kont­rol edin.</p></div></details>
+<details name="faq-copy-trading"><summary><span>Proje sahibinin ücreti nasıl hesaplanır?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>High-Water Mark il­ke­si­ne gö­re sa­de­ce ye­ni kâ­rın %30’u alı­nır. He­sap <span class="protected-name" data-money-keep>200 ABD doları</span> kâr et­tik­ten son­ra <span class="protected-name" data-money-keep>80 dolar</span> kay­be­der­se bu 80 do­la­rın ge­ri ka­za­nıl­ma­sı ye­ni­den üc­ret do­ğur­maz.</p><p>Üc­ret an­cak ön­ce­ki en yük­sek fi­nan­sal so­nu­cun üze­rin­de­ki kâr­dan alı­nır. Ara­cı ku­rum he­sap­la­ma­yı ve öde­me­yi oto­ma­tik ya­par.</p></div></details>
 </div>
 </details>
 <details class="faq-topic" name="faq-topics"><summary><span>İşlem algoritması</span><span class="faq-arrow" aria-hidden="true">▶</span></summary>
 <div class="faq-questions">
-<details name="faq-trading-algorithm"><summary><span><span class="protected-name">Fast Money Bot</span> algoritması hangi ilkeye dayanır?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Aynı anda çalışan üç işlem sepetini birleştiren özgün bir algoritmadır: trend takip sepeti, trend karşıtı sepet ve dengeleyici. Sistemde ayrıca proje sahibine ait sekiz ek işlev bulunur. Tüm işlemler otomatiktir.</p></div></details>
-<details name="faq-trading-algorithm"><summary><span>Trend takip sepeti nedir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Piyasanın mevcut hareket yönünde işlem yapar. Temel amacı, fiyatın belirli bir yönde hareket etmesinden kâr elde etmektir.</p></div></details>
-<details name="faq-trading-algorithm"><summary><span>Trend karşıtı sepet nedir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Fiyatın geri dönüş hareketlerinde işlem yapmak için tasarlanmıştır. Piyasa uzun süre tek yönde giderse algoritma karşı yönde ardışık pozisyonlar açarak sepetin ortalama giriş fiyatını değiştirebilir.</p><p>Fiyat yeterince geri dönerse sepetin toplamda pozitif sonuçla kapatılması hedeflenir. Rezerv sermaye güçlü piyasa hareketlerinde bu sepeti destekler.</p></div></details>
-<details name="faq-trading-algorithm"><summary><span>Dengeleyici nedir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">Fast Money Bot</span> algoritmasına entegre edilmiş ayrı bir özgün geliştirmedir. Çalışma ilkesi, ayarları ve devreye girme koşulları gizlidir.</p></div></details>
-<details name="faq-trading-algorithm"><summary><span><span class="protected-name">Fast Money Bot</span> hangi araçlarla işlem yapar?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Algoritma yalnızca <span class="protected-name">EUR/USD</span> döviz çiftinde çalışır. Yüksek likiditesi ve algoritmanın temel aldığı fiyat hareketi özellikleri nedeniyle seçilmiştir.</p></div></details>
-<details name="faq-trading-algorithm"><summary><span>Neden aynı anda Buy ve Sell pozisyonları açık olabilir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Üç sepet aynı anda çalışır ve her sepetin sistem içinde ayrı görevi vardır. Aynı anda alış ve satış pozisyonu bulunması algoritmanın öngörülen bir özelliğidir.</p></div></details>
-<details name="faq-trading-algorithm"><summary><span>Robot zarardaki pozisyonları neden açık tutuyor?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Trend karşıtı sepetteki pozisyonlar saatlerce, bazı durumlarda günlerce zararda kalabilir. Algoritma bir dakikalık zaman diliminde (M1) çalışır ve kısa vadeli hareketlere odaklanır.</p><p>Fiilî bekleme süresi piyasaya bağlıdır ve belirtilen süreyi aşabilir. Algoritma tekil sonuçların yanı sıra sepetin toplam sonucunu değerlendirir. Bu nedenle zarardaki pozisyonlar her zaman bir arıza belirtisi değildir.</p></div></details>
-<details name="faq-trading-algorithm"><summary><span>Algoritma neden 1:2000 kaldıraç kullanıyor?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Yüksek kaldıraç, pozisyon açmak ve sürdürmek için gereken teminatı azaltır. İşlem hacmi aynıyken kaldıraç, fiyat değişiminden doğan kâr veya zararı doğrudan etkilemez. 1:2000 kaldıraç, birden çok sepet aynı anda çalışırken teminatın daha verimli kullanımını sağlar.</p></div></details>
-<details name="faq-trading-algorithm"><summary><span>Algoritma hangi gün ve saatlerde çalışır?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">Fast Money Bot</span>, hafta sonları ve işlemlerin kısıtlandığı ya da durdurulduğu tatiller hariç işlem haftası boyunca günün 24 saati çalışır (24/5). Yalnızca <span class="protected-name">EUR/USD</span> kullandığı için Avrupa ve ABD tatilleri programı etkileyebilir.</p><p>Pozisyon açma ve kapama sıklığı piyasa koşullarına ve algoritmanın ölçütlerine bağlıdır. Gerekli koşullar yoksa yeni pozisyon açılmayabilir.</p></div></details>
-<details name="faq-trading-algorithm"><summary><span>Algoritmanın ayarlarına ve iç mantığına bakabilir miyim?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Genel çalışma ilkeleri açıktır. Kaynak kodu, iç ayarlar, giriş ve çıkış koşulları ve ek özgün işlevlerin çalışma biçimi açıklanmaz. Fiilî sonuçları <span class="protected-name">MyFxBook</span> ve <span class="protected-name">YouTube</span> canlı yayınından inceleyebilirsiniz.</p></div></details>
+<details name="faq-trading-algorithm"><summary><span><span class="protected-name">Fast Money Bot</span> algoritması hangi ilkeye dayanır?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Ay­nı an­da ça­lı­şan üç iş­lem se­pe­ti­ni bir­leş­ti­ren öz­gün bir al­go­rit­ma­dır: trend ta­kip se­pe­ti, trend kar­şı­tı se­pet ve den­ge­le­yi­ci. Sis­tem­de ay­rı­ca pro­je sa­hi­bi­ne ait se­kiz ek iş­lev bu­lu­nur. Tüm iş­lem­ler oto­ma­tik­tir.</p></div></details>
+<details name="faq-trading-algorithm"><summary><span>Trend takip sepeti nedir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Pi­ya­sa­nın mev­cut ha­re­ket yö­nün­de iş­lem ya­par. Te­mel ama­cı, fi­ya­tın be­lir­li bir yön­de ha­re­ket et­me­sin­den kâr el­de et­mek­tir.</p></div></details>
+<details name="faq-trading-algorithm"><summary><span>Trend karşıtı sepet nedir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Fi­ya­tın ge­ri dö­nüş ha­re­ket­le­rin­de iş­lem yap­mak için ta­sar­lan­mış­tır. Pi­ya­sa uzun sü­re tek yön­de gi­der­se al­go­rit­ma kar­şı yön­de ar­dı­şık po­zis­yon­lar aça­rak se­pe­tin or­ta­la­ma gi­riş fi­ya­tı­nı de­ğiş­ti­re­bi­lir.</p><p>Fi­yat ye­te­rin­ce ge­ri dö­ner­se se­pe­tin top­lam­da po­zi­tif so­nuç­la ka­pa­tıl­ma­sı he­def­le­nir. Re­zerv ser­ma­ye güç­lü pi­ya­sa ha­re­ket­le­rin­de bu se­pe­ti des­tek­ler.</p></div></details>
+<details name="faq-trading-algorithm"><summary><span>Dengeleyici nedir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">Fast Money Bot</span> al­go­rit­ma­sı­na en­teg­re edil­miş ay­rı bir öz­gün ge­liş­tir­me­dir. Ça­lış­ma il­ke­si, ayar­la­rı ve dev­re­ye gir­me ko­şul­la­rı giz­li­dir.</p></div></details>
+<details name="faq-trading-algorithm"><summary><span><span class="protected-name">Fast Money Bot</span> hangi araçlarla işlem yapar?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Al­go­rit­ma yal­nız­ca <span class="protected-name">EUR/USD</span> dö­viz çif­tin­de ça­lı­şır. Yük­sek li­ki­di­te­si ve al­go­rit­ma­nın te­mel al­dı­ğı fi­yat ha­re­ke­ti özel­lik­le­ri ne­de­niy­le se­çil­miş­tir.</p></div></details>
+<details name="faq-trading-algorithm"><summary><span>Neden aynı anda Buy ve Sell pozisyonları açık olabilir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Üç se­pet ay­nı an­da ça­lı­şır ve her se­pe­tin sis­tem için­de ay­rı gö­re­vi var­dır. Ay­nı an­da alış ve sa­tış po­zis­yo­nu bu­lun­ma­sı al­go­rit­ma­nın ön­gö­rü­len bir özel­li­ği­dir.</p></div></details>
+<details name="faq-trading-algorithm"><summary><span>Robot zarardaki pozisyonları neden açık tutuyor?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Trend kar­şı­tı se­pet­te­ki po­zis­yon­lar sa­at­ler­ce, ba­zı du­rum­lar­da gün­ler­ce za­rar­da ka­la­bi­lir. Al­go­rit­ma bir da­ki­ka­lık za­man di­li­min­de (M1) ça­lı­şır ve kı­sa va­de­li ha­re­ket­le­re odak­la­nır.</p><p>Fi­ilî bek­le­me sü­re­si pi­ya­sa­ya bağ­lı­dır ve be­lir­ti­len sü­re­yi aşa­bi­lir. Al­go­rit­ma te­kil so­nuç­la­rın ya­nı sı­ra se­pe­tin top­lam so­nu­cu­nu de­ğer­len­di­rir. Bu ne­den­le za­rar­da­ki po­zis­yon­lar her za­man bir arı­za be­lir­ti­si de­ğil­dir.</p></div></details>
+<details name="faq-trading-algorithm"><summary><span>Algoritma neden 1:2000 kaldıraç kullanıyor?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Yük­sek kal­dı­raç, po­zis­yon aç­mak ve sür­dür­mek için ge­re­ken te­mi­na­tı azal­tır. İş­lem hac­mi ay­nıy­ken kal­dı­raç, fi­yat de­ği­şi­min­den do­ğan kâr ve­ya za­ra­rı doğ­ru­dan et­ki­le­mez. 1:2000 kal­dı­raç, bir­den çok se­pet ay­nı an­da ça­lı­şır­ken te­mi­na­tın da­ha ve­rim­li kul­la­nı­mı­nı sağ­lar.</p></div></details>
+<details name="faq-trading-algorithm"><summary><span>Algoritma hangi gün ve saatlerde çalışır?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">Fast Money Bot</span>, haf­ta son­la­rı ve iş­lem­le­rin kı­sıt­lan­dı­ğı ya da dur­du­rul­du­ğu ta­til­ler ha­riç iş­lem haf­ta­sı bo­yun­ca gü­nün 24 sa­ati ça­lı­şır (24/5). Yal­nız­ca <span class="protected-name">EUR/USD</span> kul­lan­dı­ğı için Av­ru­pa ve ABD ta­til­le­ri prog­ra­mı et­ki­le­ye­bi­lir.</p><p>Po­zis­yon aç­ma ve ka­pa­ma sık­lı­ğı pi­ya­sa ko­şul­la­rı­na ve al­go­rit­ma­nın öl­çüt­le­ri­ne bağ­lı­dır. Ge­rek­li ko­şul­lar yok­sa ye­ni po­zis­yon açıl­ma­ya­bi­lir.</p></div></details>
+<details name="faq-trading-algorithm"><summary><span>Algoritmanın ayarlarına ve iç mantığına bakabilir miyim?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Ge­nel ça­lış­ma il­ke­le­ri açık­tır. Kay­nak ko­du, iç ayar­lar, gi­riş ve çı­kış ko­şul­la­rı ve ek öz­gün iş­lev­le­rin ça­lış­ma bi­çi­mi açık­lan­maz. Fi­ilî so­nuç­la­rı <span class="protected-name">MyFxBook</span> ve <span class="protected-name">YouTube</span> can­lı ya­yı­nın­dan in­ce­le­ye­bi­lir­si­niz.</p></div></details>
 </div>
 </details>
 <details class="faq-topic" name="faq-topics"><summary><span><span class="protected-name">Markets4you</span></span><span class="faq-arrow" aria-hidden="true">▶</span></summary>
 <div class="faq-questions">
-<details name="faq-markets4you"><summary><span><span class="protected-name">Markets4you</span> aracı kurumu.</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Forex4you olarak da bilinen <span class="protected-name">Markets4you</span>, finans piyasalarına erişim ve <span class="protected-name">Share4you</span> üzerinden otomatik işlem kopyalama hizmeti sunan uluslararası bir aracı kurumdur. Standart <span class="protected-name">Fast Money Bot</span> bağlantısında işlemleri gerçekleştirir, işlem hesaplarını yönetir, finansal işlemleri yürütür ve proje sahibinin ücretini otomatik olarak hesaplayıp aktarır.</p></div></details>
-<details name="faq-markets4you"><summary><span><span class="protected-name">Markets4you</span>’yu kim denetliyor?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">Markets4you</span> markasıyla faaliyet gösteren E-Global Trade &amp; Finance Group, Inc., Britanya Virjin Adaları Finansal Hizmetler Komisyonu (BVI FSC) tarafından lisanslanmıştır. Lisans, tüzel kişiler ve güncel hizmet koşulları aracı kurumun resmî sitesinde yer alır.</p></div></details>
-<details name="faq-markets4you"><summary><span><span class="protected-name">Fast Money Bot</span> için neden <span class="protected-name">Markets4you</span> seçildi?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Özgün algoritma için gereken koşulları bir arada sunduğu için seçilmiştir: cent işlem hesapları, <span class="protected-name">MetaTrader 4</span> desteği, kendi <span class="protected-name">Share4you</span> kopyalama sistemi, proje sahibi ücretinin High-Water Mark ilkesine göre otomatik hesaplanması, hesaplarınız arasında hızlı aktarım ve <span class="protected-name">Fast Money Bot</span>’un faaliyet gösterdiği bölgelerde hizmet.</p><p>Bir iş ortaklığı programının ve bu program kapsamındaki ödemenin bulunması, aracı kurumun seçimini belirlememiştir ve onunla iş birliğinin ön koşulu değildir.</p></div></details>
-<details name="faq-markets4you"><summary><span><span class="protected-name">Fast Money Bot</span> ile <span class="protected-name">Markets4you</span> arasındaki ilişki nedir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">Fast Money Bot</span> ve <span class="protected-name">Markets4you</span> bağımsız çalışır. <span class="protected-name">Fast Money Bot</span> özgün ve bağımsız bir projedir; varlığı ve gelişimi belirli bir aracı kuruma bağlı değildir.</p><p><span class="protected-name">Markets4you</span>, işlem koşulları ve özellikleri nedeniyle standart bağlantı için teknik altyapı olarak seçilmiştir. Katılımcıların fonları kendi aracı kurum hesaplarında kalır. Proje sahibi fon kabul etmez, müşteri panellerine erişemez ve parayı kullanamaz. <span class="protected-name">Fast Money Bot</span> aracı kurumu temsil etmez veya kararlarına katılmaz.</p></div></details>
-<details name="faq-markets4you"><summary><span>Cent hesabı dolar hesabından nasıl farklıdır?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Cent hesabında bakiye ve işlem sonuçları ABD doları yerine cent olarak gösterilir. <span class="protected-name" data-money-keep>200 ABD doları</span> yatırıldığında bakiye <span class="protected-name" data-money-keep>20.000 cent</span> olur.</p><p>Bir cent lotunun sözleşme büyüklüğü standart lotun yüzde biridir. Böylece <span class="protected-name">Fast Money Bot</span> çok daha küçük bir ilk yatırımla kullanılabilir.</p></div></details>
-<details name="faq-markets4you"><summary><span>İşlem hesabına nasıl para yatırıp çekebilirim?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">Markets4you</span> banka kartı, banka havalesi, elektronik ödeme sistemleri, kripto paralar ve diğer bölgesel ödeme sistemlerini sunar. Yöntemler ikamet ettiğiniz ülkeye göre değişir. Kullanılabilir yöntemler müşteri panelinde gösterilir.</p></div></details>
-<details name="faq-markets4you"><summary><span>Aracı kurum para yatırma ve çekme ücreti alıyor mu?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Ücretler seçilen yönteme, aracı kurumun koşullarına ve ödeme sistemine bağlıdır. <span class="protected-name">Markets4you</span> müşteri panelinde yöntemi seçerek ücretleri ve asgari ve azami tutarları görebilirsiniz.</p></div></details>
-<details name="faq-markets4you"><summary><span>İşlem sırasında hangi maliyetler oluşabilir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Spread alış ve satış fiyatı arasındaki farktır. Komisyon, işlemin gerçekleştirilmesi için aracı kuruma ödenir.</p><p>Swap, pozisyonun bir sonraki işlem gününe taşınmasıyla hesaba yansıyan alacak veya borçtur. Bu maliyetleri aracı kurum koşulları belirler ve mali sonuca yansırlar.</p></div></details>
-<details name="faq-markets4you"><summary><span>Margin Call ve Stop Out nedir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Margin Call, marj yeterliliğinin düştüğünü gösteren aracı kurumun belirlediği uyarı seviyesidir. Stop Out, yetersiz marj nedeniyle açık pozisyonların zorla kapatılmaya başlandığı seviyedir.</p><p>Cent Pro için temel eşikler Margin Call %50 ve Stop Out %10’dur. Bunlar hesabın mevcut düşüşünü değil, marj seviyesini (Margin Level) gösterir.</p></div></details>
-<details name="faq-markets4you"><summary><span>Para hesaba yatmadıysa veya çekimde sorun varsa ne yapmalıyım?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Doğrudan <span class="protected-name">Markets4you</span> destek ekibine başvurun. İşlem durumunu, gecikme nedenlerini ve ödeme sistemi gerekliliklerini aracı kurum bilir.</p><p>Doğrudan başvuru sonuç vermediyse bazı durumlarda bir <span class="protected-name">Fast Money Bot</span> operatörüne talep iletebilirsiniz. Taraflar bağımsız çalışır. Proje sahibi, aracı kurum temsilcilerine ulaşmak için ek kanallara sahiptir ve kimi zaman incelemeyi hızlandırmaya yardımcı olabilir. Karar, süre ve sonuç sadece aracı kurumun yetkisindedir.</p></div></details>
-<details name="faq-markets4you"><summary><span><span class="protected-name">Markets4you</span> desteğine nasıl ulaşırım?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Destek her gün, günün 24 saati hizmet verir (24/7). Resmî sitedeki canlı sohbeti kullanın veya <a href="mailto:support@markets4you.com">support@markets4you.com</a> adresine yazın.</p></div></details>
+<details name="faq-markets4you"><summary><span><span class="protected-name">Markets4you</span> aracı kurumu.</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Forex4you ola­rak da bi­li­nen <span class="protected-name">Markets4you</span>, fi­nans pi­ya­sa­la­rı­na eri­şim ve <span class="protected-name">Share4you</span> üze­rin­den oto­ma­tik iş­lem kop­ya­la­ma hiz­me­ti su­nan ulus­la­ra­ra­sı bir ara­cı ku­rum­dur. Stan­dart <span class="protected-name">Fast Money Bot</span> bağ­lan­tı­sın­da iş­lem­le­ri ger­çek­leş­ti­rir, iş­lem he­sap­la­rı­nı yö­ne­tir, fi­nan­sal iş­lem­le­ri yü­rü­tür ve pro­je sa­hi­bi­nin üc­re­ti­ni oto­ma­tik ola­rak he­sap­la­yıp ak­ta­rır.</p></div></details>
+<details name="faq-markets4you"><summary><span><span class="protected-name">Markets4you</span>’yu kim denetliyor?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">Markets4you</span> mar­ka­sıy­la fa­ali­yet gös­te­ren E-Global Tra­de &amp; Fi­nan­ce Gro­up, Inc., Bri­tan­ya Vir­jin Ada­la­rı Fi­nan­sal Hiz­met­ler Ko­mis­yo­nu (BVI FSC) ta­ra­fın­dan li­sans­lan­mış­tır. Li­sans, tü­zel ki­şi­ler ve gün­cel hiz­met ko­şul­la­rı ara­cı ku­ru­mun res­mî si­te­sin­de yer alır.</p></div></details>
+<details name="faq-markets4you"><summary><span><span class="protected-name">Fast Money Bot</span> için neden <span class="protected-name">Markets4you</span> seçildi?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Öz­gün al­go­rit­ma için ge­re­ken ko­şul­la­rı bir ara­da sun­du­ğu için se­çil­miş­tir: cent iş­lem he­sap­la­rı, <span class="protected-name">MetaTrader 4</span> des­te­ği, ken­di <span class="protected-name">Share4you</span> kop­ya­la­ma sis­te­mi, pro­je sa­hi­bi üc­re­ti­nin High-Water Mark il­ke­si­ne gö­re oto­ma­tik he­sap­lan­ma­sı, he­sap­la­rı­nız ara­sın­da hız­lı ak­ta­rım ve <span class="protected-name">Fast Money Bot</span>’un fa­ali­yet gös­ter­di­ği böl­ge­ler­de hiz­met.</p><p>Bir iş or­tak­lı­ğı prog­ra­mı­nın ve bu prog­ram kap­sa­mın­da­ki öde­me­nin bu­lun­ma­sı, ara­cı ku­ru­mun se­çi­mi­ni be­lir­le­me­miş­tir ve onun­la iş bir­li­ği­nin ön ko­şu­lu de­ğil­dir.</p></div></details>
+<details name="faq-markets4you"><summary><span><span class="protected-name">Fast Money Bot</span> ile <span class="protected-name">Markets4you</span> arasındaki ilişki nedir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">Fast Money Bot</span> ve <span class="protected-name">Markets4you</span> ba­ğım­sız ça­lı­şır. <span class="protected-name">Fast Money Bot</span> öz­gün ve ba­ğım­sız bir pro­je­dir; var­lı­ğı ve ge­li­şi­mi be­lir­li bir ara­cı ku­ru­ma bağ­lı de­ğil­dir.</p><p><span class="protected-name">Markets4you</span>, iş­lem ko­şul­la­rı ve özel­lik­le­ri ne­de­niy­le stan­dart bağ­lan­tı için tek­nik alt­ya­pı ola­rak se­çil­miş­tir. Ka­tı­lım­cı­la­rın fon­la­rı ken­di ara­cı ku­rum he­sap­la­rın­da ka­lır. Pro­je sa­hi­bi fon ka­bul et­mez, müş­te­ri pa­nel­le­ri­ne eri­şe­mez ve pa­ra­yı kul­la­na­maz. <span class="protected-name">Fast Money Bot</span> ara­cı ku­ru­mu tem­sil et­mez ve­ya ka­rar­la­rı­na ka­tıl­maz.</p></div></details>
+<details name="faq-markets4you"><summary><span>Cent hesabı dolar hesabından nasıl farklıdır?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Cent he­sa­bın­da ba­ki­ye ve iş­lem so­nuç­la­rı ABD do­la­rı ye­ri­ne cent ola­rak gös­te­ri­lir. <span class="protected-name" data-money-keep>200 ABD doları</span> ya­tı­rıl­dı­ğın­da ba­ki­ye <span class="protected-name" data-money-keep>20.000 cent</span> olur.</p><p>Bir cent lo­tu­nun söz­leş­me bü­yük­lü­ğü stan­dart lo­tun yüz­de bi­ri­dir. Böy­le­ce <span class="protected-name">Fast Money Bot</span> çok da­ha kü­çük bir ilk ya­tı­rım­la kul­la­nı­la­bi­lir.</p></div></details>
+<details name="faq-markets4you"><summary><span>İşlem hesabına nasıl para yatırıp çekebilirim?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">Markets4you</span> ban­ka kar­tı, ban­ka ha­va­le­si, elekt­ro­nik öde­me sis­tem­le­ri, krip­to pa­ra­lar ve di­ğer böl­ge­sel öde­me sis­tem­le­ri­ni su­nar. Yön­tem­ler ika­met et­ti­ği­niz ül­ke­ye gö­re de­ği­şir. Kul­la­nı­la­bi­lir yön­tem­ler müş­te­ri pa­ne­lin­de gös­te­ri­lir.</p></div></details>
+<details name="faq-markets4you"><summary><span>Aracı kurum para yatırma ve çekme ücreti alıyor mu?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Üc­ret­ler se­çi­len yön­te­me, ara­cı ku­ru­mun ko­şul­la­rı­na ve öde­me sis­te­mi­ne bağ­lı­dır. <span class="protected-name">Markets4you</span> müş­te­ri pa­ne­lin­de yön­te­mi se­çe­rek üc­ret­le­ri ve as­ga­ri ve aza­mi tu­tar­la­rı gö­re­bi­lir­si­niz.</p></div></details>
+<details name="faq-markets4you"><summary><span>İşlem sırasında hangi maliyetler oluşabilir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Sp­re­ad alış ve sa­tış fi­ya­tı ara­sın­da­ki fark­tır. Ko­mis­yon, iş­le­min ger­çek­leş­ti­ril­me­si için ara­cı ku­ru­ma öde­nir.</p><p>Swap, po­zis­yo­nun bir son­ra­ki iş­lem gü­nü­ne ta­şın­ma­sıy­la he­sa­ba yan­sı­yan ala­cak ve­ya borç­tur. Bu ma­li­yet­le­ri ara­cı ku­rum ko­şul­la­rı be­lir­ler ve ma­li so­nu­ca yan­sır­lar.</p></div></details>
+<details name="faq-markets4you"><summary><span>Margin Call ve Stop Out nedir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Mar­gin Call, marj ye­ter­li­li­ği­nin düş­tü­ğü­nü gös­te­ren ara­cı ku­ru­mun be­lir­le­di­ği uya­rı se­vi­ye­si­dir. Stop Out, ye­ter­siz marj ne­de­niy­le açık po­zis­yon­la­rın zor­la ka­pa­tıl­ma­ya baş­lan­dı­ğı se­vi­ye­dir.</p><p>Cent Pro için te­mel eşik­ler Mar­gin Call %50 ve Stop Out %10’dur. Bun­lar he­sa­bın mev­cut dü­şü­şü­nü de­ğil, marj se­vi­ye­si­ni (Mar­gin Le­vel) gös­te­rir.</p></div></details>
+<details name="faq-markets4you"><summary><span>Para hesaba yatmadıysa veya çekimde sorun varsa ne yapmalıyım?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Doğ­ru­dan <span class="protected-name">Markets4you</span> des­tek eki­bi­ne baş­vu­run. İş­lem du­ru­mu­nu, ge­cik­me ne­den­le­ri­ni ve öde­me sis­te­mi ge­rek­li­lik­le­ri­ni ara­cı ku­rum bi­lir.</p><p>Doğ­ru­dan baş­vu­ru so­nuç ver­me­diy­se ba­zı du­rum­lar­da bir <span class="protected-name">Fast Money Bot</span> ope­ra­tö­rü­ne ta­lep ile­te­bi­lir­si­niz. Ta­raf­lar ba­ğım­sız ça­lı­şır. Pro­je sa­hi­bi, ara­cı ku­rum tem­sil­ci­le­ri­ne ulaş­mak için ek ka­nal­la­ra sa­hip­tir ve ki­mi za­man in­ce­le­me­yi hız­lan­dır­ma­ya yar­dım­cı ola­bi­lir. Ka­rar, sü­re ve so­nuç sa­de­ce ara­cı ku­ru­mun yet­ki­sin­de­dir.</p></div></details>
+<details name="faq-markets4you"><summary><span><span class="protected-name">Markets4you</span> desteğine nasıl ulaşırım?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Des­tek her gün, gü­nün 24 sa­ati hiz­met ve­rir (24/7). Res­mî si­te­de­ki can­lı soh­be­ti kul­la­nın ve­ya <a href="mailto:support@markets4you.com">support@markets4you.com</a> ad­re­si­ne ya­zın.</p></div></details>
 </div>
 </details>
 <details class="faq-topic" name="faq-topics"><summary><span><span class="protected-name">MetaTrader 4</span></span><span class="faq-arrow" aria-hidden="true">▶</span></summary>
 <div class="faq-questions">
-<details name="faq-metatrader4"><summary><span><span class="protected-name">MetaTrader 4</span> nedir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">MetaTrader 4</span> (<span class="protected-name">MT4</span>), işlem yapmak ve işlem hesabını izlemek için kullanılan bir platformdur.</p><p><span class="protected-name">FMB</span> müşterilerine yatırımcı şifresiyle giriş yapmalarını öneriyoruz. Böylece yanlışlıkla pozisyon açıp kapatmadan, deneyiminiz olmasa bile işlemleri güvenle izleyebilirsiniz.</p></div></details>
-<details name="faq-metatrader4"><summary><span><span class="protected-name">MetaTrader 4</span> kurmak zorunlu mu?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Hayır. Aracı kurum, cihazınızda <span class="protected-name">MetaTrader 4</span> kurulu olmasa da işlemleri otomatik kopyalar.</p><p>Özellikle büyük düşüşlerde hesabı zamanında takip etmek için terminali kurmanız önerilir.</p></div></details>
-<details name="faq-metatrader4"><summary><span><span class="protected-name">MetaTrader 4</span> hangi cihazlara kurulabilir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Windows ve macOS bilgisayarlar ile Android ve iOS telefon ve tabletlerde kullanılabilir.</p><p>Resmî <span class="protected-name">MetaTrader 4</span> sitesinden, <span class="protected-name">Markets4you</span> sitesinden veya ilgili uygulama mağazasından indirebilirsiniz.</p></div></details>
-<details name="faq-metatrader4"><summary><span>İşlem hesabımı Windows’ta <span class="protected-name">MetaTrader 4</span>’e nasıl bağlarım?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Şu bilgiler gerekir:</p><ul><li>İşlem hesabı numarası (Login).</li><li>İşlem sunucusu adı (Server).</li><li>Yatırımcı şifresi (Investor Password).</li></ul><p>Bu bilgiler müşteri panelinde veya hesap açılış e-postasında bulunur.</p><p><strong>Bağlantı adımları:</strong></p><ol><li><span class="protected-name">MetaTrader 4</span>’ü indirip kurun.</li><li>Terminali açın.</li><li>Üst menüden “Dosya” → “İşlem hesabına giriş yap” seçeneğini seçin.</li><li>“Kullanıcı adı” alanına hesap numarasını yazın.</li><li>“Şifre” alanına yatırımcı şifresini yazın.</li><li>“Sunucu” alanında aracı kurumun adını verdiği sunucuyu seçin veya yazın.</li><li>“Giriş”e tıklayın.</li></ol><p>Sunucu listede yoksa “Dosya” → “Hesap aç” bölümünden aracı kurumun sunucusunu arayın ve mevcut hesaba bağlanmayı seçin.</p><p>Bağlandıktan sonra “İşlem” sekmesi hesabın durumunu ve varsa açık pozisyonları gösterir.</p><p>Menü adları sürüm ve arayüz diline göre biraz farklı olabilir.</p></div></details>
-<details name="faq-metatrader4"><summary><span>İşlem hesabımı Android’de <span class="protected-name">MetaTrader 4</span>’e nasıl bağlarım?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Şu bilgiler gerekir:</p><ul><li>İşlem hesabı numarası (Login).</li><li>İşlem sunucusu adı (Server).</li><li>Yatırımcı şifresi (Investor Password).</li></ul><p>Bu bilgiler müşteri panelinde veya hesap açılış e-postasında bulunur.</p><p><strong>Bağlantı adımları:</strong></p><ol><li>MetaQuotes’un <span class="protected-name">MetaTrader 4</span> uygulamasını kurun.</li><li>Uygulamayı açın.</li><li>Sol üstteki yan menüyü açın.</li><li>“Hesapları yönet”i seçin.</li><li>“+” simgesine dokunun.</li><li>“Mevcut hesaba giriş yap”ı seçin.</li><li><span class="protected-name">Markets4you</span> veya sunucunun tam adını arayın.</li><li>Doğru sunucuyu seçin.</li><li>Hesap numarası ve yatırımcı şifresini girin.</li><li>“Giriş”e dokunun.</li><li>Hesabı izlemek için “İşlem” sekmesini açın.</li></ol><p>Menü adları sürüm ve arayüz diline göre biraz farklı olabilir.</p></div></details>
-<details name="faq-metatrader4"><summary><span>İşlem hesabımı iOS’ta <span class="protected-name">MetaTrader 4</span>’e nasıl bağlarım?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Şu bilgiler gerekir:</p><ul><li>İşlem hesabı numarası (Login).</li><li>İşlem sunucusu adı (Server).</li><li>Yatırımcı şifresi (Investor Password).</li></ul><p>Bu bilgiler müşteri panelinde veya hesap açılış e-postasında bulunur.</p><p><strong>Bağlantı adımları:</strong></p><ol><li>App Store’dan MetaQuotes’un <span class="protected-name">MetaTrader 4</span> uygulamasını kurun.</li><li>Uygulamayı açın.</li><li>“Ayarlar”a gidin.</li><li>“Yeni hesap”ı seçin.</li><li>“Mevcut hesaba giriş yap”ı seçin.</li><li><span class="protected-name">Markets4you</span> veya sunucunun tam adını arayın.</li><li>Doğru sunucuyu seçin.</li><li>Hesap numarası ve yatırımcı şifresini girin.</li><li>“Giriş”e dokunun.</li><li>Hesabı izlemek için “İşlem” sekmesini açın.</li></ol><p>Menü adları sürüm ve arayüz diline göre biraz farklı olabilir.</p></div></details>
-<details name="faq-metatrader4"><summary><span>Yatırımcı şifresi ana işlem şifresinden nasıl farklıdır?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Ana şifre işlem yapmaya, yatırımcı şifresi yalnızca görüntülemeye izin verir.</p><p>Yatırımcı şifresiyle açık pozisyonları, işlem geçmişini ve hesabın mali durumunu görebilir ancak pozisyon açamaz, değiştiremez veya kapatamazsınız.</p></div></details>
-<details name="faq-metatrader4"><summary><span><span class="protected-name">MetaTrader 4</span> hangi hesap göstergelerini gösterir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Başlıca göstergeler:</p><ul><li>Balance — hesap bakiyesi.</li><li>Equity — açık pozisyonların sonucu dâhil güncel öz kaynak.</li><li>Margin — açık pozisyonların teminatı.</li><li>Free Margin — serbest marj.</li><li>Margin Level — yüzde olarak marj seviyesi.</li></ul><p>Terminal ayrıca açık ve kapalı pozisyonları, hacimleri, giriş ve çıkış fiyatlarını, maliyetleri ve mali sonuçları gösterir.</p></div></details>
-<details name="faq-metatrader4"><summary><span><span class="protected-name">MetaTrader 4</span>’te hesabımın güncel düşüşünü nasıl belirlerim?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Balance ve Equity değerlerini karşılaştırın. Örneğin:</p><ul><li>Balance — <span class="protected-name" data-money-keep>100.000 cent</span> (<span class="protected-name" data-money-keep>1.000 ABD doları</span>).</li><li>Equity — <span class="protected-name" data-money-keep>50.000 cent</span> (<span class="protected-name" data-money-keep>500 ABD doları</span>).</li><li>Güncel düşüş — %50.</li></ul><p>Güncel düşüş %50’ye ulaştığında proje sahibi ayrılan rezervin tamamını kullanmayı önerir. Güncel düşüş ve Margin Level ayrı göstergelerdir.</p></div></details>
-<details name="faq-metatrader4"><summary><span><span class="protected-name">MetaTrader 4</span> neden bakiye ve kârı dolar olarak gösteriyor?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Standart bağlantıda Cent Pro cent hesabı kullanılır. <span class="protected-name">MT4</span>’te cent hesapları için ayrı bir standart görüntüleme modu yoktur. Tutarlar ABD senti olsa bile USD veya dolar işareti görünebilir.</p><p><span class="protected-name" data-money-keep>200 ABD doları</span> yatırdığınızda ekranda 20.000 görünür. USD yazsa da bakiye <span class="protected-name" data-money-keep>20.000 cent</span>, yani 200 dolardır. Aynı kural kâr, zarar ve diğer tutarlar için geçerlidir:</p><ul><li><span class="protected-name" data-money-keep>1.000 cent</span> = <span class="protected-name" data-money-keep>10 ABD doları</span>.</li><li><span class="protected-name" data-money-keep>20.000 cent</span> = <span class="protected-name" data-money-keep>200 ABD doları</span>.</li><li><span class="protected-name" data-money-keep>100.000 cent</span> = <span class="protected-name" data-money-keep>1.000 ABD doları</span>.</li></ul><p>Dolar tutarı için ekrandaki sayıyı 100’e bölün. Hesap tipini ve birimini aracı kurum belirler, <span class="protected-name">MetaTrader 4</span>’teki etiket değil.</p></div></details>
-<details name="faq-metatrader4"><summary><span>Tek <span class="protected-name">MetaTrader 4</span> uygulamasında birden fazla hesap izleyebilir miyim?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Evet. Birden fazla hesabı kaydedebilir ve aralarında geçiş yapabilirsiniz.</p><p>Terminalde hesap değiştirmek bağlı hesaplarda kopyalamayı durdurmaz.</p></div></details>
-<details name="faq-metatrader4"><summary><span><span class="protected-name">MetaTrader 4</span> işlem hesabına bağlanmazsa ne yapmalıyım?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Şunları kontrol edin:</p><ul><li>İnternet bağlantısı.</li><li>İşlem hesabı numarası.</li><li>Şifre.</li><li>Seçilen sunucunun hesap bilgileriyle eşleşmesi.</li></ul><p>Sorun sürerse <span class="protected-name">Markets4you</span> desteğine başvurun.</p></div></details>
+<details name="faq-metatrader4"><summary><span><span class="protected-name">MetaTrader 4</span> nedir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">MetaTrader 4</span> (<span class="protected-name">MT4</span>), iş­lem yap­mak ve iş­lem he­sa­bı­nı iz­le­mek için kul­la­nı­lan bir plat­form­dur.</p><p><span class="protected-name">FMB</span> müş­te­ri­le­ri­ne ya­tı­rım­cı şif­re­siy­le gi­riş yap­ma­la­rı­nı öne­ri­yo­ruz. Böy­le­ce yan­lış­lık­la po­zis­yon açıp ka­pat­ma­dan, de­ne­yi­mi­niz ol­ma­sa bi­le iş­lem­le­ri gü­ven­le iz­le­ye­bi­lir­si­niz.</p></div></details>
+<details name="faq-metatrader4"><summary><span><span class="protected-name">MetaTrader 4</span> kurmak zorunlu mu?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Ha­yır. Ara­cı ku­rum, ci­ha­zı­nız­da <span class="protected-name">MetaTrader 4</span> ku­ru­lu ol­ma­sa da iş­lem­le­ri oto­ma­tik kop­ya­lar.</p><p>Özel­lik­le bü­yük dü­şüş­ler­de he­sa­bı za­ma­nın­da ta­kip et­mek için ter­mi­na­li kur­ma­nız öne­ri­lir.</p></div></details>
+<details name="faq-metatrader4"><summary><span><span class="protected-name">MetaTrader 4</span> hangi cihazlara kurulabilir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Win­do­ws ve ma­cOS bil­gi­sa­yar­lar ile And­ro­id ve iOS te­le­fon ve tab­let­ler­de kul­la­nı­la­bi­lir.</p><p>Res­mî <span class="protected-name">MetaTrader 4</span> si­te­sin­den, <span class="protected-name">Markets4you</span> si­te­sin­den ve­ya il­gi­li uy­gu­la­ma ma­ğa­za­sın­dan in­di­re­bi­lir­si­niz.</p></div></details>
+<details name="faq-metatrader4"><summary><span>İşlem hesabımı Windows’ta <span class="protected-name">MetaTrader 4</span>’e nasıl bağlarım?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Şu bil­gi­ler ge­re­kir:</p><ul><li>İş­lem he­sa­bı nu­ma­ra­sı (Lo­gin).</li><li>İş­lem su­nu­cu­su adı (Ser­ver).</li><li>Ya­tı­rım­cı şif­re­si (In­ves­tor Pas­s­word).</li></ul><p>Bu bil­gi­ler müş­te­ri pa­ne­lin­de ve­ya he­sap açı­lış e-postasında bu­lu­nur.</p><p><strong>Bağ­lan­tı adım­la­rı:</strong></p><ol><li><span class="protected-name">MetaTrader 4</span>’ü in­di­rip ku­run.</li><li>Ter­mi­na­li açın.</li><li>Üst me­nü­den “Dos­ya” → “İş­lem he­sa­bı­na gi­riş yap” se­çe­ne­ği­ni se­çin.</li><li>“Kul­la­nı­cı adı” ala­nı­na he­sap nu­ma­ra­sı­nı ya­zın.</li><li>“Şif­re” ala­nı­na ya­tı­rım­cı şif­re­si­ni ya­zın.</li><li>“Su­nu­cu” ala­nın­da ara­cı ku­ru­mun adı­nı ver­di­ği su­nu­cu­yu se­çin ve­ya ya­zın.</li><li>“Gi­riş”e tık­la­yın.</li></ol><p>Su­nu­cu lis­te­de yok­sa “Dos­ya” → “He­sap aç” bö­lü­mün­den ara­cı ku­ru­mun su­nu­cu­su­nu ara­yın ve mev­cut he­sa­ba bağ­lan­ma­yı se­çin.</p><p>Bağ­lan­dık­tan son­ra “İş­lem” sek­me­si he­sa­bın du­ru­mu­nu ve var­sa açık po­zis­yon­la­rı gös­te­rir.</p><p>Me­nü ad­la­rı sü­rüm ve ara­yüz di­li­ne gö­re bi­raz fark­lı ola­bi­lir.</p></div></details>
+<details name="faq-metatrader4"><summary><span>İşlem hesabımı Android’de <span class="protected-name">MetaTrader 4</span>’e nasıl bağlarım?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Şu bil­gi­ler ge­re­kir:</p><ul><li>İş­lem he­sa­bı nu­ma­ra­sı (Lo­gin).</li><li>İş­lem su­nu­cu­su adı (Ser­ver).</li><li>Ya­tı­rım­cı şif­re­si (In­ves­tor Pas­s­word).</li></ul><p>Bu bil­gi­ler müş­te­ri pa­ne­lin­de ve­ya he­sap açı­lış e-postasında bu­lu­nur.</p><p><strong>Bağ­lan­tı adım­la­rı:</strong></p><ol><li>Me­ta­Qu­otes’un <span class="protected-name">MetaTrader 4</span> uy­gu­la­ma­sı­nı ku­run.</li><li>Uy­gu­la­ma­yı açın.</li><li>Sol üst­te­ki yan me­nü­yü açın.</li><li>“He­sap­la­rı yö­net”i se­çin.</li><li>“+” sim­ge­si­ne do­ku­nun.</li><li>“Mev­cut he­sa­ba gi­riş yap”ı se­çin.</li><li><span class="protected-name">Markets4you</span> ve­ya su­nu­cu­nun tam adı­nı ara­yın.</li><li>Doğ­ru su­nu­cu­yu se­çin.</li><li>He­sap nu­ma­ra­sı ve ya­tı­rım­cı şif­re­si­ni gi­rin.</li><li>“Gi­riş”e do­ku­nun.</li><li>He­sa­bı iz­le­mek için “İş­lem” sek­me­si­ni açın.</li></ol><p>Me­nü ad­la­rı sü­rüm ve ara­yüz di­li­ne gö­re bi­raz fark­lı ola­bi­lir.</p></div></details>
+<details name="faq-metatrader4"><summary><span>İşlem hesabımı iOS’ta <span class="protected-name">MetaTrader 4</span>’e nasıl bağlarım?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Şu bil­gi­ler ge­re­kir:</p><ul><li>İş­lem he­sa­bı nu­ma­ra­sı (Lo­gin).</li><li>İş­lem su­nu­cu­su adı (Ser­ver).</li><li>Ya­tı­rım­cı şif­re­si (In­ves­tor Pas­s­word).</li></ul><p>Bu bil­gi­ler müş­te­ri pa­ne­lin­de ve­ya he­sap açı­lış e-postasında bu­lu­nur.</p><p><strong>Bağ­lan­tı adım­la­rı:</strong></p><ol><li>App Sto­re’dan Me­ta­Qu­otes’un <span class="protected-name">MetaTrader 4</span> uy­gu­la­ma­sı­nı ku­run.</li><li>Uy­gu­la­ma­yı açın.</li><li>“Ayar­lar”a gi­din.</li><li>“Ye­ni he­sap”ı se­çin.</li><li>“Mev­cut he­sa­ba gi­riş yap”ı se­çin.</li><li><span class="protected-name">Markets4you</span> ve­ya su­nu­cu­nun tam adı­nı ara­yın.</li><li>Doğ­ru su­nu­cu­yu se­çin.</li><li>He­sap nu­ma­ra­sı ve ya­tı­rım­cı şif­re­si­ni gi­rin.</li><li>“Gi­riş”e do­ku­nun.</li><li>He­sa­bı iz­le­mek için “İş­lem” sek­me­si­ni açın.</li></ol><p>Me­nü ad­la­rı sü­rüm ve ara­yüz di­li­ne gö­re bi­raz fark­lı ola­bi­lir.</p></div></details>
+<details name="faq-metatrader4"><summary><span>Yatırımcı şifresi ana işlem şifresinden nasıl farklıdır?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Ana şif­re iş­lem yap­ma­ya, ya­tı­rım­cı şif­re­si yal­nız­ca gö­rün­tü­le­me­ye izin ve­rir.</p><p>Ya­tı­rım­cı şif­re­siy­le açık po­zis­yon­la­rı, iş­lem geç­mi­şi­ni ve he­sa­bın ma­li du­ru­mu­nu gö­re­bi­lir an­cak po­zis­yon aça­maz, de­ğiş­ti­re­mez ve­ya ka­pa­ta­maz­sı­nız.</p></div></details>
+<details name="faq-metatrader4"><summary><span><span class="protected-name">MetaTrader 4</span> hangi hesap göstergelerini gösterir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Baş­lı­ca gös­ter­ge­ler:</p><ul><li>Ba­lan­ce — he­sap ba­ki­ye­si.</li><li>Equ­ity — açık po­zis­yon­la­rın so­nu­cu dâ­hil gün­cel öz kay­nak.</li><li>Mar­gin — açık po­zis­yon­la­rın te­mi­na­tı.</li><li>Free Mar­gin — ser­best marj.</li><li>Mar­gin Le­vel — yüz­de ola­rak marj se­vi­ye­si.</li></ul><p>Ter­mi­nal ay­rı­ca açık ve ka­pa­lı po­zis­yon­la­rı, ha­cim­le­ri, gi­riş ve çı­kış fi­yat­la­rı­nı, ma­li­yet­le­ri ve ma­li so­nuç­la­rı gös­te­rir.</p></div></details>
+<details name="faq-metatrader4"><summary><span><span class="protected-name">MetaTrader 4</span>’te hesabımın güncel düşüşünü nasıl belirlerim?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Ba­lan­ce ve Equ­ity de­ğer­le­ri­ni kar­şı­laş­tı­rın. Ör­ne­ğin:</p><ul><li>Ba­lan­ce — <span class="protected-name" data-money-keep>100.000 cent</span> (<span class="protected-name" data-money-keep>1.000 ABD doları</span>).</li><li>Equ­ity — <span class="protected-name" data-money-keep>50.000 cent</span> (<span class="protected-name" data-money-keep>500 ABD doları</span>).</li><li>Gün­cel dü­şüş — %50.</li></ul><p>Gün­cel dü­şüş %50’ye ulaş­tı­ğın­da pro­je sa­hi­bi ay­rı­lan re­zer­vin ta­ma­mı­nı kul­lan­ma­yı öne­rir. Gün­cel dü­şüş ve Mar­gin Le­vel ay­rı gös­ter­ge­ler­dir.</p></div></details>
+<details name="faq-metatrader4"><summary><span><span class="protected-name">MetaTrader 4</span> neden bakiye ve kârı dolar olarak gösteriyor?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Stan­dart bağ­lan­tı­da Cent Pro cent he­sa­bı kul­la­nı­lır. <span class="protected-name">MT4</span>’te cent he­sap­la­rı için ay­rı bir stan­dart gö­rün­tü­le­me mo­du yok­tur. Tu­tar­lar ABD sen­ti ol­sa bi­le USD ve­ya do­lar işa­re­ti gö­rü­ne­bi­lir.</p><p><span class="protected-name" data-money-keep>200 ABD doları</span> ya­tır­dı­ğı­nız­da ek­ran­da 20.000 gö­rü­nür. USD yaz­sa da ba­ki­ye <span class="protected-name" data-money-keep>20.000 cent</span>, ya­ni 200 do­lar­dır. Ay­nı ku­ral kâr, za­rar ve di­ğer tu­tar­lar için ge­çer­li­dir:</p><ul><li><span class="protected-name" data-money-keep>1.000 cent</span> = <span class="protected-name" data-money-keep>10 ABD doları</span>.</li><li><span class="protected-name" data-money-keep>20.000 cent</span> = <span class="protected-name" data-money-keep>200 ABD doları</span>.</li><li><span class="protected-name" data-money-keep>100.000 cent</span> = <span class="protected-name" data-money-keep>1.000 ABD doları</span>.</li></ul><p>Do­lar tu­ta­rı için ek­ran­da­ki sa­yı­yı 100’e bö­lün. He­sap ti­pi­ni ve bi­ri­mi­ni ara­cı ku­rum be­lir­ler, <span class="protected-name">MetaTrader 4</span>’te­ki eti­ket de­ğil.</p></div></details>
+<details name="faq-metatrader4"><summary><span>Tek <span class="protected-name">MetaTrader 4</span> uygulamasında birden fazla hesap izleyebilir miyim?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Evet. Bir­den faz­la he­sa­bı kay­de­de­bi­lir ve ara­la­rın­da ge­çiş ya­pa­bi­lir­si­niz.</p><p>Ter­mi­nal­de he­sap de­ğiş­tir­mek bağ­lı he­sap­lar­da kop­ya­la­ma­yı dur­dur­maz.</p></div></details>
+<details name="faq-metatrader4"><summary><span><span class="protected-name">MetaTrader 4</span> işlem hesabına bağlanmazsa ne yapmalıyım?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Şun­la­rı kont­rol edin:</p><ul><li>İn­ter­net bağ­lan­tı­sı.</li><li>İş­lem he­sa­bı nu­ma­ra­sı.</li><li>Şif­re.</li><li>Se­çi­len su­nu­cu­nun he­sap bil­gi­le­riy­le eş­leş­me­si.</li></ul><p>So­run sü­rer­se <span class="protected-name">Markets4you</span> des­te­ği­ne baş­vu­run.</p></div></details>
 </div>
 </details>
 <details class="faq-topic" name="faq-topics"><summary><span><span class="protected-name">MyFxBook</span></span><span class="faq-arrow" aria-hidden="true">▶</span></summary>
 <div class="faq-questions">
-<details name="faq-myfxbook"><summary><span><span class="protected-name">MyFxBook</span> nedir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Finansal piyasalardaki işlem sonuçlarını izleyen ve analiz eden bağımsız bir hizmettir. İstatistikleri, işlem geçmişini, getiriyi, düşüşleri ve diğer performans ölçütlerini gösterir.</p><p><span class="protected-name">Fast Money Bot</span>, algoritmanın sonuçlarını herkese açık paylaşmak için bu hizmeti kullanır.</p></div></details>
-<details name="faq-myfxbook"><summary><span><span class="protected-name">MyFxBook</span>’ta hangi mali göstergeler bulunur?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><ul><li><strong>Balance (bakiye)</strong> — kapanan işlemler, para yatırma ve çekmeler dâhil, açık pozisyonların sonucu hariç hesap fonları.</li><li><strong>Equity (öz kaynak)</strong> — açık pozisyonların kâr veya zararı dâhil güncel sermaye.</li><li><strong>Highest (en yüksek bakiye)</strong> — kaydedilen en yüksek bakiye.</li><li><strong>Profit (kâr)</strong> — incelenen dönemin parasal işlem sonucu.</li><li><strong>Deposits (yatırılan para)</strong> — toplam yatırılan tutar.</li><li><strong>Withdrawals (çekilen para)</strong> — toplam çekilen tutar.</li></ul></div></details>
-<details name="faq-myfxbook"><summary><span>Gain ile Absolute Gain arasındaki fark nedir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Gain getiriyi, para yatırma ve çekme zamanını dikkate alarak ölçer. Absolute Gain, zamanlarını hesaba katmadan işlem kârının net yatırılan sermayeye oranını gösterir.</p><p>İşlem sırasında yapılan yatırma ve çekmeler iki değeri farklılaştırabilir.</p></div></details>
-<details name="faq-myfxbook"><summary><span>Daily ve Monthly ne anlama gelir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>İncelenen dönem için bileşik hesaplamayla elde edilen eşdeğer ortalama günlük ve aylık getiridir.</p><p>Gerçek geçmiş sonuçlara dayanır ve her gün veya ay aynı kârın elde edileceği anlamına gelmez.</p></div></details>
-<details name="faq-myfxbook"><summary><span>Drawdown ne anlama gelir ve nasıl değerlendirilir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Drawdown, sermaye veya getirinin önceki zirveden düşmesidir. <span class="protected-name">MyFxBook</span> ana istatistiklerde kaydedilen en büyük düşüşü gösterir.</p><p>Düşüşün derinliği, süresi ve toparlanma hızı önemlidir. İki sistem %70 düşüş yaşayabilir. Biri 10 günde toparlanırken diğeri aylar sonra bile toparlanmayabilir, dolayısıyla performans dinamikleri farklıdır.</p><p>Hızlı toparlanma uyum yeteneğine işaret edebilir. Düşüşü ve toparlanmayı <span class="protected-name">MyFxBook</span> grafiklerinden inceleyin. Geçmiş en yüksek düşüş gelecekteki düşüşe sınır koymaz.</p></div></details>
-<details name="faq-myfxbook"><summary><span><span class="protected-name">MyFxBook</span> Drawdown değeri neden hesabımın güncel düşüşünden farklı?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">MyFxBook</span> robotun hesabının geçmiş düşüşlerini gösterir. Sizin güncel düşüşünüz kendi Balance ve Equity değerlerinizle hesaplanır. Kopyalama çarpanı, başlangıç zamanı ve kişisel koşullar da fark yaratabilir.</p><p>Rezervin kullanım zamanını kendi hesabınızın güncel düşüşüne göre belirleyin.</p></div></details>
-<details name="faq-myfxbook"><summary><span>Track Record Verified ve Trading Privileges Verified ne anlama gelir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Track Record Verified, hizmetteki işlem geçmişinin aracı kurumdaki hesap verileriyle eşleştiğini doğrular. Trading Privileges Verified, izleme profilinin sahibinin ilgili hesabı kontrol ettiğini doğrular.</p><p>İşaretler <span class="protected-name">MyFxBook</span>’un doğrulama işlemlerinin sonucudur.</p></div></details>
-<details name="faq-myfxbook"><summary><span><span class="protected-name">MyFxBook</span> verileri neden bazen <span class="protected-name">YouTube</span> canlı yayınından farklı?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">YouTube</span> <span class="protected-name">MetaTrader 4</span> terminalini gerçek zamanlı gösterir. <span class="protected-name">MyFxBook</span> hesap verilerini düzenli aralıklarla eşitler ve güncellemeler gecikebilir.</p><p>Anlık işlemler için <span class="protected-name">YouTube</span>, işlem geçmişi ve istatistiksel analiz için <span class="protected-name">MyFxBook</span> kullanılabilir.</p></div></details>
+<details name="faq-myfxbook"><summary><span><span class="protected-name">MyFxBook</span> nedir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Fi­nan­sal pi­ya­sa­lar­da­ki iş­lem so­nuç­la­rı­nı iz­le­yen ve ana­liz eden ba­ğım­sız bir hiz­met­tir. İs­ta­tis­tik­le­ri, iş­lem geç­mi­şi­ni, ge­ti­ri­yi, dü­şüş­le­ri ve di­ğer per­for­mans öl­çüt­le­ri­ni gös­te­rir.</p><p><span class="protected-name">Fast Money Bot</span>, al­go­rit­ma­nın so­nuç­la­rı­nı her­ke­se açık pay­laş­mak için bu hiz­me­ti kul­la­nır.</p></div></details>
+<details name="faq-myfxbook"><summary><span><span class="protected-name">MyFxBook</span>’ta hangi mali göstergeler bulunur?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><ul><li><strong>Ba­lan­ce (ba­ki­ye)</strong> — ka­pa­nan iş­lem­ler, pa­ra ya­tır­ma ve çek­me­ler dâ­hil, açık po­zis­yon­la­rın so­nu­cu ha­riç he­sap fon­la­rı.</li><li><strong>Equ­ity (öz kay­nak)</strong> — açık po­zis­yon­la­rın kâr ve­ya za­ra­rı dâ­hil gün­cel ser­ma­ye.</li><li><strong>Hig­hest (en yük­sek ba­ki­ye)</strong> — kay­de­di­len en yük­sek ba­ki­ye.</li><li><strong>Pro­fit (kâr)</strong> — in­ce­le­nen dö­ne­min pa­ra­sal iş­lem so­nu­cu.</li><li><strong>De­po­sits (ya­tı­rı­lan pa­ra)</strong> — top­lam ya­tı­rı­lan tu­tar.</li><li><strong>Withd­ra­wals (çe­ki­len pa­ra)</strong> — top­lam çe­ki­len tu­tar.</li></ul></div></details>
+<details name="faq-myfxbook"><summary><span>Gain ile Absolute Gain arasındaki fark nedir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Ga­in ge­ti­ri­yi, pa­ra ya­tır­ma ve çek­me za­ma­nı­nı dik­ka­te ala­rak öl­çer. Ab­so­lu­te Ga­in, za­man­la­rı­nı he­sa­ba kat­ma­dan iş­lem kâ­rı­nın net ya­tı­rı­lan ser­ma­ye­ye ora­nı­nı gös­te­rir.</p><p>İş­lem sı­ra­sın­da ya­pı­lan ya­tır­ma ve çek­me­ler iki de­ğe­ri fark­lı­laş­tı­ra­bi­lir.</p></div></details>
+<details name="faq-myfxbook"><summary><span>Daily ve Monthly ne anlama gelir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>İn­ce­le­nen dö­nem için bi­le­şik he­sap­la­may­la el­de edi­len eş­de­ğer or­ta­la­ma gün­lük ve ay­lık ge­ti­ri­dir.</p><p>Ger­çek geç­miş so­nuç­la­ra da­ya­nır ve her gün ve­ya ay ay­nı kâ­rın el­de edi­le­ce­ği an­la­mı­na gel­mez.</p></div></details>
+<details name="faq-myfxbook"><summary><span>Drawdown ne anlama gelir ve nasıl değerlendirilir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Dra­w­do­wn, ser­ma­ye ve­ya ge­ti­ri­nin ön­ce­ki zir­ve­den düş­me­si­dir. <span class="protected-name">MyFxBook</span> ana is­ta­tis­tik­ler­de kay­de­di­len en bü­yük dü­şü­şü gös­te­rir.</p><p>Dü­şü­şün de­rin­li­ği, sü­re­si ve to­par­lan­ma hı­zı önem­li­dir. İki sis­tem %70 dü­şüş ya­şa­ya­bi­lir. Bi­ri 10 gün­de to­par­la­nır­ken di­ğe­ri ay­lar son­ra bi­le to­par­lan­ma­ya­bi­lir, do­la­yı­sıy­la per­for­mans di­na­mik­le­ri fark­lı­dır.</p><p>Hız­lı to­par­lan­ma uyum ye­te­ne­ği­ne işa­ret ede­bi­lir. Dü­şü­şü ve to­par­lan­ma­yı <span class="protected-name">MyFxBook</span> gra­fik­le­rin­den in­ce­le­yin. Geç­miş en yük­sek dü­şüş ge­le­cek­te­ki dü­şü­şe sı­nır koy­maz.</p></div></details>
+<details name="faq-myfxbook"><summary><span><span class="protected-name">MyFxBook</span> Drawdown değeri neden hesabımın güncel düşüşünden farklı?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">MyFxBook</span> ro­bo­tun he­sa­bı­nın geç­miş dü­şüş­le­ri­ni gös­te­rir. Si­zin gün­cel dü­şü­şü­nüz ken­di Ba­lan­ce ve Equ­ity de­ğer­le­ri­niz­le he­sap­la­nır. Kop­ya­la­ma çar­pa­nı, baş­lan­gıç za­ma­nı ve ki­şi­sel ko­şul­lar da fark ya­ra­ta­bi­lir.</p><p>Re­zer­vin kul­la­nım za­ma­nı­nı ken­di he­sa­bı­nı­zın gün­cel dü­şü­şü­ne gö­re be­lir­le­yin.</p></div></details>
+<details name="faq-myfxbook"><summary><span>Track Record Verified ve Trading Privileges Verified ne anlama gelir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Track Re­cord Ve­ri­fi­ed, hiz­met­te­ki iş­lem geç­mi­şi­nin ara­cı ku­rum­da­ki he­sap ve­ri­le­riy­le eş­leş­ti­ği­ni doğ­ru­lar. Tra­ding Pri­vi­le­ges Ve­ri­fi­ed, iz­le­me pro­fi­li­nin sa­hi­bi­nin il­gi­li he­sa­bı kont­rol et­ti­ği­ni doğ­ru­lar.</p><p>İşa­ret­ler <span class="protected-name">MyFxBook</span>’un doğ­ru­la­ma iş­lem­le­ri­nin so­nu­cu­dur.</p></div></details>
+<details name="faq-myfxbook"><summary><span><span class="protected-name">MyFxBook</span> verileri neden bazen <span class="protected-name">YouTube</span> canlı yayınından farklı?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">YouTube</span> <span class="protected-name">MetaTrader 4</span> ter­mi­na­li­ni ger­çek za­man­lı gös­te­rir. <span class="protected-name">MyFxBook</span> he­sap ve­ri­le­ri­ni dü­zen­li ara­lık­lar­la eşit­ler ve gün­cel­le­me­ler ge­ci­ke­bi­lir.</p><p>An­lık iş­lem­ler için <span class="protected-name">YouTube</span>, iş­lem geç­mi­şi ve is­ta­tis­tik­sel ana­liz için <span class="protected-name">MyFxBook</span> kul­la­nı­la­bi­lir.</p></div></details>
 </div>
 </details>
 <details class="faq-topic" name="faq-topics"><summary><span>Vergilendirme</span><span class="faq-arrow" aria-hidden="true">▶</span></summary>
 <div class="faq-questions">
-<details name="faq-taxation"><summary><span>Kopya işlemlerden elde edilen gelir için vergi ödemek gerekir mi?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Kopya işlemlerden elde edilen gelir, vergi mukimi olduğunuz ülkenin mevzuatına göre vergilendirilir.</p></div></details>
-<details name="faq-taxation"><summary><span><span class="protected-name">Markets4you</span> vergileri otomatik olarak keser mi?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Hayır. Gelirinizi kendiniz beyan eder ve vergilerinizi kendiniz ödersiniz.</p></div></details>
-<details name="faq-taxation"><summary><span>%30 oranındaki geliştirici ücreti bir vergi midir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Hayır. Geliştirici ücreti giderlerinizden biridir.</p></div></details>
-<details name="faq-taxation"><summary><span>Vergi tutarını ve ödeme usulünü nasıl öğrenebilirim?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Vergi mukimi olduğunuz ülkenin vergi makamına başvurun.</p></div></details>
+<details name="faq-taxation"><summary><span>Kopya işlemlerden elde edilen gelir için vergi ödemek gerekir mi?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Kop­ya iş­lem­ler­den el­de edi­len ge­lir, ver­gi mu­ki­mi ol­du­ğu­nuz ül­ke­nin mev­zu­atı­na gö­re ver­gi­len­di­ri­lir.</p></div></details>
+<details name="faq-taxation"><summary><span><span class="protected-name">Markets4you</span> vergileri otomatik olarak keser mi?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Ha­yır. Ge­li­ri­ni­zi ken­di­niz be­yan eder ve ver­gi­le­ri­ni­zi ken­di­niz öder­si­niz.</p></div></details>
+<details name="faq-taxation"><summary><span>%30 oranındaki geliştirici ücreti bir vergi midir?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Ha­yır. Ge­liş­ti­ri­ci üc­re­ti gi­der­le­ri­niz­den bi­ri­dir.</p></div></details>
+<details name="faq-taxation"><summary><span>Vergi tutarını ve ödeme usulünü nasıl öğrenebilirim?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Ver­gi mu­ki­mi ol­du­ğu­nuz ül­ke­nin ver­gi ma­ka­mı­na baş­vu­run.</p></div></details>
 </div>
 </details>
 </section></main>

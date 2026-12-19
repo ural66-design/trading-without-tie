@@ -884,3 +884,7 @@ body:not(.home) :is(p,li,blockquote,dd) .protected-domain:not(.guide-inline-scro
   .faq-page #faq > .faq-topic > summary[data-faq-two-lines-narrow] { min-block-size: calc(3.1em + 22px); }
   .faq-page #faq > .faq-topic > summary[data-faq-two-lines-narrow] > span:first-child { flex: 1 1 0; min-block-size: 3.1em; }
 }
+
+body:not(.home) :is(main:not(.placeholder), .legal-copy, dialog [data-panel=leader]) :is(p:not([role="status"]),li,blockquote,dd):not(:lang(th)):not(:where(figure,table,nav,form,button,summary,label,.button,.support-card,.guide-footer,.progress,.actions) *) {
+  text-wrap: pretty;
+}

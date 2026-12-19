@@ -1,154 +1,903 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Frequently asked questions — Fast Money Bot</title><meta name="description" content="Frequently asked questions — Fast Money Bot"><link rel="canonical" href="https://www.vladimir1.com/en/fast-money-bot/faq/"><link rel="alternate" hreflang="ru" href="https://www.vladimir1.com/ru/fast-money-bot/faq/"><link rel="alternate" hreflang="en" href="https://www.vladimir1.com/en/fast-money-bot/faq/"><link rel="alternate" hreflang="es" href="https://www.vladimir1.com/es/fast-money-bot/faq/"><link rel="alternate" hreflang="pt-BR" href="https://www.vladimir1.com/pt-BR/fast-money-bot/faq/"><link rel="alternate" hreflang="tr" href="https://www.vladimir1.com/tr/fast-money-bot/faq/"><link rel="alternate" hreflang="fil" href="https://www.vladimir1.com/fil/fast-money-bot/faq/"><link rel="alternate" hreflang="id" href="https://www.vladimir1.com/id/fast-money-bot/faq/"><link rel="alternate" hreflang="ms" href="https://www.vladimir1.com/ms/fast-money-bot/faq/"><link rel="alternate" hreflang="th" href="https://www.vladimir1.com/th/fast-money-bot/faq/"><link rel="alternate" hreflang="vi" href="https://www.vladimir1.com/vi/fast-money-bot/faq/"><link rel="alternate" hreflang="hi" href="https://www.vladimir1.com/hi/fast-money-bot/faq/"><link rel="alternate" hreflang="x-default" href="https://www.vladimir1.com/en/fast-money-bot/faq/">
 <link rel="icon" href="../../../assets/tabs/fmb.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="../../../assets/shortcuts/fmb-any-192.png">
 
-<meta property="og:type" content="website"><meta property="og:title" content="Frequently asked questions — Fast Money Bot"><meta property="og:description" content="Frequently asked questions — Fast Money Bot"><meta property="og:url" content="https://www.vladimir1.com/en/fast-money-bot/faq/"><meta property="og:site_name" content="Vladimir1.com"><meta property="og:locale" content="en_US"><meta property="og:image" content="https://www.vladimir1.com/assets/og/en/fmb-v3.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Frequently asked questions — Fast Money Bot"><meta name="twitter:description" content="Frequently asked questions — Fast Money Bot"><meta name="twitter:image" content="https://www.vladimir1.com/assets/og/en/fmb-v3.jpg"><link rel="stylesheet" href="../../../assets/fonts/faq-cold-1-6.css"><link rel="stylesheet" href="../../../src/site.css?v=typography-clean-20261219"><meta name="fmb-timezone-endpoint" content="https://api.vladimir1.com/miniapp/timezone"><script type="module" src="../../../src/fmb-timezone.js?v=visual-262"></script><script type="module" blocking="render" src="../../../src/prose-spacing.js?v=typography-clean-20261219"></script></head><body class="guide fmb fmb-guide telegram-guide faq-page" data-page="fmb-faq"><script>if(new URLSearchParams(location.search).get('view')==='telegram'){document.documentElement.dataset.fmbMiniNav='';document.body.classList.add('telegram-guide','telegram-view');}</script>
+<meta property="og:type" content="website"><meta property="og:title" content="Frequently asked questions — Fast Money Bot"><meta property="og:description" content="Frequently asked questions — Fast Money Bot"><meta property="og:url" content="https://www.vladimir1.com/en/fast-money-bot/faq/"><meta property="og:site_name" content="Vladimir1.com"><meta property="og:locale" content="en_US"><meta property="og:image" content="https://www.vladimir1.com/assets/og/en/fmb-v3.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Frequently asked questions — Fast Money Bot"><meta name="twitter:description" content="Frequently asked questions — Fast Money Bot"><meta name="twitter:image" content="https://www.vladimir1.com/assets/og/en/fmb-v3.jpg"><link rel="stylesheet" href="../../../assets/fonts/faq-cold-1-6.css"><link rel="stylesheet" href="../../../src/site.css?v=typography-final-20261220"><meta name="fmb-timezone-endpoint" content="https://api.vladimir1.com/miniapp/timezone"><script type="module" src="../../../src/fmb-timezone.js?v=visual-262"></script><script type="module" blocking="render">const atomic = '.protected-name,.keep-words,.long-word';
+const controls = 'script,style,input,select,textarea,[contenteditable],p[role=status],.home p[data-home-intro],[aria-hidden=true],.step-toggle .step-number';
+const nameSeparator = '[\\s\\u00a0]*';
+const names = /Fast[\s\u00a0]+Money[\s\u00a0]+Bot|MetaTrader[\s\u00a0]*4|Classic[\s\u00a0]+Pro|Markets4you|Vladimir1\.com|T[-‑]Capital|Myfxbook|Telegram(?:[-‑](?:бот|канал)[а-яё]*)?|YouTube|Google\s*\/\s*Facebook|Google|Facebook|Share4you|e-mail|\b(?:ID|IP)[-‑][\p{L}\p{M}]+|(?:стоп[-‑]лосс[\p{L}\p{M}]*|stop[-‑]loss(?:[-‑]nya)?|proof[-‑]of[-‑]address)/giu;
+const number = '\\d+(?:[.,]\\d+)?';
+const units = '(?:минут[а-яё]*|час[а-яё]*|секунд[а-яё]*|км|кг|мин\\.|minutes?|hours?|seconds?|km|kg|minutos?|horas?|segundos?|menit|minit|jam|dakika|saat|phút|giờ|นาที|ชั่วโมง|मिनट|घंट[ेा]|USD|EUR|USDT)';
+const values = '[$€£]'+nameSeparator+number+'|'+number+nameSeparator+'%|\\d+\\s*[:–—−-]\\s*\\d+|'+number+nameSeparator+units+'(?![\\p{L}\\p{M}])';
+// Export the same matchers used by the formatter for corpus and regression checks.
+export const protectionRegistry = {
+  brands: /Fast\s+Money\s+Bot|T[-‑]Capital|MetaTrader\s*4|Markets4you|Classic\s+Pro|Myfxbook|Vladimir1\.com|YouTube|Google\s*\/\s*Facebook|Google|Facebook|Share4you|Bot\s+Telegram|Telegram(?:\s+ID|[-‑](?:бот(?:а|е|у)?|канал(?:а|е|у)?))?/iu,
+  terms: /стоп[-‑]лосс(?:ов|а|ом|е|ы)?|stop[-‑]loss(?:es|[-‑]nya)?|स्टॉप[-‑]लॉस|proof[-‑]of[-‑]address|e-mail|ID[-‑]карт[ауые]|IP[-‑]адрес(?:а|ов|е|ом)?/iu,
+  values: new RegExp('[$€£]'+nameSeparator+number+'|'+number+nameSeparator+'(?:[%$€£]|руб\\.|'+units+')|'+number+'\\s*[:–—−-]\\s*'+number, 'iu')
+};
+// Article tables and charts also display standalone and locale-grouped numbers.
+const grouped = '(?:\\d{1,3}(?:[ .,  ]\\d{2,3})*[ .,  ]\\d{3}(?:[.,]\\d+)?|'+number+')';
+const sign = '[+−-]?[≈~]?';
+const signed = sign+grouped;
+const articleUnits = '(?:'+units+'|ч|мин|сек|h|min|sec|seg|s|oras|detik|giây|sekund[ae]?|सेकंड|वินาที|(?:sa|dk|sn|ชม)\\.)';
+const articleValues = sign+'(?:[%$€£]'+nameSeparator+')?'+grouped+
+  '(?:\\s*[:–—−-]\\s*'+signed+'|'+nameSeparator+'(?:[%$€£]|руб\\.|'+articleUnits+'))?';
+const homeAtoms = new RegExp(names.source+'|'+values,'giu');
+const wordEdge = '[\\p{L}\\p{M}\\p{N}_]';
+const guideAtoms = new RegExp('(?<!'+wordEdge+')('+Object.values(protectionRegistry).map(r=>r.source).join('|')+')(?!'+wordEdge+')','giu');
+const articleAtoms = new RegExp('(?<!'+wordEdge+')('+protectionRegistry.brands.source+'|'+
+  protectionRegistry.terms.source+'|'+articleValues+')(?!'+wordEdge+')','giu');
+const quotedText = /«[^»]+»|“[^”]+”|„[^“]+“|"[^"\n]+"/gu;
+const compoundWord = /[\p{L}\p{M}\p{N}]+(?:[-‐‑][\p{L}\p{M}\p{N}]+)+/gu;
+
+const language = document.documentElement.lang;
+const segmenter = new Intl.Segmenter(language,{granularity:'word'});
+const sentenceSegmenter = new Intl.Segmenter(language,{granularity:'sentence'});
+const prose = 'main:not(.placeholder), dialog .legal-copy, dialog [data-panel=leader]';
+const articleMenuLabel = '.fmb-article-links > a > span:first-child';
+const textBlocks = 'p,li,blockquote,figcaption,dd,td,h1,h2,h3,h4,h5,h6,summary,.button,.step-toggle,'+
+  '.fmb-articles :is(th,[data-prose-block]),'+articleMenuLabel;
+const blocks = [...new Set([...document.querySelectorAll(prose)].flatMap(e=>[...e.querySelectorAll(textBlocks)]))].filter(e=>!e.closest(controls));
+const technicalLinks = 'a[href^="mailto:"],a[href^="tel:"]';
+const noHyphens = 'h1,h2,h3,h4,h5,h6,strong,b,button,.button';
+const scrollTabStops = new WeakSet();
+const prepared = new WeakSet();
+
+function nodesOf(block) {
+  const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  for (let node=walker.nextNode(); node; node=walker.nextNode()) {
+    const parent=node.parentElement;
+    if (parent.closest(textBlocks)===block && !parent.closest(controls)) nodes.push(node);
+  }
+  return nodes;
+}
+
+function textMap(nodes) {
+  let text='';
+  const segments=[];
+  for (const node of nodes) {
+    const from=text.length, offsets=[];
+    for(let i=0;i<node.length;i++){
+      if(node.data[i]==='\u00ad'||node.data[i]==='\u2060')continue;
+      offsets.push(i);
+      text+=node.data[i];
+    }
+    if(offsets.length)segments.push({node,from,to:text.length,offsets});
+  }
+  const point=i=>{
+    const s=segments.find(entry=>entry.from<=i&&i<entry.to);
+    return s&&{node:s.node,offset:s.offsets[i-s.from]};
+  };
+  return {text,segments,point};
+}
+
+const graphemes = new Intl.Segmenter(language);
+
+function sentencePairs(text,home,control) {
+  const starts=new Set([...sentenceSegmenter.segment(text)].slice(1).map(x=>x.index));
+  if(!home)starts.add(0);
+  // Quoted endings are not segmented uniformly in all engines.
+  for(const m of text.matchAll(/(?:\.[»”"’')\]]*\s+|[!?।॥。！？][»”"’')\]]*\s*)(?=[¿¡«“„"‘'(\[]*[\p{Lu}\p{Script=Thai}\p{Script=Devanagari}])/gu)){
+    starts.add(m.index+m[0].length);
+  }
+  if(!home)for(const m of text.matchAll(/…[»”"'’)\]]*\s+(?=[¿¡«“„"'(\[]*[\p{Lu}\p{Script=Thai}\p{Script=Devanagari}])/gu))starts.add(m.index+m[0].length);
+  const abbrev=/(?:^|[^\p{L}])(?:т\.\s*[едкпнч]|г|ул|им|рис|стр|см|др|пр|мин|макс|руб|mr|mrs|ms|dr|prof|jr|sr|no|fig|vs|etc|e\.g|i\.e|p\. ej|p\. ex|srta|ud|dra|örn|bkz|vb|mis|dll|dsb|v\.v)\.$/iu;
+  const words=[...segmenter.segment(text)].filter(x=>x.isWordLike),pairs=new Map();
+  for(const start of starts){
+    const previous=text.slice(0,start).trimEnd().replace(/[»”"’')\]]+$/u,'');
+    if(start&&(!/[.!?…。।॥！？]$/u.test(previous)||abbrev.test(previous)||/(?:^|\s)\p{Lu}\.$/u.test(previous)))continue;
+    const i=words.findIndex(w=>w.index>=start);
+    if(i<0||i+1>=words.length)continue;
+    const [first,next]=words.slice(i,i+2),size=(first.segment.normalize('NFC').match(/\p{L}/gu)||[]).length;
+    if(!size||size>4||!/^\p{L}[\p{L}\p{M}]*$/u.test(first.segment)||!/\p{L}/u.test(next.segment))continue;
+    if(!/^[\s¿¡«“„"‘'(\[]*$/u.test(text.slice(start,first.index)))continue;
+    const separator=text.slice(first.index+first.segment.length,next.index);
+    if(!/^\s*$/u.test(separator))continue;
+    // Spaced text needs protection only through the existing separator.
+    // In unspaced scripts include the next grapheme to cover the boundary.
+    if(!separator&&!home&&!control)continue;
+    const boundary=next.index+(separator?0:graphemes.segment(next.segment).containing(0).segment.length);
+    pairs.set(first.index,{from:first.index,boundary,to:next.index+next.segment.length});
+  }
+  return [...pairs.values()];
+}
+
+function edgeThroughInline(block,node,offset,start) {
+  while(node.parentNode!==block && node.parentElement?.matches('span,b,strong,em,i,small,a') &&
+    (start?offset===0&&!node.previousSibling:offset===(node.nodeType===3?node.length:node.childNodes.length)&&!node.nextSibling)){
+    node=node.parentNode;
+    offset=start?0:node.childNodes.length;
+  }
+  return {node,offset};
+}
+
+function protect(block,map,from,to) {
+  const first=map.point(from),last=map.point(to-1);
+  if(!first||!last||first.node.parentElement.closest(technicalLinks)||last.node.parentElement.closest(technicalLinks))return;
+  // Keep the explicit internal breakpoints of responsive article phrases and dates.
+  if(first.node.parentElement.closest('.fmb-prose-keep')||last.node.parentElement.closest('.fmb-prose-keep'))return;
+  if(first.node.parentElement.closest(atomic)?.contains(last.node))return;
+  const a=edgeThroughInline(block,first.node,first.offset,true);
+  const b=edgeThroughInline(block,last.node,last.offset+1,false);
+  const range=document.createRange();
+  range.setStart(a.node,a.offset);
+  range.setEnd(b.node,b.offset);
+  if(a.node.nodeType===1&&a.node!==range.commonAncestorContainer)range.setStartBefore(a.node);
+  if(b.node.nodeType===1&&b.node!==range.commonAncestorContainer)range.setEndAfter(b.node);
+  // Static currency units are indivisible. A live match may cover only part of one.
+  if(!block.closest('.home')&&[...block.querySelectorAll('[data-money-keep]')].some(atom=>range.intersectsNode(atom)))return;
+  const common=range.commonAncestorContainer;
+  // Preserve link elements and handlers when a match straddles only part of a link.
+  if([...block.querySelectorAll('a')].some(link=>!link.contains(common)&&
+    (link.contains(range.startContainer)||link.contains(range.endContainer)))){
+    for(const wbr of block.querySelectorAll('wbr'))if(range.intersectsNode(wbr))wbr.remove();
+    for(const part of [...map.segments].reverse()){
+      const start=Math.max(from,part.from),end=Math.min(to,part.to);
+      if(start>=end)continue;
+      for(let i=end-1;i>=start;i--){
+        const offset=part.offsets[i-part.from];
+        if(i<to-1&&(i===part.to-1||/[\s\-‐/]/u.test(part.node.data[offset])))part.node.insertData(offset+1,'\u2060');
+      }
+    }
+    return;
+  }
+  const contents=range.extractContents();
+  for(const wbr of contents.querySelectorAll('wbr'))wbr.remove();
+  for(const nested of contents.querySelectorAll('.protected-name'))nested.classList.remove('protected-name');
+  const walk=document.createTreeWalker(contents,NodeFilter.SHOW_TEXT);
+  for(let n=walk.nextNode();n;n=walk.nextNode())if(n.data.includes('\u00ad'))n.data=n.data.replaceAll('\u00ad','');
+  const span=document.createElement('span');
+  span.className='protected-name';
+  span.append(contents);
+  if(!block.closest('.home')&&span.textContent.toLowerCase()==='vladimir1.com')span.classList.add('protected-domain');
+  range.insertNode(span);
+}
+
+function prepare(block) {
+  if(prepared.has(block))return;
+  prepared.add(block);
+  const clean=textMap(nodesOf(block));
+  const home=block.closest('.home');
+  // Normal project prose follows the language's line-breaking rules.
+  // Keep the approved separate homepage and control/figure policies intact.
+  const ordinaryProse=!home&&block.matches('p,li,blockquote,dd')&&
+    !block.closest('figure,table,nav,form,button,summary,.button,.step-toggle,.support-card');
+  const quotes=ordinaryProse?[]:[...clean.text.matchAll(quotedText)].map(m=>[m.index,m.index+m[0].length]);
+  const matcher=block.closest('.fmb-articles')?articleAtoms:home?homeAtoms:guideAtoms;
+  const hits=[...clean.text.matchAll(matcher)].map(m=>[m.index,m.index+m[0].length]);
+  for (const [from,to] of quotes) {
+    for (const word of segmenter.segment(clean.text.slice(from,to))) {
+      if (word.isWordLike) hits.push([from+word.index, from+word.index+word.segment.length]);
+    }
+  }
+  const sentences=home&&block.matches('p,li,blockquote,figcaption,dd,td,summary,h1,h2,h3,h4,h5,h6,'+articleMenuLabel)
+    ?sentencePairs(clean.text,home,block.matches('summary,button,.button,'+articleMenuLabel)):[];
+  // The approved home layout already forbids hyphenation within all words.
+  if(home)hits.push(...sentences.map(({from,to})=>[from,to]));
+  for(const m of clean.text.matchAll(compoundWord)){
+    const end=m.index+m[0].length;
+    if(home||(!ordinaryProse&&clean.point(m.index)?.node.parentElement.closest(noHyphens))||quotes.some(([a,b])=>a<=m.index&&m.index<b)||
+       (home&&hits.some(([a,b])=>a<end&&m.index<b)))hits.push([m.index,end]);
+  }
+  for(const e of home?block.querySelectorAll(atomic):[]){
+    const segments=clean.segments.filter(x=>e.contains(x.node));
+    if(!segments.length)continue;
+    const from=segments[0].from,to=segments.at(-1).to;
+    if(hits.some(([a,b])=>a<to&&from<b))hits.push([from,to]);
+  }
+  const merged=[];
+  for(const [a,b] of hits.sort((x,y)=>x[0]-y[0]||y[1]-x[1])){
+    const last=merged.at(-1);
+    if(last&&a<last[1]){if(home)last[1]=Math.max(last[1],b);}
+    else merged.push([a,b]);
+  }
+  for(const [a,b] of merged.reverse())protect(block,clean,a,b);
+
+}
+
+const context=document.createElement('canvas').getContext('2d');
+const lineReserve=.25;
+const spaceReserve=1/16;
+
+function textPieces(block, spaceWidths) {
+  return nodesOf(block).flatMap(node=>{
+    const fontSpace=node.parentElement.closest('.guide-inline-scroll')?0:normalSpace(node.parentElement, spaceWidths);
+    const parts=[];
+    for(const match of node.data.matchAll(/ +|[^ ]+/g)){
+      const start=match.index,end=start+match[0].length;
+      parts.push({node,start,end,space:match[0][0]===' ',normal:fontSpace});
+    }
+    return parts;
+  });
+}
+
+function normalSpace(element, spaceWidths) {
+  const font=getComputedStyle(element).font;
+  if(!spaceWidths.has(font)){
+    context.font=font;
+    spaceWidths.set(font,context.measureText(' ').width);
+  }
+  return spaceWidths.get(font);
+}
+
+function lineLayout(pieces,start=0) {
+  const range=document.createRange(),lines=[];
+  for(let index=start;index<pieces.length;index++){
+    const piece=pieces[index];
+    range.setStart(piece.node,piece.start);
+    range.setEnd(piece.node,piece.end);
+    const fragments=[...range.getClientRects()].filter(rect=>rect.width>.02&&rect.height);
+    for(const rect of fragments){
+      const middle=(rect.top+rect.bottom)/2;
+      let line=lines.at(-1);
+      if(!line||Math.abs(line.middle-middle)>=Math.min(line.height,rect.height)*.5){
+        line={middle,height:rect.height,left:Infinity,right:-Infinity,firstWord:-1,word:-1,fragment:0,gaps:[]};
+        lines.push(line);
+      }
+      if(piece.space){
+        line.gaps.push({piece,rect});
+      }else if(piece.node.data.trim()){
+        line.left=Math.min(line.left,rect.left);
+        line.right=Math.max(line.right,rect.right);
+        if(line.firstWord<0)line.firstWord=index;
+        line.word=index;
+        line.fragment=rect.width;
+        line.split=fragments.length>1;
+      }
+    }
+  }
+  return lines.filter(line=>line.word>=0);
+}
+
+function planSpacing(block,pieces,retry=false,start=0) {
+  const css=getComputedStyle(block);
+  const box=block.getBoundingClientRect();
+  const edge=box.right-parseFloat(css.borderRightWidth)-parseFloat(css.paddingRight);
+  const width=edge-box.left-parseFloat(css.borderLeftWidth)-parseFloat(css.paddingLeft);
+  const lines=lineLayout(pieces,start),changes=new Map();
+  for(const line of lines.slice(0,-1)){
+    const slack=edge-line.right-(retry?3:lineReserve);
+    if(slack<=0)continue;
+    const gaps=line.gaps.filter(({rect})=>rect.left>line.left&&rect.right<line.right);
+    const room=gaps.map(({piece,rect})=>Math.max(0,piece.normal*1.5-rect.width-(retry ? .1875 : spaceReserve)));
+    const total=room.reduce((sum,value)=>sum+value,0);
+    if(!total)continue;
+    const share=Math.min(1,slack/total);
+    for(const [index,{piece}] of gaps.entries()){
+      const pixels=Math.floor(64*room[index]*share)/64;
+      if(pixels>0)changes.set(piece,pixels+'px');
+    }
+  }
+  return {block,pieces,lines,changes,edge,width};
+}
+
+function sameEnding(a,b) {
+  return a.word===b.word&&a.split===b.split&&(!a.split||Math.abs(a.fragment-b.fragment)<1.5);
+}
+
+function lastFragment(piece,line) {
+  const value=piece.node.data.slice(piece.start,piece.end);
+  const units=[...graphemes.segment(value)];
+  const range=document.createRange();
+  let from=0,to=units.length;
+  while(from<to){
+    const i=(from+to)>>1;
+    const offset=piece.start+units[i].index;
+    range.setStart(piece.node,offset);
+    range.setEnd(piece.node,offset+units[i].segment.length);
+    const box=range.getBoundingClientRect();
+    if(box.top+box.height/2<line.middle-line.height*.5)from=i+1;
+    else to=i;
+  }
+  return value.slice(units[from]?.index??value.length);
+}
+
+function ending({lines,pieces}) {
+  if(lines.length<2)return {single:false,short:false};
+  const last=lines.at(-1);
+  if(last.gaps.some(({rect})=>rect.left>last.left&&rect.right<last.right))return {single:false,short:false};
+  const first=pieces[last.firstWord];
+  const previousWord=lines.at(-2).word;
+  const splitPiece=previousWord===last.firstWord;
+  const continuation=splitPiece;
+  const piecesOnLast=pieces.slice(last.firstWord,last.word+1);
+  const text=piecesOnLast.map((piece,i)=>i===0&&splitPiece?lastFragment(piece,last):piece.node.data.slice(piece.start,piece.end)).join('');
+  let words=0,letters=0;
+  for(const part of segmenter.segment(text)){
+    if(!part.isWordLike)continue;
+    if(++words>1)return {single:false,short:false};
+    letters=(part.segment.normalize('NFC').match(/\p{L}/gu)||[]).length;
+  }
+  return {single:words===1,short:words===1&&continuation&&letters<4&&language!=='vi'&&
+    /^[\p{Script=Latin}\p{Script=Cyrillic}\p{M}\p{P}]+$/u.test(text)&&
+    !first.node.parentElement.closest(atomic+','+noHyphens+','+technicalLinks)};
+}
+
+function remainingGap(plan,line) {
+  const extra=line.gaps.reduce((total,{piece})=>total+(parseFloat(plan.changes.get(piece))||0),0);
+  return Math.max(0,plan.edge-line.right-extra);
+}
+
+function layoutScore(plan) {
+  const gaps=plan.lines.slice(0,-1).map(line=>remainingGap(plan,line));
+  let score=0;
+  const limit=.15*plan.width;
+  for(const gap of gaps)score+=gap+2*Math.max(0,gap-limit);
+  return {score,worst:Math.max(0,...gaps),gaps};
+}
+
+const tailGaps=new WeakMap();
+
+function resetTail(block) {
+  const gap=tailGaps.get(block);
+  if(!gap)return;
+  gap.inserted[0].replaceWith(gap.original);
+  for(const node of gap.inserted.slice(1))node.remove();
+  tailGaps.delete(block);
+}
+
+function holdPiece({block,pieces},index,start,end) {
+  const target=pieces[index],node=target.node;
+  const span=document.createElement('span');
+  span.style.whiteSpace='nowrap';
+  span.textContent=node.data.slice(start,end);
+  const inserted=[document.createTextNode(node.data.slice(0,start)),span,document.createTextNode(node.data.slice(end))];
+  node.replaceWith(...inserted);
+  tailGaps.set(block,{original:node,inserted});
+  return pieces.map(piece=>{
+    if(piece.node!==node)return piece;
+    if(piece===target)return {...piece,node:span.firstChild,start:0,end:end-start};
+    if(piece.end<=start)return {...piece,node:inserted[0]};
+    return {...piece,node:inserted[2],start:piece.start-end,end:piece.end-end};
+  });
+}
+
+function betterEnding(plan,next,row,original) {
+  if(!next.lines.length||next.lines.length>plan.lines.length||
+    next.lines.some(line=>line.right>next.edge+.5))return false;
+  if(!plan.lines.slice(0,row).every((line,i)=>next.lines[i]&&sameEnding(line,next.lines[i])))return false;
+  const after=ending(next);
+  if(after.short&&!original.short)return false;
+  const beforeScore=layoutScore(plan),afterScore=layoutScore(next);
+  const limit=Math.max(.15*plan.width,beforeScore.worst+.03*plan.width);
+  const repairedShort=original.short&&!after.short;
+  const lastBefore=plan.lines.at(-1),lastAfter=next.lines.at(-1);
+  const repairedTiny=lastBefore.right-lastBefore.left<.12*plan.width&&lastAfter.right-lastAfter.left>=.12*next.width;
+  if(afterScore.worst>limit)return false;
+  if(repairedShort&&afterScore.gaps.some((gap,i)=>gap>beforeScore.gaps[i]+.02*plan.width))return false;
+  const cost=afterScore.score-beforeScore.score-(plan.lines.length-next.lines.length)*.1*plan.width;
+  if(cost<-.5)return true;
+  return (repairedShort||repairedTiny)&&cost<=.17*plan.width;
+}
+
+function trialBoundaries(plan,original,quality) {
+  const rows=plan.lines;
+  if(rows.length<2)return [];
+  const last=rows.length-1;
+  const worst=quality.gaps.indexOf(quality.worst)+1;
+  // Restrict the search to two plausible local changes.
+  const indices=original.single?[last,Math.max(1,last-1)]:[worst];
+  const boundaries=[...new Set(indices)].flatMap(i=>{
+    const first=rows[i].firstWord;
+    if(rows[i-1].word===first&&!original.short)return [];
+    const index=first-1;
+    const gap=plan.pieces[index];
+    if(!gap?.space||gap.node.parentElement.closest(atomic))return [];
+    return [{index,start:gap.start,end:gap.end,row:Math.max(0,i-2)}];
+  });
+  return boundaries;
+}
+
+function improveEndings(plans) {
+  let pending=[];
+  for(const [index,plan] of plans.entries()){
+    // Contact links may wrap internally as an emergency fallback. Do not force them
+    // onto the previous line using a temporary join elsewhere in the paragraph.
+    if(plan.lines.length<2||plan.block.querySelector(technicalLinks+',.typography-address,.address'))continue;
+    const original=ending(plan),quality=layoutScore(plan);
+    const lastLine=plan.lines.at(-1);
+    if(!original.short&&(!original.single||lastLine.right-lastLine.left>=.12*plan.width))continue;
+    const boundaries=trialBoundaries(plan,original,quality);
+    if(boundaries.length)pending.push({index,plan,original,boundaries});
+  }
+  for(let attempt=0;attempt<2&&pending.length;attempt++){
+    const trials=pending.flatMap(entry=>{
+      const boundary=entry.boundaries[attempt];
+      if(!boundary)return [];
+      const pieces=holdPiece(entry.plan,boundary.index,boundary.start,boundary.end);
+      return [{...entry,boundary,pieces}];
+    });
+    pending=[];
+    for(const {index,plan,original,boundaries,boundary,pieces} of trials){
+      let row=boundary.row;
+      // Validate a short suffix window first. Earlier rows are retained in the full check.
+      while(row>0&&plan.lines[row-1].word===plan.lines[row].firstWord)row--;
+      if(row){
+        const tail=planSpacing(plan.block,pieces,false,plan.lines[row].firstWord);
+        if(!betterEnding({...plan,lines:plan.lines.slice(row)},tail,0,original)){
+          pending.push({index,plan,original,boundaries});
+          continue;
+        }
+      }
+      const next=planSpacing(plan.block,pieces);
+      if(betterEnding(plan,next,row,original))plans[index]=next;
+      else pending.push({index,plan,original,boundaries});
+    }
+    for(const {plan:{block}} of pending)resetTail(block);
+  }
+  return plans;
+}
+
+// Trial only the existing breakpoints adjacent to an extremely short final
+// line. No dictionary breakpoint is removed from the source.
+const tailEdits=new WeakMap();
+function restoreLocalTail(block){
+  for(const [node,offset,char] of tailEdits.get(block)||[])if(node.isConnected)node.replaceData(offset,1,char);
+  tailEdits.delete(block);
+}
+function localTail(plan,spaceWidths){
+  if(plan.lines.length<2||plan.block.querySelector(technicalLinks+',.typography-address,.address'))return plan;
+  const last=plan.lines.at(-1),prev=plan.lines.at(-2);
+  if(last.right-last.left>=.12*plan.width&&!ending(plan).short)return plan;
+  const before=layoutScore(plan),range=document.createRange(),candidates=[];
+  const from=Math.max(0,prev.firstWord),to=Math.min(plan.pieces.length-1,last.firstWord);
+  for(let i=to;i>=from&&candidates.length<7;i--){
+    const piece=plan.pieces[i],node=piece.node;
+    if(node.parentElement.closest(atomic+','+technicalLinks))continue;
+    for(let j=piece.end-1;j>=piece.start&&candidates.length<7;j--){
+      const char=node.data[j];
+      if(char!==' '&&char!=='\u00ad')continue;
+      range.setStart(node,j);range.setEnd(node,j+1);
+      const rect=[...range.getClientRects()].filter(r=>r.height).at(-1);
+      const atBoundary=piece.space&&i>prev.word&&i<last.firstWord;
+      if(!atBoundary&&(!rect||Math.abs(rect.y+rect.height/2-prev.middle)>prev.height*.5))continue;
+      candidates.push([node,j,char,char===' '?'\u00a0':'\u2060']);
+    }
+  }
+  let best=null;
+  for(const mark of candidates){
+    const [node,offset,char,replacement]=mark;
+    node.replaceData(offset,1,replacement);
+    const next=planSpacing(plan.block,textPieces(plan.block,spaceWidths)),after=layoutScore(next),end=next.lines.at(-1);
+    const gain=end?(end.right-end.left)/next.width:0;
+    const cost=(after.score-before.score)/plan.width;
+    const earlier=plan.lines.slice(0,-2);
+    const sameEarlier=earlier.every((line,i)=>{const n=next.lines[i];return n&&Math.abs(line.right-n.right)<1&&Math.abs(line.left-n.left)<1;});
+    if(next.lines.length<=plan.lines.length&&sameEarlier&&next.lines.every(l=>l.right<=next.edge+.5)&&
+       !ending(next).short&&gain>=.12&&after.worst<=Math.max(.20*plan.width,before.worst+.10*plan.width)&&cost<=.24){
+      const rank=cost-Math.min(gain,.25)*.35;
+      if(!best||rank<best.rank)best={mark,rank};
+    }
+    node.replaceData(offset,1,char);
+  }
+  if(!best)return plan;
+  const [node,offset,char,replacement]=best.mark;
+  node.replaceData(offset,1,replacement);
+  tailEdits.set(plan.block,[[node,offset,char]]);
+  return planSpacing(plan.block,textPieces(plan.block,spaceWidths));
+}
+
+function preservesLines(plan) {
+  const after=lineLayout(plan.pieces);
+  return plan.lines.length===after.length&&after.every((line,i)=>
+    sameEnding(line,plan.lines[i])&&
+    line.gaps.every(({piece,rect})=>!piece.normal||rect.width<=1.5*piece.normal+.001));
+}
+
+function fitAtoms(blocksToFit) {
+  const atoms = [];
+  for (const {block} of blocksToFit) {
+    const style = getComputedStyle(block);
+    const width = block.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight);
+    if (width <= 0) continue;
+    for (const span of block.querySelectorAll(atomic)) {
+      if (span.closest('a[href^="mailto:"]') || span.matches('.typography-address,.address') || span.parentElement.closest(textBlocks)!==block) continue;
+      atoms.push({span,width});
+    }
+  }
+  for (const {span} of atoms) {
+    if (span.classList.contains('guide-inline-scroll')) span.classList.remove('guide-inline-scroll');
+  }
+  const oversizedAtoms = atoms.map(({span,width}) => Math.max(span.getBoundingClientRect().width,span.scrollWidth) > width + .5);
+  atoms.forEach(({span},index) => {
+    const oversized = oversizedAtoms[index];
+    span.classList.toggle('guide-inline-scroll', oversized);
+    if (oversized && !span.hasAttribute('tabindex')) { span.tabIndex=0; scrollTabStops.add(span); }
+    else if (!oversized && scrollTabStops.has(span)) { span.removeAttribute('tabindex'); scrollTabStops.delete(span); }
+  });
+}
+
+
+// Keep the original Text nodes so each resize starts with native line breaking.
+const formatted=new WeakMap();
+const applied=new WeakMap(),deferred=new Set();
+function hideSpacing(block) {
+  if(!block.classList.contains('prose-line-spaced'))return;
+  block.classList.remove('prose-line-spaced');
+  if(!block.classList.length)block.removeAttribute('class');
+}
+
+function restoreSpacing(block) {
+  hideSpacing(block);
+  for(const {original,inserted} of applied.get(block)??[]){
+    inserted[0].replaceWith(original);
+    for(const node of inserted.slice(1))node.remove();
+  }
+  applied.delete(block);
+}
+
+function applySpacing({block,pieces,changes}) {
+  const records=[];
+  applied.set(block,records);
+  for(let i=0;i<pieces.length;){
+    const original=pieces[i].node;
+    let j=i+1;
+    while(j<pieces.length&&pieces[j].node===original)j++;
+    const group=pieces.slice(i,j);
+    i=j;
+    if(!group.some(piece=>changes.has(piece)))continue;
+    const fragment=document.createDocumentFragment();
+    const inserted=[];
+    for(let k=0;k<group.length;){
+      const first=group[k],extra=changes.get(first);
+      let next=k+1;
+      if(!extra)while(next<group.length&&!changes.has(group[next]))next++;
+      const offset=first.start;
+      const text=document.createTextNode(original.data.slice(offset,group[next-1].end));
+      let inline=text;
+      if(extra){
+        inline=document.createElement('span');
+        inline.className='prose-space';
+        inline.style.setProperty('--prose-gap',extra);
+        inline.append(text);
+      }
+      fragment.append(inline);
+      inserted.push(inline);
+      for(const piece of group.slice(k,next)){
+        piece.node=text;
+        piece.start-=offset;
+        piece.end-=offset;
+      }
+      k=next;
+    }
+    original.replaceWith(fragment);
+    records.push({original,inserted});
+  }
+  block.classList.add('prose-line-spaced');
+}
+
+const boundedPrePaintAvailable = document.createElement('script').blocking?.supports?.('render') === true;
+
+// A real dictionary supplies every optional breakpoint. Prefer at most two
+// consecutive visible hyphens; keep a third if suppressing it would create
+// a large hole. Trials happen only as part of the existing pre-paint pass.
+const suppressedHyphens=new WeakMap();
+function restoreHyphens(block){
+  for(const [node,offset] of suppressedHyphens.get(block)||[]){
+    if(node.isConnected&&node.data[offset]==='\u2060')node.replaceData(offset,1,'\u00ad');
+  }
+  suppressedHyphens.delete(block);
+}
+function limitHyphenRuns(block,spaceWidths){
+  if(!block.textContent.includes('\u00ad'))return;
+  const kept=[],range=document.createRange(),limit=3;
+  function state(){
+    const pieces=textPieces(block,spaceWidths),lines=lineLayout(pieces);
+    const marks=new Map();
+    for(const piece of pieces){
+      if(piece.space||!piece.node.data.slice(piece.start,piece.end).includes('\u00ad'))continue;
+      for(let i=piece.start;i<piece.end;i++)if(piece.node.data[i]==='\u00ad'){
+        range.setStart(piece.node,i);range.setEnd(piece.node,i+1);
+        const rect=[...range.getClientRects()].find(q=>q.width>.1&&q.height);
+        if(!rect)continue;
+        let j=lines.findIndex(line=>Math.abs(line.middle-(rect.y+rect.height/2))<Math.min(line.height,rect.height)*.5);
+        if(j>=0)marks.set(j,{piece,offset:i});
+      }
+    }
+    let run=0,worst=0,total=0,candidate=null;
+    for(let i=0;i<lines.length-1;i++){
+      if(marks.has(i)){run++;worst=Math.max(worst,run);if(run>2){total++;if(!candidate)candidate={i,...marks.get(i)}}}else run=0;
+    }
+    return {lines,marks,worst,total,candidate};
+  }
+  const width=block.getBoundingClientRect().width;
+  function quality(st){const plan=planSpacing(block,textPieces(block,spaceWidths));const value=layoutScore(plan);return {worst:value.worst,score:value.score,tail:ending(plan),length:plan.lines.length};}
+  for(let pass=0;pass<limit;pass++){
+    const before=state();if(!before.candidate)break;
+    const original=quality(before),idx=before.candidate.i;
+    const candidates=[idx,idx-1,idx-2].map(i=>before.marks.get(i)).filter(Boolean);
+    let best=null;
+    for(const {piece,offset} of candidates){
+      const node=piece.node;
+      for(const mode of ['point','word']){
+        const changes=[];
+        for(let j=piece.start;j<piece.end;j++)if(node.data[j]==='\u00ad'&&(mode==='word'||j===offset)){node.replaceData(j,1,'\u2060');changes.push([node,j]);}
+        if(!changes.length)continue;
+        const next=state(),q=quality(next),bad=q.worst>Math.max(width*.27,original.worst+width*.12)||q.length>original.length+1||q.tail.short&&!original.tail.short;
+        const cost=(q.score-original.score)/width+(q.length-original.length)*.2+(q.tail.single&&!original.tail.single ? .15 : 0)+next.total*.45;
+        if(!bad&&next.total<before.total&&(!best||cost<best.cost))best={changes,cost};
+        for(const [n,j] of changes)n.replaceData(j,1,'\u00ad');
+      }
+    }
+    if(!best)break;
+    for(const [n,j] of best.changes)n.replaceData(j,1,'\u2060');kept.push(...best.changes);
+  }
+  if(kept.length)suppressedHyphens.set(block,kept);
+}
+
+function refreshSpacing(candidates) {
+  const pending=[],selection=document.getSelection();
+  const selected=selection&&!selection.isCollapsed&&selection.rangeCount?selection.getRangeAt(0):null;
+  const visible=[...candidates].filter(block=>{
+    const scope=block.matches('summary')?block.parentElement.parentElement:block;
+    return !scope?.closest('details:not([open])')&&block.getClientRects().length;
+  });
+  for(const block of visible){
+    if(!block.closest('.legal-copy,.fmb-articles')&&!prepared.has(block)&&!selected?.intersectsNode(block))prepare(block);
+  }
+  for(const block of visible){
+    const css=getComputedStyle(block);
+    const text=block.closest('.home')?block.textContent:block.textContent.replace(/[\u00ad\u2060]/g,'');
+    context.font=css.font;
+    const {width,actualBoundingBoxAscent,actualBoundingBoxDescent}=context.measureText(text);
+    const key=JSON.stringify([block.getBoundingClientRect().width,devicePixelRatio,css.font,
+      width,actualBoundingBoxAscent,actualBoundingBoxDescent,text]);
+    if(formatted.get(block)===key)continue;
+    if(selected?.intersectsNode(block)){
+      hideSpacing(block);
+      deferred.add(block);
+      continue;
+    }
+    deferred.delete(block);
+    const eligible=boundedPrePaintAvailable&&block.matches('p,li,blockquote,dd')&&!block.closest('.home,nav,form,button,code,pre,figure,table,.support-card,.guide-footer,.progress,.actions,[role=status]')&&!block.matches(':lang(th)')&&
+      !block.querySelector('p,li,blockquote,figcaption,dd,td')&&/^(start|left)$/.test(css.textAlign);
+    pending.push({block,key,eligible});
+  }
+  for(const {block} of pending){
+    if(applied.has(block))restoreSpacing(block);
+    resetTail(block);
+    restoreLocalTail(block);
+    restoreHyphens(block);
+  }
+  fitAtoms(pending.filter(({block})=>!block.closest('.legal-copy,.fmb-articles')));
+  const spaceWidths=new Map();
+  const layouts=pending.filter(({eligible})=>eligible).map(({block})=>{limitHyphenRuns(block,spaceWidths);return planSpacing(block,textPieces(block, spaceWidths));});
+  const plans=improveEndings(layouts.map(plan=>localTail(plan,spaceWidths))).filter(plan=>plan.changes.size);
+  for(const plan of plans)applySpacing(plan);
+  const rejected=plans.filter(plan=>!preservesLines(plan));
+  for(const {block} of rejected)restoreSpacing(block);
+  // When engine rounding changes a break, retry with more room at the edge.
+  const retried=rejected.map(({block})=>planSpacing(block,textPieces(block, spaceWidths),true)).filter(plan=>plan.changes.size);
+  for(const plan of retried)applySpacing(plan);
+  const unsafe=retried.filter(plan=>!preservesLines(plan));
+  for(const {block} of unsafe)restoreSpacing(block);
+  for(const {block,key} of pending)formatted.set(block,key);
+}
+// Roll back reversible layout trials if a measurement fails mid-pass.
+function safelyRefresh(candidates) {
+  try {
+    refreshSpacing(candidates);
+  } catch (error) {
+    for(const block of candidates){
+      if(applied.has(block))restoreSpacing(block);
+      resetTail(block);
+      restoreLocalTail(block);
+      restoreHyphens(block);
+      formatted.delete(block);
+    }
+    console.error(error);
+  }
+}
+const initialized=Symbol.for('vladimir1.prose-spacing');
+if(!document[initialized]){
+  document[initialized]=true;
+  const registered=new Set(blocks),widths=new WeakMap();
+  safelyRefresh(blocks);
+
+  document.addEventListener('selectionchange',()=>{
+    if(deferred.size&&document.getSelection()?.isCollapsed)safelyRefresh(deferred);
+  });
+  const observer=new ResizeObserver(entries=>{
+    const changed=[];
+    for(const {target,borderBoxSize,contentRect} of entries){
+      const width=borderBoxSize?.[0]?.inlineSize??contentRect.width;
+      if(width&&width!==widths.get(target))changed.push(target);
+      widths.set(target,width);
+    }
+    if(changed.length)safelyRefresh(changed);
+  });
+  const projectLayout=document.body.matches('.fmb,.trading,.fmb-guide,.tc-guide');
+  for(const block of blocks){
+    if(projectLayout){
+      const width=block.getBoundingClientRect().width;
+      if(width)widths.set(block,width);
+    }
+    observer.observe(block,{box:'border-box'});
+  }
+
+  // Disclosures become measurable in the mutation microtask before the next paint.
+  const visibility=new MutationObserver(records=>{
+    const shown=new Set();
+    for(const {target} of records){
+      if(!target.matches||target.hidden||target.matches('details:not([open]),dialog:not([open])'))continue;
+      if(target.closest('.legal-copy,[data-legal-doc]')||target.matches('dialog, #faq details')){
+        const late=[...target.querySelectorAll('p,li,blockquote,dd')].filter(e=>e.closest('.legal-copy,[data-legal-doc]'));
+        for(const e of late){ if(!registered.has(e)){registered.add(e);observer.observe(e,{box:'border-box'});} shown.add(e);}
+      }
+      if(registered.has(target))shown.add(target);
+      for(const block of target.querySelectorAll(textBlocks)){
+        if(registered.has(block))shown.add(block);
+      }
+    }
+    if(shown.size)safelyRefresh(shown);
+  });
+  for(const el of document.querySelectorAll('dialog,dialog [data-panel],dialog .legal-copy,#faq details,.step-content,#completion')){
+    visibility.observe(el,{attributes:true,attributeFilter:['open','hidden'],childList:el.matches('.legal-copy,[data-legal-doc]')});
+  }
+
+  const familyName=name=>name.trim().replace(/^['"]|['"]$/g,'').toLowerCase();
+  if(!projectLayout)document.fonts.addEventListener('loadingdone',event=>{
+    const families=new Set(event.fontfaces.map(face=>familyName(face.family)));
+    if(!families.size)return;
+    const affected=blocks.filter(block=>block.getClientRects().length&&
+      getComputedStyle(block).fontFamily.split(',').some(name=>families.has(familyName(name))));
+    if(affected.length)safelyRefresh(affected);
+  });
+  let pixelRatio=devicePixelRatio;
+  window.addEventListener('resize',()=>{
+    if(pixelRatio===devicePixelRatio)return;
+    pixelRatio=devicePixelRatio;
+    safelyRefresh(blocks);
+  });
+}
+</script></head><body class="guide fmb fmb-guide telegram-guide faq-page" data-page="fmb-faq"><script>if(new URLSearchParams(location.search).get('view')==='telegram'){document.documentElement.dataset.fmbMiniNav='';document.body.classList.add('telegram-guide','telegram-view');}</script>
 <main class="panel"><nav class="internal-nav mini-app-nav" aria-label="Home"><a class="back" href="/en/fast-money-bot/" aria-label="Trading robots"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M14 8H2.5m4-4-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="back" href="/en/" aria-label="Home"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 7.5 8 2l6 5.5V14h-4V9.5H6V14H2Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><details class="language-picker"><summary aria-label="Language"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#012169" d="M0 0h24v16H0z"/><path d="m0 0 24 16M24 0 0 16" stroke="#fff" stroke-width="4"/><path d="m0 0 24 16M24 0 0 16" stroke="#c8102e" stroke-width="1.5"/><path d="M12 0v16M0 8h24" stroke="#fff" stroke-width="6"/><path d="M12 0v16M0 8h24" stroke="#c8102e" stroke-width="3"/></svg><span>EN</span></summary><nav class="language-menu"><div><a href="/ru/fast-money-bot/faq/" lang="ru" hreflang="ru" data-lang="ru"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="5.33333" fill="#fff"/><rect y="5.33333" width="24" height="5.33333" fill="#0039a6"/><rect y="10.6667" width="24" height="5.33333" fill="#d52b1e"/></svg><span>Русский</span></a><a href="/en/fast-money-bot/faq/" lang="en" hreflang="en" data-lang="en" aria-current="page"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#012169" d="M0 0h24v16H0z"/><path d="m0 0 24 16M24 0 0 16" stroke="#fff" stroke-width="4"/><path d="m0 0 24 16M24 0 0 16" stroke="#c8102e" stroke-width="1.5"/><path d="M12 0v16M0 8h24" stroke="#fff" stroke-width="6"/><path d="M12 0v16M0 8h24" stroke="#c8102e" stroke-width="3"/></svg><span>English</span></a><a href="/es/fast-money-bot/faq/" lang="es" hreflang="es" data-lang="es"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#aa151b" d="M0 0h24v16H0z"/><path fill="#f1bf00" d="M0 4h24v8H0z"/></svg><span>Español</span></a><a href="/pt-BR/fast-money-bot/faq/" lang="pt-BR" hreflang="pt-BR" data-lang="pt-BR"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#009b3a" d="M0 0h24v16H0z"/><path fill="#ffdf00" d="m12 2 10 6-10 6L2 8z"/><circle cx="12" cy="8" r="4" fill="#002776"/><path d="M8.3 6.6q4 .1 7.4 3" fill="none" stroke="#fff" stroke-width="1"/></svg><span>Português (Brasil)</span></a><a href="/tr/fast-money-bot/faq/" lang="tr" hreflang="tr" data-lang="tr"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#e30a17" d="M0 0h24v16H0z"/><circle cx="10" cy="8" r="5" fill="#fff"/><circle cx="11.5" cy="8" r="4" fill="#e30a17"/><path fill="#fff" d="m17 5 .8 2.1H20l-1.8 1.3.7 2.2L17 9.2l-1.9 1.4.7-2.2L14 7.1h2.2z"/></svg><span>Türkçe</span></a><a href="/fil/fast-money-bot/faq/" lang="fil" hreflang="fil" data-lang="fil"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="8" fill="#0038a8"/><rect y="8" width="24" height="8" fill="#ce1126"/><path fill="#fff" d="m0 0 13 8L0 16z"/><circle cx="4.5" cy="8" r="2" fill="#fcd116"/><path d="M4.5 5v6m-3-3h6m-5-2 4 4m0-4-4 4" stroke="#fcd116" stroke-width=".6"/><path fill="#fcd116" d="m1.5 2 .8 1.8H.7zM1.5 12l.8 1.8H.7zM10 7l.8 1.8H9.2z"/></svg><span>Filipino</span></a><a href="/id/fast-money-bot/faq/" lang="id" hreflang="id" data-lang="id"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="8" fill="#ff0000"/><rect y="8" width="24" height="8" fill="#fff"/></svg><span>Bahasa Indonesia</span></a><a href="/ms/fast-money-bot/faq/" lang="ms" hreflang="ms" data-lang="ms"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="1.14286" fill="#cc0001"/><rect y="1.14286" width="24" height="1.14286" fill="#fff"/><rect y="2.28571" width="24" height="1.14286" fill="#cc0001"/><rect y="3.42857" width="24" height="1.14286" fill="#fff"/><rect y="4.57143" width="24" height="1.14286" fill="#cc0001"/><rect y="5.71429" width="24" height="1.14286" fill="#fff"/><rect y="6.85714" width="24" height="1.14286" fill="#cc0001"/><rect y="8" width="24" height="1.14286" fill="#fff"/><rect y="9.14286" width="24" height="1.14286" fill="#cc0001"/><rect y="10.2857" width="24" height="1.14286" fill="#fff"/><rect y="11.4286" width="24" height="1.14286" fill="#cc0001"/><rect y="12.5714" width="24" height="1.14286" fill="#fff"/><rect y="13.7143" width="24" height="1.14286" fill="#cc0001"/><rect y="14.8571" width="24" height="1.14286" fill="#fff"/><path fill="#010066" d="M0 0h13v9H0z"/><circle cx="5" cy="4.5" r="3.2" fill="#fc0"/><circle cx="6" cy="4" r="2.7" fill="#010066"/><path fill="#fc0" d="m9 1.5.6 1.8 1.8-.6-1 1.6 1.7 1-2-.1-.2 2-.9-1.7-1.6 1 .6-1.8L6.3 4l1.9-.2z"/></svg><span>Bahasa Melayu</span></a><a href="/th/fast-money-bot/faq/" lang="th" hreflang="th" data-lang="th"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="2.66667" fill="#a51931"/><rect y="2.66667" width="24" height="2.66667" fill="#fff"/><rect y="5.33333" width="24" height="2.66667" fill="#2d2a4a"/><rect y="8" width="24" height="2.66667" fill="#2d2a4a"/><rect y="10.6667" width="24" height="2.66667" fill="#fff"/><rect y="13.3333" width="24" height="2.66667" fill="#a51931"/></svg><span>ไทย</span></a><a href="/vi/fast-money-bot/faq/" lang="vi" hreflang="vi" data-lang="vi"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#da251d" d="M0 0h24v16H0z"/><path fill="#ff0" d="m12 3 1.2 3.8h4L14 9.1l1.2 3.8-3.2-2.4-3.2 2.4L10 9.1 6.8 6.8h4z"/></svg><span>Tiếng Việt</span></a><a href="/hi/fast-money-bot/faq/" lang="hi" hreflang="hi" data-lang="hi"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="5.33333" fill="#ff9933"/><rect y="5.33333" width="24" height="5.33333" fill="#fff"/><rect y="10.6667" width="24" height="5.33333" fill="#138808"/><circle cx="12" cy="8" r="2.1" fill="none" stroke="#000080" stroke-width=".5"/><path d="M12 6v4m-2-2h4m-3.4-1.4 2.8 2.8m0-2.8-2.8 2.8" stroke="#000080" stroke-width=".35"/></svg><span>हिन्दी</span></a></div></nav></details></nav><h1>Frequently asked questions</h1><section id="faq">
 <details class="faq-topic" name="faq-topics"><summary><span>About the project</span><span class="faq-arrow" aria-hidden="true">▶</span></summary>
 <div class="faq-questions">
-<details name="faq-about-project"><summary><span>What is <span class="protected-name">Fast Money Bot</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">Fast Money Bot</span> (<span class="protected-name">FMB</span>) is the creator’s own project, rooted in his personal interest in algorithmic trading.</p><p>The creator independently develops, tests, uses and refines trading algorithms for his own needs, trading with his own funds and in his own interests.</p><p>The public part of the project showcases the creator’s achievements and gives like-minded people the opportunity to experiment independently with the results of his work.</p></div></details>
-<details name="faq-about-project"><summary><span>How is <span class="protected-name">Fast Money Bot</span> different from other projects?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>The fundamental difference of <span class="protected-name">Fast Money Bot</span> lies in the project’s philosophy:</p><ul><li>The project exists regardless of the number of participants, the size of their capital, the fees received or cooperation with any particular broker.</li><li>The creator trades with his own funds and in his own interests.</li><li>The public demonstration of the work is for information and familiarization.</li><li>The initiative to join comes exclusively from interested individuals.</li><li>Receiving a fee is a by-product of the creator’s hobby, not the purpose for which the project was created.</li></ul></div></details>
-<details name="faq-about-project"><summary><span>Why is there a <span class="protected-name" data-money-keep>30%</span> creator’s fee?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>The creator’s fee is charged for the opportunity to put the results of the creator’s intellectual work into practice.</p><p>It helps keep the project running and supports its continued development, including expenses for server infrastructure, software, artificial intelligence and other technology services.</p><p>Receiving the fee is a by-product of the creator’s hobby, not the purpose for which the project was created. The project exists independently of whether that fee is received.</p></div></details>
-<details name="faq-about-project"><summary><span>How are trades copied?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Trades are copied through <span class="protected-name">Markets4you</span>'s <span class="protected-name">Share4you</span> system.</p><p>The robot trades on the author's own account. The system automatically mirrors those trades on your account based on your trading capital and the copy multiplier you select.</p><p>Copy trading lets like-minded people experiment independently with the results of the creator’s work without disclosing his intellectual property, including source code, trading algorithms and internal settings.</p></div></details>
-<details name="faq-about-project"><summary><span>What are the conditions for joining <span class="protected-name">FMB</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>You are free to join, with no joining fee, subscription fee or other direct payments to the project’s creator.</p><p>The arrangement is simple: if the author's system generates a positive financial result, the author receives <span class="protected-name" data-money-keep>30%</span> of new profits.</p><p>The broker settles payments automatically using a High-Water Mark. Recovering previous trading losses does not trigger another fee.</p></div></details>
-<details name="faq-about-project"><summary><span>How much do I need to start trading?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>The minimum trading deposit is <span class="protected-name" data-money-keep>$200</span>.</p><p>The author strongly recommends holding additional reserve capital. With the standard copy multiplier of 1, the recommended reserve is <span class="protected-name" data-money-keep>100%</span> of the trading deposit. In exceptionally rare cases, the amount needed may be slightly higher.</p><p>If you change the copy multiplier, the recommended reserve changes in direct proportion. For example, with a <span class="protected-name" data-money-keep>$200</span> trading deposit:</p><ul><li>Multiplier 0.5 — <span class="protected-name" data-money-keep>$100</span> reserve.</li><li>Multiplier 1 — <span class="protected-name" data-money-keep>$200</span> reserve.</li><li>Multiplier 2 — <span class="protected-name" data-money-keep>$400</span> reserve.</li></ul><p>If reserve capital is already in use on the robot's trading account when you join, the minimum deposit for new participants may be higher.</p><p>Holding your own reserve capital is strongly recommended by the author and is optional. You decide whether to set it aside and when to use it.</p></div></details>
-<details name="faq-about-project"><summary><span>Where will my money be held, and who manages it?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>All funds stay in your personal accounts with <span class="protected-name">Markets4you</span>. You do not need to send the author any money.</p><p>The trading algorithm operates exclusively on the creator’s own account. The broker replicates those trades on your trading account through its trade copying system.</p><p>You remain responsible for managing your capital, choosing your trading exposure, controlling risk and using your reserve funds when needed.</p><p>The author has no access to your personal trading accounts or funds.</p><p>The broker maintains the accounts, executes trades and processes financial transactions. The creator does not represent the broker or make decisions on its behalf.</p></div></details>
-<details name="faq-about-project"><summary><span>Do I need to trade on my own?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>No. The broker copies all trades automatically.</p><p>You do not need to analyse the market yourself, open or close trades, install the trading robot or leave a computer running.</p></div></details>
-<details name="faq-about-project"><summary><span>How does the <span class="protected-name">FMB</span> trading robot work?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>The <span class="protected-name">Fast Money Bot</span> trading robot works automatically. It opens, manages and closes positions according to the author's algorithm.</p><p>The system combines three trading baskets — trend-following, countertrend and compensation — and has eight proprietary functions.</p><p>It trades exclusively in the <span class="protected-name">EUR/USD</span> currency pair.</p><p>The algorithm's results are public and you can review them yourself.</p></div></details>
-<details name="faq-about-project"><summary><span>Can I work directly with the project's author?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>The author of <span class="protected-name">Fast Money Bot</span> is open to interesting proposals in algorithmic trading and practical applications of their work.</p><p>For individual collaboration, contact the author directly at <a href="mailto:support@vladimir1.com">support@vladimir1.com</a>.</p></div></details>
+<details name="faq-about-project"><summary><span>What is <span class="protected-name">Fast Money Bot</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">Fast Money Bot</span> (<span class="protected-name">FMB</span>) is the cre­ator’s own project, rooted in his per­sonal in­ter­est in al­go­rith­mic trad­ing.</p><p>The cre­ator in­de­pen­dently de­vel­ops, tests, uses and re­fines trad­ing al­go­rithms for his own needs, trad­ing with his own funds and in his own in­ter­ests.</p><p>The pub­lic part of the project show­cases the cre­ator’s achieve­ments and gives like-minded peo­ple the op­por­tu­nity to ex­per­i­ment in­de­pen­dently with the re­sults of his work.</p></div></details>
+<details name="faq-about-project"><summary><span>How is <span class="protected-name">Fast Money Bot</span> different from other projects?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>The fun­da­men­tal dif­fer­ence of <span class="protected-name">Fast Money Bot</span> lies in the project’s phi­los­o­phy:</p><ul><li>The project ex­ists re­gard­less of the num­ber of par­tic­i­pants, the size of their cap­i­tal, the fees re­ceived or co­op­er­a­tion with any par­tic­u­lar bro­ker.</li><li>The cre­ator trades with his own funds and in his own in­ter­ests.</li><li>The pub­lic demon­stra­tion of the work is for in­for­ma­tion and fa­mil­iar­iza­tion.</li><li>The ini­tia­tive to join comes ex­clu­sively from in­ter­ested in­di­vid­u­als.</li><li>Re­ceiv­ing a fee is a by-product of the cre­ator’s hobby, not the pur­pose for which the project was cre­ated.</li></ul></div></details>
+<details name="faq-about-project"><summary><span>Why is there a <span class="protected-name" data-money-keep>30%</span> creator’s fee?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>The cre­ator’s fee is charged for the op­por­tu­nity to put the re­sults of the cre­ator’s in­tel­lec­tual work into prac­tice.</p><p>It helps keep the project run­ning and sup­ports its con­tin­ued de­vel­op­ment, in­clud­ing ex­penses for server in­fra­struc­ture, soft­ware, ar­ti­fi­cial in­tel­li­gence and other tech­nol­ogy ser­vices.</p><p>Re­ceiv­ing the fee is a by-product of the cre­ator’s hobby, not the pur­pose for which the project was cre­ated. The project ex­ists in­de­pen­dently of whether that fee is re­ceived.</p></div></details>
+<details name="faq-about-project"><summary><span>How are trades copied?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Trades are copied through <span class="protected-name">Markets4you</span>'s <span class="protected-name">Share4you</span> sys­tem.</p><p>The ro­bot trades on the au­thor's own ac­count. The sys­tem au­to­mat­i­cally mir­rors those trades on your ac­count based on your trad­ing cap­i­tal and the copy mul­ti­plier you se­lect.</p><p>Copy trad­ing lets like-minded peo­ple ex­per­i­ment in­de­pen­dently with the re­sults of the cre­ator’s work with­out dis­clos­ing his in­tel­lec­tual prop­erty, in­clud­ing source code, trad­ing al­go­rithms and in­ter­nal set­tings.</p></div></details>
+<details name="faq-about-project"><summary><span>What are the conditions for joining <span class="protected-name">FMB</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>You are free to join, with no join­ing fee, sub­scrip­tion fee or other di­rect pay­ments to the project’s cre­ator.</p><p>The ar­range­ment is sim­ple: if the au­thor's sys­tem gen­er­ates a pos­i­tive fi­nan­cial re­sult, the au­thor re­ceives <span class="protected-name" data-money-keep>30%</span> of new prof­its.</p><p>The bro­ker set­tles pay­ments au­to­mat­i­cally us­ing a High-Water Mark. Re­cov­er­ing pre­vi­ous trad­ing losses does not trig­ger an­other fee.</p></div></details>
+<details name="faq-about-project"><summary><span>How much do I need to start trading?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>The min­i­mum trad­ing de­posit is <span class="protected-name" data-money-keep>$200</span>.</p><p>The au­thor strongly rec­om­mends hold­ing ad­di­tional re­serve cap­i­tal. With the stan­dard copy mul­ti­plier of 1, the rec­om­mended re­serve is <span class="protected-name" data-money-keep>100%</span> of the trad­ing de­posit. In ex­cep­tion­ally rare cases, the amount needed may be slightly higher.</p><p>If you change the copy mul­ti­plier, the rec­om­mended re­serve changes in di­rect pro­por­tion. For ex­am­ple, with a <span class="protected-name" data-money-keep>$200</span> trad­ing de­posit:</p><ul><li>Mul­ti­plier 0.5 — <span class="protected-name" data-money-keep>$100</span> re­serve.</li><li>Mul­ti­plier 1 — <span class="protected-name" data-money-keep>$200</span> re­serve.</li><li>Mul­ti­plier 2 — <span class="protected-name" data-money-keep>$400</span> re­serve.</li></ul><p>If re­serve cap­i­tal is al­ready in use on the ro­bot's trad­ing ac­count when you join, the min­i­mum de­posit for new par­tic­i­pants may be higher.</p><p>Hold­ing your own re­serve cap­i­tal is strongly rec­om­mended by the au­thor and is op­tional. You de­cide whether to set it aside and when to use it.</p></div></details>
+<details name="faq-about-project"><summary><span>Where will my money be held, and who manages it?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>All funds stay in your per­sonal ac­counts with <span class="protected-name">Markets4you</span>. You do not need to send the au­thor any money.</p><p>The trad­ing al­go­rithm op­er­ates ex­clu­sively on the cre­ator’s own ac­count. The bro­ker repli­cates those trades on your trad­ing ac­count through its trade copy­ing sys­tem.</p><p>You re­main re­spon­si­ble for man­ag­ing your cap­i­tal, choos­ing your trad­ing ex­po­sure, con­trol­ling risk and us­ing your re­serve funds when needed.</p><p>The au­thor has no ac­cess to your per­sonal trad­ing ac­counts or funds.</p><p>The bro­ker main­tains the ac­counts, ex­e­cutes trades and pro­cesses fi­nan­cial trans­ac­tions. The cre­ator does not rep­re­sent the bro­ker or make de­ci­sions on its be­half.</p></div></details>
+<details name="faq-about-project"><summary><span>Do I need to trade on my own?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>No. The bro­ker copies all trades au­to­mat­i­cally.</p><p>You do not need to an­a­lyse the mar­ket your­self, open or close trades, in­stall the trad­ing ro­bot or leave a com­puter run­ning.</p></div></details>
+<details name="faq-about-project"><summary><span>How does the <span class="protected-name">FMB</span> trading robot work?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>The <span class="protected-name">Fast Money Bot</span> trad­ing ro­bot works au­to­mat­i­cally. It opens, man­ages and closes po­si­tions ac­cord­ing to the au­thor's al­go­rithm.</p><p>The sys­tem com­bines three trad­ing bas­kets — trend-following, coun­tertrend and com­pen­sa­tion — and has eight pro­pri­etary func­tions.</p><p>It trades ex­clu­sively in the <span class="protected-name">EUR/USD</span> cur­rency pair.</p><p>The al­go­rithm's re­sults are pub­lic and you can re­view them your­self.</p></div></details>
+<details name="faq-about-project"><summary><span>Can I work directly with the project's author?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>The au­thor of <span class="protected-name">Fast Money Bot</span> is open to in­ter­est­ing pro­pos­als in al­go­rith­mic trad­ing and prac­ti­cal ap­pli­ca­tions of their work.</p><p>For in­di­vid­ual col­lab­o­ra­tion, con­tact the au­thor di­rectly at <a href="mailto:support@vladimir1.com">support@vladimir1.com</a>.</p></div></details>
 </div>
 </details>
 <details class="faq-topic" name="faq-topics"><summary><span>Getting connected</span><span class="faq-arrow" aria-hidden="true">▶</span></summary>
 <div class="faq-questions">
-<details name="faq-connection"><summary><span>How do I connect to <span class="protected-name">Fast Money Bot</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Complete four steps: register with <span class="protected-name">Markets4you</span>; complete verification; enable important <span class="protected-name">Fast Money Bot</span> notifications; and set up copying rules, with the account created automatically when you connect, then fund it using a convenient method. Detailed step-by-step instructions are available under “Connect” on the website and in the project’s <span class="protected-name">Telegram bot</span>.</p></div></details>
-<details name="faq-connection"><summary><span>Can I use my existing <span class="protected-name">Markets4you</span> account?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Yes. If you already have a <span class="protected-name">Markets4you</span> client area, you do not need to register again. Sign in to your existing account and follow the connection instructions.</p></div></details>
-<details name="faq-connection"><summary><span>Can I connect through a different broker?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">Markets4you</span> and its <span class="protected-name">Share4you</span> copying system were chosen as the technical infrastructure for the standard <span class="protected-name">Fast Money Bot</span> setup. Using another broker may be considered as part of an individual arrangement with the project’s creator. Terms are agreed individually.</p></div></details>
-<details name="faq-connection"><summary><span>What type of trading account does <span class="protected-name">Fast Money Bot</span> use?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Trades are copied to a Cent Pro cent account with leverage of 1:2000. The required account type is created automatically when you enable copying. A cent account lets you start trading with a <span class="protected-name" data-money-keep>$200</span> deposit, equivalent to <span class="protected-name" data-money-keep>20,000 cents</span> in the trading account.</p></div></details>
-<details name="faq-connection"><summary><span>Can I connect multiple trading accounts?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Yes. In the same <span class="protected-name">Markets4you</span> client area, you can connect several trading accounts with individual deposit amounts and copying multipliers. A separate copying rule is created for each account. The recommended reserve capital is also calculated separately for each account.</p></div></details>
-<details name="faq-connection"><summary><span>Do I have to connect to the <span class="protected-name">Fast Money Bot</span> <span class="protected-name">Telegram bot</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>The bot’s main function is to notify you promptly when reserve capital is needed during trading. These notifications are especially important when using aggressive settings for the trading algorithm. If <span class="protected-name">Telegram</span> is unavailable in your country, you can arrange another way to receive important notifications by emailing <a href="mailto:support@vladimir1.com">support@vladimir1.com</a>.</p></div></details>
-<details name="faq-connection"><summary><span>When does trading start after I connect?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Trades are copied automatically once you create a copying rule and fund your trading account. New trades may not appear immediately. The trading robot opens positions only when market conditions meet the criteria set by its algorithm. Trading runs around the clock on weekdays (24/5).</p></div></details>
-<details name="faq-connection"><summary><span>How can I check that I connected correctly?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>In the <span class="protected-name">Markets4you</span> client area, go to “Copy Trading” → “Copying Rules”. The copying rule you created should appear as “Rule №…”. Check that it is active, linked to the <span class="protected-name">Fast Money Bot</span> leader and connected to the correct trading account.</p></div></details>
-<details name="faq-connection"><summary><span>Who should I contact if I have trouble connecting?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Contact <span class="protected-name">Markets4you</span> support for help with registration, funding your trading account or technical issues with the copying system. For questions directly related to <span class="protected-name">Fast Money Bot</span>, email <a href="mailto:support@vladimir1.com">support@vladimir1.com</a>.</p><p>The broker handles decisions about its accounts and services.</p></div></details>
+<details name="faq-connection"><summary><span>How do I connect to <span class="protected-name">Fast Money Bot</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Com­plete four steps: reg­is­ter with <span class="protected-name">Markets4you</span>; com­plete ver­i­fi­ca­tion; en­able im­por­tant <span class="protected-name">Fast Money Bot</span> no­ti­fi­ca­tions; and set up copy­ing rules, with the ac­count cre­ated au­to­mat­i­cally when you con­nect, then fund it us­ing a con­ve­nient method. De­tailed step-by-step in­struc­tions are avail­able un­der “Con­nect” on the web­site and in the project’s <span class="protected-name">Telegram bot</span>.</p></div></details>
+<details name="faq-connection"><summary><span>Can I use my existing <span class="protected-name">Markets4you</span> account?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Yes. If you al­ready have a <span class="protected-name">Markets4you</span> client area, you do not need to reg­is­ter again. Sign in to your ex­ist­ing ac­count and fol­low the con­nec­tion in­struc­tions.</p></div></details>
+<details name="faq-connection"><summary><span>Can I connect through a different broker?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">Markets4you</span> and its <span class="protected-name">Share4you</span> copy­ing sys­tem were cho­sen as the tech­ni­cal in­fra­struc­ture for the stan­dard <span class="protected-name">Fast Money Bot</span> setup. Us­ing an­other bro­ker may be con­sid­ered as part of an in­di­vid­ual ar­range­ment with the project’s cre­ator. Terms are agreed in­di­vid­u­ally.</p></div></details>
+<details name="faq-connection"><summary><span>What type of trading account does <span class="protected-name">Fast Money Bot</span> use?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Trades are copied to a Cent Pro cent ac­count with lever­age of 1:2000. The re­quired ac­count type is cre­ated au­to­mat­i­cally when you en­able copy­ing. A cent ac­count lets you start trad­ing with a <span class="protected-name" data-money-keep>$200</span> de­posit, equiv­a­lent to <span class="protected-name" data-money-keep>20,000 cents</span> in the trad­ing ac­count.</p></div></details>
+<details name="faq-connection"><summary><span>Can I connect multiple trading accounts?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Yes. In the same <span class="protected-name">Markets4you</span> client area, you can con­nect sev­eral trad­ing ac­counts with in­di­vid­ual de­posit amounts and copy­ing mul­ti­pli­ers. A sep­a­rate copy­ing rule is cre­ated for each ac­count. The rec­om­mended re­serve cap­i­tal is also cal­cu­lated sep­a­rately for each ac­count.</p></div></details>
+<details name="faq-connection"><summary><span>Do I have to connect to the <span class="protected-name">Fast Money Bot</span> <span class="protected-name">Telegram bot</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>The bot’s main func­tion is to no­tify you promptly when re­serve cap­i­tal is needed dur­ing trad­ing. These no­ti­fi­ca­tions are es­pe­cially im­por­tant when us­ing ag­gres­sive set­tings for the trad­ing al­go­rithm. If <span class="protected-name">Telegram</span> is un­avail­able in your coun­try, you can ar­range an­other way to re­ceive im­por­tant no­ti­fi­ca­tions by email­ing <a href="mailto:support@vladimir1.com">support@vladimir1.com</a>.</p></div></details>
+<details name="faq-connection"><summary><span>When does trading start after I connect?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Trades are copied au­to­mat­i­cally once you cre­ate a copy­ing rule and fund your trad­ing ac­count. New trades may not ap­pear im­me­di­ately. The trad­ing ro­bot opens po­si­tions only when mar­ket con­di­tions meet the cri­te­ria set by its al­go­rithm. Trad­ing runs around the clock on week­days (24/5).</p></div></details>
+<details name="faq-connection"><summary><span>How can I check that I connected correctly?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>In the <span class="protected-name">Markets4you</span> client area, go to “Copy Trad­ing” → “Copy­ing Rules”. The copy­ing rule you cre­ated should ap­pear as “Rule №…”. Check that it is ac­tive, linked to the <span class="protected-name">Fast Money Bot</span> leader and con­nected to the cor­rect trad­ing ac­count.</p></div></details>
+<details name="faq-connection"><summary><span>Who should I contact if I have trouble connecting?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Con­tact <span class="protected-name">Markets4you</span> sup­port for help with reg­is­tra­tion, fund­ing your trad­ing ac­count or tech­ni­cal is­sues with the copy­ing sys­tem. For ques­tions di­rectly re­lated to <span class="protected-name">Fast Money Bot</span>, email <a href="mailto:support@vladimir1.com">support@vladimir1.com</a>.</p><p>The bro­ker han­dles de­ci­sions about its ac­counts and ser­vices.</p></div></details>
 </div>
 </details>
 <details class="faq-topic" name="faq-topics"><summary><span>Verification</span><span class="faq-arrow" aria-hidden="true">▶</span></summary>
 <div class="faq-questions">
-<details name="faq-verification"><summary><span>What is verification and why is it necessary?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Verification is the process by which <span class="protected-name">Markets4you</span> confirms a client’s identity and residential address in line with applicable regulatory requirements. The broker handles the process directly. The creator of <span class="protected-name">Fast Money Bot</span> does not review documents or make verification decisions.</p></div></details>
-<details name="faq-verification"><summary><span>What documents are needed for verification?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>You need two documents: an identity document with a photo, surname, given name and patronymic where applicable, such as a passport, ID card, residence permit or proof of permanent residence status; and proof of residence showing your surname and address. Submit unedited images of both documents. The broker may ask for additional documents or information in some cases.</p></div></details>
-<details name="faq-verification"><summary><span>Which documents can I use as proof of residence?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>You can use the passport page showing your registered address, a utility bill, an internet or telephone bill, a bank statement, a residential lease or a similar document. The document must show both your surname and residential address.</p></div></details>
-<details name="faq-verification"><summary><span>What if my utility bills are in someone else’s name?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>You can provide a residential lease or another similar document that confirms your residential address.</p></div></details>
-<details name="faq-verification"><summary><span>What if I live at a different address from the one registered in my passport?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>For verification, give accurate information about where you live and provide documents to support it. The broker determines which forms of proof it accepts.</p></div></details>
-<details name="faq-verification"><summary><span>What if my country is missing from the registration list?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>If your country is not on the list during registration, choose the country closest to you from those listed.</p></div></details>
-<details name="faq-verification"><summary><span>How long does verification take?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Review time depends on your country of residence, the documents submitted, the verification team’s workload and whether additional checks are needed. The broker determines verification times. The project creator neither sets nor guarantees these times.</p></div></details>
-<details name="faq-verification"><summary><span>What should I do if the broker rejects my documents?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Check the reason in the broker’s client area and address the issues listed. Common reasons include poor image quality, missing information, discrepancies in personal details or an expired document. If you are unsure why your documents were rejected, contact <span class="protected-name">Markets4you</span> support.</p></div></details>
-<details name="faq-verification"><summary><span>Do I need to send my documents to the creator of <span class="protected-name">Fast Money Bot</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>No. Submit all documents exclusively through the official <span class="protected-name">Markets4you</span> interface. The project’s creator does not ask for identity documents, client area passwords or verification codes.</p></div></details>
-<details name="faq-verification"><summary><span>Who can help me with verification?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Contact <span class="protected-name">Markets4you</span> support directly for questions about document requirements and checks. If needed, contact an operator in the <span class="protected-name">Fast Money Bot</span> <span class="protected-name">Telegram</span> support section. The creator may sometimes use additional channels to help speed up a review. This does not imply representation or decision-making authority and does not guarantee a resolution.</p></div></details>
+<details name="faq-verification"><summary><span>What is verification and why is it necessary?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Ver­i­fi­ca­tion is the process by which <span class="protected-name">Markets4you</span> con­firms a client’s iden­tity and res­i­den­tial ad­dress in line with ap­pli­ca­ble reg­u­la­tory re­quire­ments. The bro­ker han­dles the process di­rectly. The cre­ator of <span class="protected-name">Fast Money Bot</span> does not re­view doc­u­ments or make ver­i­fi­ca­tion de­ci­sions.</p></div></details>
+<details name="faq-verification"><summary><span>What documents are needed for verification?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>You need two doc­u­ments: an iden­tity doc­u­ment with a photo, sur­name, given name and patronymic where ap­pli­ca­ble, such as a pass­port, ID card, res­i­dence per­mit or proof of per­ma­nent res­i­dence sta­tus; and proof of res­i­dence show­ing your sur­name and ad­dress. Sub­mit unedited im­ages of both doc­u­ments. The bro­ker may ask for ad­di­tional doc­u­ments or in­for­ma­tion in some cases.</p></div></details>
+<details name="faq-verification"><summary><span>Which documents can I use as proof of residence?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>You can use the pass­port page show­ing your reg­is­tered ad­dress, a util­ity bill, an in­ter­net or tele­phone bill, a bank state­ment, a res­i­den­tial lease or a sim­i­lar doc­u­ment. The doc­u­ment must show both your sur­name and res­i­den­tial ad­dress.</p></div></details>
+<details name="faq-verification"><summary><span>What if my utility bills are in someone else’s name?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>You can pro­vide a res­i­den­tial lease or an­other sim­i­lar doc­u­ment that con­firms your res­i­den­tial ad­dress.</p></div></details>
+<details name="faq-verification"><summary><span>What if I live at a different address from the one registered in my passport?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>For ver­i­fi­ca­tion, give ac­cu­rate in­for­ma­tion about where you live and pro­vide doc­u­ments to sup­port it. The bro­ker de­ter­mines which forms of proof it ac­cepts.</p></div></details>
+<details name="faq-verification"><summary><span>What if my country is missing from the registration list?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>If your coun­try is not on the list dur­ing reg­is­tra­tion, choose the coun­try clos­est to you from those listed.</p></div></details>
+<details name="faq-verification"><summary><span>How long does verification take?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Re­view time de­pends on your coun­try of res­i­dence, the doc­u­ments sub­mit­ted, the ver­i­fi­ca­tion team’s work­load and whether ad­di­tional checks are needed. The bro­ker de­ter­mines ver­i­fi­ca­tion times. The project cre­ator nei­ther sets nor guar­an­tees these times.</p></div></details>
+<details name="faq-verification"><summary><span>What should I do if the broker rejects my documents?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Check the rea­son in the bro­ker’s client area and ad­dress the is­sues listed. Com­mon rea­sons in­clude poor im­age qual­ity, miss­ing in­for­ma­tion, dis­crep­an­cies in per­sonal de­tails or an ex­pired doc­u­ment. If you are un­sure why your doc­u­ments were re­jected, con­tact <span class="protected-name">Markets4you</span> sup­port.</p></div></details>
+<details name="faq-verification"><summary><span>Do I need to send my documents to the creator of <span class="protected-name">Fast Money Bot</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>No. Sub­mit all doc­u­ments ex­clu­sively through the of­fi­cial <span class="protected-name">Markets4you</span> in­ter­face. The project’s cre­ator does not ask for iden­tity doc­u­ments, client area pass­words or ver­i­fi­ca­tion codes.</p></div></details>
+<details name="faq-verification"><summary><span>Who can help me with verification?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Con­tact <span class="protected-name">Markets4you</span> sup­port di­rectly for ques­tions about doc­u­ment re­quire­ments and checks. If needed, con­tact an op­er­a­tor in the <span class="protected-name">Fast Money Bot</span> <span class="protected-name">Telegram</span> sup­port sec­tion. The cre­ator may some­times use ad­di­tional chan­nels to help speed up a re­view. This does not im­ply rep­re­sen­ta­tion or decision-making au­thor­ity and does not guar­an­tee a res­o­lu­tion.</p></div></details>
 </div>
 </details>
 <details class="faq-topic" name="faq-topics"><summary><span>Trading results</span><span class="faq-arrow" aria-hidden="true">▶</span></summary>
 <div class="faq-questions">
-<details name="faq-trading-results"><summary><span>Where can I see <span class="protected-name">Fast Money Bot</span>’s trading results?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">Fast Money Bot</span>’s trading results are publicly available. Two sources let you review them yourself: <span class="protected-name">MyFxBook</span> tracks trading statistics, trade history, returns and drawdowns.</p><p><span class="protected-name">YouTube</span> streams the trading robot live. Both are available under “Monitoring” in the <span class="protected-name">Fast Money Bot</span> <span class="protected-name">Telegram bot</span>.</p></div></details>
-<details name="faq-trading-results"><summary><span>What returns does <span class="protected-name">Fast Money Bot</span> show?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>You can review current returns on <span class="protected-name">MyFxBook</span>. Actual returns depend on market conditions, trading activity and the length of the period examined. The project’s creator sets no fixed return and does not guarantee profits.</p></div></details>
-<details name="faq-trading-results"><summary><span>Can I watch the trading robot in real time?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Yes. <span class="protected-name">YouTube</span> streams the <span class="protected-name">MetaTrader 4</span> terminal running <span class="protected-name">Fast Money Bot</span>. You can watch positions being opened, managed and closed, and see the current account status and financial figures change without a deliberately imposed broadcast delay.</p></div></details>
-<details name="faq-trading-results"><summary><span>What period does the trading history cover?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">MyFxBook</span> records the algorithm’s live trading history since October 2026. The aggressive version of the <span class="protected-name">Fast Money Bot</span> strategy has been running on the same account since 1 December 2026.</p></div></details>
-<details name="faq-trading-results"><summary><span>What return can I use for preliminary financial estimates?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Based on backtesting of the new trading strategy, indicative calculations use a <span class="protected-name" data-money-keep>15%</span> monthly return with a copying multiplier of 1. This includes the broker’s trading costs and excludes the creator’s fee. It is an estimate and carries no guarantee of trading returns.</p></div></details>
-<details name="faq-trading-results"><summary><span>How do I calculate potential profit after the creator’s fee?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Consider a hypothetical example with a copying multiplier of 1 and an estimated monthly return of <span class="protected-name" data-money-keep>15%</span>: a <span class="protected-name" data-money-keep>$1,000</span> trading deposit generates <span class="protected-name" data-money-keep>$150</span> in trading profit. The <span class="protected-name" data-money-keep>30%</span> creator’s fee is <span class="protected-name" data-money-keep>$45</span>, leaving <span class="protected-name" data-money-keep>$105</span>.</p><p>This represents an estimated return of <span class="protected-name" data-money-keep>10.5%</span> on the trading deposit if the entire profit qualifies as new profit under the High-Water Mark principle. Reserve capital held outside the trading account is excluded.</p><p>This calculation does not take into account the participant’s individual tax obligations.</p></div></details>
-<details name="faq-trading-results"><summary><span>Why might my account’s results differ from the robot’s?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Results may vary with the deposit size, copying multiplier, when copying began, deposits and withdrawals, and the creator’s fee charged. Each participant’s results should therefore be assessed individually.</p></div></details>
-<details name="faq-trading-results"><summary><span>Why do drawdowns occur during trading?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Drawdowns are a natural consequence of market prices changing while positions are open. <span class="protected-name">Fast Money Bot</span> uses aggressive settings, so open positions may at times show substantial temporary losses.</p><p>When assessing the algorithm, consider returns alongside drawdown depth, duration and recovery. A quick recovery may indicate adaptability to changing markets. You can review these figures on <span class="protected-name">MyFxBook</span>.</p></div></details>
-<details name="faq-trading-results"><summary><span>Do past results guarantee future profits?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>No. Past trading results, including backtests, do not guarantee comparable outcomes in the future. Algorithmic trading carries a risk of losing some or all trading capital.</p></div></details>
+<details name="faq-trading-results"><summary><span>Where can I see <span class="protected-name">Fast Money Bot</span>’s trading results?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">Fast Money Bot</span>’s trad­ing re­sults are pub­licly avail­able. Two sources let you re­view them your­self: <span class="protected-name">MyFxBook</span> tracks trad­ing sta­tis­tics, trade his­tory, re­turns and draw­downs.</p><p><span class="protected-name">YouTube</span> streams the trad­ing ro­bot live. Both are avail­able un­der “Mon­i­tor­ing” in the <span class="protected-name">Fast Money Bot</span> <span class="protected-name">Telegram bot</span>.</p></div></details>
+<details name="faq-trading-results"><summary><span>What returns does <span class="protected-name">Fast Money Bot</span> show?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>You can re­view cur­rent re­turns on <span class="protected-name">MyFxBook</span>. Ac­tual re­turns de­pend on mar­ket con­di­tions, trad­ing ac­tiv­ity and the length of the pe­riod ex­am­ined. The project’s cre­ator sets no fixed re­turn and does not guar­an­tee prof­its.</p></div></details>
+<details name="faq-trading-results"><summary><span>Can I watch the trading robot in real time?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Yes. <span class="protected-name">YouTube</span> streams the <span class="protected-name">MetaTrader 4</span> ter­mi­nal run­ning <span class="protected-name">Fast Money Bot</span>. You can watch po­si­tions be­ing opened, man­aged and closed, and see the cur­rent ac­count sta­tus and fi­nan­cial fig­ures change with­out a de­lib­er­ately im­posed broad­cast de­lay.</p></div></details>
+<details name="faq-trading-results"><summary><span>What period does the trading history cover?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">MyFxBook</span> records the al­go­rithm’s live trad­ing his­tory since Oc­to­ber 2026. The ag­gres­sive ver­sion of the <span class="protected-name">Fast Money Bot</span> strat­egy has been run­ning on the same ac­count since 1 De­cem­ber 2026.</p></div></details>
+<details name="faq-trading-results"><summary><span>What return can I use for preliminary financial estimates?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Based on back­test­ing of the new trad­ing strat­egy, in­dica­tive cal­cu­la­tions use a <span class="protected-name" data-money-keep>15%</span> monthly re­turn with a copy­ing mul­ti­plier of 1. This in­cludes the bro­ker’s trad­ing costs and ex­cludes the cre­ator’s fee. It is an es­ti­mate and car­ries no guar­an­tee of trad­ing re­turns.</p></div></details>
+<details name="faq-trading-results"><summary><span>How do I calculate potential profit after the creator’s fee?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Con­sider a hy­po­thet­i­cal ex­am­ple with a copy­ing mul­ti­plier of 1 and an es­ti­mated monthly re­turn of <span class="protected-name" data-money-keep>15%</span>: a <span class="protected-name" data-money-keep>$1,000</span> trad­ing de­posit gen­er­ates <span class="protected-name" data-money-keep>$150</span> in trad­ing profit. The <span class="protected-name" data-money-keep>30%</span> cre­ator’s fee is <span class="protected-name" data-money-keep>$45</span>, leav­ing <span class="protected-name" data-money-keep>$105</span>.</p><p>This rep­re­sents an es­ti­mated re­turn of <span class="protected-name" data-money-keep>10.5%</span> on the trad­ing de­posit if the en­tire profit qual­i­fies as new profit un­der the High-Water Mark prin­ci­ple. Re­serve cap­i­tal held out­side the trad­ing ac­count is ex­cluded.</p><p>This cal­cu­la­tion does not take into ac­count the par­tic­i­pant’s in­di­vid­ual tax obli­ga­tions.</p></div></details>
+<details name="faq-trading-results"><summary><span>Why might my account’s results differ from the robot’s?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Re­sults may vary with the de­posit size, copy­ing mul­ti­plier, when copy­ing be­gan, de­posits and with­drawals, and the cre­ator’s fee charged. Each par­tic­i­pant’s re­sults should there­fore be as­sessed in­di­vid­u­ally.</p></div></details>
+<details name="faq-trading-results"><summary><span>Why do drawdowns occur during trading?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Draw­downs are a nat­u­ral con­se­quence of mar­ket prices chang­ing while po­si­tions are open. <span class="protected-name">Fast Money Bot</span> uses ag­gres­sive set­tings, so open po­si­tions may at times show sub­stan­tial tem­po­rary losses.</p><p>When as­sess­ing the al­go­rithm, con­sider re­turns along­side draw­down depth, du­ra­tion and re­cov­ery. A quick re­cov­ery may in­di­cate adapt­abil­ity to chang­ing mar­kets. You can re­view these fig­ures on <span class="protected-name">MyFxBook</span>.</p></div></details>
+<details name="faq-trading-results"><summary><span>Do past results guarantee future profits?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>No. Past trad­ing re­sults, in­clud­ing back­tests, do not guar­an­tee com­pa­ra­ble out­comes in the fu­ture. Al­go­rith­mic trad­ing car­ries a risk of los­ing some or all trad­ing cap­i­tal.</p></div></details>
 </div>
 </details>
 <details class="faq-topic" name="faq-topics"><summary><span>Reserve capital</span><span class="faq-arrow" aria-hidden="true">▶</span></summary>
 <div class="faq-questions">
-<details name="faq-reserve-capital"><summary><span>What is reserve capital and what is it for?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Reserve capital is extra money set aside to support the algorithm during high volatility. If the market keeps moving in one direction, the countertrend basket may increase the number and size of open positions. Adding reserve funds increases the account’s free margin and lets the algorithm keep running when it has sufficient margin.</p></div></details>
-<details name="faq-reserve-capital"><summary><span>Is reserve capital required?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Reserve capital is optional when connecting to <span class="protected-name">Fast Money Bot</span>. Given the aggressive trading settings, the creator strongly recommends setting it aside in advance. Without reserves, insufficient margin is much more likely to lead to forced closure of positions.</p></div></details>
-<details name="faq-reserve-capital"><summary><span>How do I calculate how much reserve capital I need?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>The recommended reserve depends on the trading deposit and copying multiplier. With a multiplier of 1, the reserve equals <span class="protected-name" data-money-keep>100%</span> of the deposit, and it scales proportionally with the multiplier.</p><p>For a <span class="protected-name" data-money-keep>$1,000</span> deposit, multipliers of 0.5, 1, 1.5 and 2 imply reserves of <span class="protected-name" data-money-keep>$500</span>, <span class="protected-name" data-money-keep>$1,000</span>, <span class="protected-name" data-money-keep>$1,500</span> and <span class="protected-name" data-money-keep>$2,000</span> respectively. In exceptionally rare cases, more may be needed.</p></div></details>
-<details name="faq-reserve-capital"><summary><span>Where should I keep reserve capital?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>The creator recommends a separate account in your <span class="protected-name">Markets4you</span> client area that is not connected to trade copying. This allows you to fund the main account quickly with an internal transfer between your own accounts. You can also keep the reserve in a bank account, on a bank card or by another available means, provided you can fund the trading account in time.</p></div></details>
-<details name="faq-reserve-capital"><summary><span>When should I use reserve capital?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>The creator recommends using it when the current drawdown on your trading account reaches <span class="protected-name" data-money-keep>50%</span>. For example, a <span class="protected-name" data-money-keep>$1,000</span> Balance and <span class="protected-name" data-money-keep>$500</span> Equity imply a <span class="protected-name" data-money-keep>50%</span> drawdown. At this level, the recommendation is to deposit the full amount you have set aside.</p></div></details>
-<details name="faq-reserve-capital"><summary><span>How will I know when to use and later withdraw reserve capital?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>The <span class="protected-name">Fast Money Bot</span> <span class="protected-name">Telegram bot</span> alerts you when reserves are needed and when the countertrend basket closes and the deposited reserves can be withdrawn. The alerts are based on the robot’s own account. Because your trading exposure and financial figures may differ, you also need to monitor your own trading account.</p></div></details>
-<details name="faq-reserve-capital"><summary><span>How do I transfer reserve capital into my trading account?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>If the reserve is in a separate <span class="protected-name">Markets4you</span> account, use the internal transfer feature in the broker’s client area. Select the reserve account as the source, your main trading account as the recipient and transfer the required amount. If the reserve is held outside the broker, use an available deposit method.</p></div></details>
-<details name="faq-reserve-capital"><summary><span>When can I withdraw reserve funds that I have deposited?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>The recommendation is to leave the reserve in the trading account until the countertrend basket that required the extra deposit closes. The <span class="protected-name">Fast Money Bot</span> <span class="protected-name">Telegram bot</span> will notify you when it closes and the funds can be returned to a separate account.</p><p>Withdrawals are subject to the broker’s current rules. Keep the reserve accessible throughout the trade-copying period.</p></div></details>
-<details name="faq-reserve-capital"><summary><span>Should reserve capital increase as my trading deposit grows?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Yes. If reinvested profits increase your trading deposit, the recommendation is to increase reserve capital proportionally.</p><p>If the initial deposit grows from <span class="protected-name" data-money-keep>$200</span> to <span class="protected-name" data-money-keep>$300</span> at a copying multiplier of 1, the recommended reserve also rises to <span class="protected-name" data-money-keep>$300</span>. Alternatively, you can withdraw profits periodically to maintain the original trading deposit and corresponding reserve.</p></div></details>
-<details name="faq-reserve-capital"><summary><span>Does reserve capital guarantee that funds are safe?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>No. Reserve capital is an additional risk-management tool. Using it in time increases the margin backing open positions, but further drawdowns and partial or total loss are still possible, including when the account has insufficient funds.</p></div></details>
+<details name="faq-reserve-capital"><summary><span>What is reserve capital and what is it for?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Re­serve cap­i­tal is ex­tra money set aside to sup­port the al­go­rithm dur­ing high volatil­ity. If the mar­ket keeps mov­ing in one di­rec­tion, the coun­tertrend bas­ket may in­crease the num­ber and size of open po­si­tions. Adding re­serve funds in­creases the ac­count’s free mar­gin and lets the al­go­rithm keep run­ning when it has suf­fi­cient mar­gin.</p></div></details>
+<details name="faq-reserve-capital"><summary><span>Is reserve capital required?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Re­serve cap­i­tal is op­tional when con­nect­ing to <span class="protected-name">Fast Money Bot</span>. Given the ag­gres­sive trad­ing set­tings, the cre­ator strongly rec­om­mends set­ting it aside in ad­vance. With­out re­serves, in­suf­fi­cient mar­gin is much more likely to lead to forced clo­sure of po­si­tions.</p></div></details>
+<details name="faq-reserve-capital"><summary><span>How do I calculate how much reserve capital I need?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>The rec­om­mended re­serve de­pends on the trad­ing de­posit and copy­ing mul­ti­plier. With a mul­ti­plier of 1, the re­serve equals <span class="protected-name" data-money-keep>100%</span> of the de­posit, and it scales pro­por­tion­ally with the mul­ti­plier.</p><p>For a <span class="protected-name" data-money-keep>$1,000</span> de­posit, mul­ti­pli­ers of 0.5, 1, 1.5 and 2 im­ply re­serves of <span class="protected-name" data-money-keep>$500</span>, <span class="protected-name" data-money-keep>$1,000</span>, <span class="protected-name" data-money-keep>$1,500</span> and <span class="protected-name" data-money-keep>$2,000</span> re­spec­tively. In ex­cep­tion­ally rare cases, more may be needed.</p></div></details>
+<details name="faq-reserve-capital"><summary><span>Where should I keep reserve capital?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>The cre­ator rec­om­mends a sep­a­rate ac­count in your <span class="protected-name">Markets4you</span> client area that is not con­nected to trade copy­ing. This al­lows you to fund the main ac­count quickly with an in­ter­nal trans­fer be­tween your own ac­counts. You can also keep the re­serve in a bank ac­count, on a bank card or by an­other avail­able means, pro­vided you can fund the trad­ing ac­count in time.</p></div></details>
+<details name="faq-reserve-capital"><summary><span>When should I use reserve capital?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>The cre­ator rec­om­mends us­ing it when the cur­rent draw­down on your trad­ing ac­count reaches <span class="protected-name" data-money-keep>50%</span>. For ex­am­ple, a <span class="protected-name" data-money-keep>$1,000</span> Bal­ance and <span class="protected-name" data-money-keep>$500</span> Eq­uity im­ply a <span class="protected-name" data-money-keep>50%</span> draw­down. At this level, the rec­om­men­da­tion is to de­posit the full amount you have set aside.</p></div></details>
+<details name="faq-reserve-capital"><summary><span>How will I know when to use and later withdraw reserve capital?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>The <span class="protected-name">Fast Money Bot</span> <span class="protected-name">Telegram bot</span> alerts you when re­serves are needed and when the coun­tertrend bas­ket closes and the de­posited re­serves can be with­drawn. The alerts are based on the ro­bot’s own ac­count. Be­cause your trad­ing ex­po­sure and fi­nan­cial fig­ures may dif­fer, you also need to mon­i­tor your own trad­ing ac­count.</p></div></details>
+<details name="faq-reserve-capital"><summary><span>How do I transfer reserve capital into my trading account?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>If the re­serve is in a sep­a­rate <span class="protected-name">Markets4you</span> ac­count, use the in­ter­nal trans­fer fea­ture in the bro­ker’s client area. Se­lect the re­serve ac­count as the source, your main trad­ing ac­count as the re­cip­i­ent and trans­fer the re­quired amount. If the re­serve is held out­side the bro­ker, use an avail­able de­posit method.</p></div></details>
+<details name="faq-reserve-capital"><summary><span>When can I withdraw reserve funds that I have deposited?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>The rec­om­men­da­tion is to leave the re­serve in the trad­ing ac­count un­til the coun­tertrend bas­ket that re­quired the ex­tra de­posit closes. The <span class="protected-name">Fast Money Bot</span> <span class="protected-name">Telegram bot</span> will no­tify you when it closes and the funds can be re­turned to a sep­a­rate ac­count.</p><p>With­drawals are sub­ject to the bro­ker’s cur­rent rules. Keep the re­serve ac­ces­si­ble through­out the trade-copying pe­riod.</p></div></details>
+<details name="faq-reserve-capital"><summary><span>Should reserve capital increase as my trading deposit grows?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Yes. If rein­vested prof­its in­crease your trad­ing de­posit, the rec­om­men­da­tion is to in­crease re­serve cap­i­tal pro­por­tion­ally.</p><p>If the ini­tial de­posit grows from <span class="protected-name" data-money-keep>$200</span> to <span class="protected-name" data-money-keep>$300</span> at a copy­ing mul­ti­plier of 1, the rec­om­mended re­serve also rises to <span class="protected-name" data-money-keep>$300</span>. Al­ter­na­tively, you can with­draw prof­its pe­ri­od­i­cally to main­tain the orig­i­nal trad­ing de­posit and cor­re­spond­ing re­serve.</p></div></details>
+<details name="faq-reserve-capital"><summary><span>Does reserve capital guarantee that funds are safe?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>No. Re­serve cap­i­tal is an ad­di­tional risk-management tool. Us­ing it in time in­creases the mar­gin back­ing open po­si­tions, but fur­ther draw­downs and par­tial or to­tal loss are still pos­si­ble, in­clud­ing when the ac­count has in­suf­fi­cient funds.</p></div></details>
 </div>
 </details>
 <details class="faq-topic" name="faq-topics"><summary><span>Copy trading</span><span class="faq-arrow" aria-hidden="true">▶</span></summary>
 <div class="faq-questions">
-<details name="faq-copy-trading"><summary><span>What is copy trading and how does it work?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Copy trading automatically replicates trades from one trading account to others. <span class="protected-name">Fast Money Bot</span> uses the <span class="protected-name">Share4you</span> system from the broker <span class="protected-name">Markets4you</span>. The robot trades on the creator’s account, and the system automatically replicates those trades on connected accounts according to the trading deposit and the selected copying multiplier.</p></div></details>
-<details name="faq-copy-trading"><summary><span>What is a copying multiplier?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>The system calculates position size in proportion to the ratio of the leader’s and participant’s trading deposits. The copying multiplier further increases or decreases that size.</p><p>If the leader has deposited <span class="protected-name" data-money-keep>$1,000</span> and you have deposited <span class="protected-name" data-money-keep>$5,000</span>, a 1-lot trade by the leader results in 2.5 lots at a multiplier of 0.5, 5 lots at 1, 7.5 lots at 1.5 and 10 lots at 2. The <span class="protected-name">Fast Money Bot</span> algorithm is designed around a baseline multiplier of 1, which preserves the creator’s intended proportion between the deposit and trade volume. A multiplier below 1 reduces calculated exposure, while a higher one increases it.</p></div></details>
-<details name="faq-copy-trading"><summary><span>What copying multiplier is recommended?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>For a standard <span class="protected-name">Fast Money Bot</span> setup, the creator recommends a multiplier of 1. This matches the algorithm’s baseline settings and accounts for the ratio of trading deposits. You can adjust the multiplier based on the exposure and risk you are willing to accept.</p></div></details>
-<details name="faq-copy-trading"><summary><span>Can I change the multiplier after connecting?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Yes. You can change it at any time without disconnecting.</p><p>In the <span class="protected-name">Markets4you</span> client area, open “Copy Trading” → “Copying Rules”, select the rule and change the multiplier. Changing it is discouraged, but the decision is yours. Adjustments are primarily for experienced participants who understand how exposure affects the account in all market phases, including substantial drawdowns. If you change it, reassess the recommended reserve capital.</p></div></details>
-<details name="faq-copy-trading"><summary><span>What is automatic trade scaling for?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>It lets the copying system recalculate the ratio between the participant’s and the robot’s deposits after the leader closes trades. This preserves the selected multiplier as deposits change during trading. The recommendation when connecting to <span class="protected-name">Fast Money Bot</span> is to enable automatic scaling after the leader’s trades close.</p></div></details>
-<details name="faq-copy-trading"><summary><span>Should I copy positions that are already open when I connect?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>The creator recommends copying only new trades. Existing positions are copied at current market prices, which can differ significantly from the robot’s original entry prices and may lead to losses.</p></div></details>
-<details name="faq-copy-trading"><summary><span>Why are no positions opening in my account after I connect?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>The robot operates around the clock on weekdays. There is no trading on Saturdays or Sundays.</p><p>Even on trading days, trades may not begin immediately because the robot only opens positions when market conditions are suitable. If there are no trades for several hours, check that the account is funded and the copying rule is active. If both conditions are met and trades are still not copied, contact <span class="protected-name">Markets4you</span> support. You can also ask an <span class="protected-name">FMB</span> operator for help communicating with the broker.</p></div></details>
-<details name="faq-copy-trading"><summary><span>Can I stop copying at any time?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Yes. You can stop copying at any time.</p><p>All open copied positions will be closed automatically at current market prices, realizing the corresponding gain or loss. The creator recommends checking their current results first and disconnecting when as few positions as possible are open.</p></div></details>
-<details name="faq-copy-trading"><summary><span>Can I reconnect after disconnecting?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Yes. There is no limit on reconnections.</p><p>To resume, reconnect to the robot through <span class="protected-name">Share4you</span> and select the required copying settings. You do not have to register or complete verification again if you use an existing verified client account.</p></div></details>
-<details name="faq-copy-trading"><summary><span>Can I withdraw profits without stopping copying?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Yes. Twice a month, overnight from Saturday to Sunday, <span class="protected-name">Markets4you</span> settles amounts between copying participants and leaders.</p><p>After settlement and before the next trading week starts, profits may be withdrawn without disconnecting or forcing open positions to close. Check availability and the amount you can withdraw in the broker’s client area.</p></div></details>
-<details name="faq-copy-trading"><summary><span>How is the creator’s fee charged?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>The creator’s fee is <span class="protected-name" data-money-keep>30%</span> of new profit only, using the High-Water Mark principle. If your account earns <span class="protected-name" data-money-keep>$200</span> and then loses <span class="protected-name" data-money-keep>$80</span>, recovering that <span class="protected-name" data-money-keep>$80</span> does not incur the fee again.</p><p>The fee applies again only to profit above the previous peak financial result. The broker automatically calculates and transfers the fee.</p></div></details>
+<details name="faq-copy-trading"><summary><span>What is copy trading and how does it work?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Copy trad­ing au­to­mat­i­cally repli­cates trades from one trad­ing ac­count to oth­ers. <span class="protected-name">Fast Money Bot</span> uses the <span class="protected-name">Share4you</span> sys­tem from the bro­ker <span class="protected-name">Markets4you</span>. The ro­bot trades on the cre­ator’s ac­count, and the sys­tem au­to­mat­i­cally repli­cates those trades on con­nected ac­counts ac­cord­ing to the trad­ing de­posit and the se­lected copy­ing mul­ti­plier.</p></div></details>
+<details name="faq-copy-trading"><summary><span>What is a copying multiplier?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>The sys­tem cal­cu­lates po­si­tion size in pro­por­tion to the ra­tio of the leader’s and par­tic­i­pant’s trad­ing de­posits. The copy­ing mul­ti­plier fur­ther in­creases or de­creases that size.</p><p>If the leader has de­posited <span class="protected-name" data-money-keep>$1,000</span> and you have de­posited <span class="protected-name" data-money-keep>$5,000</span>, a 1-lot trade by the leader re­sults in 2.5 lots at a mul­ti­plier of 0.5, 5 lots at 1, 7.5 lots at 1.5 and 10 lots at 2. The <span class="protected-name">Fast Money Bot</span> al­go­rithm is de­signed around a base­line mul­ti­plier of 1, which pre­serves the cre­ator’s in­tended pro­por­tion be­tween the de­posit and trade vol­ume. A mul­ti­plier be­low 1 re­duces cal­cu­lated ex­po­sure, while a higher one in­creases it.</p></div></details>
+<details name="faq-copy-trading"><summary><span>What copying multiplier is recommended?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>For a stan­dard <span class="protected-name">Fast Money Bot</span> setup, the cre­ator rec­om­mends a mul­ti­plier of 1. This matches the al­go­rithm’s base­line set­tings and ac­counts for the ra­tio of trad­ing de­posits. You can ad­just the mul­ti­plier based on the ex­po­sure and risk you are will­ing to ac­cept.</p></div></details>
+<details name="faq-copy-trading"><summary><span>Can I change the multiplier after connecting?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Yes. You can change it at any time with­out dis­con­nect­ing.</p><p>In the <span class="protected-name">Markets4you</span> client area, open “Copy Trad­ing” → “Copy­ing Rules”, se­lect the rule and change the mul­ti­plier. Chang­ing it is dis­cour­aged, but the de­ci­sion is yours. Ad­just­ments are pri­mar­ily for ex­pe­ri­enced par­tic­i­pants who un­der­stand how ex­po­sure af­fects the ac­count in all mar­ket phases, in­clud­ing sub­stan­tial draw­downs. If you change it, re­assess the rec­om­mended re­serve cap­i­tal.</p></div></details>
+<details name="faq-copy-trading"><summary><span>What is automatic trade scaling for?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>It lets the copy­ing sys­tem re­cal­cu­late the ra­tio be­tween the par­tic­i­pant’s and the ro­bot’s de­posits af­ter the leader closes trades. This pre­serves the se­lected mul­ti­plier as de­posits change dur­ing trad­ing. The rec­om­men­da­tion when con­nect­ing to <span class="protected-name">Fast Money Bot</span> is to en­able au­to­matic scal­ing af­ter the leader’s trades close.</p></div></details>
+<details name="faq-copy-trading"><summary><span>Should I copy positions that are already open when I connect?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>The cre­ator rec­om­mends copy­ing only new trades. Ex­ist­ing po­si­tions are copied at cur­rent mar­ket prices, which can dif­fer sig­nif­i­cantly from the ro­bot’s orig­i­nal en­try prices and may lead to losses.</p></div></details>
+<details name="faq-copy-trading"><summary><span>Why are no positions opening in my account after I connect?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>The ro­bot op­er­ates around the clock on week­days. There is no trad­ing on Sat­ur­days or Sun­days.</p><p>Even on trad­ing days, trades may not be­gin im­me­di­ately be­cause the ro­bot only opens po­si­tions when mar­ket con­di­tions are suit­able. If there are no trades for sev­eral hours, check that the ac­count is funded and the copy­ing rule is ac­tive. If both con­di­tions are met and trades are still not copied, con­tact <span class="protected-name">Markets4you</span> sup­port. You can also ask an <span class="protected-name">FMB</span> op­er­a­tor for help com­mu­ni­cat­ing with the bro­ker.</p></div></details>
+<details name="faq-copy-trading"><summary><span>Can I stop copying at any time?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Yes. You can stop copy­ing at any time.</p><p>All open copied po­si­tions will be closed au­to­mat­i­cally at cur­rent mar­ket prices, re­al­iz­ing the cor­re­spond­ing gain or loss. The cre­ator rec­om­mends check­ing their cur­rent re­sults first and dis­con­nect­ing when as few po­si­tions as pos­si­ble are open.</p></div></details>
+<details name="faq-copy-trading"><summary><span>Can I reconnect after disconnecting?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Yes. There is no limit on re­con­nec­tions.</p><p>To re­sume, re­con­nect to the ro­bot through <span class="protected-name">Share4you</span> and se­lect the re­quired copy­ing set­tings. You do not have to reg­is­ter or com­plete ver­i­fi­ca­tion again if you use an ex­ist­ing ver­i­fied client ac­count.</p></div></details>
+<details name="faq-copy-trading"><summary><span>Can I withdraw profits without stopping copying?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Yes. Twice a month, overnight from Sat­ur­day to Sun­day, <span class="protected-name">Markets4you</span> set­tles amounts be­tween copy­ing par­tic­i­pants and lead­ers.</p><p>Af­ter set­tle­ment and be­fore the next trad­ing week starts, prof­its may be with­drawn with­out dis­con­nect­ing or forc­ing open po­si­tions to close. Check avail­abil­ity and the amount you can with­draw in the bro­ker’s client area.</p></div></details>
+<details name="faq-copy-trading"><summary><span>How is the creator’s fee charged?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>The cre­ator’s fee is <span class="protected-name" data-money-keep>30%</span> of new profit only, us­ing the High-Water Mark prin­ci­ple. If your ac­count earns <span class="protected-name" data-money-keep>$200</span> and then loses <span class="protected-name" data-money-keep>$80</span>, re­cov­er­ing that <span class="protected-name" data-money-keep>$80</span> does not in­cur the fee again.</p><p>The fee ap­plies again only to profit above the pre­vi­ous peak fi­nan­cial re­sult. The bro­ker au­to­mat­i­cally cal­cu­lates and trans­fers the fee.</p></div></details>
 </div>
 </details>
 <details class="faq-topic" name="faq-topics"><summary><span>Trading algorithm</span><span class="faq-arrow" aria-hidden="true">▶</span></summary>
 <div class="faq-questions">
-<details name="faq-trading-algorithm"><summary><span>What is the <span class="protected-name">Fast Money Bot</span> algorithm based on?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">Fast Money Bot</span> is a proprietary algorithm with three simultaneously operating trading baskets: trend-following, countertrend and the compensator. It also has eight additional proprietary functions that support the trading system. All trades are automated.</p></div></details>
-<details name="faq-trading-algorithm"><summary><span>What is the trend-following basket?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>It trades in the direction the market is currently moving. Its main purpose is to profit from directional price movements.</p></div></details>
-<details name="faq-trading-algorithm"><summary><span>What is the countertrend basket?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>It is designed to trade price retracements. If the market moves in one direction for a prolonged period, the algorithm may open additional positions against the move in sequence, changing the basket’s average entry price.</p><p>If the price retraces sufficiently, the algorithm is designed to close the basket with an overall profit. Reserve capital is set aside to support this basket during substantial market moves.</p></div></details>
-<details name="faq-trading-algorithm"><summary><span>What is the compensator?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>The compensator is a separate proprietary development integrated into <span class="protected-name">Fast Money Bot</span>. Its operating principle, settings and activation conditions are confidential.</p></div></details>
-<details name="faq-trading-algorithm"><summary><span>What instruments does <span class="protected-name">Fast Money Bot</span> trade?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>The algorithm trades only the <span class="protected-name">EUR/USD</span> currency pair. The creator chose it for its high liquidity and the price-movement characteristics on which the algorithm is based.</p></div></details>
-<details name="faq-trading-algorithm"><summary><span>Why can Buy and Sell positions be open at the same time?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>The three baskets run simultaneously, each with its own role in the system. Having both buy and sell positions open at once is an intended feature of the algorithm.</p></div></details>
-<details name="faq-trading-algorithm"><summary><span>Why does the robot keep losing positions open?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Individual countertrend positions may remain in loss for hours or, in some cases, days. The algorithm operates on the one-minute timeframe (M1) and targets short-term price movements.</p><p>Actual holding times depend on market conditions and may exceed those periods. The algorithm assesses the basket’s combined result as well as individual positions. Open losing positions do not necessarily indicate a malfunction.</p></div></details>
-<details name="faq-trading-algorithm"><summary><span>Why does the algorithm use 1:2000 leverage?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>High leverage reduces the margin needed to open and maintain positions. For a given trade size, leverage does not directly affect the gain or loss caused by a change in market price. Leverage of 1:2000 lets the account use margin more efficiently when several baskets are active at once.</p></div></details>
-<details name="faq-trading-algorithm"><summary><span>When does the trading algorithm operate?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">Fast Money Bot</span> trades around the clock during the trading week (24/5), except on weekends and holidays when trading is restricted or suspended. Since it trades only <span class="protected-name">EUR/USD</span>, European and US holidays can affect the schedule.</p><p>How often positions open and close depends on market conditions and the algorithm’s criteria. If the necessary conditions are absent, no new positions may open.</p></div></details>
-<details name="faq-trading-algorithm"><summary><span>Can I see the algorithm’s settings and internal logic?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>The general operating principles are public. The source code, internal settings, entry and exit criteria, and the inner workings of additional proprietary functions are confidential. You can review actual results on <span class="protected-name">MyFxBook</span> and in the <span class="protected-name">YouTube</span> live stream.</p></div></details>
+<details name="faq-trading-algorithm"><summary><span>What is the <span class="protected-name">Fast Money Bot</span> algorithm based on?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">Fast Money Bot</span> is a pro­pri­etary al­go­rithm with three si­mul­ta­ne­ously op­er­at­ing trad­ing bas­kets: trend-following, coun­tertrend and the com­pen­sator. It also has eight ad­di­tional pro­pri­etary func­tions that sup­port the trad­ing sys­tem. All trades are au­to­mated.</p></div></details>
+<details name="faq-trading-algorithm"><summary><span>What is the trend-following basket?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>It trades in the di­rec­tion the mar­ket is cur­rently mov­ing. Its main pur­pose is to profit from di­rec­tional price move­ments.</p></div></details>
+<details name="faq-trading-algorithm"><summary><span>What is the countertrend basket?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>It is de­signed to trade price re­trace­ments. If the mar­ket moves in one di­rec­tion for a pro­longed pe­riod, the al­go­rithm may open ad­di­tional po­si­tions against the move in se­quence, chang­ing the bas­ket’s av­er­age en­try price.</p><p>If the price re­traces suf­fi­ciently, the al­go­rithm is de­signed to close the bas­ket with an over­all profit. Re­serve cap­i­tal is set aside to sup­port this bas­ket dur­ing sub­stan­tial mar­ket moves.</p></div></details>
+<details name="faq-trading-algorithm"><summary><span>What is the compensator?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>The com­pen­sator is a sep­a­rate pro­pri­etary de­vel­op­ment in­te­grated into <span class="protected-name">Fast Money Bot</span>. Its op­er­at­ing prin­ci­ple, set­tings and ac­ti­va­tion con­di­tions are con­fi­den­tial.</p></div></details>
+<details name="faq-trading-algorithm"><summary><span>What instruments does <span class="protected-name">Fast Money Bot</span> trade?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>The al­go­rithm trades only the <span class="protected-name">EUR/USD</span> cur­rency pair. The cre­ator chose it for its high liq­uid­ity and the price-movement char­ac­ter­is­tics on which the al­go­rithm is based.</p></div></details>
+<details name="faq-trading-algorithm"><summary><span>Why can Buy and Sell positions be open at the same time?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>The three bas­kets run si­mul­ta­ne­ously, each with its own role in the sys­tem. Hav­ing both buy and sell po­si­tions open at once is an in­tended fea­ture of the al­go­rithm.</p></div></details>
+<details name="faq-trading-algorithm"><summary><span>Why does the robot keep losing positions open?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>In­di­vid­ual coun­tertrend po­si­tions may re­main in loss for hours or, in some cases, days. The al­go­rithm op­er­ates on the one-minute time­frame (M1) and tar­gets short-term price move­ments.</p><p>Ac­tual hold­ing times de­pend on mar­ket con­di­tions and may ex­ceed those pe­ri­ods. The al­go­rithm as­sesses the bas­ket’s com­bined re­sult as well as in­di­vid­ual po­si­tions. Open los­ing po­si­tions do not nec­es­sar­ily in­di­cate a mal­func­tion.</p></div></details>
+<details name="faq-trading-algorithm"><summary><span>Why does the algorithm use 1:2000 leverage?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>High lever­age re­duces the mar­gin needed to open and main­tain po­si­tions. For a given trade size, lever­age does not di­rectly af­fect the gain or loss caused by a change in mar­ket price. Lever­age of 1:2000 lets the ac­count use mar­gin more ef­fi­ciently when sev­eral bas­kets are ac­tive at once.</p></div></details>
+<details name="faq-trading-algorithm"><summary><span>When does the trading algorithm operate?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">Fast Money Bot</span> trades around the clock dur­ing the trad­ing week (24/5), ex­cept on week­ends and hol­i­days when trad­ing is re­stricted or sus­pended. Since it trades only <span class="protected-name">EUR/USD</span>, Eu­ro­pean and US hol­i­days can af­fect the sched­ule.</p><p>How of­ten po­si­tions open and close de­pends on mar­ket con­di­tions and the al­go­rithm’s cri­te­ria. If the nec­es­sary con­di­tions are ab­sent, no new po­si­tions may open.</p></div></details>
+<details name="faq-trading-algorithm"><summary><span>Can I see the algorithm’s settings and internal logic?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>The gen­eral op­er­at­ing prin­ci­ples are pub­lic. The source code, in­ter­nal set­tings, en­try and exit cri­te­ria, and the in­ner work­ings of ad­di­tional pro­pri­etary func­tions are con­fi­den­tial. You can re­view ac­tual re­sults on <span class="protected-name">MyFxBook</span> and in the <span class="protected-name">YouTube</span> live stream.</p></div></details>
 </div>
 </details>
 <details class="faq-topic" name="faq-topics"><summary><span><span class="protected-name">Markets4you</span></span><span class="faq-arrow" aria-hidden="true">▶</span></summary>
 <div class="faq-questions">
-<details name="faq-markets4you"><summary><span>The <span class="protected-name">Markets4you</span> broker.</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">Markets4you</span>, also known as Forex4you, is an international broker that provides access to financial markets and automated copy trading via <span class="protected-name">Share4you</span>. In the standard <span class="protected-name">Fast Money Bot</span> setup, the broker executes trades, services trading accounts, processes financial transactions and automatically calculates and credits the creator’s fee.</p></div></details>
-<details name="faq-markets4you"><summary><span>Who regulates <span class="protected-name">Markets4you</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>E-Global Trade &amp; Finance Group, Inc., which operates under the <span class="protected-name">Markets4you</span> brand, is licensed by the British Virgin Islands Financial Services Commission (BVI FSC). The broker’s official website provides information about licensing, legal entities and current service terms.</p></div></details>
-<details name="faq-markets4you"><summary><span>Why was <span class="protected-name">Markets4you</span> chosen for <span class="protected-name">Fast Money Bot</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>The broker was chosen for the combination of conditions the proprietary algorithm needs: cent trading accounts, support for <span class="protected-name">MetaTrader 4</span>, the broker’s own <span class="protected-name">Share4you</span> copying system, automatic calculation of the creator’s fee under the High-Water Mark principle, quick transfers between your own accounts, and availability in regions where <span class="protected-name">Fast Money Bot</span> operates.</p><p>The existence of a partnership program and the compensation it provides did not determine the choice of broker and is not a prerequisite for working with it.</p></div></details>
-<details name="faq-markets4you"><summary><span>What is the relationship between <span class="protected-name">Fast Money Bot</span> and <span class="protected-name">Markets4you</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">Fast Money Bot</span> and <span class="protected-name">Markets4you</span> operate independently. <span class="protected-name">Fast Money Bot</span> is an independent project created by its author.</p><p>Its existence and development do not depend on any particular broker. <span class="protected-name">Markets4you</span> was chosen as the technical infrastructure for standard onboarding because of its trading terms and features. Participants’ funds stay in their own accounts with the broker. The creator does not accept their funds, access their client areas or control their money. <span class="protected-name">Fast Money Bot</span> does not represent the broker or take part in its decisions.</p></div></details>
-<details name="faq-markets4you"><summary><span>How does a cent account differ from a dollar account?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>A cent account shows the balance and financial results in US cents instead of dollars. A <span class="protected-name" data-money-keep>$200</span> deposit gives a balance of <span class="protected-name" data-money-keep>20,000 cents</span>.</p><p>The contract size of a cent lot is one hundredth of a standard lot. This lets you use <span class="protected-name">Fast Money Bot</span> with a substantially smaller initial deposit.</p></div></details>
-<details name="faq-markets4you"><summary><span>How can I deposit and withdraw funds?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">Markets4you</span> offers bank cards, bank transfers, electronic payment systems, cryptocurrencies and other regional payment systems. Available methods depend on your country of residence. Your broker client area shows all methods available to you.</p></div></details>
-<details name="faq-markets4you"><summary><span>Does the broker charge deposit or withdrawal fees?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Fees depend on the method, the broker’s terms and the payment system involved. Select a payment method in the <span class="protected-name">Markets4you</span> client area to see fees and minimum and maximum amounts.</p></div></details>
-<details name="faq-markets4you"><summary><span>What costs can arise during trading?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>The spread is the difference between an instrument’s buy and sell prices. Trading commission is the fee paid to the broker for executing trades.</p><p>A swap is an amount credited or debited when a position is carried into the next trading day. The broker’s terms determine these costs, which are reflected in the financial result.</p></div></details>
-<details name="faq-markets4you"><summary><span>What are Margin Call and Stop Out?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Margin Call is a warning level set by the broker indicating that positions have less margin coverage. Stop Out is the level at which the broker starts forcibly closing open positions because of insufficient margin.</p><p>The Cent Pro baseline levels are <span class="protected-name" data-money-keep>50%</span> for Margin Call and <span class="protected-name" data-money-keep>10%</span> for Stop Out. These percentages refer to Margin Level, not the account’s current drawdown.</p></div></details>
-<details name="faq-markets4you"><summary><span>What if funds have not reached my account or I have a withdrawal problem?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Contact <span class="protected-name">Markets4you</span> support directly. The broker has information about transaction status, possible delays and payment-system requirements.</p><p>In some cases, if contacting the broker yourself has not helped, you can send a request to a <span class="protected-name">Fast Money Bot</span> operator. <span class="protected-name">Fast Money Bot</span> and <span class="protected-name">Markets4you</span> operate independently. The creator has additional channels to the broker’s representatives and may sometimes help speed up a review. Decisions, timelines and outcomes remain entirely with the broker.</p></div></details>
-<details name="faq-markets4you"><summary><span>How do I contact <span class="protected-name">Markets4you</span> support?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">Markets4you</span> support is available around the clock, every day (24/7). Use live chat on the broker’s official website or email <a href="mailto:support@markets4you.com">support@markets4you.com</a>.</p></div></details>
+<details name="faq-markets4you"><summary><span>The <span class="protected-name">Markets4you</span> broker.</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">Markets4you</span>, also known as Forex4you, is an in­ter­na­tional bro­ker that pro­vides ac­cess to fi­nan­cial mar­kets and au­to­mated copy trad­ing via <span class="protected-name">Share4you</span>. In the stan­dard <span class="protected-name">Fast Money Bot</span> setup, the bro­ker ex­e­cutes trades, ser­vices trad­ing ac­counts, pro­cesses fi­nan­cial trans­ac­tions and au­to­mat­i­cally cal­cu­lates and cred­its the cre­ator’s fee.</p></div></details>
+<details name="faq-markets4you"><summary><span>Who regulates <span class="protected-name">Markets4you</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>E-Global Trade &amp; Fi­nance Group, Inc., which op­er­ates un­der the <span class="protected-name">Markets4you</span> brand, is li­censed by the British Vir­gin Is­lands Fi­nan­cial Ser­vices Com­mis­sion (BVI FSC). The bro­ker’s of­fi­cial web­site pro­vides in­for­ma­tion about li­cens­ing, le­gal en­ti­ties and cur­rent ser­vice terms.</p></div></details>
+<details name="faq-markets4you"><summary><span>Why was <span class="protected-name">Markets4you</span> chosen for <span class="protected-name">Fast Money Bot</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>The bro­ker was cho­sen for the com­bi­na­tion of con­di­tions the pro­pri­etary al­go­rithm needs: cent trad­ing ac­counts, sup­port for <span class="protected-name">MetaTrader 4</span>, the bro­ker’s own <span class="protected-name">Share4you</span> copy­ing sys­tem, au­to­matic cal­cu­la­tion of the cre­ator’s fee un­der the High-Water Mark prin­ci­ple, quick trans­fers be­tween your own ac­counts, and avail­abil­ity in re­gions where <span class="protected-name">Fast Money Bot</span> op­er­ates.</p><p>The ex­is­tence of a part­ner­ship pro­gram and the com­pen­sa­tion it pro­vides did not de­ter­mine the choice of bro­ker and is not a pre­req­ui­site for work­ing with it.</p></div></details>
+<details name="faq-markets4you"><summary><span>What is the relationship between <span class="protected-name">Fast Money Bot</span> and <span class="protected-name">Markets4you</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">Fast Money Bot</span> and <span class="protected-name">Markets4you</span> op­er­ate in­de­pen­dently. <span class="protected-name">Fast Money Bot</span> is an in­de­pen­dent project cre­ated by its au­thor.</p><p>Its ex­is­tence and de­vel­op­ment do not de­pend on any par­tic­u­lar bro­ker. <span class="protected-name">Markets4you</span> was cho­sen as the tech­ni­cal in­fra­struc­ture for stan­dard on­board­ing be­cause of its trad­ing terms and fea­tures. Par­tic­i­pants’ funds stay in their own ac­counts with the bro­ker. The cre­ator does not ac­cept their funds, ac­cess their client ar­eas or con­trol their money. <span class="protected-name">Fast Money Bot</span> does not rep­re­sent the bro­ker or take part in its de­ci­sions.</p></div></details>
+<details name="faq-markets4you"><summary><span>How does a cent account differ from a dollar account?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>A cent ac­count shows the bal­ance and fi­nan­cial re­sults in US cents in­stead of dol­lars. A <span class="protected-name" data-money-keep>$200</span> de­posit gives a bal­ance of <span class="protected-name" data-money-keep>20,000 cents</span>.</p><p>The con­tract size of a cent lot is one hun­dredth of a stan­dard lot. This lets you use <span class="protected-name">Fast Money Bot</span> with a sub­stan­tially smaller ini­tial de­posit.</p></div></details>
+<details name="faq-markets4you"><summary><span>How can I deposit and withdraw funds?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">Markets4you</span> of­fers bank cards, bank trans­fers, elec­tronic pay­ment sys­tems, cryp­tocur­ren­cies and other re­gional pay­ment sys­tems. Avail­able meth­ods de­pend on your coun­try of res­i­dence. Your bro­ker client area shows all meth­ods avail­able to you.</p></div></details>
+<details name="faq-markets4you"><summary><span>Does the broker charge deposit or withdrawal fees?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Fees de­pend on the method, the bro­ker’s terms and the pay­ment sys­tem in­volved. Se­lect a pay­ment method in the <span class="protected-name">Markets4you</span> client area to see fees and min­i­mum and max­i­mum amounts.</p></div></details>
+<details name="faq-markets4you"><summary><span>What costs can arise during trading?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>The spread is the dif­fer­ence be­tween an in­stru­ment’s buy and sell prices. Trad­ing com­mis­sion is the fee paid to the bro­ker for ex­e­cut­ing trades.</p><p>A swap is an amount cred­ited or deb­ited when a po­si­tion is car­ried into the next trad­ing day. The bro­ker’s terms de­ter­mine these costs, which are re­flected in the fi­nan­cial re­sult.</p></div></details>
+<details name="faq-markets4you"><summary><span>What are Margin Call and Stop Out?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Mar­gin Call is a warn­ing level set by the bro­ker in­di­cat­ing that po­si­tions have less mar­gin cov­er­age. Stop Out is the level at which the bro­ker starts forcibly clos­ing open po­si­tions be­cause of in­suf­fi­cient mar­gin.</p><p>The Cent Pro base­line lev­els are <span class="protected-name" data-money-keep>50%</span> for Mar­gin Call and <span class="protected-name" data-money-keep>10%</span> for Stop Out. These per­cent­ages re­fer to Mar­gin Level, not the ac­count’s cur­rent draw­down.</p></div></details>
+<details name="faq-markets4you"><summary><span>What if funds have not reached my account or I have a withdrawal problem?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Con­tact <span class="protected-name">Markets4you</span> sup­port di­rectly. The bro­ker has in­for­ma­tion about trans­ac­tion sta­tus, pos­si­ble de­lays and payment-system re­quire­ments.</p><p>In some cases, if con­tact­ing the bro­ker your­self has not helped, you can send a re­quest to a <span class="protected-name">Fast Money Bot</span> op­er­a­tor. <span class="protected-name">Fast Money Bot</span> and <span class="protected-name">Markets4you</span> op­er­ate in­de­pen­dently. The cre­ator has ad­di­tional chan­nels to the bro­ker’s rep­re­sen­ta­tives and may some­times help speed up a re­view. De­ci­sions, time­lines and out­comes re­main en­tirely with the bro­ker.</p></div></details>
+<details name="faq-markets4you"><summary><span>How do I contact <span class="protected-name">Markets4you</span> support?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">Markets4you</span> sup­port is avail­able around the clock, ev­ery day (24/7). Use live chat on the bro­ker’s of­fi­cial web­site or email <a href="mailto:support@markets4you.com">support@markets4you.com</a>.</p></div></details>
 </div>
 </details>
 <details class="faq-topic" name="faq-topics"><summary><span><span class="protected-name">MetaTrader 4</span></span><span class="faq-arrow" aria-hidden="true">▶</span></summary>
 <div class="faq-questions">
-<details name="faq-metatrader4"><summary><span>What is <span class="protected-name">MetaTrader 4</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">MetaTrader 4</span> (<span class="protected-name">MT4</span>) is a platform for trading and monitoring your trading account.</p><p>We recommend that <span class="protected-name">FMB</span> clients sign in with the investor password. This prevents accidentally opening or closing trades and lets you monitor trading safely even without experience.</p></div></details>
-<details name="faq-metatrader4"><summary><span>Do I have to install <span class="protected-name">MetaTrader 4</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>No. The broker copies trades automatically, whether or not <span class="protected-name">MetaTrader 4</span> is installed on your device.</p><p>We recommend installing it to monitor your account promptly, particularly during substantial drawdowns.</p></div></details>
-<details name="faq-metatrader4"><summary><span>What devices support <span class="protected-name">MetaTrader 4</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">MetaTrader 4</span> is available for Windows and macOS computers, and for Android and iOS phones and tablets.</p><p>Download it from the official <span class="protected-name">MetaTrader 4</span> website, the <span class="protected-name">Markets4you</span> website, or the relevant app store.</p></div></details>
-<details name="faq-metatrader4"><summary><span>How do I connect my trading account to <span class="protected-name">MetaTrader 4</span> on Windows?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>You need the following details:</p><ul><li>Trading account number (Login).</li><li>Trading server name (Server).</li><li>Investor password (Investor Password).</li></ul><p>Get the account details in the broker’s client area or in the email sent when the account was created.</p><p><strong>Connection steps:</strong></p><ol><li>Download and install <span class="protected-name">MetaTrader 4</span>.</li><li>Launch the terminal.</li><li>In the top menu, select “File” → “Login to Trade Account”.</li><li>Enter your account number in “Login”.</li><li>Enter the investor password in “Password”.</li><li>Select or enter the broker’s server name in “Server”.</li><li>Click “Login”.</li></ol><p>If the server is missing, go to “File” → “Open an Account”, find the broker’s server and choose to connect to an existing account.</p><p>Once connected, the “Trade” tab shows account status and any open positions.</p><p>Menu names may vary slightly with the app version and interface language.</p></div></details>
-<details name="faq-metatrader4"><summary><span>How do I connect my trading account to <span class="protected-name">MetaTrader 4</span> on Android?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>You need the following details:</p><ul><li>Trading account number (Login).</li><li>Trading server name (Server).</li><li>Investor password (Investor Password).</li></ul><p>Get the account details in the broker’s client area or in the email sent when the account was created.</p><p><strong>Connection steps:</strong></p><ol><li>Install <span class="protected-name">MetaTrader 4</span> by MetaQuotes.</li><li>Launch the app.</li><li>Open the side menu at the top left.</li><li>Select “Manage Accounts”.</li><li>Tap “+”.</li><li>Choose “Login to an existing account”.</li><li>Search for <span class="protected-name">Markets4you</span> or your exact server name.</li><li>Select the correct server.</li><li>Enter the account number and investor password.</li><li>Tap “Login”.</li><li>Open “Trade” to monitor the account.</li></ol><p>Menu names may vary slightly with the app version and interface language.</p></div></details>
-<details name="faq-metatrader4"><summary><span>How do I connect my trading account to <span class="protected-name">MetaTrader 4</span> on iOS?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>You need the following details:</p><ul><li>Trading account number (Login).</li><li>Trading server name (Server).</li><li>Investor password (Investor Password).</li></ul><p>Get the account details in the broker’s client area or in the email sent when the account was created.</p><p><strong>Connection steps:</strong></p><ol><li>Install <span class="protected-name">MetaTrader 4</span> by MetaQuotes from the App Store.</li><li>Launch the app.</li><li>Open “Settings”.</li><li>Select “New Account”.</li><li>Choose “Login to an existing account”.</li><li>Search for <span class="protected-name">Markets4you</span> or your exact server name.</li><li>Select the correct server.</li><li>Enter the account number and investor password.</li><li>Tap “Sign In”.</li><li>Open “Trade” to monitor the account.</li></ol><p>Menu names may vary slightly with the app version and interface language.</p></div></details>
-<details name="faq-metatrader4"><summary><span>How does the investor password differ from the main trading password?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>The main trading password lets you trade. The investor password gives read-only access.</p><p>With it you can view open positions, trade history and account finances, but cannot open, modify or close positions yourself.</p></div></details>
-<details name="faq-metatrader4"><summary><span>Which account figures does <span class="protected-name">MetaTrader 4</span> display?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Main financial indicators:</p><ul><li>Balance — trading account balance.</li><li>Equity — current funds including the result of open positions.</li><li>Margin — collateral for open positions.</li><li>Free Margin — available margin.</li><li>Margin Level — margin level as a percentage.</li></ul><p>The terminal also shows open and closed positions, their volumes, opening and closing prices, trading costs and financial results.</p></div></details>
-<details name="faq-metatrader4"><summary><span>How do I find my account’s current drawdown in <span class="protected-name">MetaTrader 4</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Compare Balance and Equity. For example:</p><ul><li>Balance — <span class="protected-name" data-money-keep>100,000 cents</span> (<span class="protected-name" data-money-keep>$1,000</span>).</li><li>Equity — <span class="protected-name" data-money-keep>50,000 cents</span> (<span class="protected-name" data-money-keep>$500</span>).</li><li>Current drawdown — <span class="protected-name" data-money-keep>50%</span>.</li></ul><p>At a current drawdown of <span class="protected-name" data-money-keep>50%</span>, the creator recommends using all the reserve capital set aside in advance. Current drawdown and Margin Level are different indicators.</p></div></details>
-<details name="faq-metatrader4"><summary><span>Why does <span class="protected-name">MetaTrader 4</span> display the balance and profit in dollars?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>The standard <span class="protected-name">Fast Money Bot</span> setup uses a Cent Pro cent account. <span class="protected-name">MT4</span> has no separate standard display mode for cent accounts, so it may show USD or a dollar sign even though the account is denominated in US cents.</p><p>After depositing <span class="protected-name" data-money-keep>$200</span>, the display reads 20,000. Even if it says USD, this means <span class="protected-name" data-money-keep>20,000 cents</span>, or <span class="protected-name" data-money-keep>$200</span>. The same applies to profit, losses and other monetary figures:</p><ul><li><span class="protected-name" data-money-keep>1,000 cents</span> = <span class="protected-name" data-money-keep>$10</span>.</li><li><span class="protected-name" data-money-keep>20,000 cents</span> = <span class="protected-name" data-money-keep>$200</span>.</li><li><span class="protected-name" data-money-keep>100,000 cents</span> = <span class="protected-name" data-money-keep>$1,000</span>.</li></ul><p>Divide the value shown by 100 to get the dollar amount. The broker determines the account type and units, regardless of the currency label in <span class="protected-name">MetaTrader 4</span>.</p></div></details>
-<details name="faq-metatrader4"><summary><span>Can I monitor multiple trading accounts in one <span class="protected-name">MetaTrader 4</span> app?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Yes. <span class="protected-name">MT4</span> can save several trading accounts and switch between them.</p><p>Switching accounts in the terminal does not interrupt copying on any connected account.</p></div></details>
-<details name="faq-metatrader4"><summary><span>What if <span class="protected-name">MetaTrader 4</span> cannot connect to my trading account?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Check the following:</p><ul><li>Your internet connection.</li><li>The trading account number.</li><li>The password.</li><li>Whether the selected server matches your account details.</li></ul><p>If the problem persists, contact <span class="protected-name">Markets4you</span> support.</p></div></details>
+<details name="faq-metatrader4"><summary><span>What is <span class="protected-name">MetaTrader 4</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">MetaTrader 4</span> (<span class="protected-name">MT4</span>) is a plat­form for trad­ing and mon­i­tor­ing your trad­ing ac­count.</p><p>We rec­om­mend that <span class="protected-name">FMB</span> clients sign in with the in­vestor pass­word. This pre­vents ac­ci­den­tally open­ing or clos­ing trades and lets you mon­i­tor trad­ing safely even with­out ex­pe­ri­ence.</p></div></details>
+<details name="faq-metatrader4"><summary><span>Do I have to install <span class="protected-name">MetaTrader 4</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>No. The bro­ker copies trades au­to­mat­i­cally, whether or not <span class="protected-name">MetaTrader 4</span> is in­stalled on your de­vice.</p><p>We rec­om­mend in­stalling it to mon­i­tor your ac­count promptly, par­tic­u­larly dur­ing sub­stan­tial draw­downs.</p></div></details>
+<details name="faq-metatrader4"><summary><span>What devices support <span class="protected-name">MetaTrader 4</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">MetaTrader 4</span> is avail­able for Win­dows and macOS com­put­ers, and for An­droid and iOS phones and tablets.</p><p>Down­load it from the of­fi­cial <span class="protected-name">MetaTrader 4</span> web­site, the <span class="protected-name">Markets4you</span> web­site, or the rel­e­vant app store.</p></div></details>
+<details name="faq-metatrader4"><summary><span>How do I connect my trading account to <span class="protected-name">MetaTrader 4</span> on Windows?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>You need the fol­low­ing de­tails:</p><ul><li>Trad­ing ac­count num­ber (Lo­gin).</li><li>Trad­ing server name (Server).</li><li>In­vestor pass­word (In­vestor Pass­word).</li></ul><p>Get the ac­count de­tails in the bro­ker’s client area or in the email sent when the ac­count was cre­ated.</p><p><strong>Con­nec­tion steps:</strong></p><ol><li>Down­load and in­stall <span class="protected-name">MetaTrader 4</span>.</li><li>Launch the ter­mi­nal.</li><li>In the top menu, se­lect “File” → “Lo­gin to Trade Ac­count”.</li><li>En­ter your ac­count num­ber in “Lo­gin”.</li><li>En­ter the in­vestor pass­word in “Pass­word”.</li><li>Se­lect or en­ter the bro­ker’s server name in “Server”.</li><li>Click “Lo­gin”.</li></ol><p>If the server is miss­ing, go to “File” → “Open an Ac­count”, find the bro­ker’s server and choose to con­nect to an ex­ist­ing ac­count.</p><p>Once con­nected, the “Trade” tab shows ac­count sta­tus and any open po­si­tions.</p><p>Menu names may vary slightly with the app ver­sion and in­ter­face lan­guage.</p></div></details>
+<details name="faq-metatrader4"><summary><span>How do I connect my trading account to <span class="protected-name">MetaTrader 4</span> on Android?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>You need the fol­low­ing de­tails:</p><ul><li>Trad­ing ac­count num­ber (Lo­gin).</li><li>Trad­ing server name (Server).</li><li>In­vestor pass­word (In­vestor Pass­word).</li></ul><p>Get the ac­count de­tails in the bro­ker’s client area or in the email sent when the ac­count was cre­ated.</p><p><strong>Con­nec­tion steps:</strong></p><ol><li>In­stall <span class="protected-name">MetaTrader 4</span> by MetaQuotes.</li><li>Launch the app.</li><li>Open the side menu at the top left.</li><li>Se­lect “Man­age Ac­counts”.</li><li>Tap “+”.</li><li>Choose “Lo­gin to an ex­ist­ing ac­count”.</li><li>Search for <span class="protected-name">Markets4you</span> or your ex­act server name.</li><li>Se­lect the cor­rect server.</li><li>En­ter the ac­count num­ber and in­vestor pass­word.</li><li>Tap “Lo­gin”.</li><li>Open “Trade” to mon­i­tor the ac­count.</li></ol><p>Menu names may vary slightly with the app ver­sion and in­ter­face lan­guage.</p></div></details>
+<details name="faq-metatrader4"><summary><span>How do I connect my trading account to <span class="protected-name">MetaTrader 4</span> on iOS?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>You need the fol­low­ing de­tails:</p><ul><li>Trad­ing ac­count num­ber (Lo­gin).</li><li>Trad­ing server name (Server).</li><li>In­vestor pass­word (In­vestor Pass­word).</li></ul><p>Get the ac­count de­tails in the bro­ker’s client area or in the email sent when the ac­count was cre­ated.</p><p><strong>Con­nec­tion steps:</strong></p><ol><li>In­stall <span class="protected-name">MetaTrader 4</span> by MetaQuotes from the App Store.</li><li>Launch the app.</li><li>Open “Set­tings”.</li><li>Se­lect “New Ac­count”.</li><li>Choose “Lo­gin to an ex­ist­ing ac­count”.</li><li>Search for <span class="protected-name">Markets4you</span> or your ex­act server name.</li><li>Se­lect the cor­rect server.</li><li>En­ter the ac­count num­ber and in­vestor pass­word.</li><li>Tap “Sign In”.</li><li>Open “Trade” to mon­i­tor the ac­count.</li></ol><p>Menu names may vary slightly with the app ver­sion and in­ter­face lan­guage.</p></div></details>
+<details name="faq-metatrader4"><summary><span>How does the investor password differ from the main trading password?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>The main trad­ing pass­word lets you trade. The in­vestor pass­word gives read-only ac­cess.</p><p>With it you can view open po­si­tions, trade his­tory and ac­count fi­nances, but can­not open, mod­ify or close po­si­tions your­self.</p></div></details>
+<details name="faq-metatrader4"><summary><span>Which account figures does <span class="protected-name">MetaTrader 4</span> display?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Main fi­nan­cial in­di­ca­tors:</p><ul><li>Bal­ance — trad­ing ac­count bal­ance.</li><li>Eq­uity — cur­rent funds in­clud­ing the re­sult of open po­si­tions.</li><li>Mar­gin — col­lat­eral for open po­si­tions.</li><li>Free Mar­gin — avail­able mar­gin.</li><li>Mar­gin Level — mar­gin level as a per­cent­age.</li></ul><p>The ter­mi­nal also shows open and closed po­si­tions, their vol­umes, open­ing and clos­ing prices, trad­ing costs and fi­nan­cial re­sults.</p></div></details>
+<details name="faq-metatrader4"><summary><span>How do I find my account’s current drawdown in <span class="protected-name">MetaTrader 4</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Com­pare Bal­ance and Eq­uity. For ex­am­ple:</p><ul><li>Bal­ance — <span class="protected-name" data-money-keep>100,000 cents</span> (<span class="protected-name" data-money-keep>$1,000</span>).</li><li>Eq­uity — <span class="protected-name" data-money-keep>50,000 cents</span> (<span class="protected-name" data-money-keep>$500</span>).</li><li>Cur­rent draw­down — <span class="protected-name" data-money-keep>50%</span>.</li></ul><p>At a cur­rent draw­down of <span class="protected-name" data-money-keep>50%</span>, the cre­ator rec­om­mends us­ing all the re­serve cap­i­tal set aside in ad­vance. Cur­rent draw­down and Mar­gin Level are dif­fer­ent in­di­ca­tors.</p></div></details>
+<details name="faq-metatrader4"><summary><span>Why does <span class="protected-name">MetaTrader 4</span> display the balance and profit in dollars?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>The stan­dard <span class="protected-name">Fast Money Bot</span> setup uses a Cent Pro cent ac­count. <span class="protected-name">MT4</span> has no sep­a­rate stan­dard dis­play mode for cent ac­counts, so it may show USD or a dol­lar sign even though the ac­count is de­nom­i­nated in US cents.</p><p>Af­ter de­posit­ing <span class="protected-name" data-money-keep>$200</span>, the dis­play reads 20,000. Even if it says USD, this means <span class="protected-name" data-money-keep>20,000 cents</span>, or <span class="protected-name" data-money-keep>$200</span>. The same ap­plies to profit, losses and other mon­e­tary fig­ures:</p><ul><li><span class="protected-name" data-money-keep>1,000 cents</span> = <span class="protected-name" data-money-keep>$10</span>.</li><li><span class="protected-name" data-money-keep>20,000 cents</span> = <span class="protected-name" data-money-keep>$200</span>.</li><li><span class="protected-name" data-money-keep>100,000 cents</span> = <span class="protected-name" data-money-keep>$1,000</span>.</li></ul><p>Di­vide the value shown by 100 to get the dol­lar amount. The bro­ker de­ter­mines the ac­count type and units, re­gard­less of the cur­rency la­bel in <span class="protected-name">MetaTrader 4</span>.</p></div></details>
+<details name="faq-metatrader4"><summary><span>Can I monitor multiple trading accounts in one <span class="protected-name">MetaTrader 4</span> app?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Yes. <span class="protected-name">MT4</span> can save sev­eral trad­ing ac­counts and switch be­tween them.</p><p>Switch­ing ac­counts in the ter­mi­nal does not in­ter­rupt copy­ing on any con­nected ac­count.</p></div></details>
+<details name="faq-metatrader4"><summary><span>What if <span class="protected-name">MetaTrader 4</span> cannot connect to my trading account?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Check the fol­low­ing:</p><ul><li>Your in­ter­net con­nec­tion.</li><li>The trad­ing ac­count num­ber.</li><li>The pass­word.</li><li>Whether the se­lected server matches your ac­count de­tails.</li></ul><p>If the prob­lem per­sists, con­tact <span class="protected-name">Markets4you</span> sup­port.</p></div></details>
 </div>
 </details>
 <details class="faq-topic" name="faq-topics"><summary><span><span class="protected-name">MyFxBook</span></span><span class="faq-arrow" aria-hidden="true">▶</span></summary>
 <div class="faq-questions">
-<details name="faq-myfxbook"><summary><span>What is <span class="protected-name">MyFxBook</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">MyFxBook</span> is an independent service for monitoring and analysing trading results. It shows trading statistics, trade history, returns, drawdowns and other performance measures.</p><p><span class="protected-name">Fast Money Bot</span> uses <span class="protected-name">MyFxBook</span> to share the algorithm’s results publicly.</p></div></details>
-<details name="faq-myfxbook"><summary><span>Which key financial indicators are available in <span class="protected-name">MyFxBook</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><ul><li><strong>Balance</strong> — account funds reflecting closed trades, deposits and withdrawals, excluding the result of open positions.</li><li><strong>Equity</strong> — current account value including gains or losses on open positions.</li><li><strong>Highest</strong> — highest recorded account balance.</li><li><strong>Profit</strong> — monetary result of trades over the period shown.</li><li><strong>Deposits</strong> — total funds added.</li><li><strong>Withdrawals</strong> — total funds withdrawn.</li></ul></div></details>
-<details name="faq-myfxbook"><summary><span>How do Gain and Absolute Gain differ?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Gain measures returns while accounting for the timing of deposits and withdrawals. Absolute Gain measures trading profit relative to net deposits without accounting for their timing.</p><p>Deposits and withdrawals during trading can cause the figures to differ.</p></div></details>
-<details name="faq-myfxbook"><summary><span>What do Daily and Monthly mean?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>They are the equivalent average daily and monthly returns over the selected period, with compounding.</p><p>They are based on actual past results and do not imply identical profit each day or month.</p></div></details>
-<details name="faq-myfxbook"><summary><span>What does Drawdown mean and how should I evaluate it?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Drawdown is a decline in trading capital or returns from a previous peak. The main <span class="protected-name">MyFxBook</span> statistics show the largest recorded drawdown on the account.</p><p>Consider its depth, duration and how quickly capital recovered. Two systems may both have a maximum drawdown of <span class="protected-name" data-money-keep>70%</span>, but one may recover in 10 days while the other still has not recovered after several months. Their performance dynamics differ substantially.</p><p>A fast recovery may indicate adaptability to changing markets. Use the appropriate <span class="protected-name">MyFxBook</span> charts to review drawdowns and recovery. The historical maximum does not set a limit on future drawdown.</p></div></details>
-<details name="faq-myfxbook"><summary><span>Why does <span class="protected-name">MyFxBook</span> Drawdown differ from my account’s current drawdown?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">MyFxBook</span> records the robot account’s historical drawdown. Your current drawdown is calculated separately from your Balance and Equity. Your figures may differ because of your copying multiplier, connection date and other individual factors.</p><p>Use your own current drawdown when deciding when to use reserve capital.</p></div></details>
-<details name="faq-myfxbook"><summary><span>What do Track Record Verified and Trading Privileges Verified mean?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Track Record Verified confirms that the trading history available to <span class="protected-name">MyFxBook</span> matches the broker’s account data. Trading Privileges Verified confirms that the owner of the monitoring profile controls the corresponding account.</p><p><span class="protected-name">MyFxBook</span> awards both marks through its own verification procedures.</p></div></details>
-<details name="faq-myfxbook"><summary><span>Why do <span class="protected-name">MyFxBook</span> figures sometimes differ from the <span class="protected-name">YouTube</span> stream?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">YouTube</span> shows the <span class="protected-name">MetaTrader 4</span> terminal in real time. <span class="protected-name">MyFxBook</span> synchronises account data periodically, so updates can be delayed.</p><p>Use the live stream for current trades and <span class="protected-name">MyFxBook</span> for trade history and statistical analysis.</p></div></details>
+<details name="faq-myfxbook"><summary><span>What is <span class="protected-name">MyFxBook</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">MyFxBook</span> is an in­de­pen­dent ser­vice for mon­i­tor­ing and analysing trad­ing re­sults. It shows trad­ing sta­tis­tics, trade his­tory, re­turns, draw­downs and other per­for­mance mea­sures.</p><p><span class="protected-name">Fast Money Bot</span> uses <span class="protected-name">MyFxBook</span> to share the al­go­rithm’s re­sults pub­licly.</p></div></details>
+<details name="faq-myfxbook"><summary><span>Which key financial indicators are available in <span class="protected-name">MyFxBook</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><ul><li><strong>Bal­ance</strong> — ac­count funds re­flect­ing closed trades, de­posits and with­drawals, ex­clud­ing the re­sult of open po­si­tions.</li><li><strong>Eq­uity</strong> — cur­rent ac­count value in­clud­ing gains or losses on open po­si­tions.</li><li><strong>High­est</strong> — high­est recorded ac­count bal­ance.</li><li><strong>Profit</strong> — mon­e­tary re­sult of trades over the pe­riod shown.</li><li><strong>De­posits</strong> — to­tal funds added.</li><li><strong>With­drawals</strong> — to­tal funds with­drawn.</li></ul></div></details>
+<details name="faq-myfxbook"><summary><span>How do Gain and Absolute Gain differ?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Gain mea­sures re­turns while ac­count­ing for the tim­ing of de­posits and with­drawals. Ab­so­lute Gain mea­sures trad­ing profit rel­a­tive to net de­posits with­out ac­count­ing for their tim­ing.</p><p>De­posits and with­drawals dur­ing trad­ing can cause the fig­ures to dif­fer.</p></div></details>
+<details name="faq-myfxbook"><summary><span>What do Daily and Monthly mean?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>They are the equiv­a­lent av­er­age daily and monthly re­turns over the se­lected pe­riod, with com­pound­ing.</p><p>They are based on ac­tual past re­sults and do not im­ply iden­ti­cal profit each day or month.</p></div></details>
+<details name="faq-myfxbook"><summary><span>What does Drawdown mean and how should I evaluate it?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Draw­down is a de­cline in trad­ing cap­i­tal or re­turns from a pre­vi­ous peak. The main <span class="protected-name">MyFxBook</span> sta­tis­tics show the largest recorded draw­down on the ac­count.</p><p>Con­sider its depth, du­ra­tion and how quickly cap­i­tal re­cov­ered. Two sys­tems may both have a max­i­mum draw­down of <span class="protected-name" data-money-keep>70%</span>, but one may re­cover in 10 days while the other still has not re­cov­ered af­ter sev­eral months. Their per­for­mance dy­nam­ics dif­fer sub­stan­tially.</p><p>A fast re­cov­ery may in­di­cate adapt­abil­ity to chang­ing mar­kets. Use the ap­pro­pri­ate <span class="protected-name">MyFxBook</span> charts to re­view draw­downs and re­cov­ery. The his­tor­i­cal max­i­mum does not set a limit on fu­ture draw­down.</p></div></details>
+<details name="faq-myfxbook"><summary><span>Why does <span class="protected-name">MyFxBook</span> Drawdown differ from my account’s current drawdown?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">MyFxBook</span> records the ro­bot ac­count’s his­tor­i­cal draw­down. Your cur­rent draw­down is cal­cu­lated sep­a­rately from your Bal­ance and Eq­uity. Your fig­ures may dif­fer be­cause of your copy­ing mul­ti­plier, con­nec­tion date and other in­di­vid­ual fac­tors.</p><p>Use your own cur­rent draw­down when de­cid­ing when to use re­serve cap­i­tal.</p></div></details>
+<details name="faq-myfxbook"><summary><span>What do Track Record Verified and Trading Privileges Verified mean?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Track Record Ver­i­fied con­firms that the trad­ing his­tory avail­able to <span class="protected-name">MyFxBook</span> matches the bro­ker’s ac­count data. Trad­ing Priv­i­leges Ver­i­fied con­firms that the owner of the mon­i­tor­ing pro­file con­trols the cor­re­spond­ing ac­count.</p><p><span class="protected-name">MyFxBook</span> awards both marks through its own ver­i­fi­ca­tion pro­ce­dures.</p></div></details>
+<details name="faq-myfxbook"><summary><span>Why do <span class="protected-name">MyFxBook</span> figures sometimes differ from the <span class="protected-name">YouTube</span> stream?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">YouTube</span> shows the <span class="protected-name">MetaTrader 4</span> ter­mi­nal in real time. <span class="protected-name">MyFxBook</span> syn­chro­nises ac­count data pe­ri­od­i­cally, so up­dates can be de­layed.</p><p>Use the live stream for cur­rent trades and <span class="protected-name">MyFxBook</span> for trade his­tory and sta­tis­ti­cal anal­y­sis.</p></div></details>
 </div>
 </details>
 <details class="faq-topic" name="faq-topics"><summary><span>Taxation</span><span class="faq-arrow" aria-hidden="true">▶</span></summary>
 <div class="faq-questions">
-<details name="faq-taxation"><summary><span>Do I need to pay tax on income from copy trading?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Income from copy trading is taxed under the laws of your country of tax residence.</p></div></details>
-<details name="faq-taxation"><summary><span>Does <span class="protected-name">Markets4you</span> withhold taxes automatically?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>No. You are responsible for declaring your income and paying your taxes.</p></div></details>
-<details name="faq-taxation"><summary><span>Is the <span class="protected-name" data-money-keep>30%</span> creator’s fee a tax?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>No. The creator’s fee is one of your expenses.</p></div></details>
-<details name="faq-taxation"><summary><span>How do I find out how much tax is due and how to pay it?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Contact the tax authority in your country of tax residence.</p></div></details>
+<details name="faq-taxation"><summary><span>Do I need to pay tax on income from copy trading?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>In­come from copy trad­ing is taxed un­der the laws of your coun­try of tax res­i­dence.</p></div></details>
+<details name="faq-taxation"><summary><span>Does <span class="protected-name">Markets4you</span> withhold taxes automatically?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>No. You are re­spon­si­ble for declar­ing your in­come and pay­ing your taxes.</p></div></details>
+<details name="faq-taxation"><summary><span>Is the <span class="protected-name" data-money-keep>30%</span> creator’s fee a tax?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>No. The cre­ator’s fee is one of your ex­penses.</p></div></details>
+<details name="faq-taxation"><summary><span>How do I find out how much tax is due and how to pay it?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Con­tact the tax au­thor­ity in your coun­try of tax res­i­dence.</p></div></details>
 </div>
 </details>
 </section></main>

@@ -1,154 +1,903 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Pertanyaan umum — Fast Money Bot</title><meta name="description" content="Pertanyaan umum — Fast Money Bot"><link rel="canonical" href="https://www.vladimir1.com/id/fast-money-bot/faq/"><link rel="alternate" hreflang="ru" href="https://www.vladimir1.com/ru/fast-money-bot/faq/"><link rel="alternate" hreflang="en" href="https://www.vladimir1.com/en/fast-money-bot/faq/"><link rel="alternate" hreflang="es" href="https://www.vladimir1.com/es/fast-money-bot/faq/"><link rel="alternate" hreflang="pt-BR" href="https://www.vladimir1.com/pt-BR/fast-money-bot/faq/"><link rel="alternate" hreflang="tr" href="https://www.vladimir1.com/tr/fast-money-bot/faq/"><link rel="alternate" hreflang="fil" href="https://www.vladimir1.com/fil/fast-money-bot/faq/"><link rel="alternate" hreflang="id" href="https://www.vladimir1.com/id/fast-money-bot/faq/"><link rel="alternate" hreflang="ms" href="https://www.vladimir1.com/ms/fast-money-bot/faq/"><link rel="alternate" hreflang="th" href="https://www.vladimir1.com/th/fast-money-bot/faq/"><link rel="alternate" hreflang="vi" href="https://www.vladimir1.com/vi/fast-money-bot/faq/"><link rel="alternate" hreflang="hi" href="https://www.vladimir1.com/hi/fast-money-bot/faq/"><link rel="alternate" hreflang="x-default" href="https://www.vladimir1.com/en/fast-money-bot/faq/">
 <link rel="icon" href="../../../assets/tabs/fmb.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="../../../assets/shortcuts/fmb-any-192.png">
 
-<meta property="og:type" content="website"><meta property="og:title" content="Pertanyaan umum — Fast Money Bot"><meta property="og:description" content="Pertanyaan umum — Fast Money Bot"><meta property="og:url" content="https://www.vladimir1.com/id/fast-money-bot/faq/"><meta property="og:site_name" content="Vladimir1.com"><meta property="og:locale" content="id_ID"><meta property="og:image" content="https://www.vladimir1.com/assets/og/id/fmb-v3.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Pertanyaan umum — Fast Money Bot"><meta name="twitter:description" content="Pertanyaan umum — Fast Money Bot"><meta name="twitter:image" content="https://www.vladimir1.com/assets/og/id/fmb-v3.jpg"><link rel="stylesheet" href="../../../assets/fonts/faq-cold-6.css"><link rel="stylesheet" href="../../../src/site.css?v=typography-clean-20261219"><meta name="fmb-timezone-endpoint" content="https://api.vladimir1.com/miniapp/timezone"><script type="module" src="../../../src/fmb-timezone.js?v=visual-262"></script><script type="module" blocking="render" src="../../../src/prose-spacing.js?v=typography-clean-20261219"></script></head><body class="guide fmb fmb-guide telegram-guide faq-page" data-page="fmb-faq"><script>if(new URLSearchParams(location.search).get('view')==='telegram'){document.documentElement.dataset.fmbMiniNav='';document.body.classList.add('telegram-guide','telegram-view');}</script>
+<meta property="og:type" content="website"><meta property="og:title" content="Pertanyaan umum — Fast Money Bot"><meta property="og:description" content="Pertanyaan umum — Fast Money Bot"><meta property="og:url" content="https://www.vladimir1.com/id/fast-money-bot/faq/"><meta property="og:site_name" content="Vladimir1.com"><meta property="og:locale" content="id_ID"><meta property="og:image" content="https://www.vladimir1.com/assets/og/id/fmb-v3.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Pertanyaan umum — Fast Money Bot"><meta name="twitter:description" content="Pertanyaan umum — Fast Money Bot"><meta name="twitter:image" content="https://www.vladimir1.com/assets/og/id/fmb-v3.jpg"><link rel="stylesheet" href="../../../assets/fonts/faq-cold-6.css"><link rel="stylesheet" href="../../../src/site.css?v=typography-final-20261220"><meta name="fmb-timezone-endpoint" content="https://api.vladimir1.com/miniapp/timezone"><script type="module" src="../../../src/fmb-timezone.js?v=visual-262"></script><script type="module" blocking="render">const atomic = '.protected-name,.keep-words,.long-word';
+const controls = 'script,style,input,select,textarea,[contenteditable],p[role=status],.home p[data-home-intro],[aria-hidden=true],.step-toggle .step-number';
+const nameSeparator = '[\\s\\u00a0]*';
+const names = /Fast[\s\u00a0]+Money[\s\u00a0]+Bot|MetaTrader[\s\u00a0]*4|Classic[\s\u00a0]+Pro|Markets4you|Vladimir1\.com|T[-‑]Capital|Myfxbook|Telegram(?:[-‑](?:бот|канал)[а-яё]*)?|YouTube|Google\s*\/\s*Facebook|Google|Facebook|Share4you|e-mail|\b(?:ID|IP)[-‑][\p{L}\p{M}]+|(?:стоп[-‑]лосс[\p{L}\p{M}]*|stop[-‑]loss(?:[-‑]nya)?|proof[-‑]of[-‑]address)/giu;
+const number = '\\d+(?:[.,]\\d+)?';
+const units = '(?:минут[а-яё]*|час[а-яё]*|секунд[а-яё]*|км|кг|мин\\.|minutes?|hours?|seconds?|km|kg|minutos?|horas?|segundos?|menit|minit|jam|dakika|saat|phút|giờ|นาที|ชั่วโมง|मिनट|घंट[ेा]|USD|EUR|USDT)';
+const values = '[$€£]'+nameSeparator+number+'|'+number+nameSeparator+'%|\\d+\\s*[:–—−-]\\s*\\d+|'+number+nameSeparator+units+'(?![\\p{L}\\p{M}])';
+// Export the same matchers used by the formatter for corpus and regression checks.
+export const protectionRegistry = {
+  brands: /Fast\s+Money\s+Bot|T[-‑]Capital|MetaTrader\s*4|Markets4you|Classic\s+Pro|Myfxbook|Vladimir1\.com|YouTube|Google\s*\/\s*Facebook|Google|Facebook|Share4you|Bot\s+Telegram|Telegram(?:\s+ID|[-‑](?:бот(?:а|е|у)?|канал(?:а|е|у)?))?/iu,
+  terms: /стоп[-‑]лосс(?:ов|а|ом|е|ы)?|stop[-‑]loss(?:es|[-‑]nya)?|स्टॉप[-‑]लॉस|proof[-‑]of[-‑]address|e-mail|ID[-‑]карт[ауые]|IP[-‑]адрес(?:а|ов|е|ом)?/iu,
+  values: new RegExp('[$€£]'+nameSeparator+number+'|'+number+nameSeparator+'(?:[%$€£]|руб\\.|'+units+')|'+number+'\\s*[:–—−-]\\s*'+number, 'iu')
+};
+// Article tables and charts also display standalone and locale-grouped numbers.
+const grouped = '(?:\\d{1,3}(?:[ .,  ]\\d{2,3})*[ .,  ]\\d{3}(?:[.,]\\d+)?|'+number+')';
+const sign = '[+−-]?[≈~]?';
+const signed = sign+grouped;
+const articleUnits = '(?:'+units+'|ч|мин|сек|h|min|sec|seg|s|oras|detik|giây|sekund[ae]?|सेकंड|वินาที|(?:sa|dk|sn|ชม)\\.)';
+const articleValues = sign+'(?:[%$€£]'+nameSeparator+')?'+grouped+
+  '(?:\\s*[:–—−-]\\s*'+signed+'|'+nameSeparator+'(?:[%$€£]|руб\\.|'+articleUnits+'))?';
+const homeAtoms = new RegExp(names.source+'|'+values,'giu');
+const wordEdge = '[\\p{L}\\p{M}\\p{N}_]';
+const guideAtoms = new RegExp('(?<!'+wordEdge+')('+Object.values(protectionRegistry).map(r=>r.source).join('|')+')(?!'+wordEdge+')','giu');
+const articleAtoms = new RegExp('(?<!'+wordEdge+')('+protectionRegistry.brands.source+'|'+
+  protectionRegistry.terms.source+'|'+articleValues+')(?!'+wordEdge+')','giu');
+const quotedText = /«[^»]+»|“[^”]+”|„[^“]+“|"[^"\n]+"/gu;
+const compoundWord = /[\p{L}\p{M}\p{N}]+(?:[-‐‑][\p{L}\p{M}\p{N}]+)+/gu;
+
+const language = document.documentElement.lang;
+const segmenter = new Intl.Segmenter(language,{granularity:'word'});
+const sentenceSegmenter = new Intl.Segmenter(language,{granularity:'sentence'});
+const prose = 'main:not(.placeholder), dialog .legal-copy, dialog [data-panel=leader]';
+const articleMenuLabel = '.fmb-article-links > a > span:first-child';
+const textBlocks = 'p,li,blockquote,figcaption,dd,td,h1,h2,h3,h4,h5,h6,summary,.button,.step-toggle,'+
+  '.fmb-articles :is(th,[data-prose-block]),'+articleMenuLabel;
+const blocks = [...new Set([...document.querySelectorAll(prose)].flatMap(e=>[...e.querySelectorAll(textBlocks)]))].filter(e=>!e.closest(controls));
+const technicalLinks = 'a[href^="mailto:"],a[href^="tel:"]';
+const noHyphens = 'h1,h2,h3,h4,h5,h6,strong,b,button,.button';
+const scrollTabStops = new WeakSet();
+const prepared = new WeakSet();
+
+function nodesOf(block) {
+  const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  for (let node=walker.nextNode(); node; node=walker.nextNode()) {
+    const parent=node.parentElement;
+    if (parent.closest(textBlocks)===block && !parent.closest(controls)) nodes.push(node);
+  }
+  return nodes;
+}
+
+function textMap(nodes) {
+  let text='';
+  const segments=[];
+  for (const node of nodes) {
+    const from=text.length, offsets=[];
+    for(let i=0;i<node.length;i++){
+      if(node.data[i]==='\u00ad'||node.data[i]==='\u2060')continue;
+      offsets.push(i);
+      text+=node.data[i];
+    }
+    if(offsets.length)segments.push({node,from,to:text.length,offsets});
+  }
+  const point=i=>{
+    const s=segments.find(entry=>entry.from<=i&&i<entry.to);
+    return s&&{node:s.node,offset:s.offsets[i-s.from]};
+  };
+  return {text,segments,point};
+}
+
+const graphemes = new Intl.Segmenter(language);
+
+function sentencePairs(text,home,control) {
+  const starts=new Set([...sentenceSegmenter.segment(text)].slice(1).map(x=>x.index));
+  if(!home)starts.add(0);
+  // Quoted endings are not segmented uniformly in all engines.
+  for(const m of text.matchAll(/(?:\.[»”"’')\]]*\s+|[!?।॥。！？][»”"’')\]]*\s*)(?=[¿¡«“„"‘'(\[]*[\p{Lu}\p{Script=Thai}\p{Script=Devanagari}])/gu)){
+    starts.add(m.index+m[0].length);
+  }
+  if(!home)for(const m of text.matchAll(/…[»”"'’)\]]*\s+(?=[¿¡«“„"'(\[]*[\p{Lu}\p{Script=Thai}\p{Script=Devanagari}])/gu))starts.add(m.index+m[0].length);
+  const abbrev=/(?:^|[^\p{L}])(?:т\.\s*[едкпнч]|г|ул|им|рис|стр|см|др|пр|мин|макс|руб|mr|mrs|ms|dr|prof|jr|sr|no|fig|vs|etc|e\.g|i\.e|p\. ej|p\. ex|srta|ud|dra|örn|bkz|vb|mis|dll|dsb|v\.v)\.$/iu;
+  const words=[...segmenter.segment(text)].filter(x=>x.isWordLike),pairs=new Map();
+  for(const start of starts){
+    const previous=text.slice(0,start).trimEnd().replace(/[»”"’')\]]+$/u,'');
+    if(start&&(!/[.!?…。।॥！？]$/u.test(previous)||abbrev.test(previous)||/(?:^|\s)\p{Lu}\.$/u.test(previous)))continue;
+    const i=words.findIndex(w=>w.index>=start);
+    if(i<0||i+1>=words.length)continue;
+    const [first,next]=words.slice(i,i+2),size=(first.segment.normalize('NFC').match(/\p{L}/gu)||[]).length;
+    if(!size||size>4||!/^\p{L}[\p{L}\p{M}]*$/u.test(first.segment)||!/\p{L}/u.test(next.segment))continue;
+    if(!/^[\s¿¡«“„"‘'(\[]*$/u.test(text.slice(start,first.index)))continue;
+    const separator=text.slice(first.index+first.segment.length,next.index);
+    if(!/^\s*$/u.test(separator))continue;
+    // Spaced text needs protection only through the existing separator.
+    // In unspaced scripts include the next grapheme to cover the boundary.
+    if(!separator&&!home&&!control)continue;
+    const boundary=next.index+(separator?0:graphemes.segment(next.segment).containing(0).segment.length);
+    pairs.set(first.index,{from:first.index,boundary,to:next.index+next.segment.length});
+  }
+  return [...pairs.values()];
+}
+
+function edgeThroughInline(block,node,offset,start) {
+  while(node.parentNode!==block && node.parentElement?.matches('span,b,strong,em,i,small,a') &&
+    (start?offset===0&&!node.previousSibling:offset===(node.nodeType===3?node.length:node.childNodes.length)&&!node.nextSibling)){
+    node=node.parentNode;
+    offset=start?0:node.childNodes.length;
+  }
+  return {node,offset};
+}
+
+function protect(block,map,from,to) {
+  const first=map.point(from),last=map.point(to-1);
+  if(!first||!last||first.node.parentElement.closest(technicalLinks)||last.node.parentElement.closest(technicalLinks))return;
+  // Keep the explicit internal breakpoints of responsive article phrases and dates.
+  if(first.node.parentElement.closest('.fmb-prose-keep')||last.node.parentElement.closest('.fmb-prose-keep'))return;
+  if(first.node.parentElement.closest(atomic)?.contains(last.node))return;
+  const a=edgeThroughInline(block,first.node,first.offset,true);
+  const b=edgeThroughInline(block,last.node,last.offset+1,false);
+  const range=document.createRange();
+  range.setStart(a.node,a.offset);
+  range.setEnd(b.node,b.offset);
+  if(a.node.nodeType===1&&a.node!==range.commonAncestorContainer)range.setStartBefore(a.node);
+  if(b.node.nodeType===1&&b.node!==range.commonAncestorContainer)range.setEndAfter(b.node);
+  // Static currency units are indivisible. A live match may cover only part of one.
+  if(!block.closest('.home')&&[...block.querySelectorAll('[data-money-keep]')].some(atom=>range.intersectsNode(atom)))return;
+  const common=range.commonAncestorContainer;
+  // Preserve link elements and handlers when a match straddles only part of a link.
+  if([...block.querySelectorAll('a')].some(link=>!link.contains(common)&&
+    (link.contains(range.startContainer)||link.contains(range.endContainer)))){
+    for(const wbr of block.querySelectorAll('wbr'))if(range.intersectsNode(wbr))wbr.remove();
+    for(const part of [...map.segments].reverse()){
+      const start=Math.max(from,part.from),end=Math.min(to,part.to);
+      if(start>=end)continue;
+      for(let i=end-1;i>=start;i--){
+        const offset=part.offsets[i-part.from];
+        if(i<to-1&&(i===part.to-1||/[\s\-‐/]/u.test(part.node.data[offset])))part.node.insertData(offset+1,'\u2060');
+      }
+    }
+    return;
+  }
+  const contents=range.extractContents();
+  for(const wbr of contents.querySelectorAll('wbr'))wbr.remove();
+  for(const nested of contents.querySelectorAll('.protected-name'))nested.classList.remove('protected-name');
+  const walk=document.createTreeWalker(contents,NodeFilter.SHOW_TEXT);
+  for(let n=walk.nextNode();n;n=walk.nextNode())if(n.data.includes('\u00ad'))n.data=n.data.replaceAll('\u00ad','');
+  const span=document.createElement('span');
+  span.className='protected-name';
+  span.append(contents);
+  if(!block.closest('.home')&&span.textContent.toLowerCase()==='vladimir1.com')span.classList.add('protected-domain');
+  range.insertNode(span);
+}
+
+function prepare(block) {
+  if(prepared.has(block))return;
+  prepared.add(block);
+  const clean=textMap(nodesOf(block));
+  const home=block.closest('.home');
+  // Normal project prose follows the language's line-breaking rules.
+  // Keep the approved separate homepage and control/figure policies intact.
+  const ordinaryProse=!home&&block.matches('p,li,blockquote,dd')&&
+    !block.closest('figure,table,nav,form,button,summary,.button,.step-toggle,.support-card');
+  const quotes=ordinaryProse?[]:[...clean.text.matchAll(quotedText)].map(m=>[m.index,m.index+m[0].length]);
+  const matcher=block.closest('.fmb-articles')?articleAtoms:home?homeAtoms:guideAtoms;
+  const hits=[...clean.text.matchAll(matcher)].map(m=>[m.index,m.index+m[0].length]);
+  for (const [from,to] of quotes) {
+    for (const word of segmenter.segment(clean.text.slice(from,to))) {
+      if (word.isWordLike) hits.push([from+word.index, from+word.index+word.segment.length]);
+    }
+  }
+  const sentences=home&&block.matches('p,li,blockquote,figcaption,dd,td,summary,h1,h2,h3,h4,h5,h6,'+articleMenuLabel)
+    ?sentencePairs(clean.text,home,block.matches('summary,button,.button,'+articleMenuLabel)):[];
+  // The approved home layout already forbids hyphenation within all words.
+  if(home)hits.push(...sentences.map(({from,to})=>[from,to]));
+  for(const m of clean.text.matchAll(compoundWord)){
+    const end=m.index+m[0].length;
+    if(home||(!ordinaryProse&&clean.point(m.index)?.node.parentElement.closest(noHyphens))||quotes.some(([a,b])=>a<=m.index&&m.index<b)||
+       (home&&hits.some(([a,b])=>a<end&&m.index<b)))hits.push([m.index,end]);
+  }
+  for(const e of home?block.querySelectorAll(atomic):[]){
+    const segments=clean.segments.filter(x=>e.contains(x.node));
+    if(!segments.length)continue;
+    const from=segments[0].from,to=segments.at(-1).to;
+    if(hits.some(([a,b])=>a<to&&from<b))hits.push([from,to]);
+  }
+  const merged=[];
+  for(const [a,b] of hits.sort((x,y)=>x[0]-y[0]||y[1]-x[1])){
+    const last=merged.at(-1);
+    if(last&&a<last[1]){if(home)last[1]=Math.max(last[1],b);}
+    else merged.push([a,b]);
+  }
+  for(const [a,b] of merged.reverse())protect(block,clean,a,b);
+
+}
+
+const context=document.createElement('canvas').getContext('2d');
+const lineReserve=.25;
+const spaceReserve=1/16;
+
+function textPieces(block, spaceWidths) {
+  return nodesOf(block).flatMap(node=>{
+    const fontSpace=node.parentElement.closest('.guide-inline-scroll')?0:normalSpace(node.parentElement, spaceWidths);
+    const parts=[];
+    for(const match of node.data.matchAll(/ +|[^ ]+/g)){
+      const start=match.index,end=start+match[0].length;
+      parts.push({node,start,end,space:match[0][0]===' ',normal:fontSpace});
+    }
+    return parts;
+  });
+}
+
+function normalSpace(element, spaceWidths) {
+  const font=getComputedStyle(element).font;
+  if(!spaceWidths.has(font)){
+    context.font=font;
+    spaceWidths.set(font,context.measureText(' ').width);
+  }
+  return spaceWidths.get(font);
+}
+
+function lineLayout(pieces,start=0) {
+  const range=document.createRange(),lines=[];
+  for(let index=start;index<pieces.length;index++){
+    const piece=pieces[index];
+    range.setStart(piece.node,piece.start);
+    range.setEnd(piece.node,piece.end);
+    const fragments=[...range.getClientRects()].filter(rect=>rect.width>.02&&rect.height);
+    for(const rect of fragments){
+      const middle=(rect.top+rect.bottom)/2;
+      let line=lines.at(-1);
+      if(!line||Math.abs(line.middle-middle)>=Math.min(line.height,rect.height)*.5){
+        line={middle,height:rect.height,left:Infinity,right:-Infinity,firstWord:-1,word:-1,fragment:0,gaps:[]};
+        lines.push(line);
+      }
+      if(piece.space){
+        line.gaps.push({piece,rect});
+      }else if(piece.node.data.trim()){
+        line.left=Math.min(line.left,rect.left);
+        line.right=Math.max(line.right,rect.right);
+        if(line.firstWord<0)line.firstWord=index;
+        line.word=index;
+        line.fragment=rect.width;
+        line.split=fragments.length>1;
+      }
+    }
+  }
+  return lines.filter(line=>line.word>=0);
+}
+
+function planSpacing(block,pieces,retry=false,start=0) {
+  const css=getComputedStyle(block);
+  const box=block.getBoundingClientRect();
+  const edge=box.right-parseFloat(css.borderRightWidth)-parseFloat(css.paddingRight);
+  const width=edge-box.left-parseFloat(css.borderLeftWidth)-parseFloat(css.paddingLeft);
+  const lines=lineLayout(pieces,start),changes=new Map();
+  for(const line of lines.slice(0,-1)){
+    const slack=edge-line.right-(retry?3:lineReserve);
+    if(slack<=0)continue;
+    const gaps=line.gaps.filter(({rect})=>rect.left>line.left&&rect.right<line.right);
+    const room=gaps.map(({piece,rect})=>Math.max(0,piece.normal*1.5-rect.width-(retry ? .1875 : spaceReserve)));
+    const total=room.reduce((sum,value)=>sum+value,0);
+    if(!total)continue;
+    const share=Math.min(1,slack/total);
+    for(const [index,{piece}] of gaps.entries()){
+      const pixels=Math.floor(64*room[index]*share)/64;
+      if(pixels>0)changes.set(piece,pixels+'px');
+    }
+  }
+  return {block,pieces,lines,changes,edge,width};
+}
+
+function sameEnding(a,b) {
+  return a.word===b.word&&a.split===b.split&&(!a.split||Math.abs(a.fragment-b.fragment)<1.5);
+}
+
+function lastFragment(piece,line) {
+  const value=piece.node.data.slice(piece.start,piece.end);
+  const units=[...graphemes.segment(value)];
+  const range=document.createRange();
+  let from=0,to=units.length;
+  while(from<to){
+    const i=(from+to)>>1;
+    const offset=piece.start+units[i].index;
+    range.setStart(piece.node,offset);
+    range.setEnd(piece.node,offset+units[i].segment.length);
+    const box=range.getBoundingClientRect();
+    if(box.top+box.height/2<line.middle-line.height*.5)from=i+1;
+    else to=i;
+  }
+  return value.slice(units[from]?.index??value.length);
+}
+
+function ending({lines,pieces}) {
+  if(lines.length<2)return {single:false,short:false};
+  const last=lines.at(-1);
+  if(last.gaps.some(({rect})=>rect.left>last.left&&rect.right<last.right))return {single:false,short:false};
+  const first=pieces[last.firstWord];
+  const previousWord=lines.at(-2).word;
+  const splitPiece=previousWord===last.firstWord;
+  const continuation=splitPiece;
+  const piecesOnLast=pieces.slice(last.firstWord,last.word+1);
+  const text=piecesOnLast.map((piece,i)=>i===0&&splitPiece?lastFragment(piece,last):piece.node.data.slice(piece.start,piece.end)).join('');
+  let words=0,letters=0;
+  for(const part of segmenter.segment(text)){
+    if(!part.isWordLike)continue;
+    if(++words>1)return {single:false,short:false};
+    letters=(part.segment.normalize('NFC').match(/\p{L}/gu)||[]).length;
+  }
+  return {single:words===1,short:words===1&&continuation&&letters<4&&language!=='vi'&&
+    /^[\p{Script=Latin}\p{Script=Cyrillic}\p{M}\p{P}]+$/u.test(text)&&
+    !first.node.parentElement.closest(atomic+','+noHyphens+','+technicalLinks)};
+}
+
+function remainingGap(plan,line) {
+  const extra=line.gaps.reduce((total,{piece})=>total+(parseFloat(plan.changes.get(piece))||0),0);
+  return Math.max(0,plan.edge-line.right-extra);
+}
+
+function layoutScore(plan) {
+  const gaps=plan.lines.slice(0,-1).map(line=>remainingGap(plan,line));
+  let score=0;
+  const limit=.15*plan.width;
+  for(const gap of gaps)score+=gap+2*Math.max(0,gap-limit);
+  return {score,worst:Math.max(0,...gaps),gaps};
+}
+
+const tailGaps=new WeakMap();
+
+function resetTail(block) {
+  const gap=tailGaps.get(block);
+  if(!gap)return;
+  gap.inserted[0].replaceWith(gap.original);
+  for(const node of gap.inserted.slice(1))node.remove();
+  tailGaps.delete(block);
+}
+
+function holdPiece({block,pieces},index,start,end) {
+  const target=pieces[index],node=target.node;
+  const span=document.createElement('span');
+  span.style.whiteSpace='nowrap';
+  span.textContent=node.data.slice(start,end);
+  const inserted=[document.createTextNode(node.data.slice(0,start)),span,document.createTextNode(node.data.slice(end))];
+  node.replaceWith(...inserted);
+  tailGaps.set(block,{original:node,inserted});
+  return pieces.map(piece=>{
+    if(piece.node!==node)return piece;
+    if(piece===target)return {...piece,node:span.firstChild,start:0,end:end-start};
+    if(piece.end<=start)return {...piece,node:inserted[0]};
+    return {...piece,node:inserted[2],start:piece.start-end,end:piece.end-end};
+  });
+}
+
+function betterEnding(plan,next,row,original) {
+  if(!next.lines.length||next.lines.length>plan.lines.length||
+    next.lines.some(line=>line.right>next.edge+.5))return false;
+  if(!plan.lines.slice(0,row).every((line,i)=>next.lines[i]&&sameEnding(line,next.lines[i])))return false;
+  const after=ending(next);
+  if(after.short&&!original.short)return false;
+  const beforeScore=layoutScore(plan),afterScore=layoutScore(next);
+  const limit=Math.max(.15*plan.width,beforeScore.worst+.03*plan.width);
+  const repairedShort=original.short&&!after.short;
+  const lastBefore=plan.lines.at(-1),lastAfter=next.lines.at(-1);
+  const repairedTiny=lastBefore.right-lastBefore.left<.12*plan.width&&lastAfter.right-lastAfter.left>=.12*next.width;
+  if(afterScore.worst>limit)return false;
+  if(repairedShort&&afterScore.gaps.some((gap,i)=>gap>beforeScore.gaps[i]+.02*plan.width))return false;
+  const cost=afterScore.score-beforeScore.score-(plan.lines.length-next.lines.length)*.1*plan.width;
+  if(cost<-.5)return true;
+  return (repairedShort||repairedTiny)&&cost<=.17*plan.width;
+}
+
+function trialBoundaries(plan,original,quality) {
+  const rows=plan.lines;
+  if(rows.length<2)return [];
+  const last=rows.length-1;
+  const worst=quality.gaps.indexOf(quality.worst)+1;
+  // Restrict the search to two plausible local changes.
+  const indices=original.single?[last,Math.max(1,last-1)]:[worst];
+  const boundaries=[...new Set(indices)].flatMap(i=>{
+    const first=rows[i].firstWord;
+    if(rows[i-1].word===first&&!original.short)return [];
+    const index=first-1;
+    const gap=plan.pieces[index];
+    if(!gap?.space||gap.node.parentElement.closest(atomic))return [];
+    return [{index,start:gap.start,end:gap.end,row:Math.max(0,i-2)}];
+  });
+  return boundaries;
+}
+
+function improveEndings(plans) {
+  let pending=[];
+  for(const [index,plan] of plans.entries()){
+    // Contact links may wrap internally as an emergency fallback. Do not force them
+    // onto the previous line using a temporary join elsewhere in the paragraph.
+    if(plan.lines.length<2||plan.block.querySelector(technicalLinks+',.typography-address,.address'))continue;
+    const original=ending(plan),quality=layoutScore(plan);
+    const lastLine=plan.lines.at(-1);
+    if(!original.short&&(!original.single||lastLine.right-lastLine.left>=.12*plan.width))continue;
+    const boundaries=trialBoundaries(plan,original,quality);
+    if(boundaries.length)pending.push({index,plan,original,boundaries});
+  }
+  for(let attempt=0;attempt<2&&pending.length;attempt++){
+    const trials=pending.flatMap(entry=>{
+      const boundary=entry.boundaries[attempt];
+      if(!boundary)return [];
+      const pieces=holdPiece(entry.plan,boundary.index,boundary.start,boundary.end);
+      return [{...entry,boundary,pieces}];
+    });
+    pending=[];
+    for(const {index,plan,original,boundaries,boundary,pieces} of trials){
+      let row=boundary.row;
+      // Validate a short suffix window first. Earlier rows are retained in the full check.
+      while(row>0&&plan.lines[row-1].word===plan.lines[row].firstWord)row--;
+      if(row){
+        const tail=planSpacing(plan.block,pieces,false,plan.lines[row].firstWord);
+        if(!betterEnding({...plan,lines:plan.lines.slice(row)},tail,0,original)){
+          pending.push({index,plan,original,boundaries});
+          continue;
+        }
+      }
+      const next=planSpacing(plan.block,pieces);
+      if(betterEnding(plan,next,row,original))plans[index]=next;
+      else pending.push({index,plan,original,boundaries});
+    }
+    for(const {plan:{block}} of pending)resetTail(block);
+  }
+  return plans;
+}
+
+// Trial only the existing breakpoints adjacent to an extremely short final
+// line. No dictionary breakpoint is removed from the source.
+const tailEdits=new WeakMap();
+function restoreLocalTail(block){
+  for(const [node,offset,char] of tailEdits.get(block)||[])if(node.isConnected)node.replaceData(offset,1,char);
+  tailEdits.delete(block);
+}
+function localTail(plan,spaceWidths){
+  if(plan.lines.length<2||plan.block.querySelector(technicalLinks+',.typography-address,.address'))return plan;
+  const last=plan.lines.at(-1),prev=plan.lines.at(-2);
+  if(last.right-last.left>=.12*plan.width&&!ending(plan).short)return plan;
+  const before=layoutScore(plan),range=document.createRange(),candidates=[];
+  const from=Math.max(0,prev.firstWord),to=Math.min(plan.pieces.length-1,last.firstWord);
+  for(let i=to;i>=from&&candidates.length<7;i--){
+    const piece=plan.pieces[i],node=piece.node;
+    if(node.parentElement.closest(atomic+','+technicalLinks))continue;
+    for(let j=piece.end-1;j>=piece.start&&candidates.length<7;j--){
+      const char=node.data[j];
+      if(char!==' '&&char!=='\u00ad')continue;
+      range.setStart(node,j);range.setEnd(node,j+1);
+      const rect=[...range.getClientRects()].filter(r=>r.height).at(-1);
+      const atBoundary=piece.space&&i>prev.word&&i<last.firstWord;
+      if(!atBoundary&&(!rect||Math.abs(rect.y+rect.height/2-prev.middle)>prev.height*.5))continue;
+      candidates.push([node,j,char,char===' '?'\u00a0':'\u2060']);
+    }
+  }
+  let best=null;
+  for(const mark of candidates){
+    const [node,offset,char,replacement]=mark;
+    node.replaceData(offset,1,replacement);
+    const next=planSpacing(plan.block,textPieces(plan.block,spaceWidths)),after=layoutScore(next),end=next.lines.at(-1);
+    const gain=end?(end.right-end.left)/next.width:0;
+    const cost=(after.score-before.score)/plan.width;
+    const earlier=plan.lines.slice(0,-2);
+    const sameEarlier=earlier.every((line,i)=>{const n=next.lines[i];return n&&Math.abs(line.right-n.right)<1&&Math.abs(line.left-n.left)<1;});
+    if(next.lines.length<=plan.lines.length&&sameEarlier&&next.lines.every(l=>l.right<=next.edge+.5)&&
+       !ending(next).short&&gain>=.12&&after.worst<=Math.max(.20*plan.width,before.worst+.10*plan.width)&&cost<=.24){
+      const rank=cost-Math.min(gain,.25)*.35;
+      if(!best||rank<best.rank)best={mark,rank};
+    }
+    node.replaceData(offset,1,char);
+  }
+  if(!best)return plan;
+  const [node,offset,char,replacement]=best.mark;
+  node.replaceData(offset,1,replacement);
+  tailEdits.set(plan.block,[[node,offset,char]]);
+  return planSpacing(plan.block,textPieces(plan.block,spaceWidths));
+}
+
+function preservesLines(plan) {
+  const after=lineLayout(plan.pieces);
+  return plan.lines.length===after.length&&after.every((line,i)=>
+    sameEnding(line,plan.lines[i])&&
+    line.gaps.every(({piece,rect})=>!piece.normal||rect.width<=1.5*piece.normal+.001));
+}
+
+function fitAtoms(blocksToFit) {
+  const atoms = [];
+  for (const {block} of blocksToFit) {
+    const style = getComputedStyle(block);
+    const width = block.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight);
+    if (width <= 0) continue;
+    for (const span of block.querySelectorAll(atomic)) {
+      if (span.closest('a[href^="mailto:"]') || span.matches('.typography-address,.address') || span.parentElement.closest(textBlocks)!==block) continue;
+      atoms.push({span,width});
+    }
+  }
+  for (const {span} of atoms) {
+    if (span.classList.contains('guide-inline-scroll')) span.classList.remove('guide-inline-scroll');
+  }
+  const oversizedAtoms = atoms.map(({span,width}) => Math.max(span.getBoundingClientRect().width,span.scrollWidth) > width + .5);
+  atoms.forEach(({span},index) => {
+    const oversized = oversizedAtoms[index];
+    span.classList.toggle('guide-inline-scroll', oversized);
+    if (oversized && !span.hasAttribute('tabindex')) { span.tabIndex=0; scrollTabStops.add(span); }
+    else if (!oversized && scrollTabStops.has(span)) { span.removeAttribute('tabindex'); scrollTabStops.delete(span); }
+  });
+}
+
+
+// Keep the original Text nodes so each resize starts with native line breaking.
+const formatted=new WeakMap();
+const applied=new WeakMap(),deferred=new Set();
+function hideSpacing(block) {
+  if(!block.classList.contains('prose-line-spaced'))return;
+  block.classList.remove('prose-line-spaced');
+  if(!block.classList.length)block.removeAttribute('class');
+}
+
+function restoreSpacing(block) {
+  hideSpacing(block);
+  for(const {original,inserted} of applied.get(block)??[]){
+    inserted[0].replaceWith(original);
+    for(const node of inserted.slice(1))node.remove();
+  }
+  applied.delete(block);
+}
+
+function applySpacing({block,pieces,changes}) {
+  const records=[];
+  applied.set(block,records);
+  for(let i=0;i<pieces.length;){
+    const original=pieces[i].node;
+    let j=i+1;
+    while(j<pieces.length&&pieces[j].node===original)j++;
+    const group=pieces.slice(i,j);
+    i=j;
+    if(!group.some(piece=>changes.has(piece)))continue;
+    const fragment=document.createDocumentFragment();
+    const inserted=[];
+    for(let k=0;k<group.length;){
+      const first=group[k],extra=changes.get(first);
+      let next=k+1;
+      if(!extra)while(next<group.length&&!changes.has(group[next]))next++;
+      const offset=first.start;
+      const text=document.createTextNode(original.data.slice(offset,group[next-1].end));
+      let inline=text;
+      if(extra){
+        inline=document.createElement('span');
+        inline.className='prose-space';
+        inline.style.setProperty('--prose-gap',extra);
+        inline.append(text);
+      }
+      fragment.append(inline);
+      inserted.push(inline);
+      for(const piece of group.slice(k,next)){
+        piece.node=text;
+        piece.start-=offset;
+        piece.end-=offset;
+      }
+      k=next;
+    }
+    original.replaceWith(fragment);
+    records.push({original,inserted});
+  }
+  block.classList.add('prose-line-spaced');
+}
+
+const boundedPrePaintAvailable = document.createElement('script').blocking?.supports?.('render') === true;
+
+// A real dictionary supplies every optional breakpoint. Prefer at most two
+// consecutive visible hyphens; keep a third if suppressing it would create
+// a large hole. Trials happen only as part of the existing pre-paint pass.
+const suppressedHyphens=new WeakMap();
+function restoreHyphens(block){
+  for(const [node,offset] of suppressedHyphens.get(block)||[]){
+    if(node.isConnected&&node.data[offset]==='\u2060')node.replaceData(offset,1,'\u00ad');
+  }
+  suppressedHyphens.delete(block);
+}
+function limitHyphenRuns(block,spaceWidths){
+  if(!block.textContent.includes('\u00ad'))return;
+  const kept=[],range=document.createRange(),limit=3;
+  function state(){
+    const pieces=textPieces(block,spaceWidths),lines=lineLayout(pieces);
+    const marks=new Map();
+    for(const piece of pieces){
+      if(piece.space||!piece.node.data.slice(piece.start,piece.end).includes('\u00ad'))continue;
+      for(let i=piece.start;i<piece.end;i++)if(piece.node.data[i]==='\u00ad'){
+        range.setStart(piece.node,i);range.setEnd(piece.node,i+1);
+        const rect=[...range.getClientRects()].find(q=>q.width>.1&&q.height);
+        if(!rect)continue;
+        let j=lines.findIndex(line=>Math.abs(line.middle-(rect.y+rect.height/2))<Math.min(line.height,rect.height)*.5);
+        if(j>=0)marks.set(j,{piece,offset:i});
+      }
+    }
+    let run=0,worst=0,total=0,candidate=null;
+    for(let i=0;i<lines.length-1;i++){
+      if(marks.has(i)){run++;worst=Math.max(worst,run);if(run>2){total++;if(!candidate)candidate={i,...marks.get(i)}}}else run=0;
+    }
+    return {lines,marks,worst,total,candidate};
+  }
+  const width=block.getBoundingClientRect().width;
+  function quality(st){const plan=planSpacing(block,textPieces(block,spaceWidths));const value=layoutScore(plan);return {worst:value.worst,score:value.score,tail:ending(plan),length:plan.lines.length};}
+  for(let pass=0;pass<limit;pass++){
+    const before=state();if(!before.candidate)break;
+    const original=quality(before),idx=before.candidate.i;
+    const candidates=[idx,idx-1,idx-2].map(i=>before.marks.get(i)).filter(Boolean);
+    let best=null;
+    for(const {piece,offset} of candidates){
+      const node=piece.node;
+      for(const mode of ['point','word']){
+        const changes=[];
+        for(let j=piece.start;j<piece.end;j++)if(node.data[j]==='\u00ad'&&(mode==='word'||j===offset)){node.replaceData(j,1,'\u2060');changes.push([node,j]);}
+        if(!changes.length)continue;
+        const next=state(),q=quality(next),bad=q.worst>Math.max(width*.27,original.worst+width*.12)||q.length>original.length+1||q.tail.short&&!original.tail.short;
+        const cost=(q.score-original.score)/width+(q.length-original.length)*.2+(q.tail.single&&!original.tail.single ? .15 : 0)+next.total*.45;
+        if(!bad&&next.total<before.total&&(!best||cost<best.cost))best={changes,cost};
+        for(const [n,j] of changes)n.replaceData(j,1,'\u00ad');
+      }
+    }
+    if(!best)break;
+    for(const [n,j] of best.changes)n.replaceData(j,1,'\u2060');kept.push(...best.changes);
+  }
+  if(kept.length)suppressedHyphens.set(block,kept);
+}
+
+function refreshSpacing(candidates) {
+  const pending=[],selection=document.getSelection();
+  const selected=selection&&!selection.isCollapsed&&selection.rangeCount?selection.getRangeAt(0):null;
+  const visible=[...candidates].filter(block=>{
+    const scope=block.matches('summary')?block.parentElement.parentElement:block;
+    return !scope?.closest('details:not([open])')&&block.getClientRects().length;
+  });
+  for(const block of visible){
+    if(!block.closest('.legal-copy,.fmb-articles')&&!prepared.has(block)&&!selected?.intersectsNode(block))prepare(block);
+  }
+  for(const block of visible){
+    const css=getComputedStyle(block);
+    const text=block.closest('.home')?block.textContent:block.textContent.replace(/[\u00ad\u2060]/g,'');
+    context.font=css.font;
+    const {width,actualBoundingBoxAscent,actualBoundingBoxDescent}=context.measureText(text);
+    const key=JSON.stringify([block.getBoundingClientRect().width,devicePixelRatio,css.font,
+      width,actualBoundingBoxAscent,actualBoundingBoxDescent,text]);
+    if(formatted.get(block)===key)continue;
+    if(selected?.intersectsNode(block)){
+      hideSpacing(block);
+      deferred.add(block);
+      continue;
+    }
+    deferred.delete(block);
+    const eligible=boundedPrePaintAvailable&&block.matches('p,li,blockquote,dd')&&!block.closest('.home,nav,form,button,code,pre,figure,table,.support-card,.guide-footer,.progress,.actions,[role=status]')&&!block.matches(':lang(th)')&&
+      !block.querySelector('p,li,blockquote,figcaption,dd,td')&&/^(start|left)$/.test(css.textAlign);
+    pending.push({block,key,eligible});
+  }
+  for(const {block} of pending){
+    if(applied.has(block))restoreSpacing(block);
+    resetTail(block);
+    restoreLocalTail(block);
+    restoreHyphens(block);
+  }
+  fitAtoms(pending.filter(({block})=>!block.closest('.legal-copy,.fmb-articles')));
+  const spaceWidths=new Map();
+  const layouts=pending.filter(({eligible})=>eligible).map(({block})=>{limitHyphenRuns(block,spaceWidths);return planSpacing(block,textPieces(block, spaceWidths));});
+  const plans=improveEndings(layouts.map(plan=>localTail(plan,spaceWidths))).filter(plan=>plan.changes.size);
+  for(const plan of plans)applySpacing(plan);
+  const rejected=plans.filter(plan=>!preservesLines(plan));
+  for(const {block} of rejected)restoreSpacing(block);
+  // When engine rounding changes a break, retry with more room at the edge.
+  const retried=rejected.map(({block})=>planSpacing(block,textPieces(block, spaceWidths),true)).filter(plan=>plan.changes.size);
+  for(const plan of retried)applySpacing(plan);
+  const unsafe=retried.filter(plan=>!preservesLines(plan));
+  for(const {block} of unsafe)restoreSpacing(block);
+  for(const {block,key} of pending)formatted.set(block,key);
+}
+// Roll back reversible layout trials if a measurement fails mid-pass.
+function safelyRefresh(candidates) {
+  try {
+    refreshSpacing(candidates);
+  } catch (error) {
+    for(const block of candidates){
+      if(applied.has(block))restoreSpacing(block);
+      resetTail(block);
+      restoreLocalTail(block);
+      restoreHyphens(block);
+      formatted.delete(block);
+    }
+    console.error(error);
+  }
+}
+const initialized=Symbol.for('vladimir1.prose-spacing');
+if(!document[initialized]){
+  document[initialized]=true;
+  const registered=new Set(blocks),widths=new WeakMap();
+  safelyRefresh(blocks);
+
+  document.addEventListener('selectionchange',()=>{
+    if(deferred.size&&document.getSelection()?.isCollapsed)safelyRefresh(deferred);
+  });
+  const observer=new ResizeObserver(entries=>{
+    const changed=[];
+    for(const {target,borderBoxSize,contentRect} of entries){
+      const width=borderBoxSize?.[0]?.inlineSize??contentRect.width;
+      if(width&&width!==widths.get(target))changed.push(target);
+      widths.set(target,width);
+    }
+    if(changed.length)safelyRefresh(changed);
+  });
+  const projectLayout=document.body.matches('.fmb,.trading,.fmb-guide,.tc-guide');
+  for(const block of blocks){
+    if(projectLayout){
+      const width=block.getBoundingClientRect().width;
+      if(width)widths.set(block,width);
+    }
+    observer.observe(block,{box:'border-box'});
+  }
+
+  // Disclosures become measurable in the mutation microtask before the next paint.
+  const visibility=new MutationObserver(records=>{
+    const shown=new Set();
+    for(const {target} of records){
+      if(!target.matches||target.hidden||target.matches('details:not([open]),dialog:not([open])'))continue;
+      if(target.closest('.legal-copy,[data-legal-doc]')||target.matches('dialog, #faq details')){
+        const late=[...target.querySelectorAll('p,li,blockquote,dd')].filter(e=>e.closest('.legal-copy,[data-legal-doc]'));
+        for(const e of late){ if(!registered.has(e)){registered.add(e);observer.observe(e,{box:'border-box'});} shown.add(e);}
+      }
+      if(registered.has(target))shown.add(target);
+      for(const block of target.querySelectorAll(textBlocks)){
+        if(registered.has(block))shown.add(block);
+      }
+    }
+    if(shown.size)safelyRefresh(shown);
+  });
+  for(const el of document.querySelectorAll('dialog,dialog [data-panel],dialog .legal-copy,#faq details,.step-content,#completion')){
+    visibility.observe(el,{attributes:true,attributeFilter:['open','hidden'],childList:el.matches('.legal-copy,[data-legal-doc]')});
+  }
+
+  const familyName=name=>name.trim().replace(/^['"]|['"]$/g,'').toLowerCase();
+  if(!projectLayout)document.fonts.addEventListener('loadingdone',event=>{
+    const families=new Set(event.fontfaces.map(face=>familyName(face.family)));
+    if(!families.size)return;
+    const affected=blocks.filter(block=>block.getClientRects().length&&
+      getComputedStyle(block).fontFamily.split(',').some(name=>families.has(familyName(name))));
+    if(affected.length)safelyRefresh(affected);
+  });
+  let pixelRatio=devicePixelRatio;
+  window.addEventListener('resize',()=>{
+    if(pixelRatio===devicePixelRatio)return;
+    pixelRatio=devicePixelRatio;
+    safelyRefresh(blocks);
+  });
+}
+</script></head><body class="guide fmb fmb-guide telegram-guide faq-page" data-page="fmb-faq"><script>if(new URLSearchParams(location.search).get('view')==='telegram'){document.documentElement.dataset.fmbMiniNav='';document.body.classList.add('telegram-guide','telegram-view');}</script>
 <main class="panel"><nav class="internal-nav mini-app-nav" aria-label="Beranda"><a class="back" href="/id/fast-money-bot/" aria-label="Robot trading"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M14 8H2.5m4-4-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="back" href="/id/" aria-label="Beranda"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 7.5 8 2l6 5.5V14h-4V9.5H6V14H2Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><details class="language-picker"><summary aria-label="Pilihan bahasa"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="8" fill="#ff0000"/><rect y="8" width="24" height="8" fill="#fff"/></svg><span>ID</span></summary><nav class="language-menu"><div><a href="/ru/fast-money-bot/faq/" lang="ru" hreflang="ru" data-lang="ru"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="5.33333" fill="#fff"/><rect y="5.33333" width="24" height="5.33333" fill="#0039a6"/><rect y="10.6667" width="24" height="5.33333" fill="#d52b1e"/></svg><span>Русский</span></a><a href="/en/fast-money-bot/faq/" lang="en" hreflang="en" data-lang="en"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#012169" d="M0 0h24v16H0z"/><path d="m0 0 24 16M24 0 0 16" stroke="#fff" stroke-width="4"/><path d="m0 0 24 16M24 0 0 16" stroke="#c8102e" stroke-width="1.5"/><path d="M12 0v16M0 8h24" stroke="#fff" stroke-width="6"/><path d="M12 0v16M0 8h24" stroke="#c8102e" stroke-width="3"/></svg><span>English</span></a><a href="/es/fast-money-bot/faq/" lang="es" hreflang="es" data-lang="es"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#aa151b" d="M0 0h24v16H0z"/><path fill="#f1bf00" d="M0 4h24v8H0z"/></svg><span>Español</span></a><a href="/pt-BR/fast-money-bot/faq/" lang="pt-BR" hreflang="pt-BR" data-lang="pt-BR"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#009b3a" d="M0 0h24v16H0z"/><path fill="#ffdf00" d="m12 2 10 6-10 6L2 8z"/><circle cx="12" cy="8" r="4" fill="#002776"/><path d="M8.3 6.6q4 .1 7.4 3" fill="none" stroke="#fff" stroke-width="1"/></svg><span>Português (Brasil)</span></a><a href="/tr/fast-money-bot/faq/" lang="tr" hreflang="tr" data-lang="tr"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#e30a17" d="M0 0h24v16H0z"/><circle cx="10" cy="8" r="5" fill="#fff"/><circle cx="11.5" cy="8" r="4" fill="#e30a17"/><path fill="#fff" d="m17 5 .8 2.1H20l-1.8 1.3.7 2.2L17 9.2l-1.9 1.4.7-2.2L14 7.1h2.2z"/></svg><span>Türkçe</span></a><a href="/fil/fast-money-bot/faq/" lang="fil" hreflang="fil" data-lang="fil"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="8" fill="#0038a8"/><rect y="8" width="24" height="8" fill="#ce1126"/><path fill="#fff" d="m0 0 13 8L0 16z"/><circle cx="4.5" cy="8" r="2" fill="#fcd116"/><path d="M4.5 5v6m-3-3h6m-5-2 4 4m0-4-4 4" stroke="#fcd116" stroke-width=".6"/><path fill="#fcd116" d="m1.5 2 .8 1.8H.7zM1.5 12l.8 1.8H.7zM10 7l.8 1.8H9.2z"/></svg><span>Filipino</span></a><a href="/id/fast-money-bot/faq/" lang="id" hreflang="id" data-lang="id" aria-current="page"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="8" fill="#ff0000"/><rect y="8" width="24" height="8" fill="#fff"/></svg><span>Bahasa Indonesia</span></a><a href="/ms/fast-money-bot/faq/" lang="ms" hreflang="ms" data-lang="ms"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="1.14286" fill="#cc0001"/><rect y="1.14286" width="24" height="1.14286" fill="#fff"/><rect y="2.28571" width="24" height="1.14286" fill="#cc0001"/><rect y="3.42857" width="24" height="1.14286" fill="#fff"/><rect y="4.57143" width="24" height="1.14286" fill="#cc0001"/><rect y="5.71429" width="24" height="1.14286" fill="#fff"/><rect y="6.85714" width="24" height="1.14286" fill="#cc0001"/><rect y="8" width="24" height="1.14286" fill="#fff"/><rect y="9.14286" width="24" height="1.14286" fill="#cc0001"/><rect y="10.2857" width="24" height="1.14286" fill="#fff"/><rect y="11.4286" width="24" height="1.14286" fill="#cc0001"/><rect y="12.5714" width="24" height="1.14286" fill="#fff"/><rect y="13.7143" width="24" height="1.14286" fill="#cc0001"/><rect y="14.8571" width="24" height="1.14286" fill="#fff"/><path fill="#010066" d="M0 0h13v9H0z"/><circle cx="5" cy="4.5" r="3.2" fill="#fc0"/><circle cx="6" cy="4" r="2.7" fill="#010066"/><path fill="#fc0" d="m9 1.5.6 1.8 1.8-.6-1 1.6 1.7 1-2-.1-.2 2-.9-1.7-1.6 1 .6-1.8L6.3 4l1.9-.2z"/></svg><span>Bahasa Melayu</span></a><a href="/th/fast-money-bot/faq/" lang="th" hreflang="th" data-lang="th"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="2.66667" fill="#a51931"/><rect y="2.66667" width="24" height="2.66667" fill="#fff"/><rect y="5.33333" width="24" height="2.66667" fill="#2d2a4a"/><rect y="8" width="24" height="2.66667" fill="#2d2a4a"/><rect y="10.6667" width="24" height="2.66667" fill="#fff"/><rect y="13.3333" width="24" height="2.66667" fill="#a51931"/></svg><span>ไทย</span></a><a href="/vi/fast-money-bot/faq/" lang="vi" hreflang="vi" data-lang="vi"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#da251d" d="M0 0h24v16H0z"/><path fill="#ff0" d="m12 3 1.2 3.8h4L14 9.1l1.2 3.8-3.2-2.4-3.2 2.4L10 9.1 6.8 6.8h4z"/></svg><span>Tiếng Việt</span></a><a href="/hi/fast-money-bot/faq/" lang="hi" hreflang="hi" data-lang="hi"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect y="0" width="24" height="5.33333" fill="#ff9933"/><rect y="5.33333" width="24" height="5.33333" fill="#fff"/><rect y="10.6667" width="24" height="5.33333" fill="#138808"/><circle cx="12" cy="8" r="2.1" fill="none" stroke="#000080" stroke-width=".5"/><path d="M12 6v4m-2-2h4m-3.4-1.4 2.8 2.8m0-2.8-2.8 2.8" stroke="#000080" stroke-width=".35"/></svg><span>हिन्दी</span></a></div></nav></details></nav><h1>Pertanyaan umum</h1><section id="faq">
 <details class="faq-topic" name="faq-topics"><summary><span>Tentang proyek</span><span class="faq-arrow" aria-hidden="true">▶</span></summary>
 <div class="faq-questions">
-<details name="faq-about-project"><summary><span>Apa itu <span class="protected-name">Fast Money Bot</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">Fast Money Bot</span> (<span class="protected-name">FMB</span>) adalah proyek karya pengembang yang berawal dari minat pribadinya pada trading algoritmik.</p><p>Pengembang secara mandiri mengembangkan, menguji, menggunakan, dan menyempurnakan algoritme trading untuk kebutuhannya sendiri. Ia bertransaksi dengan dananya sendiri dan untuk kepentingannya sendiri.</p><p>Bagian publik proyek ini menampilkan pencapaian pengembang dan memberi kesempatan kepada orang yang memiliki minat serupa untuk mencoba sendiri hasil pengembangannya.</p></div></details>
-<details name="faq-about-project"><summary><span>Apa yang membedakan <span class="protected-name">Fast Money Bot</span> dari proyek lain?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Perbedaan mendasar <span class="protected-name">Fast Money Bot</span> terletak pada filosofi proyeknya:</p><ul><li>Proyek ini tetap berjalan terlepas dari jumlah peserta, besarnya modal mereka, imbalan yang diterima, atau kerja sama dengan broker tertentu.</li><li>Pengembang bertransaksi dengan dananya sendiri dan untuk kepentingannya sendiri.</li><li>Peragaan hasil pengembangan kepada publik bertujuan memberikan informasi dan memperkenalkan karya tersebut.</li><li>Inisiatif untuk bergabung berasal sepenuhnya dari pihak yang berminat.</li><li>Penerimaan imbalan merupakan hasil sampingan dari hobi pengembang, bukan tujuan pendirian proyek.</li></ul></div></details>
-<details name="faq-about-project"><summary><span>Mengapa ada imbalan pengembang sebesar <span class="protected-name" data-money-keep>30%</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Imbalan pengembang dikenakan atas kesempatan untuk menerapkan hasil karya intelektualnya dalam praktik.</p><p>Imbalan ini membantu menjaga operasional dan melanjutkan pengembangan proyek, termasuk biaya infrastruktur server, perangkat lunak, kecerdasan buatan, dan layanan teknologi lainnya.</p><p>Penerimaan imbalan merupakan hasil sampingan dari hobi pengembang, bukan tujuan pendirian proyek. Proyek tetap berjalan terlepas dari diterima atau tidaknya imbalan tersebut.</p></div></details>
-<details name="faq-about-project"><summary><span>Bagaimana transaksi disalin?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Penyalinan transaksi (copy trading) dilakukan melalui sistem <span class="protected-name">Share4you</span> milik broker <span class="protected-name">Markets4you</span>.</p><p>Robot bertransaksi di akun pengembang. Sistem menyalin transaksi secara otomatis ke akun trading Anda berdasarkan modal dan pengali penyalinan yang Anda pilih.</p><p>Sistem copy trading memungkinkan orang yang memiliki minat serupa untuk mencoba sendiri hasil pengembangan tanpa pengungkapan kekayaan intelektual pengembang, termasuk kode sumber, algoritme trading, dan pengaturan internal.</p></div></details>
-<details name="faq-about-project"><summary><span>Apa syarat untuk bergabung dengan <span class="protected-name">FMB</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Siapa pun bebas bergabung tanpa biaya pendaftaran, biaya langganan, atau pembayaran langsung lain kepada pengembang proyek.</p><p>Aturannya sederhana: jika sistem menghasilkan hasil keuangan positif, pengembang menerima <span class="protected-name" data-money-keep>30%</span> dari laba baru.</p><p>Broker menghitung dan menyelesaikan pembayaran secara otomatis dengan prinsip High-Water Mark. Pemulihan kerugian sebelumnya tidak dikenai imbalan lagi.</p></div></details>
-<details name="faq-about-project"><summary><span>Berapa dana yang diperlukan untuk mulai trading?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Setoran trading minimum adalah <span class="protected-name" data-money-keep>$200</span>.</p><p>Pengembang sangat menyarankan agar Anda memiliki modal cadangan tambahan. Pada pengali standar 1, cadangan yang disarankan adalah <span class="protected-name" data-money-keep>100%</span> dari setoran. Dalam kasus yang sangat jarang, kebutuhan cadangan bisa sedikit lebih tinggi.</p><p>Cadangan yang disarankan berubah sebanding dengan pengali penyalinan. Contoh dengan setoran <span class="protected-name" data-money-keep>$200</span>:</p><ul><li>Pengali 0,5 — cadangan <span class="protected-name" data-money-keep>$100</span>.</li><li>Pengali 1 — cadangan <span class="protected-name" data-money-keep>$200</span>.</li><li>Pengali 2 — cadangan <span class="protected-name" data-money-keep>$400</span>.</li></ul><p>Jika modal cadangan sudah digunakan pada akun trading robot saat Anda bergabung, setoran minimum bagi peserta baru bisa lebih tinggi.</p><p>Modal cadangan pribadi sangat disarankan dan tidak diwajibkan. Anda sendiri yang menentukan apakah akan menyiapkan dan kapan menggunakannya.</p></div></details>
-<details name="faq-about-project"><summary><span>Di mana uang saya disimpan dan siapa yang mengelolanya?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Seluruh dana tetap berada di akun pribadi Anda di <span class="protected-name">Markets4you</span>. Anda tidak perlu mentransfer uang kepada pengembang.</p><p>Algoritme trading hanya menjalankan transaksi di akun milik pengembang. Broker mereplikasi transaksi tersebut di akun trading Anda melalui sistem penyalinan transaksinya.</p><p>Pengelolaan modal, penentuan eksposur, pengendalian risiko dan penggunaan cadangan pada saat yang tepat tetap menjadi tanggung jawab Anda.</p><p>Pengembang tidak memiliki akses ke akun trading pribadi atau dana Anda.</p><p>Broker melayani akun, mengeksekusi transaksi trading dan memproses transaksi keuangan. Pembuat proyek tidak mewakili broker atau membuat keputusan atas namanya.</p></div></details>
-<details name="faq-about-project"><summary><span>Apakah saya harus melakukan trading sendiri?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Tidak. Broker menyalin semua transaksi secara otomatis.</p><p>Anda tidak perlu menganalisis pasar, membuka atau menutup transaksi, memasang robot, atau membiarkan komputer terus menyala.</p></div></details>
-<details name="faq-about-project"><summary><span>Bagaimana cara kerja robot trading <span class="protected-name">FMB</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Robot <span class="protected-name">Fast Money Bot</span> bekerja otomatis. Posisi dibuka, dikelola dan ditutup mengikuti algoritme pengembang.</p><p>Sistem menggabungkan tiga kelompok transaksi — mengikuti tren, melawan tren dan kompensasi — dan memiliki delapan fungsi rancangan pengembang.</p><p>Robot hanya memperdagangkan pasangan mata uang <span class="protected-name">EUR/USD</span>.</p><p>Hasil algoritme tersedia untuk umum dan dapat Anda pelajari sendiri.</p></div></details>
-<details name="faq-about-project"><summary><span>Apakah saya bisa bekerja sama langsung dengan pengembang?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Pengembang <span class="protected-name">Fast Money Bot</span> terbuka terhadap usulan menarik terkait trading algoritmik dan penerapan praktis karyanya.</p><p>Untuk kerja sama perorangan, hubungi langsung pengembang di <a href="mailto:support@vladimir1.com">support@vladimir1.com</a>.</p></div></details>
+<details name="faq-about-project"><summary><span>Apa itu <span class="protected-name">Fast Money Bot</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">Fast Money Bot</span> (<span class="protected-name">FMB</span>) ada­lah pro­yek kar­ya pe­ngem­bang yang ber­a­wal da­ri mi­nat pri­ba­di­nya pa­da tra­ding al­go­r­it­mik.</p><p>Pe­ngem­bang se­ca­ra man­di­ri me­ngem­bang­kan, meng­u­ji, meng­gu­na­kan, dan me­nyem­pur­na­kan al­go­r­it­me tra­ding un­tuk ke­bu­tuh­an­nya sen­di­ri. Ia ber­tran­s­ak­si de­ng­an da­na­nya sen­di­ri dan un­tuk ke­pen­ting­an­nya sen­di­ri.</p><p>Ba­gi­an pub­lik pro­yek ini me­nam­pil­kan pen­ca­pai­an pe­ngem­bang dan mem­be­ri ke­sem­pat­an ke­pa­da orang yang me­mi­l­iki mi­nat se­ru­pa un­tuk men­co­ba sen­di­ri ha­sil pe­ngem­bang­an­nya.</p></div></details>
+<details name="faq-about-project"><summary><span>Apa yang membedakan <span class="protected-name">Fast Money Bot</span> dari proyek lain?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Per­be­da­an men­da­sar <span class="protected-name">Fast Money Bot</span> ter­le­tak pa­da fi­lo­so­fi pro­yek­nya:</p><ul><li>Pro­yek ini te­tap ber­ja­lan ter­le­pas da­ri jum­lah pe­ser­ta, be­sar­nya mo­dal me­re­ka, im­bal­an yang di­te­ri­ma, atau ker­ja sa­ma de­ng­an bro­ker ter­ten­tu.</li><li>Pe­ngem­bang ber­tran­s­ak­si de­ng­an da­na­nya sen­di­ri dan un­tuk ke­pen­ting­an­nya sen­di­ri.</li><li>Pe­ra­ga­an ha­sil pe­ngem­bang­an ke­pa­da pub­lik ber­tu­ju­an mem­be­ri­kan in­for­ma­si dan mem­per­ke­nal­kan kar­ya ter­se­but.</li><li>Ini­si­a­tif un­tuk ber­ga­bung ber­a­sal se­pe­nuh­nya da­ri pi­hak yang ber­mi­nat.</li><li>Pe­ne­ri­ma­an im­bal­an me­ru­pa­kan ha­sil sam­ping­an da­ri ho­bi pe­ngem­bang, bu­kan tu­ju­an pen­di­r­i­an pro­yek.</li></ul></div></details>
+<details name="faq-about-project"><summary><span>Mengapa ada imbalan pengembang sebesar <span class="protected-name" data-money-keep>30%</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Im­bal­an pe­ngem­bang di­ke­na­kan atas ke­sem­pat­an un­tuk me­ne­rap­kan ha­sil kar­ya in­te­lek­tu­al­nya da­lam prak­tik.</p><p>Im­bal­an ini mem­ban­tu men­ja­ga ope­ra­si­o­nal dan me­lan­jut­kan pe­ngem­bang­an pro­yek, ter­ma­suk bi­a­ya in­fra­struk­tur se­r­ver, pe­rang­kat lu­nak, ke­cer­das­an bu­at­an, dan la­yan­an tek­no­lo­gi la­in­nya.</p><p>Pe­ne­ri­ma­an im­bal­an me­ru­pa­kan ha­sil sam­ping­an da­ri ho­bi pe­ngem­bang, bu­kan tu­ju­an pen­di­r­i­an pro­yek. Pro­yek te­tap ber­ja­lan ter­le­pas da­ri di­te­ri­ma atau ti­dak­nya im­bal­an ter­se­but.</p></div></details>
+<details name="faq-about-project"><summary><span>Bagaimana transaksi disalin?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Pe­nya­li­nan tran­s­ak­si (copy tra­ding) di­la­ku­kan me­la­lui sis­tem <span class="protected-name">Share4you</span> mi­l­ik bro­ker <span class="protected-name">Markets4you</span>.</p><p>Ro­bot ber­tran­s­ak­si di akun pe­ngem­bang. Sis­tem me­nya­lin tran­s­ak­si se­ca­ra oto­ma­tis ke akun tra­ding An­da ber­da­sar­kan mo­dal dan peng­a­li pe­nya­li­nan yang An­da pi­lih.</p><p>Sis­tem copy tra­ding me­mung­kin­kan orang yang me­mi­l­iki mi­nat se­ru­pa un­tuk men­co­ba sen­di­ri ha­sil pe­ngem­bang­an tan­pa peng­ung­kap­an ke­ka­ya­an in­te­lek­tu­al pe­ngem­bang, ter­ma­suk ko­de sum­ber, al­go­r­it­me tra­ding, dan peng­a­tur­an in­ter­nal.</p></div></details>
+<details name="faq-about-project"><summary><span>Apa syarat untuk bergabung dengan <span class="protected-name">FMB</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Si­a­pa pun be­bas ber­ga­bung tan­pa bi­a­ya pen­daf­tar­an, bi­a­ya lang­gan­an, atau pem­ba­yar­an lang­sung la­in ke­pa­da pe­ngem­bang pro­yek.</p><p>Atur­an­nya se­der­ha­na: ji­ka sis­tem meng­ha­sil­kan ha­sil ke­u­ang­an po­si­tif, pe­ngem­bang me­ne­ri­ma <span class="protected-name" data-money-keep>30%</span> da­ri la­ba ba­ru.</p><p>Bro­ker meng­hi­tung dan me­nye­le­sai­kan pem­ba­yar­an se­ca­ra oto­ma­tis de­ng­an prin­sip High-Water Mark. Pe­mu­lih­an ke­ru­gi­an se­be­lum­nya ti­dak di­ke­nai im­bal­an la­gi.</p></div></details>
+<details name="faq-about-project"><summary><span>Berapa dana yang diperlukan untuk mulai trading?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Se­tor­an tra­ding mi­ni­mum ada­lah <span class="protected-name" data-money-keep>$200</span>.</p><p>Pe­ngem­bang sa­ngat me­nya­ran­kan agar An­da me­mi­l­iki mo­dal ca­dang­an tam­ba­han. Pa­da peng­a­li stan­dar 1, ca­dang­an yang di­sa­ran­kan ada­lah <span class="protected-name" data-money-keep>100%</span> da­ri se­tor­an. Da­lam ka­sus yang sa­ngat ja­rang, ke­bu­tuh­an ca­dang­an bi­sa se­di­kit le­bih ting­gi.</p><p>Ca­dang­an yang di­sa­ran­kan be­ru­bah se­ban­ding de­ng­an peng­a­li pe­nya­li­nan. Con­toh de­ng­an se­tor­an <span class="protected-name" data-money-keep>$200</span>:</p><ul><li>Peng­a­li 0,5 — ca­dang­an <span class="protected-name" data-money-keep>$100</span>.</li><li>Peng­a­li 1 — ca­dang­an <span class="protected-name" data-money-keep>$200</span>.</li><li>Peng­a­li 2 — ca­dang­an <span class="protected-name" data-money-keep>$400</span>.</li></ul><p>Ji­ka mo­dal ca­dang­an su­dah di­gu­na­kan pa­da akun tra­ding ro­bot sa­at An­da ber­ga­bung, se­tor­an mi­ni­mum ba­gi pe­ser­ta ba­ru bi­sa le­bih ting­gi.</p><p>Mo­dal ca­dang­an pri­ba­di sa­ngat di­sa­ran­kan dan ti­dak di­wa­jib­kan. An­da sen­di­ri yang me­nen­tu­kan apa­kah akan me­nyi­ap­kan dan ka­p­an meng­gu­na­kan­nya.</p></div></details>
+<details name="faq-about-project"><summary><span>Di mana uang saya disimpan dan siapa yang mengelolanya?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Se­lu­r­uh da­na te­tap ber­a­da di akun pri­ba­di An­da di <span class="protected-name">Markets4you</span>. An­da ti­dak per­lu men­tran­s­fer uang ke­pa­da pe­ngem­bang.</p><p>Al­go­r­it­me tra­ding ha­nya men­ja­lan­kan tran­s­ak­si di akun mi­l­ik pe­ngem­bang. Bro­ker me­rep­li­ka­si tran­s­ak­si ter­se­but di akun tra­ding An­da me­la­lui sis­tem pe­nya­li­nan tran­s­ak­si­nya.</p><p>Pe­nge­lo­la­an mo­dal, pe­nen­tu­an eks­po­sur, pe­ngen­da­li­an ri­si­ko dan peng­gu­na­an ca­dang­an pa­da sa­at yang te­pat te­tap men­ja­di tang­gung ja­wab An­da.</p><p>Pe­ngem­bang ti­dak me­mi­l­iki ak­ses ke akun tra­ding pri­ba­di atau da­na An­da.</p><p>Bro­ker me­la­yani akun, me­ngek­se­ku­si tran­s­ak­si tra­ding dan mem­pro­ses tran­s­ak­si ke­u­ang­an. Pem­bu­at pro­yek ti­dak me­wa­kili bro­ker atau mem­bu­at ke­pu­tus­an atas na­ma­nya.</p></div></details>
+<details name="faq-about-project"><summary><span>Apakah saya harus melakukan trading sendiri?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Ti­dak. Bro­ker me­nya­lin se­mua tran­s­ak­si se­ca­ra oto­ma­tis.</p><p>An­da ti­dak per­lu meng­a­na­li­sis pa­sar, mem­bu­ka atau me­nu­tup tran­s­ak­si, me­ma­sang ro­bot, atau mem­bi­ar­kan kom­pu­ter te­rus me­nya­la.</p></div></details>
+<details name="faq-about-project"><summary><span>Bagaimana cara kerja robot trading <span class="protected-name">FMB</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Ro­bot <span class="protected-name">Fast Money Bot</span> be­ker­ja oto­ma­tis. Po­si­si di­bu­ka, di­ke­lo­la dan di­tu­tup meng­i­kuti al­go­r­it­me pe­ngem­bang.</p><p>Sis­tem meng­ga­bung­kan ti­ga ke­lom­pok tran­s­ak­si — meng­i­kuti tren, me­la­wan tren dan kom­pen­sa­si — dan me­mi­l­iki de­la­p­an fung­si ran­cang­an pe­ngem­bang.</p><p>Ro­bot ha­nya mem­per­da­gang­kan pa­sang­an ma­ta uang <span class="protected-name">EUR/USD</span>.</p><p>Ha­sil al­go­r­it­me ter­se­dia un­tuk umum dan da­pat An­da pel­a­jari sen­di­ri.</p></div></details>
+<details name="faq-about-project"><summary><span>Apakah saya bisa bekerja sama langsung dengan pengembang?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Pe­ngem­bang <span class="protected-name">Fast Money Bot</span> ter­bu­ka ter­ha­dap usul­an me­na­rik ter­ka­it tra­ding al­go­r­it­mik dan pe­ne­rap­an prak­tis kar­ya­nya.</p><p>Un­tuk ker­ja sa­ma per­o­rang­an, hu­bungi lang­sung pe­ngem­bang di <a href="mailto:support@vladimir1.com">support@vladimir1.com</a>.</p></div></details>
 </div>
 </details>
 <details class="faq-topic" name="faq-topics"><summary><span>Menghubungkan akun</span><span class="faq-arrow" aria-hidden="true">▶</span></summary>
 <div class="faq-questions">
-<details name="faq-connection"><summary><span>Bagaimana cara terhubung ke <span class="protected-name">Fast Money Bot</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Ada empat langkah: daftar di broker <span class="protected-name">Markets4you</span>, selesaikan verifikasi, aktifkan notifikasi penting <span class="protected-name">Fast Money Bot</span>, lalu atur aturan penyalinan. Akun dibuat otomatis saat Anda terhubung dan dapat diisi dana dengan metode pilihan Anda. Panduan lengkap tersedia di bagian “Hubungkan” pada situs web dan <span class="protected-name">bot Telegram</span> proyek.</p></div></details>
-<details name="faq-connection"><summary><span>Bisakah saya memakai akun <span class="protected-name">Markets4you</span> yang sudah ada?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Bisa. Jika Anda sudah memiliki area klien <span class="protected-name">Markets4you</span>, tidak perlu mendaftar ulang. Masuk ke akun yang ada dan ikuti petunjuk untuk terhubung.</p></div></details>
-<details name="faq-connection"><summary><span>Bisakah saya terhubung melalui broker lain?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">Markets4you</span> dan sistem penyalinannya, <span class="protected-name">Share4you</span>, dipilih sebagai infrastruktur teknis koneksi standar <span class="protected-name">Fast Money Bot</span>. Penggunaan broker lain dapat dipertimbangkan melalui kerja sama langsung dengan pembuat proyek. Ketentuannya disepakati secara individual.</p></div></details>
-<details name="faq-connection"><summary><span>Jenis akun trading apa yang digunakan <span class="protected-name">Fast Money Bot</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Transaksi disalin ke akun sen Cent Pro dengan leverage 1:2000. Akun yang diperlukan dibuat otomatis saat penyalinan diaktifkan. Akun sen memungkinkan Anda mulai trading dengan setoran <span class="protected-name" data-money-keep>US$200</span>, setara dengan <span class="protected-name" data-money-keep>20.000 sen</span> di akun trading.</p></div></details>
-<details name="faq-connection"><summary><span>Bisakah saya menghubungkan beberapa akun trading?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Bisa. Dalam satu area klien <span class="protected-name">Markets4you</span>, Anda dapat menghubungkan beberapa akun trading dengan jumlah setoran dan pengali penyalinan masing-masing. Setiap akun memiliki aturan penyalinan sendiri, dan modal cadangan yang disarankan juga dihitung terpisah.</p></div></details>
-<details name="faq-connection"><summary><span>Apakah saya wajib terhubung ke <span class="protected-name">bot Telegram</span> <span class="protected-name">Fast Money Bot</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Fungsi utama bot adalah memberi tahu Anda tepat waktu ketika modal cadangan perlu digunakan selama trading. Notifikasi ini sangat penting bila pengaturan algoritmenya agresif. Jika <span class="protected-name">Telegram</span> tidak tersedia di negara Anda, hubungi <a href="mailto:support@vladimir1.com">support@vladimir1.com</a> untuk menyepakati cara lain menerima notifikasi penting.</p></div></details>
-<details name="faq-connection"><summary><span>Kapan trading dimulai setelah akun terhubung?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Transaksi mulai disalin otomatis setelah Anda membuat aturan penyalinan dan mengisi dana ke akun trading. Transaksi baru mungkin tidak langsung muncul. Robot hanya membuka posisi jika kondisi pasar memenuhi kriteria algoritmenya. Trading berlangsung sepanjang hari pada hari kerja (24/5).</p></div></details>
-<details name="faq-connection"><summary><span>Bagaimana memastikan akun sudah terhubung dengan benar?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Di area klien <span class="protected-name">Markets4you</span>, buka “Copy Trading” → “Aturan Penyalinan”. Aturan yang dibuat akan tampil sebagai “Rule №…”. Pastikan aturan aktif, terkait dengan pemimpin <span class="protected-name">Fast Money Bot</span>, dan terhubung ke akun trading yang benar.</p></div></details>
-<details name="faq-connection"><summary><span>Siapa yang bisa dihubungi jika proses menghubungkan akun bermasalah?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Hubungi dukungan <span class="protected-name">Markets4you</span> untuk masalah pendaftaran, pengisian dana, dan fungsi teknis sistem penyalinan. Untuk pertanyaan yang langsung berkaitan dengan <span class="protected-name">Fast Money Bot</span>, kirim email ke <a href="mailto:support@vladimir1.com">support@vladimir1.com</a>.</p><p>Keputusan terkait akun dan layanan broker merupakan wewenang broker.</p></div></details>
+<details name="faq-connection"><summary><span>Bagaimana cara terhubung ke <span class="protected-name">Fast Money Bot</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Ada em­pat lang­kah: daf­tar di bro­ker <span class="protected-name">Markets4you</span>, se­le­sai­kan ve­ri­fi­ka­si, ak­tif­kan no­ti­fi­ka­si pen­ting <span class="protected-name">Fast Money Bot</span>, la­lu atur atur­an pe­nya­li­nan. Akun di­bu­at oto­ma­tis sa­at An­da ter­hu­bung dan da­pat di­i­si da­na de­ng­an me­to­de pi­lih­an An­da. Pan­du­an leng­kap ter­se­dia di ba­gi­an “Hu­bung­kan” pa­da si­tus web dan <span class="protected-name">bot Telegram</span> pro­yek.</p></div></details>
+<details name="faq-connection"><summary><span>Bisakah saya memakai akun <span class="protected-name">Markets4you</span> yang sudah ada?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Bi­sa. Ji­ka An­da su­dah me­mi­l­iki area kli­en <span class="protected-name">Markets4you</span>, ti­dak per­lu men­daf­tar ulang. Ma­suk ke akun yang ada dan ikuti pe­tun­juk un­tuk ter­hu­bung.</p></div></details>
+<details name="faq-connection"><summary><span>Bisakah saya terhubung melalui broker lain?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">Markets4you</span> dan sis­tem pe­nya­li­nan­nya, <span class="protected-name">Share4you</span>, di­pi­lih se­ba­gai in­fra­struk­tur tek­nis ko­nek­si stan­dar <span class="protected-name">Fast Money Bot</span>. Peng­gu­na­an bro­ker la­in da­pat di­per­tim­bang­kan me­la­lui ker­ja sa­ma lang­sung de­ng­an pem­bu­at pro­yek. Ke­ten­tu­an­nya di­se­pa­kati se­ca­ra in­di­vi­du­al.</p></div></details>
+<details name="faq-connection"><summary><span>Jenis akun trading apa yang digunakan <span class="protected-name">Fast Money Bot</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Tran­s­ak­si di­sa­lin ke akun sen Cent Pro de­ng­an le­vera­ge 1:2000. Akun yang di­per­lu­kan di­bu­at oto­ma­tis sa­at pe­nya­li­nan di­ak­tif­kan. Akun sen me­mung­kin­kan An­da mu­lai tra­ding de­ng­an se­tor­an <span class="protected-name" data-money-keep>US$200</span>, se­ta­ra de­ng­an <span class="protected-name" data-money-keep>20.000 sen</span> di akun tra­ding.</p></div></details>
+<details name="faq-connection"><summary><span>Bisakah saya menghubungkan beberapa akun trading?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Bi­sa. Da­lam sa­tu area kli­en <span class="protected-name">Markets4you</span>, An­da da­pat meng­hu­bung­kan be­be­ra­pa akun tra­ding de­ng­an jum­lah se­tor­an dan peng­a­li pe­nya­li­nan masing-masing. Se­ti­ap akun me­mi­l­iki atur­an pe­nya­li­nan sen­di­ri, dan mo­dal ca­dang­an yang di­sa­ran­kan ju­ga di­hi­tung ter­pi­sah.</p></div></details>
+<details name="faq-connection"><summary><span>Apakah saya wajib terhubung ke <span class="protected-name">bot Telegram</span> <span class="protected-name">Fast Money Bot</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Fung­si uta­ma bot ada­lah mem­be­ri ta­hu An­da te­pat wak­tu ke­ti­ka mo­dal ca­dang­an per­lu di­gu­na­kan se­la­ma tra­ding. No­ti­fi­ka­si ini sa­ngat pen­ting bi­la peng­a­tur­an al­go­r­it­me­nya ag­re­sif. Ji­ka <span class="protected-name">Telegram</span> ti­dak ter­se­dia di ne­ga­ra An­da, hu­bungi <a href="mailto:support@vladimir1.com">support@vladimir1.com</a> un­tuk me­nye­pa­kati ca­ra la­in me­ne­ri­ma no­ti­fi­ka­si pen­ting.</p></div></details>
+<details name="faq-connection"><summary><span>Kapan trading dimulai setelah akun terhubung?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Tran­s­ak­si mu­lai di­sa­lin oto­ma­tis se­te­lah An­da mem­bu­at atur­an pe­nya­li­nan dan meng­i­si da­na ke akun tra­ding. Tran­s­ak­si ba­ru mung­kin ti­dak lang­sung mun­cul. Ro­bot ha­nya mem­bu­ka po­si­si ji­ka kon­di­si pa­sar me­me­nu­hi kri­te­ria al­go­r­it­me­nya. Tra­ding ber­lang­sung se­pan­jang ha­ri pa­da ha­ri ker­ja (24/5).</p></div></details>
+<details name="faq-connection"><summary><span>Bagaimana memastikan akun sudah terhubung dengan benar?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Di area kli­en <span class="protected-name">Markets4you</span>, bu­ka “Copy Tra­ding” → “Atur­an Pe­nya­li­nan”. Atur­an yang di­bu­at akan tam­pil se­ba­gai “Ru­le №…”. Pas­ti­kan atur­an ak­tif, ter­ka­it de­ng­an pe­mim­pin <span class="protected-name">Fast Money Bot</span>, dan ter­hu­bung ke akun tra­ding yang be­nar.</p></div></details>
+<details name="faq-connection"><summary><span>Siapa yang bisa dihubungi jika proses menghubungkan akun bermasalah?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Hu­bungi du­kung­an <span class="protected-name">Markets4you</span> un­tuk ma­sa­lah pen­daf­tar­an, peng­i­si­an da­na, dan fung­si tek­nis sis­tem pe­nya­li­nan. Un­tuk per­ta­nya­an yang lang­sung ber­ka­it­an de­ng­an <span class="protected-name">Fast Money Bot</span>, ki­rim email ke <a href="mailto:support@vladimir1.com">support@vladimir1.com</a>.</p><p>Ke­pu­tus­an ter­ka­it akun dan la­yan­an bro­ker me­ru­pa­kan we­we­nang bro­ker.</p></div></details>
 </div>
 </details>
 <details class="faq-topic" name="faq-topics"><summary><span>Verifikasi</span><span class="faq-arrow" aria-hidden="true">▶</span></summary>
 <div class="faq-questions">
-<details name="faq-verification"><summary><span>Apa itu verifikasi dan mengapa diperlukan?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Verifikasi adalah proses <span class="protected-name">Markets4you</span> untuk memastikan identitas dan alamat tempat tinggal klien sesuai ketentuan regulator yang berlaku. Broker menangani proses ini secara langsung. Pembuat <span class="protected-name">Fast Money Bot</span> tidak memeriksa dokumen atau mengambil keputusan verifikasi.</p></div></details>
-<details name="faq-verification"><summary><span>Dokumen apa saja yang diperlukan untuk verifikasi?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Siapkan dua dokumen: dokumen identitas dengan foto, nama keluarga, nama depan, dan patronimik jika berlaku, seperti paspor, kartu identitas, izin tinggal, atau bukti hak tinggal permanen; serta bukti alamat yang mencantumkan nama keluarga dan alamat Anda. Kirim gambar kedua dokumen tanpa penyuntingan. Broker dapat meminta dokumen atau informasi tambahan dalam kasus tertentu.</p></div></details>
-<details name="faq-verification"><summary><span>Dokumen apa yang dapat dipakai sebagai bukti alamat?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Anda dapat menggunakan halaman paspor yang mencantumkan alamat terdaftar, tagihan utilitas, tagihan internet atau telepon, rekening koran, perjanjian sewa tempat tinggal, atau dokumen serupa. Dokumen harus memuat nama keluarga dan alamat tempat tinggal Anda.</p></div></details>
-<details name="faq-verification"><summary><span>Bagaimana jika tagihan utilitas atas nama orang lain?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Anda dapat menyerahkan perjanjian sewa tempat tinggal atau dokumen serupa yang membuktikan alamat Anda.</p></div></details>
-<details name="faq-verification"><summary><span>Bagaimana jika alamat tempat tinggal saya berbeda dari yang terdaftar di paspor?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Untuk verifikasi, berikan informasi yang benar tentang tempat tinggal Anda dan sertakan dokumen yang membuktikannya. Broker menentukan jenis bukti alamat yang dapat diterima.</p></div></details>
-<details name="faq-verification"><summary><span>Bagaimana jika negara saya tidak ada dalam daftar saat pendaftaran?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Jika negara Anda tidak ada di daftar saat mendaftar, pilih negara terdekat dengan Anda dari negara-negara yang tercantum.</p></div></details>
-<details name="faq-verification"><summary><span>Berapa lama proses verifikasi?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Waktunya bergantung pada negara tempat tinggal, dokumen yang dikirim, beban kerja tim verifikasi, dan kebutuhan pemeriksaan tambahan. Jangka waktu verifikasi ditentukan oleh broker. Pembuat proyek tidak menetapkan atau menjamin jangka waktu tersebut.</p></div></details>
-<details name="faq-verification"><summary><span>Apa yang harus saya lakukan jika broker menolak dokumen saya?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Lihat alasan penolakan di area klien broker dan perbaiki masalah yang disebutkan. Penyebabnya bisa berupa kualitas gambar yang buruk, data tidak lengkap, perbedaan informasi pribadi, atau dokumen kedaluwarsa. Jika alasannya tidak jelas, hubungi dukungan <span class="protected-name">Markets4you</span>.</p></div></details>
-<details name="faq-verification"><summary><span>Apakah dokumen saya perlu dikirim ke pembuat <span class="protected-name">Fast Money Bot</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Tidak. Semua dokumen hanya dikirim melalui antarmuka resmi <span class="protected-name">Markets4you</span>. Pembuat proyek tidak meminta dokumen identitas, kata sandi area klien, atau kode konfirmasi.</p></div></details>
-<details name="faq-verification"><summary><span>Kepada siapa saya dapat meminta bantuan verifikasi?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Hubungi dukungan <span class="protected-name">Markets4you</span> langsung untuk pertanyaan tentang pemeriksaan atau persyaratan dokumen. Jika diperlukan, hubungi operator melalui bagian dukungan di <span class="protected-name">bot Telegram</span> <span class="protected-name">Fast Money Bot</span>. Pembuat terkadang dapat menggunakan jalur tambahan untuk membantu mempercepat peninjauan. Bantuan ini tidak berarti mewakili broker, berwenang mengambil keputusan atau menjamin penyelesaian.</p></div></details>
+<details name="faq-verification"><summary><span>Apa itu verifikasi dan mengapa diperlukan?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Ve­ri­fi­ka­si ada­lah pro­ses <span class="protected-name">Markets4you</span> un­tuk me­mas­ti­kan iden­ti­tas dan ala­mat tem­pat ting­gal kli­en se­su­ai ke­ten­tu­an re­gu­la­tor yang ber­la­ku. Bro­ker me­na­nga­ni pro­ses ini se­ca­ra lang­sung. Pem­bu­at <span class="protected-name">Fast Money Bot</span> ti­dak me­me­rik­sa do­ku­men atau meng­am­bil ke­pu­tus­an ve­ri­fi­ka­si.</p></div></details>
+<details name="faq-verification"><summary><span>Dokumen apa saja yang diperlukan untuk verifikasi?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Si­ap­kan dua do­ku­men: do­ku­men iden­ti­tas de­ng­an fo­to, na­ma ke­lu­ar­ga, na­ma de­pan, dan pat­ro­ni­mik ji­ka ber­la­ku, se­per­ti pas­por, kar­tu iden­ti­tas, izin ting­gal, atau buk­ti hak ting­gal per­ma­nen; ser­ta buk­ti ala­mat yang men­can­tum­kan na­ma ke­lu­ar­ga dan ala­mat An­da. Ki­rim gam­bar ke­dua do­ku­men tan­pa pe­nyun­ting­an. Bro­ker da­pat me­min­ta do­ku­men atau in­for­ma­si tam­ba­han da­lam ka­sus ter­ten­tu.</p></div></details>
+<details name="faq-verification"><summary><span>Dokumen apa yang dapat dipakai sebagai bukti alamat?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>An­da da­pat meng­gu­na­kan ha­laman pas­por yang men­can­tum­kan ala­mat ter­daf­tar, ta­gih­an uti­li­tas, ta­gih­an in­ter­net atau te­le­pon, re­ke­ning ko­r­an, per­jan­ji­an se­wa tem­pat ting­gal, atau do­ku­men se­ru­pa. Do­ku­men ha­rus me­mu­at na­ma ke­lu­ar­ga dan ala­mat tem­pat ting­gal An­da.</p></div></details>
+<details name="faq-verification"><summary><span>Bagaimana jika tagihan utilitas atas nama orang lain?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>An­da da­pat me­nye­rah­kan per­jan­ji­an se­wa tem­pat ting­gal atau do­ku­men se­ru­pa yang mem­buk­ti­kan ala­mat An­da.</p></div></details>
+<details name="faq-verification"><summary><span>Bagaimana jika alamat tempat tinggal saya berbeda dari yang terdaftar di paspor?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Un­tuk ve­ri­fi­ka­si, be­ri­kan in­for­ma­si yang be­nar ten­tang tem­pat ting­gal An­da dan ser­ta­kan do­ku­men yang mem­buk­ti­kan­nya. Bro­ker me­nen­tu­kan je­nis buk­ti ala­mat yang da­pat di­te­ri­ma.</p></div></details>
+<details name="faq-verification"><summary><span>Bagaimana jika negara saya tidak ada dalam daftar saat pendaftaran?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Ji­ka ne­ga­ra An­da ti­dak ada di daf­tar sa­at men­daf­tar, pi­lih ne­ga­ra ter­de­kat de­ng­an An­da da­ri negara-negara yang ter­can­tum.</p></div></details>
+<details name="faq-verification"><summary><span>Berapa lama proses verifikasi?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Wak­tu­nya ber­gan­tung pa­da ne­ga­ra tem­pat ting­gal, do­ku­men yang di­ki­rim, be­ban ker­ja tim ve­ri­fi­ka­si, dan ke­bu­tuh­an pe­me­rik­sa­an tam­ba­han. Jang­ka wak­tu ve­ri­fi­ka­si di­ten­tu­kan oleh bro­ker. Pem­bu­at pro­yek ti­dak me­ne­tap­kan atau men­ja­min jang­ka wak­tu ter­se­but.</p></div></details>
+<details name="faq-verification"><summary><span>Apa yang harus saya lakukan jika broker menolak dokumen saya?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Li­hat alas­an pe­no­lak­an di area kli­en bro­ker dan per­ba­iki ma­sa­lah yang di­se­but­kan. Pe­nye­bab­nya bi­sa be­ru­pa ku­a­li­tas gam­bar yang bu­r­uk, da­ta ti­dak leng­kap, per­be­da­an in­for­ma­si pri­ba­di, atau do­ku­men ke­da­lu­war­sa. Ji­ka alas­an­nya ti­dak je­las, hu­bungi du­kung­an <span class="protected-name">Markets4you</span>.</p></div></details>
+<details name="faq-verification"><summary><span>Apakah dokumen saya perlu dikirim ke pembuat <span class="protected-name">Fast Money Bot</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Ti­dak. Se­mua do­ku­men ha­nya di­ki­rim me­la­lui an­tar­mu­ka res­mi <span class="protected-name">Markets4you</span>. Pem­bu­at pro­yek ti­dak me­min­ta do­ku­men iden­ti­tas, ka­ta san­di area kli­en, atau ko­de kon­fir­ma­si.</p></div></details>
+<details name="faq-verification"><summary><span>Kepada siapa saya dapat meminta bantuan verifikasi?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Hu­bungi du­kung­an <span class="protected-name">Markets4you</span> lang­sung un­tuk per­ta­nya­an ten­tang pe­me­rik­sa­an atau per­sya­rat­an do­ku­men. Ji­ka di­per­lu­kan, hu­bungi ope­ra­tor me­la­lui ba­gi­an du­kung­an di <span class="protected-name">bot Telegram</span> <span class="protected-name">Fast Money Bot</span>. Pem­bu­at ter­ka­dang da­pat meng­gu­na­kan ja­lur tam­ba­han un­tuk mem­ban­tu mem­per­ce­pat pe­nin­jau­an. Ban­tu­an ini ti­dak ber­ar­ti me­wa­kili bro­ker, ber­we­nang meng­am­bil ke­pu­tus­an atau men­ja­min pe­nye­le­sai­an.</p></div></details>
 </div>
 </details>
 <details class="faq-topic" name="faq-topics"><summary><span>Hasil trading</span><span class="faq-arrow" aria-hidden="true">▶</span></summary>
 <div class="faq-questions">
-<details name="faq-trading-results"><summary><span>Di mana saya bisa melihat hasil trading <span class="protected-name">Fast Money Bot</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Hasilnya tersedia untuk umum. Anda dapat memeriksa dua sumber: <span class="protected-name">MyFxBook</span> untuk statistik, riwayat transaksi, imbal hasil dan drawdown, serta <span class="protected-name">YouTube</span> untuk siaran langsung robot trading. Keduanya tersedia di bagian “Pemantauan” pada <span class="protected-name">bot Telegram</span> <span class="protected-name">Fast Money Bot</span>.</p></div></details>
-<details name="faq-trading-results"><summary><span>Berapa imbal hasil <span class="protected-name">Fast Money Bot</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Anda dapat melihat imbal hasil terkini di <span class="protected-name">MyFxBook</span>. Imbal hasil aktual bergantung pada kondisi pasar, intensitas trading dan lamanya periode yang ditinjau. Pembuat proyek tidak menetapkan imbal hasil tetap atau menjamin keuntungan.</p></div></details>
-<details name="faq-trading-results"><summary><span>Bisakah saya memantau robot trading secara langsung?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Bisa. <span class="protected-name">YouTube</span> menyiarkan terminal <span class="protected-name">MetaTrader 4</span> yang menjalankan <span class="protected-name">Fast Money Bot</span>. Anda dapat melihat posisi dibuka, dikelola dan ditutup, kondisi akun terkini dan perubahan angka keuangan tanpa penundaan siaran yang disengaja.</p></div></details>
-<details name="faq-trading-results"><summary><span>Periode apa yang dicakup riwayat trading?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">MyFxBook</span> mencatat riwayat trading riil algoritme sejak Oktober 2026. Sejak 1 Desember 2026, versi agresif strategi <span class="protected-name">Fast Money Bot</span> berjalan di akun yang sama.</p></div></details>
-<details name="faq-trading-results"><summary><span>Imbal hasil berapa yang dapat digunakan untuk perkiraan awal?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Berdasarkan pengujian strategi baru dengan data historis, perkiraan memakai imbal hasil <span class="protected-name" data-money-keep>15%</span> per bulan dengan pengali penyalinan 1. Angka ini sudah memasukkan biaya trading broker dan belum memasukkan imbalan pembuat proyek. Angka tersebut hanya acuan perhitungan dan bukan jaminan.</p></div></details>
-<details name="faq-trading-results"><summary><span>Bagaimana menghitung potensi keuntungan setelah imbalan pembuat proyek?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Contoh hipotetis dengan pengali 1 dan imbal hasil bulanan <span class="protected-name" data-money-keep>15%</span>: setoran trading <span class="protected-name" data-money-keep>US$1.000</span> menghasilkan laba <span class="protected-name" data-money-keep>US$150</span>. Imbalan pembuat proyek sebesar <span class="protected-name" data-money-keep>30%</span> atau <span class="protected-name" data-money-keep>US$45</span> menyisakan <span class="protected-name" data-money-keep>US$105</span>.</p><p>Imbal hasil perkiraan adalah <span class="protected-name" data-money-keep>10,5%</span> dari setoran jika semua laba tergolong laba baru menurut prinsip High-Water Mark. Modal cadangan di luar akun trading tidak dihitung.</p><p>Perhitungan ini tidak memperhitungkan kewajiban pajak pribadi peserta.</p></div></details>
-<details name="faq-trading-results"><summary><span>Mengapa hasil akun saya bisa berbeda dari hasil robot?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Hasil dipengaruhi besarnya setoran, pengali penyalinan, waktu mulai menyalin, setoran dan penarikan, serta pengenaan imbalan pembuat proyek. Karena itu, hasil tiap akun peserta perlu dinilai secara terpisah.</p></div></details>
-<details name="faq-trading-results"><summary><span>Mengapa drawdown terjadi saat trading?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Drawdown wajar terjadi saat harga pasar berubah sementara posisi masih terbuka. <span class="protected-name">Fast Money Bot</span> menggunakan pengaturan agresif, sehingga pada periode tertentu posisi terbuka dapat mengalami kerugian sementara yang besar.</p><p>Nilailah imbal hasil, kedalaman dan durasi drawdown, serta pemulihannya. Pemulihan cepat dapat menandakan kemampuan algoritme beradaptasi terhadap perubahan pasar. Lihat data ini di <span class="protected-name">MyFxBook</span>.</p></div></details>
-<details name="faq-trading-results"><summary><span>Apakah hasil sebelumnya menjamin keuntungan di masa depan?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Tidak. Hasil terdahulu, termasuk pengujian dengan data historis, tidak menjamin hasil serupa di masa depan. Trading algoritmik berisiko menyebabkan hilangnya sebagian atau seluruh modal trading.</p></div></details>
+<details name="faq-trading-results"><summary><span>Di mana saya bisa melihat hasil trading <span class="protected-name">Fast Money Bot</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Ha­sil­nya ter­se­dia un­tuk umum. An­da da­pat me­me­rik­sa dua sum­ber: <span class="protected-name">MyFxBook</span> un­tuk sta­tis­tik, ri­wa­yat tran­s­ak­si, im­bal ha­sil dan draw­down, ser­ta <span class="protected-name">YouTube</span> un­tuk si­ar­an lang­sung ro­bot tra­ding. Ke­du­a­nya ter­se­dia di ba­gi­an “Pe­man­tau­an” pa­da <span class="protected-name">bot Telegram</span> <span class="protected-name">Fast Money Bot</span>.</p></div></details>
+<details name="faq-trading-results"><summary><span>Berapa imbal hasil <span class="protected-name">Fast Money Bot</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>An­da da­pat me­li­hat im­bal ha­sil ter­ki­ni di <span class="protected-name">MyFxBook</span>. Im­bal ha­sil ak­tu­al ber­gan­tung pa­da kon­di­si pa­sar, in­ten­si­tas tra­ding dan la­ma­nya pe­ri­o­de yang di­tin­jau. Pem­bu­at pro­yek ti­dak me­ne­tap­kan im­bal ha­sil te­tap atau men­ja­min ke­un­tung­an.</p></div></details>
+<details name="faq-trading-results"><summary><span>Bisakah saya memantau robot trading secara langsung?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Bi­sa. <span class="protected-name">YouTube</span> me­nyi­ar­kan ter­mi­nal <span class="protected-name">MetaTrader 4</span> yang men­ja­lan­kan <span class="protected-name">Fast Money Bot</span>. An­da da­pat me­li­hat po­si­si di­bu­ka, di­ke­lo­la dan di­tu­tup, kon­di­si akun ter­ki­ni dan per­u­ba­han ang­ka ke­u­ang­an tan­pa pe­nun­da­an si­ar­an yang di­se­nga­ja.</p></div></details>
+<details name="faq-trading-results"><summary><span>Periode apa yang dicakup riwayat trading?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">MyFxBook</span> men­ca­tat ri­wa­yat tra­ding ri­il al­go­r­it­me se­jak Ok­to­ber 2026. Se­jak 1 De­se­m­ber 2026, ver­si ag­re­sif stra­te­gi <span class="protected-name">Fast Money Bot</span> ber­ja­lan di akun yang sa­ma.</p></div></details>
+<details name="faq-trading-results"><summary><span>Imbal hasil berapa yang dapat digunakan untuk perkiraan awal?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Ber­da­sar­kan peng­u­ji­an stra­te­gi ba­ru de­ng­an da­ta his­to­r­is, per­ki­ra­an me­ma­kai im­bal ha­sil <span class="protected-name" data-money-keep>15%</span> per bu­lan de­ng­an peng­a­li pe­nya­li­nan 1. Ang­ka ini su­dah me­ma­suk­kan bi­a­ya tra­ding bro­ker dan be­lum me­ma­suk­kan im­bal­an pem­bu­at pro­yek. Ang­ka ter­se­but ha­nya acu­an per­hi­tung­an dan bu­kan ja­min­an.</p></div></details>
+<details name="faq-trading-results"><summary><span>Bagaimana menghitung potensi keuntungan setelah imbalan pembuat proyek?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Con­toh hi­po­te­tis de­ng­an peng­a­li 1 dan im­bal ha­sil bu­lan­an <span class="protected-name" data-money-keep>15%</span>: se­tor­an tra­ding <span class="protected-name" data-money-keep>US$1.000</span> meng­ha­sil­kan la­ba <span class="protected-name" data-money-keep>US$150</span>. Im­bal­an pem­bu­at pro­yek se­be­sar <span class="protected-name" data-money-keep>30%</span> atau <span class="protected-name" data-money-keep>US$45</span> me­nyi­sa­kan <span class="protected-name" data-money-keep>US$105</span>.</p><p>Im­bal ha­sil per­ki­ra­an ada­lah <span class="protected-name" data-money-keep>10,5%</span> da­ri se­tor­an ji­ka se­mua la­ba ter­go­long la­ba ba­ru me­nu­rut prin­sip High-Water Mark. Mo­dal ca­dang­an di lu­ar akun tra­ding ti­dak di­hi­tung.</p><p>Per­hi­tung­an ini ti­dak mem­per­hi­tung­kan ke­wa­ji­b­an pa­jak pri­ba­di pe­ser­ta.</p></div></details>
+<details name="faq-trading-results"><summary><span>Mengapa hasil akun saya bisa berbeda dari hasil robot?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Ha­sil di­pe­nga­ruhi be­sar­nya se­tor­an, peng­a­li pe­nya­li­nan, wak­tu mu­lai me­nya­lin, se­tor­an dan pe­na­ri­kan, ser­ta pe­nge­na­an im­bal­an pem­bu­at pro­yek. Ka­re­na itu, ha­sil ti­ap akun pe­ser­ta per­lu di­ni­lai se­ca­ra ter­pi­sah.</p></div></details>
+<details name="faq-trading-results"><summary><span>Mengapa drawdown terjadi saat trading?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Draw­down wa­jar ter­ja­di sa­at har­ga pa­sar be­ru­bah se­men­ta­ra po­si­si ma­sih ter­bu­ka. <span class="protected-name">Fast Money Bot</span> meng­gu­na­kan peng­a­tur­an ag­re­sif, se­hing­ga pa­da pe­ri­o­de ter­ten­tu po­si­si ter­bu­ka da­pat meng­a­lami ke­ru­gi­an se­men­ta­ra yang be­sar.</p><p>Ni­lai­lah im­bal ha­sil, ke­da­lam­an dan du­ra­si draw­down, ser­ta pe­mu­lih­an­nya. Pe­mu­lih­an ce­pat da­pat me­nan­da­kan ke­mam­pu­an al­go­r­it­me ber­a­dap­tasi ter­ha­dap per­u­ba­han pa­sar. Li­hat da­ta ini di <span class="protected-name">MyFxBook</span>.</p></div></details>
+<details name="faq-trading-results"><summary><span>Apakah hasil sebelumnya menjamin keuntungan di masa depan?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Ti­dak. Ha­sil ter­da­hu­lu, ter­ma­suk peng­u­ji­an de­ng­an da­ta his­to­r­is, ti­dak men­ja­min ha­sil se­ru­pa di ma­sa de­pan. Tra­ding al­go­r­it­mik be­ri­si­ko me­nye­bab­kan hi­lang­nya se­ba­gi­an atau se­lu­r­uh mo­dal tra­ding.</p></div></details>
 </div>
 </details>
 <details class="faq-topic" name="faq-topics"><summary><span>Modal cadangan</span><span class="faq-arrow" aria-hidden="true">▶</span></summary>
 <div class="faq-questions">
-<details name="faq-reserve-capital"><summary><span>Apa itu modal cadangan dan apa gunanya?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Modal cadangan adalah dana tambahan untuk mendukung algoritme ketika volatilitas tinggi. Jika pasar bergerak lama ke satu arah, kelompok posisi yang melawan tren dapat menambah jumlah dan volume posisi terbuka. Setoran cadangan menaikkan margin bebas sehingga algoritme dapat terus bekerja jika margin mencukupi.</p></div></details>
-<details name="faq-reserve-capital"><summary><span>Apakah modal cadangan wajib?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Cadangan bukan syarat untuk terhubung ke <span class="protected-name">Fast Money Bot</span>. Karena pengaturan agresif, pembuat proyek sangat menyarankan menyiapkan cadangan lebih dahulu. Tanpa cadangan, risiko penutupan paksa posisi akibat kekurangan margin meningkat secara signifikan.</p></div></details>
-<details name="faq-reserve-capital"><summary><span>Bagaimana menghitung jumlah modal cadangan yang diperlukan?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Cadangan yang disarankan bergantung pada setoran trading dan pengali penyalinan. Dengan pengali 1, cadangan setara <span class="protected-name" data-money-keep>100%</span> dari setoran dan berubah sebanding dengan pengali.</p><p>Dengan setoran <span class="protected-name" data-money-keep>US$1.000</span>, pengali 0,5; 1; 1,5; dan 2 masing-masing berarti cadangan <span class="protected-name" data-money-keep>US$500</span>, <span class="protected-name" data-money-keep>US$1.000</span>, <span class="protected-name" data-money-keep>US$1.500</span>, dan <span class="protected-name" data-money-keep>US$2.000</span>. Dalam kasus yang sangat jarang, kebutuhan bisa lebih besar.</p></div></details>
-<details name="faq-reserve-capital"><summary><span>Di mana sebaiknya menyimpan modal cadangan?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Pembuat proyek menyarankan akun terpisah yang tidak terhubung ke penyalinan di area klien <span class="protected-name">Markets4you</span>. Ini memungkinkan transfer internal cepat ke akun utama. Cadangan juga dapat disimpan di rekening bank, pada kartu bank atau dengan cara lain yang tersedia, asalkan Anda dapat mengisi akun trading tepat waktu.</p></div></details>
-<details name="faq-reserve-capital"><summary><span>Kapan modal cadangan sebaiknya digunakan?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Pembuat proyek menyarankan menggunakan cadangan ketika drawdown akun trading mencapai <span class="protected-name" data-money-keep>50%</span>. Misalnya, saldo (Balance) <span class="protected-name" data-money-keep>US$1.000</span> dan ekuitas (Equity) <span class="protected-name" data-money-keep>US$500</span> menunjukkan drawdown <span class="protected-name" data-money-keep>50%</span>. Pada tingkat itu, disarankan untuk menyetorkan seluruh cadangan yang disiapkan.</p></div></details>
-<details name="faq-reserve-capital"><summary><span>Bagaimana mengetahui kapan cadangan perlu digunakan dan kapan boleh ditarik?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">Bot Telegram</span> <span class="protected-name">Fast Money Bot</span> mengirim notifikasi saat cadangan diperlukan dan saat kelompok posisi yang melawan tren ditutup sehingga cadangan dapat ditarik. Notifikasi didasarkan pada akun robot. Karena eksposur dan angka keuangan akun Anda mungkin berbeda, pantau juga akun trading Anda sendiri.</p></div></details>
-<details name="faq-reserve-capital"><summary><span>Bagaimana mentransfer modal cadangan ke akun trading?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Jika cadangan berada di akun <span class="protected-name">Markets4you</span> terpisah, gunakan transfer internal di area klien. Pilih akun cadangan sebagai sumber dan akun trading utama sebagai tujuan, lalu transfer jumlah yang diperlukan. Jika dana disimpan di luar broker, gunakan metode setoran yang tersedia.</p></div></details>
-<details name="faq-reserve-capital"><summary><span>Kapan saya boleh menarik cadangan yang sudah disetorkan?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Cadangan sebaiknya tetap berada di akun trading hingga kelompok posisi yang melawan tren yang memicu setoran tambahan ditutup. <span class="protected-name">Bot Telegram</span> <span class="protected-name">Fast Money Bot</span> akan memberi tahu kapan dana dapat dikembalikan ke akun terpisah.</p><p>Penarikan mengikuti peraturan broker yang berlaku. Cadangan sebaiknya tetap tersedia selama menyalin transaksi.</p></div></details>
-<details name="faq-reserve-capital"><summary><span>Perlukah modal cadangan bertambah saat setoran trading meningkat?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Ya. Jika laba yang diinvestasikan kembali memperbesar setoran, cadangan sebaiknya ditingkatkan secara proporsional.</p><p>Dengan pengali 1, jika setoran awal naik dari <span class="protected-name" data-money-keep>US$200</span> menjadi <span class="protected-name" data-money-keep>US$300</span>, cadangan yang disarankan ikut naik menjadi <span class="protected-name" data-money-keep>US$300</span>. Alternatifnya, tarik laba secara berkala untuk menjaga setoran awal dan cadangan yang sesuai.</p></div></details>
-<details name="faq-reserve-capital"><summary><span>Apakah modal cadangan menjamin keamanan dana?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Tidak. Cadangan merupakan alat tambahan untuk mengelola risiko. Penggunaan tepat waktu menambah margin untuk posisi, tetapi drawdown lebih lanjut dan hilangnya sebagian atau seluruh dana tetap mungkin, termasuk bila dana akun tidak cukup.</p></div></details>
+<details name="faq-reserve-capital"><summary><span>Apa itu modal cadangan dan apa gunanya?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Mo­dal ca­dang­an ada­lah da­na tam­ba­han un­tuk men­du­kung al­go­r­it­me ke­ti­ka vo­la­ti­li­tas ting­gi. Ji­ka pa­sar ber­ge­rak la­ma ke sa­tu arah, ke­lom­pok po­si­si yang me­la­wan tren da­pat me­nam­bah jum­lah dan vo­lu­me po­si­si ter­bu­ka. Se­tor­an ca­dang­an me­na­ik­kan mar­gin be­bas se­hing­ga al­go­r­it­me da­pat te­rus be­ker­ja ji­ka mar­gin men­cu­kupi.</p></div></details>
+<details name="faq-reserve-capital"><summary><span>Apakah modal cadangan wajib?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Ca­dang­an bu­kan sya­rat un­tuk ter­hu­bung ke <span class="protected-name">Fast Money Bot</span>. Ka­re­na peng­a­tur­an ag­re­sif, pem­bu­at pro­yek sa­ngat me­nya­ran­kan me­nyi­ap­kan ca­dang­an le­bih da­hu­lu. Tan­pa ca­dang­an, ri­si­ko pe­nu­tup­an pak­sa po­si­si aki­bat ke­ku­rang­an mar­gin me­ning­kat se­ca­ra sig­ni­fi­kan.</p></div></details>
+<details name="faq-reserve-capital"><summary><span>Bagaimana menghitung jumlah modal cadangan yang diperlukan?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Ca­dang­an yang di­sa­ran­kan ber­gan­tung pa­da se­tor­an tra­ding dan peng­a­li pe­nya­li­nan. De­ng­an peng­a­li 1, ca­dang­an se­ta­ra <span class="protected-name" data-money-keep>100%</span> da­ri se­tor­an dan be­ru­bah se­ban­ding de­ng­an peng­a­li.</p><p>De­ng­an se­tor­an <span class="protected-name" data-money-keep>US$1.000</span>, peng­a­li 0,5; 1; 1,5; dan 2 masing-masing ber­ar­ti ca­dang­an <span class="protected-name" data-money-keep>US$500</span>, <span class="protected-name" data-money-keep>US$1.000</span>, <span class="protected-name" data-money-keep>US$1.500</span>, dan <span class="protected-name" data-money-keep>US$2.000</span>. Da­lam ka­sus yang sa­ngat ja­rang, ke­bu­tuh­an bi­sa le­bih be­sar.</p></div></details>
+<details name="faq-reserve-capital"><summary><span>Di mana sebaiknya menyimpan modal cadangan?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Pem­bu­at pro­yek me­nya­ran­kan akun ter­pi­sah yang ti­dak ter­hu­bung ke pe­nya­li­nan di area kli­en <span class="protected-name">Markets4you</span>. Ini me­mung­kin­kan tran­s­fer in­ter­nal ce­pat ke akun uta­ma. Ca­dang­an ju­ga da­pat di­sim­pan di re­ke­ning bank, pa­da kar­tu bank atau de­ng­an ca­ra la­in yang ter­se­dia, asal­kan An­da da­pat meng­i­si akun tra­ding te­pat wak­tu.</p></div></details>
+<details name="faq-reserve-capital"><summary><span>Kapan modal cadangan sebaiknya digunakan?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Pem­bu­at pro­yek me­nya­ran­kan meng­gu­na­kan ca­dang­an ke­ti­ka draw­down akun tra­ding men­ca­pai <span class="protected-name" data-money-keep>50%</span>. Mi­sal­nya, sal­do (Ba­lan­ce) <span class="protected-name" data-money-keep>US$1.000</span> dan eku­i­tas (Equ­ity) <span class="protected-name" data-money-keep>US$500</span> me­nun­juk­kan draw­down <span class="protected-name" data-money-keep>50%</span>. Pa­da ting­kat itu, di­sa­ran­kan un­tuk me­nye­tor­kan se­lu­r­uh ca­dang­an yang di­si­ap­kan.</p></div></details>
+<details name="faq-reserve-capital"><summary><span>Bagaimana mengetahui kapan cadangan perlu digunakan dan kapan boleh ditarik?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">Bot Telegram</span> <span class="protected-name">Fast Money Bot</span> me­ngir­im no­ti­fi­ka­si sa­at ca­dang­an di­per­lu­kan dan sa­at ke­lom­pok po­si­si yang me­la­wan tren di­tu­tup se­hing­ga ca­dang­an da­pat di­ta­rik. No­ti­fi­ka­si di­da­sar­kan pa­da akun ro­bot. Ka­re­na eks­po­sur dan ang­ka ke­u­ang­an akun An­da mung­kin ber­be­da, pan­tau ju­ga akun tra­ding An­da sen­di­ri.</p></div></details>
+<details name="faq-reserve-capital"><summary><span>Bagaimana mentransfer modal cadangan ke akun trading?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Ji­ka ca­dang­an ber­a­da di akun <span class="protected-name">Markets4you</span> ter­pi­sah, gu­na­kan tran­s­fer in­ter­nal di area kli­en. Pi­lih akun ca­dang­an se­ba­gai sum­ber dan akun tra­ding uta­ma se­ba­gai tu­ju­an, la­lu tran­s­fer jum­lah yang di­per­lu­kan. Ji­ka da­na di­sim­pan di lu­ar bro­ker, gu­na­kan me­to­de se­tor­an yang ter­se­dia.</p></div></details>
+<details name="faq-reserve-capital"><summary><span>Kapan saya boleh menarik cadangan yang sudah disetorkan?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Ca­dang­an se­ba­ik­nya te­tap ber­a­da di akun tra­ding hing­ga ke­lom­pok po­si­si yang me­la­wan tren yang me­mi­cu se­tor­an tam­ba­han di­tu­tup. <span class="protected-name">Bot Telegram</span> <span class="protected-name">Fast Money Bot</span> akan mem­be­ri ta­hu ka­p­an da­na da­pat di­kem­ba­li­k­an ke akun ter­pi­sah.</p><p>Pe­na­ri­kan meng­i­kuti per­a­tur­an bro­ker yang ber­la­ku. Ca­dang­an se­ba­ik­nya te­tap ter­se­dia se­la­ma me­nya­lin tran­s­ak­si.</p></div></details>
+<details name="faq-reserve-capital"><summary><span>Perlukah modal cadangan bertambah saat setoran trading meningkat?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Ya. Ji­ka la­ba yang di­in­ves­tas­i­kan kem­ba­li mem­per­be­sar se­tor­an, ca­dang­an se­ba­ik­nya di­ting­kat­kan se­ca­ra pro­por­si­o­nal.</p><p>De­ng­an peng­a­li 1, ji­ka se­tor­an awal na­ik da­ri <span class="protected-name" data-money-keep>US$200</span> men­ja­di <span class="protected-name" data-money-keep>US$300</span>, ca­dang­an yang di­sa­ran­kan ikut na­ik men­ja­di <span class="protected-name" data-money-keep>US$300</span>. Al­ter­na­tif­nya, ta­rik la­ba se­ca­ra ber­ka­la un­tuk men­ja­ga se­tor­an awal dan ca­dang­an yang se­su­ai.</p></div></details>
+<details name="faq-reserve-capital"><summary><span>Apakah modal cadangan menjamin keamanan dana?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Ti­dak. Ca­dang­an me­ru­pa­kan alat tam­ba­han un­tuk me­nge­lo­la ri­si­ko. Peng­gu­na­an te­pat wak­tu me­nam­bah mar­gin un­tuk po­si­si, te­ta­pi draw­down le­bih lan­jut dan hi­lang­nya se­ba­gi­an atau se­lu­r­uh da­na te­tap mung­kin, ter­ma­suk bi­la da­na akun ti­dak cu­kup.</p></div></details>
 </div>
 </details>
 <details class="faq-topic" name="faq-topics"><summary><span>Copy trading</span><span class="faq-arrow" aria-hidden="true">▶</span></summary>
 <div class="faq-questions">
-<details name="faq-copy-trading"><summary><span>Apa itu copy trading dan bagaimana cara kerjanya?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Copy trading otomatis menyalin transaksi dari satu akun trading ke akun lain. <span class="protected-name">Fast Money Bot</span> menggunakan sistem <span class="protected-name">Share4you</span> dari broker <span class="protected-name">Markets4you</span>. Robot bertransaksi di akun pembuat proyek, dan sistem menyalinnya ke akun yang terhubung berdasarkan setoran trading serta pengali penyalinan yang dipilih.</p></div></details>
-<details name="faq-copy-trading"><summary><span>Apa itu pengali penyalinan?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Ukuran posisi dihitung sebanding dengan rasio setoran trading pemimpin dan peserta. Pengali menambah atau mengurangi ukuran tersebut.</p><p>Jika pemimpin menyetor <span class="protected-name" data-money-keep>US$1.000</span> dan Anda <span class="protected-name" data-money-keep>US$5.000</span>, transaksi pemimpin sebesar 1 lot disalin menjadi 2,5 lot pada pengali 0,5; 5 lot pada 1; 7,5 lot pada 1,5; dan 10 lot pada 2. Algoritme <span class="protected-name">Fast Money Bot</span> dirancang dengan pengali dasar 1, yang mempertahankan proporsi setoran dan volume transaksi yang ditetapkan pembuatnya. Pengali di bawah 1 mengurangi eksposur dan pengali di atas 1 meningkatkannya.</p></div></details>
-<details name="faq-copy-trading"><summary><span>Berapa pengali penyalinan yang disarankan?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Untuk koneksi standar, pembuat menyarankan pengali 1. Nilai ini mengikuti setelan dasar algoritme dan memperhitungkan rasio setoran. Anda dapat mengubahnya sesuai eksposur dan risiko yang bersedia ditanggung.</p></div></details>
-<details name="faq-copy-trading"><summary><span>Bisakah pengali diubah setelah terhubung?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Bisa, kapan saja tanpa memutus koneksi. Di area klien <span class="protected-name">Markets4you</span>, buka “Copy Trading” → “Aturan Penyalinan”, pilih aturannya dan ubah pengali.</p><p>Mengubahnya tidak disarankan, tetapi keputusan ada di tangan Anda. Penyesuaian terutama ditujukan bagi peserta berpengalaman yang memahami dampak eksposur pada akun di semua fase pasar, termasuk drawdown besar. Jika pengali berubah, tinjau kembali modal cadangan yang disarankan.</p></div></details>
-<details name="faq-copy-trading"><summary><span>Apa fungsi penskalaan transaksi otomatis?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Sistem menghitung ulang rasio setoran peserta dan robot setelah pemimpin menutup transaksi. Dengan demikian, pengali yang dipilih tetap berlaku saat setoran berubah selama trading. Saat terhubung, disarankan mengaktifkan penskalaan otomatis setelah transaksi pemimpin ditutup.</p></div></details>
-<details name="faq-copy-trading"><summary><span>Perlukah menyalin posisi yang sudah terbuka saat terhubung?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Pembuat menyarankan menyalin hanya transaksi baru. Posisi lama disalin pada harga pasar saat ini, yang bisa jauh berbeda dari harga masuk robot dan menyebabkan kerugian.</p></div></details>
-<details name="faq-copy-trading"><summary><span>Mengapa tidak ada posisi yang terbuka di akun saya setelah terhubung?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Robot beroperasi 24 jam pada hari kerja, tanpa transaksi pada Sabtu dan Minggu. Pada hari kerja pun robot hanya membuka posisi saat kondisi pasar sesuai.</p><p>Jika tidak ada transaksi selama beberapa jam, pastikan akun sudah diisi dana dan aturan penyalinan aktif. Jika kedua syarat terpenuhi tetapi transaksi tidak tersalin, hubungi dukungan <span class="protected-name">Markets4you</span>. Anda juga dapat meminta bantuan operator <span class="protected-name">FMB</span> untuk berkomunikasi dengan broker.</p></div></details>
-<details name="faq-copy-trading"><summary><span>Bisakah saya berhenti menyalin kapan saja?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Bisa. Semua posisi salinan yang terbuka akan ditutup otomatis pada harga pasar saat ini, sehingga keuntungan atau kerugiannya direalisasikan. Pembuat menyarankan Anda menilai hasil posisi terlebih dahulu dan memilih saat posisi terbuka sesedikit mungkin.</p></div></details>
-<details name="faq-copy-trading"><summary><span>Bisakah saya terhubung lagi setelah berhenti?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Bisa, tanpa batas jumlah koneksi ulang. Hubungkan kembali akun ke robot melalui <span class="protected-name">Share4you</span> dan tetapkan parameter penyalinan. Jika menggunakan akun klien aktif yang terverifikasi, Anda tidak perlu mendaftar atau melakukan verifikasi ulang.</p></div></details>
-<details name="faq-copy-trading"><summary><span>Bisakah laba ditarik tanpa berhenti menyalin?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Bisa. Dua kali sebulan, pada malam Sabtu menuju Minggu, <span class="protected-name">Markets4you</span> menyelesaikan perhitungan antara peserta dan pemimpin.</p><p>Setelah penyelesaian dan sebelum pekan trading berikutnya, laba dapat ditarik tanpa memutus koneksi atau menutup paksa posisi terbuka. Periksa apakah penarikan tersedia dan berapa jumlah yang dapat ditarik di area klien broker.</p></div></details>
-<details name="faq-copy-trading"><summary><span>Bagaimana imbalan pembuat proyek dihitung?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Imbalan hanya sebesar <span class="protected-name" data-money-keep>30%</span> dari laba baru sesuai prinsip High-Water Mark. Jika akun meraih laba <span class="protected-name" data-money-keep>US$200</span> lalu rugi <span class="protected-name" data-money-keep>US$80</span>, pemulihan <span class="protected-name" data-money-keep>US$80</span> itu tidak dikenai imbalan lagi.</p><p>Imbalan baru berlaku atas laba yang melebihi hasil keuangan tertinggi sebelumnya. Broker menghitung dan mentransfernya secara otomatis.</p></div></details>
+<details name="faq-copy-trading"><summary><span>Apa itu copy trading dan bagaimana cara kerjanya?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Copy tra­ding oto­ma­tis me­nya­lin tran­s­ak­si da­ri sa­tu akun tra­ding ke akun la­in. <span class="protected-name">Fast Money Bot</span> meng­gu­na­kan sis­tem <span class="protected-name">Share4you</span> da­ri bro­ker <span class="protected-name">Markets4you</span>. Ro­bot ber­tran­s­ak­si di akun pem­bu­at pro­yek, dan sis­tem me­nya­lin­nya ke akun yang ter­hu­bung ber­da­sar­kan se­tor­an tra­ding ser­ta peng­a­li pe­nya­li­nan yang di­pi­lih.</p></div></details>
+<details name="faq-copy-trading"><summary><span>Apa itu pengali penyalinan?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Ukur­an po­si­si di­hi­tung se­ban­ding de­ng­an ra­sio se­tor­an tra­ding pe­mim­pin dan pe­ser­ta. Peng­a­li me­nam­bah atau me­ngu­rangi ukur­an ter­se­but.</p><p>Ji­ka pe­mim­pin me­nye­tor <span class="protected-name" data-money-keep>US$1.000</span> dan An­da <span class="protected-name" data-money-keep>US$5.000</span>, tran­s­ak­si pe­mim­pin se­be­sar 1 lot di­sa­lin men­ja­di 2,5 lot pa­da peng­a­li 0,5; 5 lot pa­da 1; 7,5 lot pa­da 1,5; dan 10 lot pa­da 2. Al­go­r­it­me <span class="protected-name">Fast Money Bot</span> di­r­an­cang de­ng­an peng­a­li da­sar 1, yang mem­per­ta­han­kan pro­por­si se­tor­an dan vo­lu­me tran­s­ak­si yang di­te­tap­kan pem­bu­at­nya. Peng­a­li di ba­wah 1 me­ngu­rangi eks­po­sur dan peng­a­li di atas 1 me­ning­kat­kan­nya.</p></div></details>
+<details name="faq-copy-trading"><summary><span>Berapa pengali penyalinan yang disarankan?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Un­tuk ko­nek­si stan­dar, pem­bu­at me­nya­ran­kan peng­a­li 1. Ni­lai ini meng­i­kuti se­tel­an da­sar al­go­r­it­me dan mem­per­hi­tung­kan ra­sio se­tor­an. An­da da­pat meng­u­bah­nya se­su­ai eks­po­sur dan ri­si­ko yang ber­se­dia di­tang­gung.</p></div></details>
+<details name="faq-copy-trading"><summary><span>Bisakah pengali diubah setelah terhubung?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Bi­sa, ka­p­an sa­ja tan­pa me­mu­tus ko­nek­si. Di area kli­en <span class="protected-name">Markets4you</span>, bu­ka “Copy Tra­ding” → “Atur­an Pe­nya­li­nan”, pi­lih atur­an­nya dan ubah peng­a­li.</p><p>Meng­u­bah­nya ti­dak di­sa­ran­kan, te­ta­pi ke­pu­tus­an ada di ta­ngan An­da. Pe­nye­su­ai­an ter­u­ta­ma di­tu­ju­kan ba­gi pe­ser­ta ber­peng­a­lam­an yang me­ma­hami dam­pak eks­po­sur pa­da akun di se­mua fa­se pa­sar, ter­ma­suk draw­down be­sar. Ji­ka peng­a­li be­ru­bah, tin­jau kem­ba­li mo­dal ca­dang­an yang di­sa­ran­kan.</p></div></details>
+<details name="faq-copy-trading"><summary><span>Apa fungsi penskalaan transaksi otomatis?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Sis­tem meng­hi­tung ulang ra­sio se­tor­an pe­ser­ta dan ro­bot se­te­lah pe­mim­pin me­nu­tup tran­s­ak­si. De­ng­an de­mi­ki­an, peng­a­li yang di­pi­lih te­tap ber­la­ku sa­at se­tor­an be­ru­bah se­la­ma tra­ding. Sa­at ter­hu­bung, di­sa­ran­kan meng­ak­tif­kan pen­ska­la­an oto­ma­tis se­te­lah tran­s­ak­si pe­mim­pin di­tu­tup.</p></div></details>
+<details name="faq-copy-trading"><summary><span>Perlukah menyalin posisi yang sudah terbuka saat terhubung?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Pem­bu­at me­nya­ran­kan me­nya­lin ha­nya tran­s­ak­si ba­ru. Po­si­si la­ma di­sa­lin pa­da har­ga pa­sar sa­at ini, yang bi­sa ja­uh ber­be­da da­ri har­ga ma­suk ro­bot dan me­nye­bab­kan ke­ru­gi­an.</p></div></details>
+<details name="faq-copy-trading"><summary><span>Mengapa tidak ada posisi yang terbuka di akun saya setelah terhubung?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Ro­bot be­r­o­pe­ra­si 24 jam pa­da ha­ri ker­ja, tan­pa tran­s­ak­si pa­da Sab­tu dan Ming­gu. Pa­da ha­ri ker­ja pun ro­bot ha­nya mem­bu­ka po­si­si sa­at kon­di­si pa­sar se­su­ai.</p><p>Ji­ka ti­dak ada tran­s­ak­si se­la­ma be­be­ra­pa jam, pas­ti­kan akun su­dah di­i­si da­na dan atur­an pe­nya­li­nan ak­tif. Ji­ka ke­dua sya­rat ter­pe­nuhi te­ta­pi tran­s­ak­si ti­dak ter­sa­lin, hu­bungi du­kung­an <span class="protected-name">Markets4you</span>. An­da ju­ga da­pat me­min­ta ban­tu­an ope­ra­tor <span class="protected-name">FMB</span> un­tuk ber­ko­mu­ni­ka­si de­ng­an bro­ker.</p></div></details>
+<details name="faq-copy-trading"><summary><span>Bisakah saya berhenti menyalin kapan saja?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Bi­sa. Se­mua po­si­si sa­lin­an yang ter­bu­ka akan di­tu­tup oto­ma­tis pa­da har­ga pa­sar sa­at ini, se­hing­ga ke­un­tung­an atau ke­ru­gi­an­nya di­re­a­li­sa­si­kan. Pem­bu­at me­nya­ran­kan An­da me­ni­lai ha­sil po­si­si ter­le­bih da­hu­lu dan me­mi­l­ih sa­at po­si­si ter­bu­ka se­se­di­kit mung­kin.</p></div></details>
+<details name="faq-copy-trading"><summary><span>Bisakah saya terhubung lagi setelah berhenti?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Bi­sa, tan­pa ba­tas jum­lah ko­nek­si ulang. Hu­bung­kan kem­ba­li akun ke ro­bot me­la­lui <span class="protected-name">Share4you</span> dan te­tap­kan pa­ra­me­ter pe­nya­li­nan. Ji­ka meng­gu­na­kan akun kli­en ak­tif yang ter­ve­ri­fi­ka­si, An­da ti­dak per­lu men­daf­tar atau me­la­ku­kan ve­ri­fi­ka­si ulang.</p></div></details>
+<details name="faq-copy-trading"><summary><span>Bisakah laba ditarik tanpa berhenti menyalin?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Bi­sa. Dua ka­li se­bu­lan, pa­da ma­lam Sab­tu me­nu­ju Ming­gu, <span class="protected-name">Markets4you</span> me­nye­le­sai­kan per­hi­tung­an an­ta­ra pe­ser­ta dan pe­mim­pin.</p><p>Se­te­lah pe­nye­le­sai­an dan se­be­lum pe­kan tra­ding ber­i­kut­nya, la­ba da­pat di­ta­rik tan­pa me­mu­tus ko­nek­si atau me­nu­tup pak­sa po­si­si ter­bu­ka. Pe­rik­sa apa­kah pe­na­ri­kan ter­se­dia dan be­ra­pa jum­lah yang da­pat di­ta­rik di area kli­en bro­ker.</p></div></details>
+<details name="faq-copy-trading"><summary><span>Bagaimana imbalan pembuat proyek dihitung?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Im­bal­an ha­nya se­be­sar <span class="protected-name" data-money-keep>30%</span> da­ri la­ba ba­ru se­su­ai prin­sip High-Water Mark. Ji­ka akun me­ra­ih la­ba <span class="protected-name" data-money-keep>US$200</span> la­lu ru­gi <span class="protected-name" data-money-keep>US$80</span>, pe­mu­lih­an <span class="protected-name" data-money-keep>US$80</span> itu ti­dak di­ke­nai im­bal­an la­gi.</p><p>Im­bal­an ba­ru ber­la­ku atas la­ba yang me­le­bihi ha­sil ke­u­ang­an ter­ting­gi se­be­lum­nya. Bro­ker meng­hi­tung dan men­tran­s­fer­nya se­ca­ra oto­ma­tis.</p></div></details>
 </div>
 </details>
 <details class="faq-topic" name="faq-topics"><summary><span>Algoritme trading</span><span class="faq-arrow" aria-hidden="true">▶</span></summary>
 <div class="faq-questions">
-<details name="faq-trading-algorithm"><summary><span>Apa dasar algoritme <span class="protected-name">Fast Money Bot</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Ini algoritme milik pembuat yang menjalankan tiga kelompok posisi bersamaan: pengikut tren, pelawan tren dan kompensator. Delapan fungsi khusus tambahan mendukung sistem trading. Semua transaksi dilakukan secara otomatis.</p></div></details>
-<details name="faq-trading-algorithm"><summary><span>Apa itu kelompok posisi pengikut tren?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Ini adalah kelompok posisi yang mengikuti arah pergerakan pasar saat ini. Tujuan utamanya memperoleh laba dari pergerakan harga yang terarah.</p></div></details>
-<details name="faq-trading-algorithm"><summary><span>Apa itu kelompok posisi pelawan tren?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Kelompok ini dirancang untuk memanfaatkan pergerakan balik harga. Jika pasar bergerak lama ke satu arah, algoritme dapat membuka posisi tambahan secara bertahap melawan pergerakan dan mengubah rata-rata harga masuk kelompok.</p><p>Jika harga berbalik cukup jauh, algoritme dirancang untuk menutup kelompok dengan hasil keseluruhan positif. Modal cadangan disediakan untuk mendukung kelompok ini saat pergerakan pasar besar.</p></div></details>
-<details name="faq-trading-algorithm"><summary><span>Apa itu kompensator?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Kompensator adalah pengembangan tersendiri milik pembuat yang terintegrasi dalam <span class="protected-name">Fast Money Bot</span>. Prinsip kerja, setelan dan syarat pengaktifannya tidak diungkapkan.</p></div></details>
-<details name="faq-trading-algorithm"><summary><span>Instrumen apa yang diperdagangkan <span class="protected-name">Fast Money Bot</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Algoritme hanya memperdagangkan <span class="protected-name">EUR/USD</span>. Pasangan mata uang ini dipilih karena likuiditasnya tinggi dan karakteristik pergerakan harganya menjadi dasar algoritme.</p></div></details>
-<details name="faq-trading-algorithm"><summary><span>Mengapa posisi Buy dan Sell bisa terbuka bersamaan?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Ketiga kelompok posisi berjalan bersamaan dengan peran masing-masing. Adanya posisi beli dan jual yang terbuka pada saat yang sama merupakan bagian dari rancangan algoritme.</p></div></details>
-<details name="faq-trading-algorithm"><summary><span>Mengapa robot membiarkan posisi rugi tetap terbuka?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Beberapa posisi pelawan tren dapat merugi selama beberapa jam atau bahkan beberapa hari. Algoritme bekerja pada kerangka waktu satu menit (M1) dan berfokus pada pergerakan jangka pendek.</p><p>Durasi sebenarnya bergantung pada pasar dan bisa lebih lama. Algoritme menilai hasil gabungan kelompok, selain hasil masing-masing posisi. Posisi rugi tidak selalu menunjukkan gangguan.</p></div></details>
-<details name="faq-trading-algorithm"><summary><span>Mengapa menggunakan leverage 1:2000?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Leverage tinggi menurunkan margin yang dibutuhkan untuk membuka dan mempertahankan posisi. Pada volume transaksi yang sama, leverage tidak secara langsung memengaruhi laba atau rugi karena perubahan harga. Leverage 1:2000 membantu memakai margin lebih efisien saat beberapa kelompok posisi berjalan bersamaan.</p></div></details>
-<details name="faq-trading-algorithm"><summary><span>Kapan algoritme beroperasi?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">Fast Money Bot</span> beroperasi sepanjang pekan trading (24/5), kecuali akhir pekan dan hari libur ketika trading dibatasi atau dihentikan. Karena hanya memperdagangkan <span class="protected-name">EUR/USD</span>, hari libur Eropa dan AS dapat memengaruhi jadwal.</p><p>Frekuensi membuka dan menutup posisi bergantung pada kondisi pasar serta kriteria algoritme. Jika kondisi tidak sesuai, posisi baru mungkin tidak dibuka.</p></div></details>
-<details name="faq-trading-algorithm"><summary><span>Bisakah saya melihat setelan dan logika internal algoritme?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Prinsip umum tersedia untuk umum. Kode sumber, setelan internal, syarat membuka dan menutup posisi, serta cara kerja fungsi khusus tambahan dirahasiakan. Hasil nyata dapat Anda periksa di <span class="protected-name">MyFxBook</span> dan siaran langsung <span class="protected-name">YouTube</span>.</p></div></details>
+<details name="faq-trading-algorithm"><summary><span>Apa dasar algoritme <span class="protected-name">Fast Money Bot</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Ini al­go­r­it­me mi­l­ik pem­bu­at yang men­ja­lan­kan ti­ga ke­lom­pok po­si­si ber­sa­ma­an: peng­i­kut tren, pe­la­wan tren dan kom­pen­sa­tor. De­la­p­an fung­si khu­sus tam­ba­han men­du­kung sis­tem tra­ding. Se­mua tran­s­ak­si di­la­ku­kan se­ca­ra oto­ma­tis.</p></div></details>
+<details name="faq-trading-algorithm"><summary><span>Apa itu kelompok posisi pengikut tren?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Ini ada­lah ke­lom­pok po­si­si yang meng­i­kuti arah per­ge­rak­an pa­sar sa­at ini. Tu­ju­an uta­ma­nya mem­per­o­leh la­ba da­ri per­ge­rak­an har­ga yang ter­a­rah.</p></div></details>
+<details name="faq-trading-algorithm"><summary><span>Apa itu kelompok posisi pelawan tren?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Ke­lom­pok ini di­r­an­cang un­tuk me­man­fa­at­kan per­ge­rak­an ba­lik har­ga. Ji­ka pa­sar ber­ge­rak la­ma ke sa­tu arah, al­go­r­it­me da­pat mem­bu­ka po­si­si tam­ba­han se­ca­ra ber­ta­hap me­la­wan per­ge­rak­an dan meng­u­bah rata-rata har­ga ma­suk ke­lom­pok.</p><p>Ji­ka har­ga ber­ba­lik cu­kup ja­uh, al­go­r­it­me di­r­an­cang un­tuk me­nu­tup ke­lom­pok de­ng­an ha­sil ke­se­lu­r­uh­an po­si­tif. Mo­dal ca­dang­an di­se­di­a­kan un­tuk men­du­kung ke­lom­pok ini sa­at per­ge­rak­an pa­sar be­sar.</p></div></details>
+<details name="faq-trading-algorithm"><summary><span>Apa itu kompensator?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Kom­pen­sa­tor ada­lah pe­ngem­bang­an ter­sen­di­ri mi­l­ik pem­bu­at yang te­rin­te­gra­si da­lam <span class="protected-name">Fast Money Bot</span>. Prin­sip ker­ja, se­tel­an dan sya­rat peng­ak­tif­an­nya ti­dak di­ung­kap­kan.</p></div></details>
+<details name="faq-trading-algorithm"><summary><span>Instrumen apa yang diperdagangkan <span class="protected-name">Fast Money Bot</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Al­go­r­it­me ha­nya mem­per­da­gang­kan <span class="protected-name">EUR/USD</span>. Pa­sang­an ma­ta uang ini di­pi­lih ka­re­na li­ku­i­di­tas­nya ting­gi dan ka­rak­ter­is­tik per­ge­rak­an har­ga­nya men­ja­di da­sar al­go­r­it­me.</p></div></details>
+<details name="faq-trading-algorithm"><summary><span>Mengapa posisi Buy dan Sell bisa terbuka bersamaan?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Ke­ti­ga ke­lom­pok po­si­si ber­ja­lan ber­sa­ma­an de­ng­an pe­ran masing-masing. Ada­nya po­si­si be­li dan ju­al yang ter­bu­ka pa­da sa­at yang sa­ma me­ru­pa­kan ba­gi­an da­ri ran­cang­an al­go­r­it­me.</p></div></details>
+<details name="faq-trading-algorithm"><summary><span>Mengapa robot membiarkan posisi rugi tetap terbuka?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Be­be­ra­pa po­si­si pe­la­wan tren da­pat me­ru­gi se­la­ma be­be­ra­pa jam atau bah­kan be­be­ra­pa ha­ri. Al­go­r­it­me be­ker­ja pa­da ke­rang­ka wak­tu sa­tu me­nit (M1) dan ber­fo­kus pa­da per­ge­rak­an jang­ka pen­dek.</p><p>Du­ra­si se­be­nar­nya ber­gan­tung pa­da pa­sar dan bi­sa le­bih la­ma. Al­go­r­it­me me­ni­lai ha­sil ga­bung­an ke­lom­pok, se­la­in ha­sil masing-masing po­si­si. Po­si­si ru­gi ti­dak se­la­lu me­nun­juk­kan gang­gu­an.</p></div></details>
+<details name="faq-trading-algorithm"><summary><span>Mengapa menggunakan leverage 1:2000?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Le­vera­ge ting­gi me­nu­run­kan mar­gin yang di­bu­tuh­kan un­tuk mem­bu­ka dan mem­per­ta­han­kan po­si­si. Pa­da vo­lu­me tran­s­ak­si yang sa­ma, le­vera­ge ti­dak se­ca­ra lang­sung me­me­nga­ruhi la­ba atau ru­gi ka­re­na per­u­ba­han har­ga. Le­vera­ge 1:2000 mem­ban­tu me­ma­kai mar­gin le­bih efi­si­en sa­at be­be­ra­pa ke­lom­pok po­si­si ber­ja­lan ber­sa­ma­an.</p></div></details>
+<details name="faq-trading-algorithm"><summary><span>Kapan algoritme beroperasi?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">Fast Money Bot</span> be­r­o­pe­ra­si se­pan­jang pe­kan tra­ding (24/5), ke­cu­a­li akhir pe­kan dan ha­ri li­bur ke­ti­ka tra­ding di­ba­tasi atau di­hen­ti­kan. Ka­re­na ha­nya mem­per­da­gang­kan <span class="protected-name">EUR/USD</span>, ha­ri li­bur Ero­pa dan AS da­pat me­me­nga­ruhi jad­wal.</p><p>Fre­ku­en­si mem­bu­ka dan me­nu­tup po­si­si ber­gan­tung pa­da kon­di­si pa­sar ser­ta kri­te­ria al­go­r­it­me. Ji­ka kon­di­si ti­dak se­su­ai, po­si­si ba­ru mung­kin ti­dak di­bu­ka.</p></div></details>
+<details name="faq-trading-algorithm"><summary><span>Bisakah saya melihat setelan dan logika internal algoritme?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Prin­sip umum ter­se­dia un­tuk umum. Ko­de sum­ber, se­tel­an in­ter­nal, sya­rat mem­bu­ka dan me­nu­tup po­si­si, ser­ta ca­ra ker­ja fung­si khu­sus tam­ba­han di­r­a­ha­si­a­kan. Ha­sil nya­ta da­pat An­da pe­rik­sa di <span class="protected-name">MyFxBook</span> dan si­ar­an lang­sung <span class="protected-name">YouTube</span>.</p></div></details>
 </div>
 </details>
 <details class="faq-topic" name="faq-topics"><summary><span><span class="protected-name">Markets4you</span></span><span class="faq-arrow" aria-hidden="true">▶</span></summary>
 <div class="faq-questions">
-<details name="faq-markets4you"><summary><span>Broker <span class="protected-name">Markets4you</span>.</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">Markets4you</span>, juga dikenal sebagai Forex4you, adalah broker internasional yang menyediakan akses ke pasar keuangan dan copy trading otomatis melalui <span class="protected-name">Share4you</span>. Dalam koneksi standar <span class="protected-name">Fast Money Bot</span>, broker mengeksekusi transaksi, melayani akun trading, memproses transaksi keuangan dan mengkreditkan imbalan pembuat secara otomatis.</p></div></details>
-<details name="faq-markets4you"><summary><span>Siapa yang mengawasi <span class="protected-name">Markets4you</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>E-Global Trade &amp; Finance Group, Inc., yang beroperasi dengan merek <span class="protected-name">Markets4you</span>, memiliki izin dari Komisi Jasa Keuangan Kepulauan Virgin Britania Raya (BVI FSC). Situs resmi broker memuat informasi tentang perizinan, badan hukum dan ketentuan layanan yang berlaku.</p></div></details>
-<details name="faq-markets4you"><summary><span>Mengapa <span class="protected-name">Markets4you</span> dipilih untuk <span class="protected-name">Fast Money Bot</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Broker ini menyediakan gabungan kondisi yang dibutuhkan algoritme: akun sen, dukungan <span class="protected-name">MetaTrader 4</span>, sistem penyalinan sendiri <span class="protected-name">Share4you</span>, perhitungan otomatis imbalan pembuat dengan High-Water Mark, transfer cepat antar-akun milik sendiri, serta layanan di wilayah tempat <span class="protected-name">Fast Money Bot</span> beroperasi.</p><p>Adanya program afiliasi dan imbalan yang disediakan program tersebut tidak menentukan pemilihan broker dan bukan syarat untuk bekerja sama dengannya.</p></div></details>
-<details name="faq-markets4you"><summary><span>Apa hubungan <span class="protected-name">Fast Money Bot</span> dengan <span class="protected-name">Markets4you</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Keduanya beroperasi secara independen. <span class="protected-name">Fast Money Bot</span> adalah proyek independen pembuatnya; keberadaan dan perkembangannya tidak bergantung pada broker tertentu.</p><p><span class="protected-name">Markets4you</span> dipilih sebagai infrastruktur teknis koneksi standar karena ketentuan dan fitur tradingnya. Dana peserta tetap berada di akun masing-masing pada broker. Pembuat tidak menerima dana peserta, tidak memiliki akses ke area klien dan tidak dapat mengelola uang mereka. <span class="protected-name">Fast Money Bot</span> tidak mewakili broker dan tidak ikut mengambil keputusan broker.</p></div></details>
-<details name="faq-markets4you"><summary><span>Apa perbedaan akun sen dan akun dolar?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Pada akun sen, saldo dan hasil ditampilkan dalam sen AS, bukan dolar. Setoran <span class="protected-name" data-money-keep>US$200</span> menghasilkan saldo <span class="protected-name" data-money-keep>20.000 sen</span>.</p><p>Ukuran kontrak satu lot sen adalah seperseratus lot standar. Dengan demikian, <span class="protected-name">Fast Money Bot</span> dapat digunakan dengan setoran awal yang jauh lebih kecil.</p></div></details>
-<details name="faq-markets4you"><summary><span>Bagaimana cara menyetor dan menarik dana?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">Markets4you</span> menyediakan kartu bank, transfer bank, sistem pembayaran elektronik, mata uang kripto dan sistem pembayaran regional lain. Ketersediaan bergantung pada negara tempat tinggal. Semua metode yang dapat digunakan tercantum di area klien broker.</p></div></details>
-<details name="faq-markets4you"><summary><span>Apakah ada biaya setoran dan penarikan?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Biaya bergantung pada metode, ketentuan broker dan sistem pembayaran. Pilih metode di area klien <span class="protected-name">Markets4you</span> untuk melihat biaya, jumlah minimum dan maksimum.</p></div></details>
-<details name="faq-markets4you"><summary><span>Biaya apa saja yang dapat muncul saat trading?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Spread adalah selisih harga beli dan jual. Komisi adalah biaya kepada broker untuk mengeksekusi transaksi.</p><p>Swap adalah kredit atau debit saat suatu posisi dibawa ke hari trading berikutnya. Ketentuan broker menentukan biaya tersebut, yang diperhitungkan dalam hasil keuangan.</p></div></details>
-<details name="faq-markets4you"><summary><span>Apa itu Margin Call dan Stop Out?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Margin Call adalah batas peringatan dari broker ketika kecukupan margin posisi menurun. Stop Out adalah batas ketika broker mulai menutup paksa posisi terbuka karena margin tidak cukup.</p><p>Untuk Cent Pro, batas dasarnya <span class="protected-name" data-money-keep>50%</span> untuk Margin Call dan <span class="protected-name" data-money-keep>10%</span> untuk Stop Out. Itu adalah Margin Level, bukan drawdown akun saat ini.</p></div></details>
-<details name="faq-markets4you"><summary><span>Apa yang harus dilakukan jika dana belum masuk atau penarikan bermasalah?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Hubungi dukungan <span class="protected-name">Markets4you</span> secara langsung. Broker mengetahui status transaksi, kemungkinan penyebab keterlambatan dan persyaratan sistem pembayaran.</p><p>Jika kontak langsung belum membuahkan hasil, dalam kasus tertentu Anda dapat menghubungi operator <span class="protected-name">Fast Money Bot</span>. Kedua pihak beroperasi secara independen. Pembuat memiliki jalur tambahan untuk menghubungi perwakilan broker dan kadang dapat membantu mempercepat peninjauan. Keputusan, jangka waktu dan hasil tetap sepenuhnya wewenang broker.</p></div></details>
-<details name="faq-markets4you"><summary><span>Bagaimana cara menghubungi dukungan <span class="protected-name">Markets4you</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Dukungan tersedia setiap hari sepanjang waktu (24/7). Gunakan obrolan langsung di situs resmi broker atau email <a href="mailto:support@markets4you.com">support@markets4you.com</a>.</p></div></details>
+<details name="faq-markets4you"><summary><span>Broker <span class="protected-name">Markets4you</span>.</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">Markets4you</span>, ju­ga di­ke­nal se­ba­gai Forex4you, ada­lah bro­ker in­ter­na­si­o­nal yang me­nye­di­a­kan ak­ses ke pa­sar ke­u­ang­an dan copy tra­ding oto­ma­tis me­la­lui <span class="protected-name">Share4you</span>. Da­lam ko­nek­si stan­dar <span class="protected-name">Fast Money Bot</span>, bro­ker me­ngek­se­ku­si tran­s­ak­si, me­la­yani akun tra­ding, mem­pro­ses tran­s­ak­si ke­u­ang­an dan meng­kre­dit­kan im­bal­an pem­bu­at se­ca­ra oto­ma­tis.</p></div></details>
+<details name="faq-markets4you"><summary><span>Siapa yang mengawasi <span class="protected-name">Markets4you</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>E-Global Tra­de &amp; Fi­nan­ce Gro­up, Inc., yang be­r­o­pe­ra­si de­ng­an me­rek <span class="protected-name">Markets4you</span>, me­mi­l­iki izin da­ri Ko­mi­si Ja­sa Ke­u­ang­an Ke­pu­lau­an Vir­gin Bri­ta­nia Ra­ya (BVI FSC). Si­tus res­mi bro­ker me­mu­at in­for­ma­si ten­tang per­i­zin­an, ba­dan hu­kum dan ke­ten­tu­an la­yan­an yang ber­la­ku.</p></div></details>
+<details name="faq-markets4you"><summary><span>Mengapa <span class="protected-name">Markets4you</span> dipilih untuk <span class="protected-name">Fast Money Bot</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Bro­ker ini me­nye­di­a­kan ga­bung­an kon­di­si yang di­bu­tuh­kan al­go­r­it­me: akun sen, du­kung­an <span class="protected-name">MetaTrader 4</span>, sis­tem pe­nya­li­nan sen­di­ri <span class="protected-name">Share4you</span>, per­hi­tung­an oto­ma­tis im­bal­an pem­bu­at de­ng­an High-Water Mark, tran­s­fer ce­pat antar-akun mi­l­ik sen­di­ri, ser­ta la­yan­an di wi­la­yah tem­pat <span class="protected-name">Fast Money Bot</span> be­r­o­pe­ra­si.</p><p>Ada­nya pro­gram afi­li­a­si dan im­bal­an yang di­se­di­a­kan pro­gram ter­se­but ti­dak me­nen­tu­kan pe­mi­l­ih­an bro­ker dan bu­kan sya­rat un­tuk be­ker­ja sa­ma de­ng­an­nya.</p></div></details>
+<details name="faq-markets4you"><summary><span>Apa hubungan <span class="protected-name">Fast Money Bot</span> dengan <span class="protected-name">Markets4you</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Ke­du­a­nya be­r­o­pe­ra­si se­ca­ra in­de­pen­den. <span class="protected-name">Fast Money Bot</span> ada­lah pro­yek in­de­pen­den pem­bu­at­nya; ke­ber­a­da­an dan per­kem­bang­an­nya ti­dak ber­gan­tung pa­da bro­ker ter­ten­tu.</p><p><span class="protected-name">Markets4you</span> di­pi­lih se­ba­gai in­fra­struk­tur tek­nis ko­nek­si stan­dar ka­re­na ke­ten­tu­an dan fi­tur tra­ding­nya. Da­na pe­ser­ta te­tap ber­a­da di akun masing-masing pa­da bro­ker. Pem­bu­at ti­dak me­ne­ri­ma da­na pe­ser­ta, ti­dak me­mi­l­iki ak­ses ke area kli­en dan ti­dak da­pat me­nge­lo­la uang me­re­ka. <span class="protected-name">Fast Money Bot</span> ti­dak me­wa­kili bro­ker dan ti­dak ikut meng­am­bil ke­pu­tus­an bro­ker.</p></div></details>
+<details name="faq-markets4you"><summary><span>Apa perbedaan akun sen dan akun dolar?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Pa­da akun sen, sal­do dan ha­sil di­tam­pil­kan da­lam sen AS, bu­kan do­lar. Se­tor­an <span class="protected-name" data-money-keep>US$200</span> meng­ha­sil­kan sal­do <span class="protected-name" data-money-keep>20.000 sen</span>.</p><p>Ukur­an kon­trak sa­tu lot sen ada­lah se­per­se­ra­tus lot stan­dar. De­ng­an de­mi­ki­an, <span class="protected-name">Fast Money Bot</span> da­pat di­gu­na­kan de­ng­an se­tor­an awal yang ja­uh le­bih ke­cil.</p></div></details>
+<details name="faq-markets4you"><summary><span>Bagaimana cara menyetor dan menarik dana?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">Markets4you</span> me­nye­di­a­kan kar­tu bank, tran­s­fer bank, sis­tem pem­ba­yar­an elek­tro­nik, ma­ta uang krip­to dan sis­tem pem­ba­yar­an re­gi­o­nal la­in. Ke­ter­se­di­a­an ber­gan­tung pa­da ne­ga­ra tem­pat ting­gal. Se­mua me­to­de yang da­pat di­gu­na­kan ter­can­tum di area kli­en bro­ker.</p></div></details>
+<details name="faq-markets4you"><summary><span>Apakah ada biaya setoran dan penarikan?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Bi­a­ya ber­gan­tung pa­da me­to­de, ke­ten­tu­an bro­ker dan sis­tem pem­ba­yar­an. Pi­lih me­to­de di area kli­en <span class="protected-name">Markets4you</span> un­tuk me­li­hat bi­a­ya, jum­lah mi­ni­mum dan mak­si­mum.</p></div></details>
+<details name="faq-markets4you"><summary><span>Biaya apa saja yang dapat muncul saat trading?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Sp­re­ad ada­lah se­li­sih har­ga be­li dan ju­al. Ko­mi­si ada­lah bi­a­ya ke­pa­da bro­ker un­tuk me­ngek­se­ku­si tran­s­ak­si.</p><p>Swap ada­lah kre­dit atau de­bit sa­at su­a­tu po­si­si di­ba­wa ke ha­ri tra­ding ber­i­kut­nya. Ke­ten­tu­an bro­ker me­nen­tu­kan bi­a­ya ter­se­but, yang di­per­hi­tung­kan da­lam ha­sil ke­u­ang­an.</p></div></details>
+<details name="faq-markets4you"><summary><span>Apa itu Margin Call dan Stop Out?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Mar­gin Call ada­lah ba­tas per­i­ng­at­an da­ri bro­ker ke­ti­ka ke­cu­kup­an mar­gin po­si­si me­nu­run. Stop Out ada­lah ba­tas ke­ti­ka bro­ker mu­lai me­nu­tup pak­sa po­si­si ter­bu­ka ka­re­na mar­gin ti­dak cu­kup.</p><p>Un­tuk Cent Pro, ba­tas da­sar­nya <span class="protected-name" data-money-keep>50%</span> un­tuk Mar­gin Call dan <span class="protected-name" data-money-keep>10%</span> un­tuk Stop Out. Itu ada­lah Mar­gin Le­vel, bu­kan draw­down akun sa­at ini.</p></div></details>
+<details name="faq-markets4you"><summary><span>Apa yang harus dilakukan jika dana belum masuk atau penarikan bermasalah?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Hu­bungi du­kung­an <span class="protected-name">Markets4you</span> se­ca­ra lang­sung. Bro­ker me­nge­ta­hui sta­tus tran­s­ak­si, ke­mung­kin­an pe­nye­bab ke­ter­lam­bat­an dan per­sya­rat­an sis­tem pem­ba­yar­an.</p><p>Ji­ka kon­tak lang­sung be­lum mem­bu­ah­kan ha­sil, da­lam ka­sus ter­ten­tu An­da da­pat meng­hu­bungi ope­ra­tor <span class="protected-name">Fast Money Bot</span>. Ke­dua pi­hak be­r­o­pe­ra­si se­ca­ra in­de­pen­den. Pem­bu­at me­mi­l­iki ja­lur tam­ba­han un­tuk meng­hu­bungi per­wa­kil­an bro­ker dan ka­dang da­pat mem­ban­tu mem­per­ce­pat pe­nin­jau­an. Ke­pu­tus­an, jang­ka wak­tu dan ha­sil te­tap se­pe­nuh­nya we­we­nang bro­ker.</p></div></details>
+<details name="faq-markets4you"><summary><span>Bagaimana cara menghubungi dukungan <span class="protected-name">Markets4you</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Du­kung­an ter­se­dia se­ti­ap ha­ri se­pan­jang wak­tu (24/7). Gu­na­kan ob­ro­lan lang­sung di si­tus res­mi bro­ker atau email <a href="mailto:support@markets4you.com">support@markets4you.com</a>.</p></div></details>
 </div>
 </details>
 <details class="faq-topic" name="faq-topics"><summary><span><span class="protected-name">MetaTrader 4</span></span><span class="faq-arrow" aria-hidden="true">▶</span></summary>
 <div class="faq-questions">
-<details name="faq-metatrader4"><summary><span>Apa itu <span class="protected-name">MetaTrader 4</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">MetaTrader 4</span> (<span class="protected-name">MT4</span>) adalah platform untuk melakukan trading dan memantau akun.</p><p>Klien <span class="protected-name">FMB</span> disarankan masuk dengan kata sandi investor. Kata sandi ini mencegah posisi dibuka atau ditutup secara tidak sengaja dan memungkinkan pemantauan yang aman, bahkan tanpa pengalaman.</p></div></details>
-<details name="faq-metatrader4"><summary><span>Apakah <span class="protected-name">MetaTrader 4</span> wajib dipasang?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Tidak. Broker menyalin transaksi secara otomatis, terlepas dari apakah <span class="protected-name">MetaTrader 4</span> terpasang di perangkat Anda.</p><p>Memasang terminal disarankan agar Anda dapat memantau akun tepat waktu, terutama saat drawdown besar.</p></div></details>
-<details name="faq-metatrader4"><summary><span><span class="protected-name">MetaTrader 4</span> bisa dipasang di perangkat apa saja?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">MT4</span> tersedia untuk komputer Windows dan macOS serta ponsel dan tablet Android dan iOS.</p><p>Unduh dari situs resmi <span class="protected-name">MetaTrader 4</span>, situs <span class="protected-name">Markets4you</span>, atau toko aplikasi yang sesuai.</p></div></details>
-<details name="faq-metatrader4"><summary><span>Bagaimana menghubungkan akun saya ke <span class="protected-name">MetaTrader 4</span> di Windows?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Siapkan data berikut:</p><ul><li>Nomor akun trading (Login).</li><li>Nama server trading (Server).</li><li>Kata sandi investor (Investor Password).</li></ul><p>Data ada di area klien broker atau di email saat akun dibuat.</p><p><strong>Langkah menghubungkan akun:</strong></p><ol><li>Unduh dan pasang <span class="protected-name">MetaTrader 4</span>.</li><li>Buka terminal.</li><li>Di menu atas, pilih “File” → “Masuk ke akun trading”.</li><li>Masukkan nomor akun di “Login”.</li><li>Masukkan kata sandi investor di “Kata sandi”.</li><li>Pilih atau masukkan nama server dari broker di “Server”.</li><li>Klik “Masuk”.</li></ol><p>Jika server tidak muncul, buka “File” → “Buka akun”, cari server broker, lalu pilih untuk masuk ke akun yang sudah ada.</p><p>Setelah tersambung, tab “Trading” menampilkan status akun dan posisi terbuka, jika ada.</p><p>Nama menu dapat sedikit berbeda menurut versi aplikasi dan bahasa antarmuka.</p></div></details>
-<details name="faq-metatrader4"><summary><span>Bagaimana menghubungkan akun saya ke <span class="protected-name">MetaTrader 4</span> di Android?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Siapkan data berikut:</p><ul><li>Nomor akun trading (Login).</li><li>Nama server trading (Server).</li><li>Kata sandi investor (Investor Password).</li></ul><p>Data ada di area klien broker atau di email saat akun dibuat.</p><p><strong>Langkah menghubungkan akun:</strong></p><ol><li>Pasang <span class="protected-name">MetaTrader 4</span> dari MetaQuotes.</li><li>Buka aplikasi.</li><li>Buka menu samping di kiri atas.</li><li>Pilih “Kelola akun”.</li><li>Ketuk “+”.</li><li>Pilih “Masuk ke akun yang sudah ada”.</li><li>Cari <span class="protected-name">Markets4you</span> atau nama server yang tepat.</li><li>Pilih server yang sesuai.</li><li>Masukkan nomor akun dan kata sandi investor.</li><li>Ketuk “Masuk”.</li><li>Buka tab “Trading” untuk memantau akun.</li></ol><p>Nama menu dapat sedikit berbeda menurut versi aplikasi dan bahasa antarmuka.</p></div></details>
-<details name="faq-metatrader4"><summary><span>Bagaimana menghubungkan akun saya ke <span class="protected-name">MetaTrader 4</span> di iOS?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Siapkan data berikut:</p><ul><li>Nomor akun trading (Login).</li><li>Nama server trading (Server).</li><li>Kata sandi investor (Investor Password).</li></ul><p>Data ada di area klien broker atau di email saat akun dibuat.</p><p><strong>Langkah menghubungkan akun:</strong></p><ol><li>Pasang <span class="protected-name">MetaTrader 4</span> dari MetaQuotes melalui App Store.</li><li>Buka aplikasi.</li><li>Buka “Pengaturan”.</li><li>Pilih “Akun baru”.</li><li>Pilih “Masuk ke akun yang sudah ada”.</li><li>Cari <span class="protected-name">Markets4you</span> atau nama server yang tepat.</li><li>Pilih server yang sesuai.</li><li>Masukkan nomor akun dan kata sandi investor.</li><li>Ketuk “Masuk”.</li><li>Buka tab “Trading” untuk memantau akun.</li></ol><p>Nama menu dapat sedikit berbeda menurut versi aplikasi dan bahasa antarmuka.</p></div></details>
-<details name="faq-metatrader4"><summary><span>Apa perbedaan kata sandi investor dan kata sandi trading utama?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Kata sandi utama memberi akses untuk trading. Kata sandi investor hanya memberi akses baca.</p><p>Anda dapat melihat posisi terbuka, riwayat trading, dan kondisi keuangan akun, tetapi tidak bisa membuka, mengubah, atau menutup posisi sendiri.</p></div></details>
-<details name="faq-metatrader4"><summary><span>Indikator akun apa yang ditampilkan <span class="protected-name">MetaTrader 4</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Indikator utama:</p><ul><li>Balance — saldo akun trading.</li><li>Equity — dana saat ini dengan memperhitungkan hasil posisi terbuka.</li><li>Margin — jaminan untuk posisi terbuka.</li><li>Free Margin — margin yang masih tersedia.</li><li>Margin Level — tingkat margin dalam persentase.</li></ul><p>Terminal juga menampilkan posisi terbuka dan tertutup, volumenya, harga buka dan tutup, biaya serta hasil keuangan.</p></div></details>
-<details name="faq-metatrader4"><summary><span>Bagaimana menentukan drawdown akun saat ini di <span class="protected-name">MetaTrader 4</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Bandingkan Balance dan Equity. Contoh:</p><ul><li>Balance — <span class="protected-name" data-money-keep>100.000 sen</span> (<span class="protected-name" data-money-keep>US$1.000</span>).</li><li>Equity — <span class="protected-name" data-money-keep>50.000 sen</span> (<span class="protected-name" data-money-keep>US$500</span>).</li><li>Drawdown saat ini — <span class="protected-name" data-money-keep>50%</span>.</li></ul><p>Saat drawdown mencapai <span class="protected-name" data-money-keep>50%</span>, pembuat proyek menyarankan memakai semua modal cadangan yang telah disiapkan. Drawdown akun dan Margin Level adalah indikator berbeda.</p></div></details>
-<details name="faq-metatrader4"><summary><span>Mengapa saldo dan laba ditampilkan dalam dolar di <span class="protected-name">MetaTrader 4</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Koneksi standar <span class="protected-name">Fast Money Bot</span> memakai akun sen Cent Pro. <span class="protected-name">MT4</span> tidak memiliki mode tampilan standar terpisah untuk akun sen. Label USD atau simbol dolar mungkin muncul meskipun akun dihitung dalam sen AS.</p><p>Setelah menyetor <span class="protected-name" data-money-keep>US$200</span>, saldo tampil sebagai 20.000. Walaupun berlabel USD, artinya <span class="protected-name" data-money-keep>20.000 sen</span> atau <span class="protected-name" data-money-keep>US$200</span>. Hal yang sama berlaku untuk laba, rugi, dan angka moneter lainnya:</p><ul><li><span class="protected-name" data-money-keep>1.000 sen</span> = <span class="protected-name" data-money-keep>US$10</span>.</li><li><span class="protected-name" data-money-keep>20.000 sen</span> = <span class="protected-name" data-money-keep>US$200</span>.</li><li><span class="protected-name" data-money-keep>100.000 sen</span> = <span class="protected-name" data-money-keep>US$1.000</span>.</li></ul><p>Bagi nilai yang tampil dengan 100 untuk mengetahui jumlah dolar. Jenis dan satuan akun ditentukan oleh broker, terlepas dari label mata uang <span class="protected-name">MT4</span>.</p></div></details>
-<details name="faq-metatrader4"><summary><span>Bisakah saya memantau beberapa akun di satu aplikasi <span class="protected-name">MetaTrader 4</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Bisa. <span class="protected-name">MT4</span> dapat menyimpan beberapa akun dan beralih di antaranya.</p><p>Beralih akun di terminal tidak menghentikan penyalinan pada akun mana pun yang terhubung.</p></div></details>
-<details name="faq-metatrader4"><summary><span>Apa yang harus dilakukan jika <span class="protected-name">MetaTrader 4</span> gagal terhubung?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Periksa:</p><ul><li>Koneksi internet.</li><li>Nomor akun trading.</li><li>Kata sandi.</li><li>Apakah server yang dipilih cocok dengan data akun.</li></ul><p>Jika masalah berlanjut, hubungi dukungan <span class="protected-name">Markets4you</span>.</p></div></details>
+<details name="faq-metatrader4"><summary><span>Apa itu <span class="protected-name">MetaTrader 4</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">MetaTrader 4</span> (<span class="protected-name">MT4</span>) ada­lah plat­form un­tuk me­la­ku­kan tra­ding dan me­man­tau akun.</p><p>Kli­en <span class="protected-name">FMB</span> di­sa­ran­kan ma­suk de­ng­an ka­ta san­di in­ves­tor. Ka­ta san­di ini men­ce­gah po­si­si di­bu­ka atau di­tu­tup se­ca­ra ti­dak se­nga­ja dan me­mung­kin­kan pe­man­tau­an yang aman, bah­kan tan­pa peng­a­lam­an.</p></div></details>
+<details name="faq-metatrader4"><summary><span>Apakah <span class="protected-name">MetaTrader 4</span> wajib dipasang?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Ti­dak. Bro­ker me­nya­lin tran­s­ak­si se­ca­ra oto­ma­tis, ter­le­pas da­ri apa­kah <span class="protected-name">MetaTrader 4</span> ter­pa­sang di pe­rang­kat An­da.</p><p>Me­ma­sang ter­mi­nal di­sa­ran­kan agar An­da da­pat me­man­tau akun te­pat wak­tu, ter­u­ta­ma sa­at draw­down be­sar.</p></div></details>
+<details name="faq-metatrader4"><summary><span><span class="protected-name">MetaTrader 4</span> bisa dipasang di perangkat apa saja?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">MT4</span> ter­se­dia un­tuk kom­pu­ter Win­dows dan ma­cOS ser­ta pon­sel dan tab­let An­d­ro­id dan iOS.</p><p>Un­duh da­ri si­tus res­mi <span class="protected-name">MetaTrader 4</span>, si­tus <span class="protected-name">Markets4you</span>, atau to­ko ap­li­ka­si yang se­su­ai.</p></div></details>
+<details name="faq-metatrader4"><summary><span>Bagaimana menghubungkan akun saya ke <span class="protected-name">MetaTrader 4</span> di Windows?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Si­ap­kan da­ta ber­i­kut:</p><ul><li>No­mor akun tra­ding (Lo­gin).</li><li>Na­ma se­r­ver tra­ding (Se­r­ver).</li><li>Ka­ta san­di in­ves­tor (In­ves­tor Pas­s­word).</li></ul><p>Da­ta ada di area kli­en bro­ker atau di email sa­at akun di­bu­at.</p><p><strong>Lang­kah meng­hu­bung­kan akun:</strong></p><ol><li>Un­duh dan pa­sang <span class="protected-name">MetaTrader 4</span>.</li><li>Bu­ka ter­mi­nal.</li><li>Di me­nu atas, pi­lih “Fi­le” → “Ma­suk ke akun tra­ding”.</li><li>Ma­suk­kan no­mor akun di “Lo­gin”.</li><li>Ma­suk­kan ka­ta san­di in­ves­tor di “Ka­ta san­di”.</li><li>Pi­lih atau ma­suk­kan na­ma se­r­ver da­ri bro­ker di “Se­r­ver”.</li><li>Klik “Ma­suk”.</li></ol><p>Ji­ka se­r­ver ti­dak mun­cul, bu­ka “Fi­le” → “Bu­ka akun”, ca­ri se­r­ver bro­ker, la­lu pi­lih un­tuk ma­suk ke akun yang su­dah ada.</p><p>Se­te­lah ter­sam­bung, tab “Tra­ding” me­nam­pil­kan sta­tus akun dan po­si­si ter­bu­ka, ji­ka ada.</p><p>Na­ma me­nu da­pat se­di­kit ber­be­da me­nu­rut ver­si ap­li­ka­si dan ba­ha­sa an­tar­mu­ka.</p></div></details>
+<details name="faq-metatrader4"><summary><span>Bagaimana menghubungkan akun saya ke <span class="protected-name">MetaTrader 4</span> di Android?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Si­ap­kan da­ta ber­i­kut:</p><ul><li>No­mor akun tra­ding (Lo­gin).</li><li>Na­ma se­r­ver tra­ding (Se­r­ver).</li><li>Ka­ta san­di in­ves­tor (In­ves­tor Pas­s­word).</li></ul><p>Da­ta ada di area kli­en bro­ker atau di email sa­at akun di­bu­at.</p><p><strong>Lang­kah meng­hu­bung­kan akun:</strong></p><ol><li>Pa­sang <span class="protected-name">MetaTrader 4</span> da­ri Me­ta­Qu­o­tes.</li><li>Bu­ka ap­li­ka­si.</li><li>Bu­ka me­nu sam­ping di ki­ri atas.</li><li>Pi­lih “Ke­lo­la akun”.</li><li>Ke­tuk “+”.</li><li>Pi­lih “Ma­suk ke akun yang su­dah ada”.</li><li>Ca­ri <span class="protected-name">Markets4you</span> atau na­ma se­r­ver yang te­pat.</li><li>Pi­lih se­r­ver yang se­su­ai.</li><li>Ma­suk­kan no­mor akun dan ka­ta san­di in­ves­tor.</li><li>Ke­tuk “Ma­suk”.</li><li>Bu­ka tab “Tra­ding” un­tuk me­man­tau akun.</li></ol><p>Na­ma me­nu da­pat se­di­kit ber­be­da me­nu­rut ver­si ap­li­ka­si dan ba­ha­sa an­tar­mu­ka.</p></div></details>
+<details name="faq-metatrader4"><summary><span>Bagaimana menghubungkan akun saya ke <span class="protected-name">MetaTrader 4</span> di iOS?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Si­ap­kan da­ta ber­i­kut:</p><ul><li>No­mor akun tra­ding (Lo­gin).</li><li>Na­ma se­r­ver tra­ding (Se­r­ver).</li><li>Ka­ta san­di in­ves­tor (In­ves­tor Pas­s­word).</li></ul><p>Da­ta ada di area kli­en bro­ker atau di email sa­at akun di­bu­at.</p><p><strong>Lang­kah meng­hu­bung­kan akun:</strong></p><ol><li>Pa­sang <span class="protected-name">MetaTrader 4</span> da­ri Me­ta­Qu­o­tes me­la­lui App Sto­re.</li><li>Bu­ka ap­li­ka­si.</li><li>Bu­ka “Peng­a­tur­an”.</li><li>Pi­lih “Akun ba­ru”.</li><li>Pi­lih “Ma­suk ke akun yang su­dah ada”.</li><li>Ca­ri <span class="protected-name">Markets4you</span> atau na­ma se­r­ver yang te­pat.</li><li>Pi­lih se­r­ver yang se­su­ai.</li><li>Ma­suk­kan no­mor akun dan ka­ta san­di in­ves­tor.</li><li>Ke­tuk “Ma­suk”.</li><li>Bu­ka tab “Tra­ding” un­tuk me­man­tau akun.</li></ol><p>Na­ma me­nu da­pat se­di­kit ber­be­da me­nu­rut ver­si ap­li­ka­si dan ba­ha­sa an­tar­mu­ka.</p></div></details>
+<details name="faq-metatrader4"><summary><span>Apa perbedaan kata sandi investor dan kata sandi trading utama?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Ka­ta san­di uta­ma mem­be­ri ak­ses un­tuk tra­ding. Ka­ta san­di in­ves­tor ha­nya mem­be­ri ak­ses ba­ca.</p><p>An­da da­pat me­li­hat po­si­si ter­bu­ka, ri­wa­yat tra­ding, dan kon­di­si ke­u­ang­an akun, te­ta­pi ti­dak bi­sa mem­bu­ka, meng­u­bah, atau me­nu­tup po­si­si sen­di­ri.</p></div></details>
+<details name="faq-metatrader4"><summary><span>Indikator akun apa yang ditampilkan <span class="protected-name">MetaTrader 4</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>In­di­ka­tor uta­ma:</p><ul><li>Ba­lan­ce — sal­do akun tra­ding.</li><li>Equ­ity — da­na sa­at ini de­ng­an mem­per­hi­tung­kan ha­sil po­si­si ter­bu­ka.</li><li>Mar­gin — ja­min­an un­tuk po­si­si ter­bu­ka.</li><li>Free Mar­gin — mar­gin yang ma­sih ter­se­dia.</li><li>Mar­gin Le­vel — ting­kat mar­gin da­lam per­sen­tase.</li></ul><p>Ter­mi­nal ju­ga me­nam­pil­kan po­si­si ter­bu­ka dan ter­tu­tup, vo­lu­me­nya, har­ga bu­ka dan tu­tup, bi­a­ya ser­ta ha­sil ke­u­ang­an.</p></div></details>
+<details name="faq-metatrader4"><summary><span>Bagaimana menentukan drawdown akun saat ini di <span class="protected-name">MetaTrader 4</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Ban­ding­kan Ba­lan­ce dan Equ­ity. Con­toh:</p><ul><li>Ba­lan­ce — <span class="protected-name" data-money-keep>100.000 sen</span> (<span class="protected-name" data-money-keep>US$1.000</span>).</li><li>Equ­ity — <span class="protected-name" data-money-keep>50.000 sen</span> (<span class="protected-name" data-money-keep>US$500</span>).</li><li>Draw­down sa­at ini — <span class="protected-name" data-money-keep>50%</span>.</li></ul><p>Sa­at draw­down men­ca­pai <span class="protected-name" data-money-keep>50%</span>, pem­bu­at pro­yek me­nya­ran­kan me­ma­kai se­mua mo­dal ca­dang­an yang te­lah di­si­ap­kan. Draw­down akun dan Mar­gin Le­vel ada­lah in­di­ka­tor ber­be­da.</p></div></details>
+<details name="faq-metatrader4"><summary><span>Mengapa saldo dan laba ditampilkan dalam dolar di <span class="protected-name">MetaTrader 4</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Ko­nek­si stan­dar <span class="protected-name">Fast Money Bot</span> me­ma­kai akun sen Cent Pro. <span class="protected-name">MT4</span> ti­dak me­mi­l­iki mo­de tam­pil­an stan­dar ter­pi­sah un­tuk akun sen. La­bel USD atau sim­bol do­lar mung­kin mun­cul mes­ki­pun akun di­hi­tung da­lam sen AS.</p><p>Se­te­lah me­nye­tor <span class="protected-name" data-money-keep>US$200</span>, sal­do tam­pil se­ba­gai 20.000. Wa­lau­pun ber­la­bel USD, ar­ti­nya <span class="protected-name" data-money-keep>20.000 sen</span> atau <span class="protected-name" data-money-keep>US$200</span>. Hal yang sa­ma ber­la­ku un­tuk la­ba, ru­gi, dan ang­ka mo­ne­ter la­in­nya:</p><ul><li><span class="protected-name" data-money-keep>1.000 sen</span> = <span class="protected-name" data-money-keep>US$10</span>.</li><li><span class="protected-name" data-money-keep>20.000 sen</span> = <span class="protected-name" data-money-keep>US$200</span>.</li><li><span class="protected-name" data-money-keep>100.000 sen</span> = <span class="protected-name" data-money-keep>US$1.000</span>.</li></ul><p>Ba­gi ni­lai yang tam­pil de­ng­an 100 un­tuk me­nge­ta­hui jum­lah do­lar. Je­nis dan sa­tu­an akun di­ten­tu­kan oleh bro­ker, ter­le­pas da­ri la­bel ma­ta uang <span class="protected-name">MT4</span>.</p></div></details>
+<details name="faq-metatrader4"><summary><span>Bisakah saya memantau beberapa akun di satu aplikasi <span class="protected-name">MetaTrader 4</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Bi­sa. <span class="protected-name">MT4</span> da­pat me­nyim­pan be­be­ra­pa akun dan ber­a­lih di an­ta­ra­nya.</p><p>Ber­a­lih akun di ter­mi­nal ti­dak meng­hen­ti­kan pe­nya­li­nan pa­da akun ma­na pun yang ter­hu­bung.</p></div></details>
+<details name="faq-metatrader4"><summary><span>Apa yang harus dilakukan jika <span class="protected-name">MetaTrader 4</span> gagal terhubung?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Pe­rik­sa:</p><ul><li>Ko­nek­si in­ter­net.</li><li>No­mor akun tra­ding.</li><li>Ka­ta san­di.</li><li>Apa­kah se­r­ver yang di­pi­lih co­cok de­ng­an da­ta akun.</li></ul><p>Ji­ka ma­sa­lah ber­lan­jut, hu­bungi du­kung­an <span class="protected-name">Markets4you</span>.</p></div></details>
 </div>
 </details>
 <details class="faq-topic" name="faq-topics"><summary><span><span class="protected-name">MyFxBook</span></span><span class="faq-arrow" aria-hidden="true">▶</span></summary>
 <div class="faq-questions">
-<details name="faq-myfxbook"><summary><span>Apa itu <span class="protected-name">MyFxBook</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">MyFxBook</span> adalah layanan independen untuk memantau dan menganalisis hasil trading. Layanan ini menunjukkan statistik, riwayat, imbal hasil, drawdown, dan indikator kinerja lain.</p><p><span class="protected-name">Fast Money Bot</span> menggunakannya untuk menampilkan hasil algoritme kepada publik.</p></div></details>
-<details name="faq-myfxbook"><summary><span>Indikator keuangan apa yang ada di <span class="protected-name">MyFxBook</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><ul><li><strong>Balance (saldo)</strong> — dana akun setelah memperhitungkan transaksi tertutup, setoran, dan penarikan, tanpa hasil posisi terbuka.</li><li><strong>Equity (ekuitas)</strong> — modal saat ini termasuk laba atau rugi posisi terbuka.</li><li><strong>Highest (saldo tertinggi)</strong> — saldo tertinggi yang tercatat.</li><li><strong>Profit (laba)</strong> — hasil keuangan dalam periode yang ditinjau.</li><li><strong>Deposits (setoran)</strong> — jumlah total dana masuk.</li><li><strong>Withdrawals (penarikan)</strong> — jumlah total dana ditarik.</li></ul></div></details>
-<details name="faq-myfxbook"><summary><span>Apa perbedaan Gain dan Absolute Gain?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Gain mengukur imbal hasil dengan memperhitungkan waktu setoran dan penarikan. Absolute Gain membandingkan laba trading dengan modal bersih yang disetor, tanpa memperhitungkan waktu arus dana.</p><p>Setoran dan penarikan selama trading dapat membuat keduanya berbeda.</p></div></details>
-<details name="faq-myfxbook"><summary><span>Apa arti Daily dan Monthly?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Ini adalah imbal hasil rata-rata ekuivalen harian dan bulanan pada periode tersebut dengan memperhitungkan penggandaan hasil.</p><p>Keduanya didasarkan pada hasil aktual masa lalu dan bukan berarti laba sama setiap hari atau bulan.</p></div></details>
-<details name="faq-myfxbook"><summary><span>Apa arti Drawdown dan bagaimana menilainya?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Drawdown adalah penurunan modal atau tingkat imbal hasil dari puncak sebelumnya. Statistik utama <span class="protected-name">MyFxBook</span> menampilkan drawdown terbesar yang tercatat.</p><p>Tinjau kedalaman, durasi, dan kecepatan pemulihan. Dua sistem bisa sama-sama mencatat drawdown maksimum <span class="protected-name" data-money-keep>70%</span>; satu pulih dalam 10 hari dan satu lagi mungkin belum pulih setelah beberapa bulan. Dinamikanya sangat berbeda.</p><p>Pemulihan cepat bisa menunjukkan kemampuan beradaptasi dengan pasar. Lihat grafik <span class="protected-name">MyFxBook</span>. Maksimum historis tidak membatasi drawdown yang mungkin terjadi.</p></div></details>
-<details name="faq-myfxbook"><summary><span>Mengapa Drawdown <span class="protected-name">MyFxBook</span> berbeda dari drawdown akun saya saat ini?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">MyFxBook</span> menampilkan riwayat drawdown akun robot. Drawdown akun Anda dihitung dari Balance dan Equity akun Anda. Pengali penyalinan, waktu mulai, dan kondisi lain juga dapat membuat hasil berbeda.</p><p>Gunakan drawdown akun Anda sendiri untuk menentukan kapan memakai modal cadangan.</p></div></details>
-<details name="faq-myfxbook"><summary><span>Apa arti Track Record Verified dan Trading Privileges Verified?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Track Record Verified memastikan riwayat yang diterima layanan cocok dengan data akun broker. Trading Privileges Verified memastikan pemilik profil pemantauan mengendalikan akun terkait.</p><p>Kedua tanda diberikan sesuai prosedur verifikasi <span class="protected-name">MyFxBook</span>.</p></div></details>
-<details name="faq-myfxbook"><summary><span>Mengapa data <span class="protected-name">MyFxBook</span> kadang berbeda dari siaran <span class="protected-name">YouTube</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">YouTube</span> menampilkan terminal <span class="protected-name">MetaTrader 4</span> secara langsung. <span class="protected-name">MyFxBook</span> menyinkronkan akun secara berkala, sehingga pembaruan bisa tertunda.</p><p>Gunakan siaran untuk memantau transaksi terkini dan <span class="protected-name">MyFxBook</span> untuk riwayat serta analisis statistik.</p></div></details>
+<details name="faq-myfxbook"><summary><span>Apa itu <span class="protected-name">MyFxBook</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">MyFxBook</span> ada­lah la­yan­an in­de­pen­den un­tuk me­man­tau dan meng­a­na­li­sis ha­sil tra­ding. La­yan­an ini me­nun­juk­kan sta­tis­tik, ri­wa­yat, im­bal ha­sil, draw­down, dan in­di­ka­tor ki­ner­ja la­in.</p><p><span class="protected-name">Fast Money Bot</span> meng­gu­na­kan­nya un­tuk me­nam­pil­kan ha­sil al­go­r­it­me ke­pa­da pub­lik.</p></div></details>
+<details name="faq-myfxbook"><summary><span>Indikator keuangan apa yang ada di <span class="protected-name">MyFxBook</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><ul><li><strong>Ba­lan­ce (sal­do)</strong> — da­na akun se­te­lah mem­per­hi­tung­kan tran­s­ak­si ter­tu­tup, se­tor­an, dan pe­na­ri­kan, tan­pa ha­sil po­si­si ter­bu­ka.</li><li><strong>Equ­ity (eku­i­tas)</strong> — mo­dal sa­at ini ter­ma­suk la­ba atau ru­gi po­si­si ter­bu­ka.</li><li><strong>Highest (sal­do ter­ting­gi)</strong> — sal­do ter­ting­gi yang ter­ca­tat.</li><li><strong>Pro­fit (la­ba)</strong> — ha­sil ke­u­ang­an da­lam pe­ri­o­de yang di­tin­jau.</li><li><strong>De­po­sits (se­tor­an)</strong> — jum­lah to­tal da­na ma­suk.</li><li><strong>Wit­h­d­ra­wals (pe­na­ri­kan)</strong> — jum­lah to­tal da­na di­ta­rik.</li></ul></div></details>
+<details name="faq-myfxbook"><summary><span>Apa perbedaan Gain dan Absolute Gain?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Gain meng­u­kur im­bal ha­sil de­ng­an mem­per­hi­tung­kan wak­tu se­tor­an dan pe­na­ri­kan. Ab­so­lu­te Gain mem­ban­ding­kan la­ba tra­ding de­ng­an mo­dal ber­sih yang di­se­tor, tan­pa mem­per­hi­tung­kan wak­tu arus da­na.</p><p>Se­tor­an dan pe­na­ri­kan se­la­ma tra­ding da­pat mem­bu­at ke­du­a­nya ber­be­da.</p></div></details>
+<details name="faq-myfxbook"><summary><span>Apa arti Daily dan Monthly?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Ini ada­lah im­bal ha­sil rata-rata eku­i­va­len ha­ri­an dan bu­lan­an pa­da pe­ri­o­de ter­se­but de­ng­an mem­per­hi­tung­kan peng­gan­da­an ha­sil.</p><p>Ke­du­a­nya di­da­sar­kan pa­da ha­sil ak­tu­al ma­sa la­lu dan bu­kan ber­ar­ti la­ba sa­ma se­ti­ap ha­ri atau bu­lan.</p></div></details>
+<details name="faq-myfxbook"><summary><span>Apa arti Drawdown dan bagaimana menilainya?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Draw­down ada­lah pe­nu­run­an mo­dal atau ting­kat im­bal ha­sil da­ri pun­cak se­be­lum­nya. Sta­tis­tik uta­ma <span class="protected-name">MyFxBook</span> me­nam­pil­kan draw­down ter­be­sar yang ter­ca­tat.</p><p>Tin­jau ke­da­lam­an, du­ra­si, dan ke­ce­pat­an pe­mu­lih­an. Dua sis­tem bi­sa sama-sama men­ca­tat draw­down mak­si­mum <span class="protected-name" data-money-keep>70%</span>; sa­tu pu­l­ih da­lam 10 ha­ri dan sa­tu la­gi mung­kin be­lum pu­l­ih se­te­lah be­be­ra­pa bu­lan. Di­na­mi­ka­nya sa­ngat ber­be­da.</p><p>Pe­mu­lih­an ce­pat bi­sa me­nun­juk­kan ke­mam­pu­an ber­a­dap­tasi de­ng­an pa­sar. Li­hat gra­fik <span class="protected-name">MyFxBook</span>. Mak­si­mum his­to­r­is ti­dak mem­ba­tasi draw­down yang mung­kin ter­ja­di.</p></div></details>
+<details name="faq-myfxbook"><summary><span>Mengapa Drawdown <span class="protected-name">MyFxBook</span> berbeda dari drawdown akun saya saat ini?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">MyFxBook</span> me­nam­pil­kan ri­wa­yat draw­down akun ro­bot. Draw­down akun An­da di­hi­tung da­ri Ba­lan­ce dan Equ­ity akun An­da. Peng­a­li pe­nya­li­nan, wak­tu mu­lai, dan kon­di­si la­in ju­ga da­pat mem­bu­at ha­sil ber­be­da.</p><p>Gu­na­kan draw­down akun An­da sen­di­ri un­tuk me­nen­tu­kan ka­p­an me­ma­kai mo­dal ca­dang­an.</p></div></details>
+<details name="faq-myfxbook"><summary><span>Apa arti Track Record Verified dan Trading Privileges Verified?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Track Re­cord Ve­ri­fi­ed me­mas­ti­kan ri­wa­yat yang di­te­ri­ma la­yan­an co­cok de­ng­an da­ta akun bro­ker. Tra­ding Pri­vi­le­ges Ve­ri­fi­ed me­mas­ti­kan pe­mi­l­ik pro­fil pe­man­tau­an me­ngen­da­li­kan akun ter­ka­it.</p><p>Ke­dua tan­da di­be­ri­kan se­su­ai pro­se­dur ve­ri­fi­ka­si <span class="protected-name">MyFxBook</span>.</p></div></details>
+<details name="faq-myfxbook"><summary><span>Mengapa data <span class="protected-name">MyFxBook</span> kadang berbeda dari siaran <span class="protected-name">YouTube</span>?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p><span class="protected-name">YouTube</span> me­nam­pil­kan ter­mi­nal <span class="protected-name">MetaTrader 4</span> se­ca­ra lang­sung. <span class="protected-name">MyFxBook</span> me­nyin­k­ron­kan akun se­ca­ra ber­ka­la, se­hing­ga pem­ba­ru­an bi­sa ter­tun­da.</p><p>Gu­na­kan si­ar­an un­tuk me­man­tau tran­s­ak­si ter­ki­ni dan <span class="protected-name">MyFxBook</span> un­tuk ri­wa­yat ser­ta ana­li­sis sta­tis­tik.</p></div></details>
 </div>
 </details>
 <details class="faq-topic" name="faq-topics"><summary><span>Perpajakan</span><span class="faq-arrow" aria-hidden="true">▶</span></summary>
 <div class="faq-questions">
-<details name="faq-taxation"><summary><span>Apakah penghasilan dari copy trading dikenai pajak?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Penghasilan dari copy trading dikenai pajak sesuai dengan hukum negara domisili pajak Anda.</p></div></details>
-<details name="faq-taxation"><summary><span>Apakah broker <span class="protected-name">Markets4you</span> otomatis memotong pajak?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Tidak. Anda sendiri yang melaporkan penghasilan dan membayar pajak.</p></div></details>
-<details name="faq-taxation"><summary><span>Apakah imbalan pengembang sebesar <span class="protected-name" data-money-keep>30%</span> termasuk pajak?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Tidak. Imbalan pengembang termasuk pengeluaran Anda.</p></div></details>
-<details name="faq-taxation"><summary><span>Bagaimana cara mengetahui jumlah pajak dan cara membayarnya?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Hubungi otoritas pajak di negara domisili pajak Anda.</p></div></details>
+<details name="faq-taxation"><summary><span>Apakah penghasilan dari copy trading dikenai pajak?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Peng­ha­sil­an da­ri copy tra­ding di­ke­nai pa­jak se­su­ai de­ng­an hu­kum ne­ga­ra do­mi­si­li pa­jak An­da.</p></div></details>
+<details name="faq-taxation"><summary><span>Apakah broker <span class="protected-name">Markets4you</span> otomatis memotong pajak?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Ti­dak. An­da sen­di­ri yang me­la­por­kan peng­ha­sil­an dan mem­ba­yar pa­jak.</p></div></details>
+<details name="faq-taxation"><summary><span>Apakah imbalan pengembang sebesar <span class="protected-name" data-money-keep>30%</span> termasuk pajak?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Ti­dak. Im­bal­an pe­ngem­bang ter­ma­suk pe­nge­lu­ar­an An­da.</p></div></details>
+<details name="faq-taxation"><summary><span>Bagaimana cara mengetahui jumlah pajak dan cara membayarnya?</span><span class="faq-arrow" aria-hidden="true">▶</span></summary><div class="answer"><p>Hu­bungi oto­r­i­tas pa­jak di ne­ga­ra do­mi­si­li pa­jak An­da.</p></div></details>
 </div>
 </details>
 </section></main>

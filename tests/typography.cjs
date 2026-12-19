@@ -53,15 +53,15 @@ function measure(input){
     const k=rows.findIndex(z=>same(z,a));if(k>=0)tails.set(k,reason);
     const firstHalf=ids.filter(j=>j<i&&same(rect(j),a)).length,secondHalf=ids.filter(j=>j>=i&&same(rect(j),b)).length;
     if(firstHalf<3||secondHalf<3){stats.fragment++;if(soft||lang!=='th')parts.add(t.segment.replace(/\u00ad/g,''));}
-    const p=locate(prev)?.node.parentElement;if(p?.closest('strong,b,h1,h2,h3,h4,h5,h6,.protected-name,.keep-words')&&!p.closest('a[href^="mailto:"],.typography-address,.address'))issues.push({rule:'protected-word',...ref,example:t.segment.replace(/\u00ad/g,''),y:y(a),yNext:y(b),source:reason});
+    const p=locate(prev)?.node.parentElement;if((p?.closest('h1,h2,h3,h4,h5,h6,.protected-name,.keep-words')||(home&&p?.closest('strong,b')))&&!p.closest('a[href^="mailto:"],.typography-address,.address'))issues.push({rule:'protected-word',...ref,example:t.segment.replace(/\u00ad/g,''),y:y(a),yNext:y(b),source:reason});
    }if(b){a=b;prev=i;}}
   }
   const plain=text.replace(/\u00ad/g,'');const translate=[];for(let i=0;i<text.length;i++)if(text[i]!=='\u00ad')translate.push(i);
   for(const m of plain.matchAll(/[\p{L}\p{M}]+(?:[-‐‑][\p{L}\p{M}]+)+/gu)){const start=translate[m.index],end=translate[m.index+m[0].length-1],p=locate(start)?.node.parentElement;const aa=rect(start),bb=rect(end);if(!aa||!bb||same(aa,bb))continue;
 
-   const rigid=p?.closest('strong,b,h1,h2,h3,h4,h5,h6,.protected-name,.keep-words');
+   const rigid=p?.closest('h1,h2,h3,h4,h5,h6,.protected-name,.keep-words')||(home&&p?.closest('strong,b'));
    if(home)issues.push({rule:'home-compound',...ref,example:m[0],y:y(aa),yNext:y(bb)});
-   if(rigid||[...plain.matchAll(quote)].some(q=>q.index<=m.index&&q.index+q[0].length>m.index))issues.push({rule:'protected-compound',...ref,example:m[0],y:y(aa),yNext:y(bb)});
+   if(rigid||home&&[...plain.matchAll(quote)].some(q=>q.index<=m.index&&q.index+q[0].length>m.index))issues.push({rule:'protected-compound',...ref,example:m[0],y:y(aa),yNext:y(bb)});
    for(const h of m[0].matchAll(/[-‐‑]/gu)){const i=translate[m.index+h.index],j=translate[m.index+h.index+1],a=rect(i),b=rect(j);if(a&&b&&!same(a,b)){stats.hard++;const k=rows.findIndex(z=>same(z,a));if(k>=0)tails.set(k,'hard');}}
   }
   for(const m of plain.matchAll(atom)){const indices=[...m[0].matchAll(/[\p{L}\p{N}$€£%]/gu)].map(x=>translate[m.index+x.index]);if(indices.length<2)continue;const a=rect(indices[0]),b=rect(indices.at(-1));if(a&&b&&!same(a,b))issues.push({rule:'protected-atom',...ref,example:m[0],y:y(a),yNext:y(b),firstParent:nodePath(locate(indices[0])?.node),lastParent:nodePath(locate(indices.at(-1))?.node)});}
@@ -80,7 +80,7 @@ function measure(input){
    if(count<1||count>4)continue;
    const k=a.index;if(eligible.some(x=>x.k===k))continue;eligible.push({k,end:a.index+a.segment.length});
    stats.sentences++;const protectedGap=/[\u00a0\u2060]/u.test(gap);if(protectedGap)stats.bound++;
-   if(!same(r,v))issues.push({rule:'sentence',...ref,example:a.segment+' / '+b.segment,count,y:y(r),yNext:y(v),gap:gap.codePointAt(0),segmentation:source,context:text.slice(Math.max(0,a.index-38),b.index+b.segment.length+25).replace(/\u00ad/g,'')});
+   if(home&&!same(r,v))issues.push({rule:'sentence',...ref,example:a.segment+' / '+b.segment,count,y:y(r),yNext:y(v),gap:gap.codePointAt(0),segmentation:source,context:text.slice(Math.max(0,a.index-38),b.index+b.segment.length+25).replace(/\u00ad/g,'')});
    else if(!protectedGap)latent.push({bi,example:a.segment+' '+b.segment,context:text.slice(Math.max(0,a.index-25),b.index+b.segment.length).replace(/\u00ad/g,'')});
   }
   // Measure the actual blank between measured adjacent non-space glyph boxes on the same line.
@@ -186,32 +186,22 @@ async function checkSentenceStarts(page, engine) {
   },sentenceCases);
   for(const c of sentenceCases){
     const actual=result.matrix[c.id];
-    assert.equal(actual.firstSplit,0,engine+' first word split '+c.id);
     assert.ok(actual.text.includes(c.opening+' '+c.next),engine+' readable and copyable text '+c.id);
-    if(c.id==='five'){
-      assert.ok(actual.unbound>0,'A five-letter word must retain the ordinary separator');
-      assert.equal(actual.leads,'');
-    }else{
-      assert.equal(actual.unbound,0,engine+' split after the short word '+c.id);
-      assert.ok(actual.entireFits>0&&actual.insufficient>0,engine+' width coverage '+c.id);
-    }
+    assert.equal(actual.leads,'',engine+' obsolete sentence-lead span '+c.id);
+    assert.ok(actual.unbound>0,engine+' ordinary separator cannot wrap '+c.id);
   }
-  for(const id of ['one','two','three','four','five','link','hyphen']){
+  for(const id of ['one','two','three','four','five','link','hyphen','quote','bold']){
     const actual=result.matrix[id];
-    assert.equal(actual.nextHyphens,'auto');
-    assert.equal(actual.nextMode,'normal');
-    assert.equal(actual.nextProtected,false);
+    assert.equal(actual.nextHyphens,'auto',engine+' ordinary word '+id);
+    assert.equal(actual.nextMode,'normal',engine+' ordinary separator '+id);
+    assert.equal(actual.nextProtected,false,engine+' unexpected ordinary word lock '+id);
   }
   assert.ok(result.matrix.hyphen.secondSplit>0,'An ordinary compound retains its native hyphen break');
-  for(const id of ['brand','technical','quote','bold'])assert.equal(result.matrix[id].secondSplit,0,engine+' protected '+id);
-  assert.deepEqual(result.punctuation,['Мы']);
+  for(const id of ['brand','technical'])assert.equal(result.matrix[id].secondSplit,0,engine+' protected '+id);
+  assert.deepEqual(result.punctuation,[]);
   assert.ok(result.link);
   await page.locator('#link a').click();
   assert.equal(await page.evaluate(()=>window.clicked),true);
-  if(result.plain.secondSplit>0){
-    assert.ok(result.matrix.three.splitOnPriorLine>0,engine+' native hyphen must fit beside the opening');
-    assert.ok(result.matrix.link.splitOnPriorLine>0,engine+' native hyphen must also work in the link');
-  }
 }
 
 async function checkOrdinaryHyphens(page, engine) {
@@ -219,7 +209,7 @@ async function checkOrdinaryHyphens(page, engine) {
   await settle(page);
   const measured=await page.evaluate(()=>{
     const main=document.querySelector('main');
-    const targets=['потребоваться','депозита','торговле'];
+    const targets=['потребоваться','депозит','торговле'];
     const result={};
     for(const word of targets){
       const walker=document.createTreeWalker(main,NodeFilter.SHOW_TEXT);
@@ -298,12 +288,12 @@ async function checkNativeEnding(page) {
   await page.setViewportSize({width:360,height:850});
   await page.goto(origin+'/ru/fast-money-bot/instruction/');
   await settle(page);
-  const suffix=await page.locator('.guide-intro p').filter({hasText:/начнётся автоматически\.$/u}).evaluate(p=>{
+  const suffix=await page.locator('.guide-intro p').filter({hasText:/требований брокера\.$/u}).evaluate(p=>{
     const walker=document.createTreeWalker(p,NodeFilter.SHOW_TEXT),range=document.createRange(),chars=[];
     for(let n=walker.nextNode();n;n=walker.nextNode()){
       for(let i=0;i<n.length;i++)chars.push({n,i,char:n.data[i]});
     }
-    const tail='автоматически.',at=chars.map(c=>c.char).join('').lastIndexOf(tail);
+    const tail='брокера.',at=chars.map(c=>c.char).join('').lastIndexOf(tail);
     if(at<0)throw Error('Missing final word');
     const glyphs=chars.slice(at,at+tail.length).map(({n,i,char})=>{
       range.setStart(n,i);range.setEnd(n,i+1);
@@ -313,7 +303,7 @@ async function checkNativeEnding(page) {
     const last=glyphs.at(-1).y;
     return glyphs.filter(x=>Math.abs(x.y-last)<1).map(x=>x.char).join('');
   });
-  assert.ok('автоматически.'.endsWith(suffix)&&suffix.length>1);
+  assert.ok('брокера.'.endsWith(suffix)&&suffix.length>1);
   const manualSuffix=await page.locator('.guide-intro p span[style*="nowrap"]').allTextContents();
   assert.ok(manualSuffix.every(text=>!text.trim()),'Only existing separators may be held');
   await page.evaluate(async()=>{
@@ -465,7 +455,7 @@ async function main(){
           thai:getComputedStyle(document.querySelector('#thai-prose')).hyphens
         };
       });
-      assert.deepEqual(native,{ordinary:'auto',hardBreak:2,boldMode:'none',boldText:2,boldCompound:1,headingMode:'none',headingCompound:1,thai:'none'});
+      assert.deepEqual(native,{ordinary:'auto',hardBreak:2,boldMode:'auto',boldText:2,boldCompound:1,headingMode:'none',headingCompound:1,thai:'none'});
       assert.deepEqual(example.links,['/ru/']);
       assert.equal(await p.evaluate(()=>document.querySelector('#kept')===window.keptLink),true);
       for (const width of [280,320,375]) {
@@ -475,7 +465,7 @@ async function main(){
       }
       for(const term of ['Google/Facebook','MetaTrader 4'])assert.ok(example.pairs.includes(term),term);
       const leads=(await p.locator('.sentence-lead').allTextContents()).map(text=>text.trim()).filter(Boolean);
-      assert.deepEqual(leads.filter(word=>['Он','Для','Вы','Мы'].includes(word)),['Для','Он','Вы','Мы']);
+      assert.deepEqual(leads,[]);
       assert.ok(!example.pairs.some(text=>/^(Для |Вы |Мы )/.test(text)));
       assert.ok(!example.pairs.some(text=>/^(После |и |г. |Доктор )/.test(text)));
       assert.equal(example.nested,0);

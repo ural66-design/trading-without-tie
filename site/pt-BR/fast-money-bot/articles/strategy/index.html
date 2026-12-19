@@ -7,11 +7,11 @@
 <meta name="robots" content="noindex">
 <title>Estratégia de trading do Fast Money Bot — Fast Money Bot</title>
 <link rel="icon" href="../../../../assets/tabs/fmb.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../../../src/site.css?v=static-center-1">
+<link rel="stylesheet" href="../../../../src/site.css?v=typography-clean-20261219">
 <link rel="stylesheet" href="../../../../src/fmb-articles.css?v=table-centers">
 <script type="module" src="../../../../src/fmb-timezone.js?v=article-nav-static-1"></script>
 <script type="module" src="../../../../src/fmb-articles.js?v=stable-first-paint"></script>
-<link rel="stylesheet" href="../../../../src/fmb-articles-stable.css"></head>
+<link rel="stylesheet" href="../../../../src/fmb-articles-stable.css?v=typography-clean-20261219"></head>
 <body class="guide fmb fmb-guide telegram-guide fmb-articles fmb-strategy" data-page="fmb-articles"><!-- fmb-article-mode --><script>
 if(new URLSearchParams(location.search).get('view')==='telegram'){
   document.documentElement.dataset.fmbArticleView='telegram';
@@ -29,17 +29,17 @@ if(new URLSearchParams(location.search).get('view')==='telegram'){
 
 <article>
 <h1>Estratégia de trading do <span class="protected-name">Fast Money Bot</span></h1>
-<p><span class="sentence-lead">O </span><span class="protected-name">Fast Money Bot</span> (FMB) é um sistema automatizado de negociação no mercado de câmbio.</p>
+<p>O <span class="protected-name">Fast Money Bot</span> (<span class="protected-name">FMB</span>) é um sistema automatizado de negociação no mercado de câmbio.</p>
 <h2><span class="protected-name">1</span>. Estratégia de trading</h2>
-<p><span class="sentence-lead">O </span>FMB se baseia em três cestas de operações, cada uma com sua própria lógica de negociação.</p>
+<p>O <span class="protected-name">FMB</span> se baseia em três cestas de operações, cada uma com sua própria lógica de negociação.</p>
 <h3><strong>Cesta de tendência</strong></h3>
 <p>Destina-se a operar na direção do movimento principal do preço: compras em uma tendência de alta e vendas em uma tendência de baixa.</p>
 <h3><strong>Cesta</strong><strong> de contratendência</strong></h3>
 <p>Baseia-se em uma característica importante do mercado de câmbio: as retrações.</p>
-<p><span class="sentence-lead">Uma </span>retração é um movimento temporário do preço contra a tendência principal. Grandes participantes do mercado aproveitam as retrações para montar posições. <span class="sentence-lead">O </span>fechamento de operações e a execução de ordens em sentido contrário contribuem para que elas ocorram.</p>
-<p>Mesmo em uma tendência forte, o preço se move em ondas. <span class="sentence-lead">As </span>retrações são parte inerente do mercado de câmbio. <span class="sentence-lead">Essa </span>característica fundamenta a estratégia de contratendência do FMB, que utiliza o cálculo do preço médio.</p>
+<p>Uma retração é um movimento temporário do preço contra a tendência principal. Grandes participantes do mercado aproveitam as retrações para montar posições. O fechamento de operações e a execução de ordens em sentido contrário contribuem para que elas ocorram.</p>
+<p>Mesmo em uma tendência forte, o preço se move em ondas. As retrações são parte inerente do mercado de câmbio. Essa característica fundamenta a estratégia de contratendência do <span class="protected-name">FMB</span>, que utiliza o cálculo do preço médio.</p>
 <h3><strong>Compensador</strong></h3>
-<p>Desenvolvimento exclusivo do FMB, destinado a operar em movimentos laterais, compensar a carga operacional e acelerar a recuperação do capital.</p>
+<p>Desenvolvimento exclusivo do <span class="protected-name">FMB</span>, destinado a operar em movimentos laterais, compensar a carga operacional e acelerar a recuperação do capital.</p>
 <figure class="fmb-article-figure" data-figure="strategy-1"><figcaption>Principais movimentos do mercado de câmbio</figcaption><div class="strategy-market-grid"><div><svg viewBox="-8 -8 266 176" aria-hidden="true">
       <path class="strategy-gridlines" d="M0 10h250 M0 47h250 M0 85h250 M0 123h250 M0 158h250"></path>
       <polyline class="trend" points="6,156 47,112 78,128 121,64 153,83 193,15 246,33"></polyline><polyline class="pullback" points="47,112 78,128"></polyline><polyline class="pullback" points="121,64 153,83"></polyline><polyline class="pullback" points="193,15 246,33"></polyline>
@@ -50,10 +50,10 @@ if(new URLSearchParams(location.search).get('view')==='telegram'){
       <path class="strategy-gridlines" d="M0 10h250 M0 47h250 M0 85h250 M0 123h250 M0 158h250"></path>
       <polyline class="trend" points="6,0 45,48 73,28 116,94 146,73 185,139 211,119 246,157"></polyline><polyline class="pullback" points="45,48 73,28"></polyline><polyline class="pullback" points="116,94 146,73"></polyline><polyline class="pullback" points="185,139 211,119"></polyline>
     </svg><strong data-prose-block="">Tendência de baixa</strong></div></div><ul class="fmb-figure-legend"><li><i class="trend" aria-hidden="true"></i>Tendência</li><li><i class="pullback" aria-hidden="true"></i>Retrações</li><li><i class="sideways" aria-hidden="true"></i>Movimento lateral</li></ul><p class="fmb-figure-note">Representação esquemática do movimento do preço</p></figure>
-<p><span class="sentence-lead">As </span>três cestas funcionam simultaneamente e se complementam, permitindo aproveitar diferentes movimentos do mercado em um único sistema de negociação.</p>
+<p>As três cestas funcionam simultaneamente e se complementam, permitindo aproveitar diferentes movimentos do mercado em um único sistema de negociação.</p>
 <h2><span class="protected-name">2</span>. Tecnologias de negociação</h2>
-<p><span class="sentence-lead">As </span>três cestas usam algoritmos próprios para gerenciar dinamicamente os parâmetros de negociação.</p>
-<p><span class="sentence-lead">Isso </span>permite:</p>
+<p>As três cestas usam algoritmos próprios para gerenciar dinamicamente os parâmetros de negociação.</p>
+<p>Isso permite:</p>
 <ul>
 <li>Aproveitar melhor pequenos movimentos de preço em um mercado calmo.</li>
 <li>Adaptar a intensidade de negociação às mudanças na atividade do mercado.</li>
@@ -62,17 +62,17 @@ if(new URLSearchParams(location.search).get('view')==='telegram'){
 </ul>
 <h2><span class="protected-name">3</span>. Configuração de negociação</h2>
 <ul>
-<li><strong><span class="sentence-lead">Par </span>de moedas: </strong>EUR/USD.</li>
+<li><strong>Par de moedas: </strong><span class="protected-name">EUR/USD</span>.</li>
 <li><strong>Período gráfico: </strong>M1 (<span class="protected-name">1 minuto</span>).</li>
 <li><strong>Configuração: </strong>agressiva.</li>
 </ul>
-<p><span class="sentence-lead">O </span>par EUR/USD foi escolhido pela alta liquidez e pelos custos de negociação relativamente baixos.</p>
-<p><span class="sentence-lead">O </span>período gráfico de um minuto permite aproveitar até movimentos pequenos de preço, e os ajustes agressivos proporcionam maior intensidade de negociação.</p>
+<p>O par <span class="protected-name">EUR/USD</span> foi escolhido pela alta liquidez e pelos custos de negociação relativamente baixos.</p>
+<p>O período gráfico de um minuto permite aproveitar até movimentos pequenos de preço, e os ajustes agressivos proporcionam maior intensidade de negociação.</p>
 <h2><span class="protected-name">4</span>. Capital de negociação e de reserva</h2>
-<p>Durante tendências prolongadas, a carga operacional pode aumentar. <span class="sentence-lead">Para </span>manter o funcionamento do algoritmo nesses períodos, recomenda-se dispor de capital de reserva e utilizá-lo.</p>
+<p>Durante tendências prolongadas, a carga operacional pode aumentar. Para manter o funcionamento do algoritmo nesses períodos, recomenda-se dispor de capital de reserva e utilizá-lo.</p>
 <p><strong>Capital de negociação</strong> é o conjunto de recursos usados diretamente nas operações.</p>
 <p><strong>Capital de reserva</strong> é o conjunto de recursos mantidos separadamente e usados quando necessário.</p>
-<p><span class="sentence-lead">A </span>opção preferencial para manter a reserva é outra conta na mesma corretora. <span class="sentence-lead">Isso </span>permite transferir recursos rapidamente para a conta de negociação.</p>
+<p>A opção preferencial para manter a reserva é outra conta na mesma corretora. Isso permite transferir recursos rapidamente para a conta de negociação.</p>
 <figure class="fmb-article-figure" data-figure="strategy-2"><figcaption>Estrutura do capital</figcaption><div class="strategy-capital-grid"><div><svg class="strategy-capital-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M6 15l4-5 4 3 6-7"></path></svg>
       <strong data-prose-block="">Capital de negociação</strong><p>Usado para negociar</p>
       <div class="strategy-account"><strong data-prose-block="">Conta de negociação</strong><small data-prose-block="">Capital ativo</small></div>
@@ -87,11 +87,11 @@ if(new URLSearchParams(location.search).get('view')==='telegram'){
       <svg x="25%" width="12" height="12" overflow="visible"><path d="M-5 7 0 2 5 7"></path></svg>
     </svg>
   </div><p class="fmb-figure-note">Transferência de recursos quando necessário</p></figure>
-<p><span class="sentence-lead">A </span>distribuição do capital e o uso da reserva são detalhados no artigo “<span class="protected-name">Regras</span> <span class="protected-name">de</span> <span class="protected-name">negociação</span>”.</p>
+<p>A distribuição do capital e o uso da reserva são detalhados no artigo “<span class="protected-name">Regras</span> de negociação”.</p>
 <h2><span class="protected-name">5</span>. Gestão do capital de negociação</h2>
-<p><span class="sentence-lead">A </span>abordagem de negociação do <span class="protected-name">Fast Money Bot</span> prevê a retirada mensal dos lucros da conta do robô, de modo que o saldo volte ao valor inicial.</p>
-<p><span class="sentence-lead">O </span>objetivo principal dessa abordagem é manter acessível a entrada de novos participantes no FMB, independentemente do tempo de funcionamento do algoritmo e do resultado financeiro acumulado.</p>
-<p><span class="sentence-lead">Os </span>participantes determinam por conta própria o valor de seu capital de negociação e a frequência de retirada dos lucros.</p>
+<p>A abordagem de negociação do <span class="protected-name">Fast Money Bot</span> prevê a retirada mensal dos lucros da conta do robô, de modo que o saldo volte ao valor inicial.</p>
+<p>O objetivo principal dessa abordagem é manter acessível a entrada de novos participantes no <span class="protected-name">FMB</span>, independentemente do tempo de funcionamento do algoritmo e do resultado financeiro acumulado.</p>
+<p>Os participantes determinam por conta própria o valor de seu capital de negociação e a frequência de retirada dos lucros.</p>
 
 <!-- fmb-article-footer --><nav class="fmb-article-links" data-fmb-article-footer aria-label="Todos os artigos"><a href="../report/?view=telegram"><span>Relatório analítico de IA</span></a><a href="../rules/?view=telegram"><span>Regras para operar com o FMB</span></a><button type="button" class="button secondary" hidden>Fechar artigos</button></nav><!-- /fmb-article-footer --></article>
 </main>

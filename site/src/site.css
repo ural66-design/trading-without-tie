@@ -111,7 +111,11 @@ a:is([href^="mailto:"],[href^="tel:"]) {
   -webkit-hyphens: none;
   hyphens: none;
 }
-.keep-words,.sentence-lead{white-space:nowrap;hyphens:none;-webkit-hyphens:none}
+.keep-words,.home .sentence-lead{white-space:nowrap;hyphens:none;-webkit-hyphens:none}
+/* Ordinary bold prose inherits language rules; names, controls, tables and figures do not. */
+body:not(.home) :is(p,li,blockquote,dd) :is(strong,b):not(:where(.protected-name,.keep-words,.long-word,.quoted-phrase)):not(:where(.protected-name,.keep-words,.long-word,.quoted-phrase,figure,table,nav,form,button,summary,.button,.step-toggle,.support-card) *) {
+  -webkit-hyphens: inherit; hyphens: inherit;
+}
 strong{font-weight:700}
 
 /* Compact navigation and a stationary legal toolbar. */
@@ -509,7 +513,7 @@ body.tc-guide.telegram-guide[data-page="guide"] {
 }
 
 /* Shared navigation and controls on internal pages. */
-body:has(> main > .internal-nav):not(.telegram-view,.telegram-guide[data-page="guide"]) {
+:is(body.fmb-articles, body:where(:not(.fmb-articles)):has(> main > .internal-nav)):not(.telegram-view,.telegram-guide[data-page="guide"]) {
   padding-block-start: max(16px, env(safe-area-inset-top));
 }
 .internal-nav {
@@ -851,4 +855,32 @@ body:not(.home):is(.fmb,.trading,.guide,.legal-page) :is(main.panel,.legal-copy)
     p:not(:where(figure,table,.fmb-article-figure,.support-card,nav,button,label,[role="button"],[role="checkbox"]) *,[role="status"],.fmb-article-caption):where(:not(:has(.button,button,input,select,textarea,[role="button"]))) {
     line-height: var(--v1-compact-paragraph-line-height);
   }
+}
+
+/* Let the web fallback hand over to Telegram without changing document layout. */
+html[data-fmb-mini-nav] body.fmb-guide > main.panel > .mini-app-nav {
+  position: fixed;
+  inset-inline-start: max(12px, env(safe-area-inset-left), var(--tg-safe-area-inset-left, 0px));
+  inset-block-end: max(12px, env(safe-area-inset-bottom), var(--tg-safe-area-inset-bottom, 0px));
+  z-index: 20;
+  margin: 0;
+  display: block;
+}
+html[data-fmb-mini-nav] body.fmb-guide > main.panel > .mini-app-nav > :not(.back:first-child),
+html[data-fmb-mini-nav][data-native-back] body.fmb-guide > main.panel > .mini-app-nav {
+  display: none;
+}
+html[data-fmb-mini-nav] body.fmb-guide {
+  padding-block-end: max(64px, calc(env(safe-area-inset-bottom) + 52px), calc(var(--tg-safe-area-inset-bottom, 0px) + 52px));
+}
+
+/* An independent domain atom avoids an unnecessary whole-line wrap in ordinary prose. */
+body:not(.home) :is(p,li,blockquote,dd) .protected-domain:not(.guide-inline-scroll,.address,.typography-address):not(:where(figure,table,nav,form,button,summary,.button,.step-toggle,.support-card,a[href^="mailto:"]) *) {
+  display: inline-block; white-space: nowrap; hyphens: none; -webkit-hyphens: none;
+}
+
+/* Keep the final native two-line FAQ title height stable during font initialization on the measured narrow viewport. */
+@media (max-width:320px) {
+  .faq-page #faq > .faq-topic > summary[data-faq-two-lines-narrow] { min-block-size: calc(3.1em + 22px); }
+  .faq-page #faq > .faq-topic > summary[data-faq-two-lines-narrow] > span:first-child { flex: 1 1 0; min-block-size: 3.1em; }
 }

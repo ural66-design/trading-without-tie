@@ -7,11 +7,11 @@
 <meta name="robots" content="noindex">
 <title>Fast Money Bot işlem stratejisi — Fast Money Bot</title>
 <link rel="icon" href="../../../../assets/tabs/fmb.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../../../src/site.css?v=static-center-1">
+<link rel="stylesheet" href="../../../../src/site.css?v=typography-clean-20261219">
 <link rel="stylesheet" href="../../../../src/fmb-articles.css?v=table-centers">
 <script type="module" src="../../../../src/fmb-timezone.js?v=article-nav-static-1"></script>
 <script type="module" src="../../../../src/fmb-articles.js?v=stable-first-paint"></script>
-<link rel="stylesheet" href="../../../../src/fmb-articles-stable.css"></head>
+<link rel="stylesheet" href="../../../../src/fmb-articles-stable.css?v=typography-clean-20261219"></head>
 <body class="guide fmb fmb-guide telegram-guide fmb-articles fmb-strategy" data-page="fmb-articles"><!-- fmb-article-mode --><script>
 if(new URLSearchParams(location.search).get('view')==='telegram'){
   document.documentElement.dataset.fmbArticleView='telegram';
@@ -29,17 +29,17 @@ if(new URLSearchParams(location.search).get('view')==='telegram'){
 
 <article>
 <h1><span class="protected-name">Fast Money Bot</span> işlem stratejisi</h1>
-<p><span class="protected-name">Fast Money Bot</span> (FMB), döviz piyasasında otomatik işlem yapan bir sistemdir.</p>
+<p><span class="protected-name">Fast Money Bot</span> (<span class="protected-name">FMB</span>), döviz piyasasında otomatik işlem yapan bir sistemdir.</p>
 <h2><span class="protected-name">1</span>. İşlem stratejisi</h2>
-<p>FMB, her biri kendi işlem mantığına göre çalışan üç işlem sepetine dayanır.</p>
+<p><span class="protected-name">FMB</span>, her biri kendi işlem mantığına göre çalışan üç işlem sepetine dayanır.</p>
 <h3><strong>Trend sepeti</strong></h3>
 <p>Fiyatın ana hareket yönünde işlem yapmak üzere tasarlanmıştır: yükseliş trendinde alış, düşüş trendinde satış yapılır.</p>
 <h3><strong>Trend karşıtı</strong><strong> sepet</strong></h3>
 <p>Döviz piyasasının önemli bir özelliği olan geri çekilmelere dayanır.</p>
-<p><span class="sentence-lead">Geri </span>çekilme, fiyatın ana trendin tersine geçici olarak hareket etmesidir. Büyük piyasa katılımcıları pozisyon oluşturmak için geri çekilmelerden yararlanır. İşlemlerin kapatılması ve karşı yöndeki emirlerin gerçekleşmesi geri çekilmelerin oluşmasına katkıda bulunur.</p>
-<p>Güçlü bir trendde bile fiyat dalgalar hâlinde hareket eder. <span class="sentence-lead">Geri </span>çekilmeler döviz piyasasının ayrılmaz bir parçasıdır. FMB’nin fiyat ortalaması alma yöntemini kullanan trend karşıtı stratejisi bu özelliğe dayanır.</p>
+<p>Geri çekilme, fiyatın ana trendin tersine geçici olarak hareket etmesidir. Büyük piyasa katılımcıları pozisyon oluşturmak için geri çekilmelerden yararlanır. İşlemlerin kapatılması ve karşı yöndeki emirlerin gerçekleşmesi geri çekilmelerin oluşmasına katkıda bulunur.</p>
+<p>Güçlü bir trendde bile fiyat dalgalar hâlinde hareket eder. Geri çekilmeler döviz piyasasının ayrılmaz bir parçasıdır. <span class="protected-name">FMB</span>’nin fiyat ortalaması alma yöntemini kullanan trend karşıtı stratejisi bu özelliğe dayanır.</p>
 <h3><strong>Dengeleyici</strong></h3>
-<p>Yatay hareketlerde işlem yapmak, işlem yükünü dengelemek ve sermayenin toparlanmasını hızlandırmak için FMB tarafından geliştirilmiştir.</p>
+<p>Yatay hareketlerde işlem yapmak, işlem yükünü dengelemek ve sermayenin toparlanmasını hızlandırmak için <span class="protected-name">FMB</span> tarafından geliştirilmiştir.</p>
 <figure class="fmb-article-figure" data-figure="strategy-1"><figcaption>Döviz piyasasındaki temel hareketler</figcaption><div class="strategy-market-grid"><div><svg viewBox="-8 -8 266 176" aria-hidden="true">
       <path class="strategy-gridlines" d="M0 10h250 M0 47h250 M0 85h250 M0 123h250 M0 158h250"></path>
       <polyline class="trend" points="6,156 47,112 78,128 121,64 153,83 193,15 246,33"></polyline><polyline class="pullback" points="47,112 78,128"></polyline><polyline class="pullback" points="121,64 153,83"></polyline><polyline class="pullback" points="193,15 246,33"></polyline>
@@ -49,30 +49,30 @@ if(new URLSearchParams(location.search).get('view')==='telegram'){
     </svg><strong data-prose-block="">Yatay hareket</strong></div><div><svg viewBox="-8 -8 266 176" aria-hidden="true">
       <path class="strategy-gridlines" d="M0 10h250 M0 47h250 M0 85h250 M0 123h250 M0 158h250"></path>
       <polyline class="trend" points="6,0 45,48 73,28 116,94 146,73 185,139 211,119 246,157"></polyline><polyline class="pullback" points="45,48 73,28"></polyline><polyline class="pullback" points="116,94 146,73"></polyline><polyline class="pullback" points="185,139 211,119"></polyline>
-    </svg><strong data-prose-block="">Düşüş trendi</strong></div></div><ul class="fmb-figure-legend"><li><i class="trend" aria-hidden="true"></i>Trend</li><li><i class="pullback" aria-hidden="true"></i><span class="sentence-lead">Geri </span>çekilmeler</li><li><i class="sideways" aria-hidden="true"></i>Yatay hareket</li></ul><p class="fmb-figure-note">Fiyat hareketinin şematik gösterimi</p></figure>
-<p><span class="sentence-lead">Üç </span>sepet eş zamanlı çalışarak birbirini tamamlar ve tek bir işlem sistemi içinde farklı piyasa hareketlerinden yararlanılmasını sağlar.</p>
+    </svg><strong data-prose-block="">Düşüş trendi</strong></div></div><ul class="fmb-figure-legend"><li><i class="trend" aria-hidden="true"></i>Trend</li><li><i class="pullback" aria-hidden="true"></i>Geri çekilmeler</li><li><i class="sideways" aria-hidden="true"></i>Yatay hareket</li></ul><p class="fmb-figure-note">Fiyat hareketinin şematik gösterimi</p></figure>
+<p>Üç sepet eş zamanlı çalışarak birbirini tamamlar ve tek bir işlem sistemi içinde farklı piyasa hareketlerinden yararlanılmasını sağlar.</p>
 <h2><span class="protected-name">2</span>. İşlem teknolojileri</h2>
-<p><span class="sentence-lead">Üç </span>sepetin her birinde işlem parametrelerinin dinamik yönetimi için özel algoritmalar kullanılır.</p>
+<p>Üç sepetin her birinde işlem parametrelerinin dinamik yönetimi için özel algoritmalar kullanılır.</p>
 <p>Böylece:</p>
 <ul>
 <li>Sakin piyasalardaki küçük fiyat hareketlerinden daha verimli yararlanılabilir.</li>
 <li>İşlem yoğunluğu piyasa aktivitesindeki değişimlere uyarlanabilir.</li>
-<li><span class="sentence-lead">Uzun </span>süren trendlerde işlem yükü yönetilebilir.</li>
+<li>Uzun süren trendlerde işlem yükü yönetilebilir.</li>
 <li>İşlem sepetini kapatmak için gereken geri çekilmenin büyüklüğü azaltılabilir.</li>
 </ul>
 <h2><span class="protected-name">3</span>. İşlem yapılandırması</h2>
 <ul>
-<li><strong>Döviz çifti: </strong>EUR/USD.</li>
+<li><strong>Döviz çifti: </strong><span class="protected-name">EUR/USD</span>.</li>
 <li><strong>Zaman dilimi: </strong>M1 (<span class="protected-name">1 dakika</span>).</li>
 <li><strong>Yapılandırma: </strong>agresif.</li>
 </ul>
-<p>EUR/USD, likiditesi yüksek ve işlem maliyetleri görece düşük olduğu için seçilmiştir.</p>
+<p><span class="protected-name">EUR/USD</span>, likiditesi yüksek ve işlem maliyetleri görece düşük olduğu için seçilmiştir.</p>
 <p>Dakikalık zaman dilimi küçük fiyat hareketlerinden bile yararlanılmasını sağlar. Agresif ayarlar işlem yoğunluğunu artırır.</p>
 <h2><span class="protected-name">4</span>. İşlem ve rezerv sermayesi</h2>
-<p><span class="sentence-lead">Uzun </span>süren trendlerde işlem yükü artabilir. <span class="sentence-lead">Bu </span>dönemlerde algoritmanın çalışmasını sürdürmek için rezerv sermayesi bulundurulması ve kullanılması önerilir.</p>
+<p>Uzun süren trendlerde işlem yükü artabilir. Bu dönemlerde algoritmanın çalışmasını sürdürmek için rezerv sermayesi bulundurulması ve kullanılması önerilir.</p>
 <p><strong>İşlem sermayesi</strong>, işlemlerde doğrudan kullanılan fonlardır.</p>
 <p><strong>Rezerv sermayesi</strong>, ayrı tutulan ve gerektiğinde kullanılan fonlardır.</p>
-<p>Rezervin aynı aracı kurumdaki başka bir hesapta tutulması tercih edilir. <span class="sentence-lead">Bu </span>sayede fonlar işlem hesabına hızla aktarılabilir.</p>
+<p>Rezervin aynı aracı kurumdaki başka bir hesapta tutulması tercih edilir. Bu sayede fonlar işlem hesabına hızla aktarılabilir.</p>
 <figure class="fmb-article-figure" data-figure="strategy-2"><figcaption>Sermaye yapısı</figcaption><div class="strategy-capital-grid"><div><svg class="strategy-capital-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M6 15l4-5 4 3 6-7"></path></svg>
       <strong data-prose-block="">İşlem sermayesi</strong><p>İşlemlerde kullanılır</p>
       <div class="strategy-account"><strong data-prose-block="">İşlem hesabı</strong><small data-prose-block="">Aktif sermaye</small></div>
@@ -87,10 +87,10 @@ if(new URLSearchParams(location.search).get('view')==='telegram'){
       <svg x="25%" width="12" height="12" overflow="visible"><path d="M-5 7 0 2 5 7"></path></svg>
     </svg>
   </div><p class="fmb-figure-note">Gerektiğinde fon aktarımı</p></figure>
-<p>Sermayenin dağılımı ve rezervin kullanımı «<span class="protected-name">İşlem</span> <span class="protected-name">kuralları</span>» makalesinde ayrıntılı olarak ele alınır.</p>
+<p>Sermayenin dağılımı ve rezervin kullanımı «<span class="protected-name">İşlem</span> kuralları» makalesinde ayrıntılı olarak ele alınır.</p>
 <h2><span class="protected-name">5</span>. İşlem sermayesinin yönetimi</h2>
 <p><span class="protected-name">Fast Money Bot</span>’un işlem yaklaşımı, kârın robotun hesabından her ay çekilmesini ve bakiyenin başlangıç düzeyine döndürülmesini öngörür.</p>
-<p><span class="sentence-lead">Bu </span>yaklaşımın temel amacı, algoritmanın çalışma süresine ve birikmiş finansal sonuca bakılmaksızın yeni FMB katılımcıları için başlangıç eşiğini erişilebilir tutmaktır.</p>
+<p>Bu yaklaşımın temel amacı, algoritmanın çalışma süresine ve birikmiş finansal sonuca bakılmaksızın yeni <span class="protected-name">FMB</span> katılımcıları için başlangıç eşiğini erişilebilir tutmaktır.</p>
 <p>Katılımcılar kendi işlem sermayelerinin tutarını ve kâr çekme sıklığını kendileri belirler.</p>
 
 <!-- fmb-article-footer --><nav class="fmb-article-links" data-fmb-article-footer aria-label="Tüm makaleler"><a href="../report/?view=telegram"><span>YZ analiz raporu</span></a><a href="../rules/?view=telegram"><span>FMB ile işlem yapma kuralları</span></a><button type="button" class="button secondary" hidden>Makaleleri kapat</button></nav><!-- /fmb-article-footer --></article>

@@ -1,6 +1,6 @@
 /* Keep native paragraph layout stable throughout article loading. */
 body.fmb-articles main :is(p:not([role="status"]),li,blockquote,figcaption) { text-wrap: pretty; }
-body.fmb-articles main :is(.protected-name,.keep-words,.sentence-lead) {
+body.fmb-articles main :is(.protected-name,.keep-words) {
   hyphens: none;
   -webkit-hyphens: none;
 }

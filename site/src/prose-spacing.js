@@ -1,5 +1,5 @@
 const atomic = '.protected-name,.keep-words,.long-word';
-const controls = 'script,style,input,select,textarea,[contenteditable],p[role=status],.home p[data-home-intro],[aria-hidden=true]';
+const controls = 'script,style,input,select,textarea,[contenteditable],p[role=status],.home p[data-home-intro],[aria-hidden=true],.step-toggle .step-number';
 const nameSeparator = '[\\s\\u00a0]*';
 const names = /Fast[\s\u00a0]+Money[\s\u00a0]+Bot|MetaTrader[\s\u00a0]*4|Classic[\s\u00a0]+Pro|Markets4you|Vladimir1\.com|T[-‑]Capital|Myfxbook|Telegram(?:[-‑](?:бот|канал)[а-яё]*)?|YouTube|Google\s*\/\s*Facebook|Google|Facebook|Share4you|e-mail|\b(?:ID|IP)[-‑][\p{L}\p{M}]+|(?:стоп[-‑]лосс[\p{L}\p{M}]*|stop[-‑]loss(?:[-‑]nya)?|proof[-‑]of[-‑]address)/giu;
 const number = '\\d+(?:[.,]\\d+)?';
@@ -121,6 +121,8 @@ function protect(block,map,from,to) {
   range.setEnd(b.node,b.offset);
   if(a.node.nodeType===1&&a.node!==range.commonAncestorContainer)range.setStartBefore(a.node);
   if(b.node.nodeType===1&&b.node!==range.commonAncestorContainer)range.setEndAfter(b.node);
+  // Static currency units are indivisible. A live match may cover only part of one.
+  if(!block.closest('.home')&&[...block.querySelectorAll('[data-money-keep]')].some(atom=>range.intersectsNode(atom)))return;
   const common=range.commonAncestorContainer;
   // Preserve link elements and handlers when a match straddles only part of a link.
   if([...block.querySelectorAll('a')].some(link=>!link.contains(common)&&
@@ -144,29 +146,20 @@ function protect(block,map,from,to) {
   const span=document.createElement('span');
   span.className='protected-name';
   span.append(contents);
+  if(!block.closest('.home')&&span.textContent.toLowerCase()==='vladimir1.com')span.classList.add('protected-domain');
   range.insertNode(span);
-}
-
-function protectSentenceStart(map,from,boundary) {
-  // Wrap only text within each original element, so links and their handlers stay in place.
-  for(const part of map.segments){
-    const start=Math.max(from,part.from),end=Math.min(boundary,part.to);
-    if(start>=end||part.node.parentElement.closest(atomic))continue;
-    const range=document.createRange();
-    range.setStart(part.node,part.offsets[start-part.from]);
-    range.setEnd(part.node,part.offsets[end-part.from-1]+1);
-    const span=document.createElement('span');
-    span.className='sentence-lead';
-    range.surroundContents(span);
-  }
 }
 
 function prepare(block) {
   if(prepared.has(block))return;
   prepared.add(block);
   const clean=textMap(nodesOf(block));
-  const quotes=[...clean.text.matchAll(quotedText)].map(m=>[m.index,m.index+m[0].length]);
   const home=block.closest('.home');
+  // Normal project prose follows the language's line-breaking rules.
+  // Keep the approved separate homepage and control/figure policies intact.
+  const ordinaryProse=!home&&block.matches('p,li,blockquote,dd')&&
+    !block.closest('figure,table,nav,form,button,summary,.button,.step-toggle,.support-card');
+  const quotes=ordinaryProse?[]:[...clean.text.matchAll(quotedText)].map(m=>[m.index,m.index+m[0].length]);
   const matcher=block.closest('.fmb-articles')?articleAtoms:home?homeAtoms:guideAtoms;
   const hits=[...clean.text.matchAll(matcher)].map(m=>[m.index,m.index+m[0].length]);
   for (const [from,to] of quotes) {
@@ -174,13 +167,13 @@ function prepare(block) {
       if (word.isWordLike) hits.push([from+word.index, from+word.index+word.segment.length]);
     }
   }
-  const sentences=block.matches('p,li,blockquote,figcaption,dd,td,summary,h1,h2,h3,h4,h5,h6,'+articleMenuLabel)
+  const sentences=home&&block.matches('p,li,blockquote,figcaption,dd,td,summary,h1,h2,h3,h4,h5,h6,'+articleMenuLabel)
     ?sentencePairs(clean.text,home,block.matches('summary,button,.button,'+articleMenuLabel)):[];
   // The approved home layout already forbids hyphenation within all words.
   if(home)hits.push(...sentences.map(({from,to})=>[from,to]));
   for(const m of clean.text.matchAll(compoundWord)){
     const end=m.index+m[0].length;
-    if(home||clean.point(m.index)?.node.parentElement.closest(noHyphens)||quotes.some(([a,b])=>a<=m.index&&m.index<b)||
+    if(home||(!ordinaryProse&&clean.point(m.index)?.node.parentElement.closest(noHyphens))||quotes.some(([a,b])=>a<=m.index&&m.index<b)||
        (home&&hits.some(([a,b])=>a<end&&m.index<b)))hits.push([m.index,end]);
   }
   for(const e of home?block.querySelectorAll(atomic):[]){
@@ -196,11 +189,7 @@ function prepare(block) {
     else merged.push([a,b]);
   }
   for(const [a,b] of merged.reverse())protect(block,clean,a,b);
-  if(sentences.length&&!home){
-    const map=textMap(nodesOf(block));
-    // Work backwards to keep offsets in earlier parts of the same Text node valid.
-    for(const {from,boundary} of sentences.sort((a,b)=>b.from-a.from))protectSentenceStart(map,from,boundary);
-  }
+
 }
 
 const context=document.createElement('canvas').getContext('2d');
@@ -599,7 +588,14 @@ if(!document[initialized]){
     }
     if(changed.length)safelyRefresh(changed);
   });
-  for(const block of blocks)observer.observe(block,{box:'border-box'});
+  const projectLayout=document.body.matches('.fmb,.trading,.fmb-guide,.tc-guide');
+  for(const block of blocks){
+    if(projectLayout){
+      const width=block.getBoundingClientRect().width;
+      if(width)widths.set(block,width);
+    }
+    observer.observe(block,{box:'border-box'});
+  }
 
   // Disclosures become measurable in the mutation microtask before the next paint.
   const visibility=new MutationObserver(records=>{
@@ -618,7 +614,7 @@ if(!document[initialized]){
   }
 
   const familyName=name=>name.trim().replace(/^['"]|['"]$/g,'').toLowerCase();
-  document.fonts.addEventListener('loadingdone',event=>{
+  if(!projectLayout)document.fonts.addEventListener('loadingdone',event=>{
     const families=new Set(event.fontfaces.map(face=>familyName(face.family)));
     if(!families.size)return;
     const affected=blocks.filter(block=>block.getClientRects().length&&

@@ -14,7 +14,7 @@ html[data-tc-telegram] body.tc-guide > main.panel > .mini-app-nav > :not(.back:f
 html[data-tc-telegram][data-native-back] body.tc-guide > main.panel > .mini-app-nav {
   display: none;
 }
-/* Only reserve clearance below content when the web fallback is available. */
-html[data-tc-telegram]:not([data-native-back]) body.tc-guide {
+/* Keep end clearance stable through SDK attachment. */
+html[data-tc-telegram] body.tc-guide {
   padding-block-end: max(64px, calc(env(safe-area-inset-bottom) + 52px), calc(var(--tg-safe-area-inset-bottom, 0px) + 52px));
 }

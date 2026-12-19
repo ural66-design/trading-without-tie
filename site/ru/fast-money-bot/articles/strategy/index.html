@@ -7,11 +7,11 @@
 <meta name="robots" content="noindex">
 <title>Торговая стратегия Fast Money Bot — Fast Money Bot</title>
 <link rel="icon" href="../../../../assets/tabs/fmb.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../../../src/site.css?v=static-center-1">
+<link rel="stylesheet" href="../../../../src/site.css?v=typography-clean-20261219">
 <link rel="stylesheet" href="../../../../src/fmb-articles.css?v=table-centers">
 <script type="module" src="../../../../src/fmb-timezone.js?v=article-nav-static-1"></script>
 <script type="module" src="../../../../src/fmb-articles.js?v=stable-first-paint"></script>
-<link rel="stylesheet" href="../../../../src/fmb-articles-stable.css"></head>
+<link rel="stylesheet" href="../../../../src/fmb-articles-stable.css?v=typography-clean-20261219"></head>
 <body class="guide fmb fmb-guide telegram-guide fmb-articles fmb-strategy" data-page="fmb-articles"><!-- fmb-article-mode --><script>
 if(new URLSearchParams(location.search).get('view')==='telegram'){
   document.documentElement.dataset.fmbArticleView='telegram';
@@ -29,17 +29,17 @@ if(new URLSearchParams(location.search).get('view')==='telegram'){
 
 <article>
 <h1>Торговая стратегия <span class="protected-name">Fast Money Bot</span></h1>
-<p><span class="protected-name">Fast Money Bot</span> (FMB) — система автоматизированной торговли на валютном рынке.</p>
+<p><span class="protected-name">Fast Money Bot</span> (<span class="protected-name">FMB</span>) — система автоматизированной торговли на валютном рынке.</p>
 <h2><span class="protected-name">1</span>. Торговая стратегия</h2>
-<p><span class="sentence-lead">В </span>основе FMB лежат три торговые корзины, каждая из которых работает по собственной торговой логике.</p>
+<p>В основе <span class="protected-name">FMB</span> лежат три торговые корзины, каждая из которых работает по собственной торговой логике.</p>
 <h3><strong>Трендовая корзина</strong></h3>
 <p>Предназначена для торговли в направлении основного движения цены: покупки при восходящем тренде и продажи при нисходящем.</p>
 <h3><strong>Контртрендовая</strong><strong> корзина</strong></h3>
-<p><span class="sentence-lead">В </span>её основе лежит важная особенность валютного рынка — откаты.</p>
+<p>В её основе лежит важная особенность валютного рынка — откаты.</p>
 <p>Откат — временное движение цены против основного тренда. Крупные участники рынка используют откаты для набора позиций, а закрытие сделок и исполнение встречных ордеров способствуют их возникновению.</p>
-<p><span class="sentence-lead">Даже </span>при сильном тренде цена движется волнообразно. Откаты являются неотъемлемой частью валютного рынка. Именно на этой особенности построена контртрендовая стратегия FMB, в которой применяется усреднение цены.</p>
+<p>Даже при сильном тренде цена движется волнообразно. Откаты являются неотъемлемой частью валютного рынка. Именно на этой особенности построена контртрендовая стратегия <span class="protected-name">FMB</span>, в которой применяется усреднение цены.</p>
 <h3><strong>Компенсатор</strong></h3>
-<p>Уникальная разработка FMB, предназначенная для торговли в боковом движении, компенсации торговой нагрузки и ускорения восстановления капитала.</p>
+<p>Уникальная разработка <span class="protected-name">FMB</span>, предназначенная для торговли в боковом движении, компенсации торговой нагрузки и ускорения восстановления капитала.</p>
 <figure class="fmb-article-figure" data-figure="strategy-1"><figcaption>Основные движения валютного рынка</figcaption><div class="strategy-market-grid"><div><svg viewBox="-8 -8 266 176" aria-hidden="true">
       <path class="strategy-gridlines" d="M0 10h250 M0 47h250 M0 85h250 M0 123h250 M0 158h250"></path>
       <polyline class="trend" points="6,156 47,112 78,128 121,64 153,83 193,15 246,33"></polyline><polyline class="pullback" points="47,112 78,128"></polyline><polyline class="pullback" points="121,64 153,83"></polyline><polyline class="pullback" points="193,15 246,33"></polyline>
@@ -50,10 +50,10 @@ if(new URLSearchParams(location.search).get('view')==='telegram'){
       <path class="strategy-gridlines" d="M0 10h250 M0 47h250 M0 85h250 M0 123h250 M0 158h250"></path>
       <polyline class="trend" points="6,0 45,48 73,28 116,94 146,73 185,139 211,119 246,157"></polyline><polyline class="pullback" points="45,48 73,28"></polyline><polyline class="pullback" points="116,94 146,73"></polyline><polyline class="pullback" points="185,139 211,119"></polyline>
     </svg><strong data-prose-block="">Нисходящий тренд</strong></div></div><ul class="fmb-figure-legend"><li><i class="trend" aria-hidden="true"></i>Тренд</li><li><i class="pullback" aria-hidden="true"></i>Откаты</li><li><i class="sideways" aria-hidden="true"></i>Боковое движение</li></ul><p class="fmb-figure-note">Схематическое изображение движения цены</p></figure>
-<p><span class="sentence-lead">Все </span>три корзины работают одновременно, дополняя друг друга и позволяя использовать различные рыночные движения в рамках единой торговой системы.</p>
+<p>Все три корзины работают одновременно, дополняя друг друга и позволяя использовать различные рыночные движения в рамках единой торговой системы.</p>
 <h2><span class="protected-name">2</span>. Торговые технологии</h2>
-<p><span class="sentence-lead">Во </span>всех трёх корзинах реализованы собственные алгоритмы динамического управления торговыми параметрами.</p>
-<p><span class="sentence-lead">Это </span>позволяет:</p>
+<p>Во всех трёх корзинах реализованы собственные алгоритмы динамического управления торговыми параметрами.</p>
+<p>Это позволяет:</p>
 <ul>
 <li>Эффективнее использовать небольшие движения цены на спокойном рынке.</li>
 <li>Адаптировать интенсивность торговли к изменению рыночной активности.</li>
@@ -62,17 +62,17 @@ if(new URLSearchParams(location.search).get('view')==='telegram'){
 </ul>
 <h2><span class="protected-name">3</span>. Торговая конфигурация</h2>
 <ul>
-<li><strong>Валютная пара: </strong>EUR/USD.</li>
+<li><strong>Валютная пара: </strong><span class="protected-name">EUR/USD</span>.</li>
 <li><strong>Таймфрейм: </strong>M1 (<span class="protected-name">1 минута</span>).</li>
 <li><strong>Конфигурация: </strong>агрессивная.</li>
 </ul>
-<p>EUR/USD выбрана благодаря высокой ликвидности и относительно низким торговым издержкам.</p>
+<p><span class="protected-name">EUR/USD</span> выбрана благодаря высокой ликвидности и относительно низким торговым издержкам.</p>
 <p>Минутный таймфрейм позволяет использовать даже небольшие движения цены, а агрессивные настройки обеспечивают повышенную интенсивность торговли.</p>
 <h2><span class="protected-name">4</span>. Торговый и резервный капитал</h2>
-<p><span class="sentence-lead">При </span>продолжительных трендах торговая нагрузка может увеличиваться. <span class="sentence-lead">Для </span>поддержания работы алгоритма в такие периоды рекомендуется иметь и использовать резервный капитал.</p>
+<p>При продолжительных трендах торговая нагрузка может увеличиваться. Для поддержания работы алгоритма в такие периоды рекомендуется иметь и использовать резервный капитал.</p>
 <p><strong>Торговый капитал</strong> — средства, непосредственно используемые в торговле.</p>
 <p><strong>Резервный капитал</strong> — средства, которые хранятся отдельно и задействуются при необходимости.</p>
-<p>Предпочтительный вариант хранения резерва — соседний счёт у того же брокера. <span class="sentence-lead">Это </span>позволяет оперативно переводить средства на торговый счёт.</p>
+<p>Предпочтительный вариант хранения резерва — соседний счёт у того же брокера. Это позволяет оперативно переводить средства на торговый счёт.</p>
 <figure class="fmb-article-figure" data-figure="strategy-2"><figcaption>Структура капитала</figcaption><div class="strategy-capital-grid"><div><svg class="strategy-capital-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M6 15l4-5 4 3 6-7"></path></svg>
       <strong data-prose-block="">Торговый капитал</strong><p>Используется в торговле</p>
       <div class="strategy-account"><strong data-prose-block="">Торговый счёт</strong><small data-prose-block="">Активный капитал</small></div>
@@ -87,10 +87,10 @@ if(new URLSearchParams(location.search).get('view')==='telegram'){
       <svg x="25%" width="12" height="12" overflow="visible"><path d="M-5 7 0 2 5 7"></path></svg>
     </svg>
   </div><p class="fmb-figure-note">Перевод средств при необходимости</p></figure>
-<p>Подробнее о распределении капитала и использовании резерва — в статье «<span class="protected-name">Правила</span> <span class="protected-name">торговли</span>».</p>
+<p>Подробнее о распределении капитала и использовании резерва — в статье «<span class="protected-name">Правила</span> торговли».</p>
 <h2><span class="protected-name">5</span>. Управление торговым капиталом</h2>
 <p>Торговая концепция <span class="protected-name">Fast Money Bot</span> предусматривает ежемесячный вывод прибыли со счёта торгового робота с возвратом баланса к первоначальному значению.</p>
-<p>Основная цель такого подхода — сохранение доступного порога подключения для новых участников FMB независимо от продолжительности работы торгового алгоритма и накопленного финансового результата.</p>
+<p>Основная цель такого подхода — сохранение доступного порога подключения для новых участников <span class="protected-name">FMB</span> независимо от продолжительности работы торгового алгоритма и накопленного финансового результата.</p>
 <p>Участники самостоятельно определяют размер собственного торгового капитала и периодичность вывода прибыли.</p>
 
 <!-- fmb-article-footer --><nav class="fmb-article-links" data-fmb-article-footer aria-label="Все статьи"><a href="../report/?view=telegram"><span>Аналитический отчёт ИИ</span></a><a href="../rules/?view=telegram"><span>Правила торговли с FMB</span></a><button type="button" class="button secondary" hidden>Закрыть статьи</button></nav><!-- /fmb-article-footer --></article>

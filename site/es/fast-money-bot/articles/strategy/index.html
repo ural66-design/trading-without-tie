@@ -7,11 +7,11 @@
 <meta name="robots" content="noindex">
 <title>Estrategia de trading de Fast Money Bot — Fast Money Bot</title>
 <link rel="icon" href="../../../../assets/tabs/fmb.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../../../src/site.css?v=static-center-1">
+<link rel="stylesheet" href="../../../../src/site.css?v=typography-clean-20261219">
 <link rel="stylesheet" href="../../../../src/fmb-articles.css?v=table-centers">
 <script type="module" src="../../../../src/fmb-timezone.js?v=article-nav-static-1"></script>
 <script type="module" src="../../../../src/fmb-articles.js?v=stable-first-paint"></script>
-<link rel="stylesheet" href="../../../../src/fmb-articles-stable.css"></head>
+<link rel="stylesheet" href="../../../../src/fmb-articles-stable.css?v=typography-clean-20261219"></head>
 <body class="guide fmb fmb-guide telegram-guide fmb-articles fmb-strategy" data-page="fmb-articles"><!-- fmb-article-mode --><script>
 if(new URLSearchParams(location.search).get('view')==='telegram'){
   document.documentElement.dataset.fmbArticleView='telegram';
@@ -29,17 +29,17 @@ if(new URLSearchParams(location.search).get('view')==='telegram'){
 
 <article>
 <h1>Estrategia de trading de <span class="protected-name">Fast Money Bot</span></h1>
-<p><span class="protected-name">Fast Money Bot</span> (FMB) es un sistema de trading automatizado en el mercado de divisas.</p>
+<p><span class="protected-name">Fast Money Bot</span> (<span class="protected-name">FMB</span>) es un sistema de trading automatizado en el mercado de divisas.</p>
 <h2><span class="protected-name">1</span>. Estrategia de trading</h2>
-<p><span class="sentence-lead">FMB </span>se basa en tres cestas de operaciones, cada una de las cuales sigue su propia lógica de trading.</p>
+<p><span class="protected-name">FMB</span> se basa en tres cestas de operaciones, cada una de las cuales sigue su propia lógica de trading.</p>
 <h3><strong>Cesta tendencial</strong></h3>
-<p><span class="sentence-lead">Está </span>destinada a operar en la dirección del movimiento principal del precio: comprar en una tendencia alcista y vender en una tendencia bajista.</p>
+<p>Está destinada a operar en la dirección del movimiento principal del precio: comprar en una tendencia alcista y vender en una tendencia bajista.</p>
 <h3><strong>Cesta</strong><strong> contratendencial</strong></h3>
-<p><span class="sentence-lead">Se </span>basa en una característica importante del mercado de divisas: los retrocesos.</p>
-<p><span class="sentence-lead">Un </span>retroceso es un movimiento temporal del precio en contra de la tendencia principal. <span class="sentence-lead">Los </span>grandes participantes del mercado aprovechan los retrocesos para acumular posiciones, mientras que el cierre de operaciones y la ejecución de órdenes en sentido contrario contribuyen a que se produzcan.</p>
-<p>Incluso en una tendencia fuerte, el precio se mueve en ondas. <span class="sentence-lead">Los </span>retrocesos son parte inherente del mercado de divisas. <span class="sentence-lead">En </span>esta característica se basa la estrategia contratendencial de FMB, que aplica el promediado del precio.</p>
+<p>Se basa en una característica importante del mercado de divisas: los retrocesos.</p>
+<p>Un retroceso es un movimiento temporal del precio en contra de la tendencia principal. Los grandes participantes del mercado aprovechan los retrocesos para acumular posiciones, mientras que el cierre de operaciones y la ejecución de órdenes en sentido contrario contribuyen a que se produzcan.</p>
+<p>Incluso en una tendencia fuerte, el precio se mueve en ondas. Los retrocesos son parte inherente del mercado de divisas. En esta característica se basa la estrategia contratendencial de <span class="protected-name">FMB</span>, que aplica el promediado del precio.</p>
 <h3><strong>Compensador</strong></h3>
-<p>Desarrollo exclusivo de FMB destinado a operar en movimientos laterales, compensar la carga operativa y acelerar la recuperación del capital.</p>
+<p>Desarrollo exclusivo de <span class="protected-name">FMB</span> destinado a operar en movimientos laterales, compensar la carga operativa y acelerar la recuperación del capital.</p>
 <figure class="fmb-article-figure" data-figure="strategy-1"><figcaption>Principales movimientos del mercado de divisas</figcaption><div class="strategy-market-grid"><div><svg viewBox="-8 -8 266 176" aria-hidden="true">
       <path class="strategy-gridlines" d="M0 10h250 M0 47h250 M0 85h250 M0 123h250 M0 158h250"></path>
       <polyline class="trend" points="6,156 47,112 78,128 121,64 153,83 193,15 246,33"></polyline><polyline class="pullback" points="47,112 78,128"></polyline><polyline class="pullback" points="121,64 153,83"></polyline><polyline class="pullback" points="193,15 246,33"></polyline>
@@ -50,10 +50,10 @@ if(new URLSearchParams(location.search).get('view')==='telegram'){
       <path class="strategy-gridlines" d="M0 10h250 M0 47h250 M0 85h250 M0 123h250 M0 158h250"></path>
       <polyline class="trend" points="6,0 45,48 73,28 116,94 146,73 185,139 211,119 246,157"></polyline><polyline class="pullback" points="45,48 73,28"></polyline><polyline class="pullback" points="116,94 146,73"></polyline><polyline class="pullback" points="185,139 211,119"></polyline>
     </svg><strong data-prose-block="">Tendencia bajista</strong></div></div><ul class="fmb-figure-legend"><li><i class="trend" aria-hidden="true"></i>Tendencia</li><li><i class="pullback" aria-hidden="true"></i>Retrocesos</li><li><i class="sideways" aria-hidden="true"></i>Movimiento lateral</li></ul><p class="fmb-figure-note">Representación esquemática del movimiento del precio</p></figure>
-<p><span class="sentence-lead">Las </span>tres cestas funcionan simultáneamente y se complementan, lo que permite aprovechar distintos movimientos del mercado dentro de un único sistema de trading.</p>
+<p>Las tres cestas funcionan simultáneamente y se complementan, lo que permite aprovechar distintos movimientos del mercado dentro de un único sistema de trading.</p>
 <h2><span class="protected-name">2</span>. Tecnologías de trading</h2>
-<p><span class="sentence-lead">Las </span>tres cestas incorporan algoritmos propios para gestionar de forma dinámica los parámetros de trading.</p>
-<p><span class="sentence-lead">Esto </span>permite:</p>
+<p>Las tres cestas incorporan algoritmos propios para gestionar de forma dinámica los parámetros de trading.</p>
+<p>Esto permite:</p>
 <ul>
 <li>Aprovechar con mayor eficacia los pequeños movimientos de precio en un mercado tranquilo.</li>
 <li>Adaptar la intensidad del trading a los cambios en la actividad del mercado.</li>
@@ -62,22 +62,22 @@ if(new URLSearchParams(location.search).get('view')==='telegram'){
 </ul>
 <h2><span class="protected-name">3</span>. Configuración de trading</h2>
 <ul>
-<li><strong><span class="sentence-lead">Par </span>de divisas: </strong>EUR/USD.</li>
+<li><strong>Par de divisas: </strong><span class="protected-name">EUR/USD</span>.</li>
 <li><strong>Marco temporal: </strong>M1 (<span class="protected-name">1 minuto</span>).</li>
 <li><strong>Configuración: </strong>agresiva.</li>
 </ul>
-<p><span class="sentence-lead">Se </span>eligió EUR/USD por su alta liquidez y sus costes operativos relativamente bajos.</p>
-<p><span class="sentence-lead">El </span>marco temporal de un minuto permite aprovechar incluso movimientos pequeños del precio, mientras que los ajustes agresivos dan lugar a una mayor intensidad operativa.</p>
+<p>Se eligió <span class="protected-name">EUR/USD</span> por su alta liquidez y sus costes operativos relativamente bajos.</p>
+<p>El marco temporal de un minuto permite aprovechar incluso movimientos pequeños del precio, mientras que los ajustes agresivos dan lugar a una mayor intensidad operativa.</p>
 <h2><span class="protected-name">4</span>. Capital de trading y de reserva</h2>
-<p>Durante tendencias prolongadas, la carga operativa puede aumentar. <span class="sentence-lead">Para </span>mantener el funcionamiento del algoritmo en esos periodos, se recomienda disponer de capital de reserva y utilizarlo.</p>
+<p>Durante tendencias prolongadas, la carga operativa puede aumentar. Para mantener el funcionamiento del algoritmo en esos periodos, se recomienda disponer de capital de reserva y utilizarlo.</p>
 <p><strong>Capital de trading</strong>: fondos utilizados directamente para operar.</p>
 <p><strong>Capital de reserva</strong>: fondos que se mantienen por separado y se utilizan cuando es necesario.</p>
-<p><span class="sentence-lead">La </span>opción preferente para mantener la reserva es otra cuenta con el mismo bróker. <span class="sentence-lead">Así </span>se pueden transferir fondos con rapidez a la cuenta de trading.</p>
+<p>La opción preferente para mantener la reserva es otra cuenta con el mismo bróker. Así se pueden transferir fondos con rapidez a la cuenta de trading.</p>
 <figure class="fmb-article-figure" data-figure="strategy-2"><figcaption>Estructura del capital</figcaption><div class="strategy-capital-grid"><div><svg class="strategy-capital-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M6 15l4-5 4 3 6-7"></path></svg>
-      <strong data-prose-block="">Capital de trading</strong><p><span class="sentence-lead">Se </span>utiliza para operar</p>
+      <strong data-prose-block="">Capital de trading</strong><p>Se utiliza para operar</p>
       <div class="strategy-account"><strong data-prose-block="">Cuenta de trading</strong><small data-prose-block="">Capital activo</small></div>
     </div><div><svg class="strategy-capital-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"></rect><path d="M3 10h18m-7 4h3"></path></svg>
-      <strong data-prose-block="">Capital de reserva</strong><p><span class="sentence-lead">Se </span>mantiene fuera de la operativa</p>
+      <strong data-prose-block="">Capital de reserva</strong><p>Se mantiene fuera de la operativa</p>
       <div class="strategy-account"><strong data-prose-block="">Otra cuenta con el mismo bróker</strong><small data-prose-block="">Opción preferente</small></div><div class="strategy-account"><strong data-prose-block="">Cuenta bancaria / tarjeta</strong><small data-prose-block="">Opción alternativa</small></div>
     </div>
     <svg class="strategy-capital-arrow" aria-hidden="true">
@@ -87,11 +87,11 @@ if(new URLSearchParams(location.search).get('view')==='telegram'){
       <svg x="25%" width="12" height="12" overflow="visible"><path d="M-5 7 0 2 5 7"></path></svg>
     </svg>
   </div><p class="fmb-figure-note">Transferencia de fondos cuando sea necesario</p></figure>
-<p><span class="sentence-lead">La </span>distribución del capital y el uso de la reserva se explican con más detalle en el artículo «<span class="protected-name">Reglas</span> <span class="protected-name">de</span> <span class="protected-name">trading</span>».</p>
+<p>La distribución del capital y el uso de la reserva se explican con más detalle en el artículo «<span class="protected-name">Reglas</span> de trading».</p>
 <h2><span class="protected-name">5</span>. Gestión del capital de trading</h2>
-<p><span class="sentence-lead">El </span>planteamiento de <span class="protected-name">Fast Money Bot</span> contempla retirar mensualmente los beneficios de la cuenta del robot de trading para restablecer el saldo a su valor inicial.</p>
-<p><span class="sentence-lead">La </span>finalidad principal de este enfoque es mantener accesible el umbral de incorporación para los nuevos participantes de FMB, independientemente del tiempo que lleve funcionando el algoritmo y del resultado financiero acumulado.</p>
-<p><span class="sentence-lead">Los </span>participantes deciden por su cuenta el importe de su capital de trading y la frecuencia de retiro de beneficios.</p>
+<p>El planteamiento de <span class="protected-name">Fast Money Bot</span> contempla retirar mensualmente los beneficios de la cuenta del robot de trading para restablecer el saldo a su valor inicial.</p>
+<p>La finalidad principal de este enfoque es mantener accesible el umbral de incorporación para los nuevos participantes de <span class="protected-name">FMB</span>, independientemente del tiempo que lleve funcionando el algoritmo y del resultado financiero acumulado.</p>
+<p>Los participantes deciden por su cuenta el importe de su capital de trading y la frecuencia de retiro de beneficios.</p>
 
 <!-- fmb-article-footer --><nav class="fmb-article-links" data-fmb-article-footer aria-label="Todos los artículos"><a href="../report/?view=telegram"><span>Informe analítico de IA</span></a><a href="../rules/?view=telegram"><span>Reglas para operar con FMB</span></a><button type="button" class="button secondary" hidden>Cerrar artículos</button></nav><!-- /fmb-article-footer --></article>
 </main>

@@ -7,11 +7,11 @@
 <meta name="robots" content="noindex">
 <title>Diskarte sa pag-trade ng Fast Money Bot — Fast Money Bot</title>
 <link rel="icon" href="../../../../assets/tabs/fmb.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../../../src/site.css?v=static-center-1">
+<link rel="stylesheet" href="../../../../src/site.css?v=typography-clean-20261219">
 <link rel="stylesheet" href="../../../../src/fmb-articles.css?v=table-centers">
 <script type="module" src="../../../../src/fmb-timezone.js?v=article-nav-static-1"></script>
 <script type="module" src="../../../../src/fmb-articles.js?v=stable-first-paint"></script>
-<link rel="stylesheet" href="../../../../src/fmb-articles-stable.css"></head>
+<link rel="stylesheet" href="../../../../src/fmb-articles-stable.css?v=typography-clean-20261219"></head>
 <body class="guide fmb fmb-guide telegram-guide fmb-articles fmb-strategy" data-page="fmb-articles"><!-- fmb-article-mode --><script>
 if(new URLSearchParams(location.search).get('view')==='telegram'){
   document.documentElement.dataset.fmbArticleView='telegram';
@@ -29,17 +29,17 @@ if(new URLSearchParams(location.search).get('view')==='telegram'){
 
 <article>
 <h1>Diskarte sa <span class="protected-name">pag-trade</span> ng <span class="protected-name">Fast Money Bot</span></h1>
-<p><span class="sentence-lead">Ang </span><span class="protected-name">Fast Money Bot</span> (FMB) ay isang awtomatikong sistema ng pag-trade sa merkado ng palitan ng pera.</p>
+<p>Ang <span class="protected-name">Fast Money Bot</span> (<span class="protected-name">FMB</span>) ay isang awtomatikong sistema ng pag-trade sa merkado ng palitan ng pera.</p>
 <h2><span class="protected-name">1</span>. Diskarte sa <span class="protected-name">pag-trade</span></h2>
-<p>Gumagamit ang FMB ng tatlong pangkat ng mga trade. Bawat pangkat ay sumusunod sa sarili nitong lohika sa pag-trade.</p>
+<p>Gumagamit ang <span class="protected-name">FMB</span> ng tatlong pangkat ng mga trade. Bawat pangkat ay sumusunod sa sarili nitong lohika sa pag-trade.</p>
 <h3><strong>Pangkat na sumusunod sa trend</strong></h3>
 <p>Dinisenyo ito para mag-trade kasabay ng pangunahing direksiyon ng presyo: bumili sa pataas na trend at magbenta sa pababang trend.</p>
 <h3><strong>Pangkat</strong><strong> na sumasalungat sa trend</strong></h3>
 <p>Nakabatay ito sa isang mahalagang katangian ng merkado ng palitan ng pera: ang mga pansamantalang pag-atras ng presyo o pullback.</p>
-<p><span class="sentence-lead">Ang </span>pullback ay pansamantalang paggalaw ng presyo na salungat sa pangunahing trend. Sinasamantala ito ng malalaking kalahok sa merkado upang makabuo ng mga posisyon. Nakakatulong sa paglitaw nito ang pagsasara ng mga trade at pagpapatupad ng mga order sa kabaligtarang direksiyon.</p>
-<p>Kahit malakas ang trend, paalon ang galaw ng presyo. Likas na bahagi ng merkado ng palitan ng pera ang mga pullback. <span class="sentence-lead">Dito </span>nakabatay ang diskarte ng FMB laban sa trend, na gumagamit ng pag-average ng presyo.</p>
+<p>Ang pullback ay pansamantalang paggalaw ng presyo na salungat sa pangunahing trend. Sinasamantala ito ng malalaking kalahok sa merkado upang makabuo ng mga posisyon. Nakakatulong sa paglitaw nito ang pagsasara ng mga trade at pagpapatupad ng mga order sa kabaligtarang direksiyon.</p>
+<p>Kahit malakas ang trend, paalon ang galaw ng presyo. Likas na bahagi ng merkado ng palitan ng pera ang mga pullback. Dito nakabatay ang diskarte ng <span class="protected-name">FMB</span> laban sa trend, na gumagamit ng pag-average ng presyo.</p>
 <h3><strong>Pambalanse</strong></h3>
-<p>Natatanging mekanismo ng FMB na dinisenyo para mag-trade kapag patagilid ang galaw ng presyo, balansehin ang bigat ng pag-trade, at pabilisin ang pagbangon ng kapital.</p>
+<p>Natatanging mekanismo ng <span class="protected-name">FMB</span> na dinisenyo para mag-trade kapag patagilid ang galaw ng presyo, balansehin ang bigat ng pag-trade, at pabilisin ang pagbangon ng kapital.</p>
 <figure class="fmb-article-figure" data-figure="strategy-1"><figcaption>Pangunahing galaw ng merkado ng palitan ng pera</figcaption><div class="strategy-market-grid"><div><svg viewBox="-8 -8 266 176" aria-hidden="true">
       <path class="strategy-gridlines" d="M0 10h250 M0 47h250 M0 85h250 M0 123h250 M0 158h250"></path>
       <polyline class="trend" points="6,156 47,112 78,128 121,64 153,83 193,15 246,33"></polyline><polyline class="pullback" points="47,112 78,128"></polyline><polyline class="pullback" points="121,64 153,83"></polyline><polyline class="pullback" points="193,15 246,33"></polyline>
@@ -49,30 +49,30 @@ if(new URLSearchParams(location.search).get('view')==='telegram'){
     </svg><strong data-prose-block="">Patagilid na galaw</strong></div><div><svg viewBox="-8 -8 266 176" aria-hidden="true">
       <path class="strategy-gridlines" d="M0 10h250 M0 47h250 M0 85h250 M0 123h250 M0 158h250"></path>
       <polyline class="trend" points="6,0 45,48 73,28 116,94 146,73 185,139 211,119 246,157"></polyline><polyline class="pullback" points="45,48 73,28"></polyline><polyline class="pullback" points="116,94 146,73"></polyline><polyline class="pullback" points="185,139 211,119"></polyline>
-    </svg><strong data-prose-block="">Pababang trend</strong></div></div><ul class="fmb-figure-legend"><li><i class="trend" aria-hidden="true"></i>Trend</li><li><i class="pullback" aria-hidden="true"></i><span class="sentence-lead">Mga </span>pullback</li><li><i class="sideways" aria-hidden="true"></i>Patagilid na galaw</li></ul><p class="fmb-figure-note">Eskema ng paggalaw ng presyo</p></figure>
+    </svg><strong data-prose-block="">Pababang trend</strong></div></div><ul class="fmb-figure-legend"><li><i class="trend" aria-hidden="true"></i>Trend</li><li><i class="pullback" aria-hidden="true"></i>Mga pullback</li><li><i class="sideways" aria-hidden="true"></i>Patagilid na galaw</li></ul><p class="fmb-figure-note">Eskema ng paggalaw ng presyo</p></figure>
 <p>Sabay-sabay na umaandar at nagtutulungan ang tatlong pangkat, kaya nagagamit ang iba’t ibang paggalaw ng merkado sa iisang sistema ng pag-trade.</p>
-<h2><span class="protected-name">2</span>. <span class="sentence-lead">Mga </span>teknolohiya sa <span class="protected-name">pag-trade</span></h2>
+<h2><span class="protected-name">2</span>. Mga teknolohiya sa <span class="protected-name">pag-trade</span></h2>
 <p>Bawat isa sa tatlong pangkat ay may sariling algorithm para sa dinamikong pamamahala ng mga parameter sa pag-trade.</p>
 <p>Dahil dito, maaaring:</p>
 <ul>
-<li><span class="sentence-lead">Mas </span>mahusay na mapakinabangan ang maliliit na galaw ng presyo kapag kalmado ang merkado.</li>
+<li>Mas mahusay na mapakinabangan ang maliliit na galaw ng presyo kapag kalmado ang merkado.</li>
 <li>Maiangkop ang tindi ng pag-trade sa mga pagbabago sa aktibidad ng merkado.</li>
 <li>Mapamahalaan ang bigat ng pag-trade habang tumatagal ang isang trend.</li>
 <li>Mapaliit ang pullback na kailangan upang maisara ang pangkat ng mga trade.</li>
 </ul>
 <h2><span class="protected-name">3</span>. Konpigurasyon ng <span class="protected-name">pag-trade</span></h2>
 <ul>
-<li><strong>Pares ng pera: </strong>EUR/USD.</li>
-<li><strong><span class="sentence-lead">Time </span>frame: </strong>M1 (<span class="protected-name">1 minuto</span>).</li>
+<li><strong>Pares ng pera: </strong><span class="protected-name">EUR/USD</span>.</li>
+<li><strong>Time frame: </strong>M1 (<span class="protected-name">1 minuto</span>).</li>
 <li><strong>Konpigurasyon: </strong>agresibo.</li>
 </ul>
-<p>Pinili ang EUR/USD dahil sa mataas na liquidity at relatibong mababang gastos sa pag-trade.</p>
-<p><span class="sentence-lead">Sa </span>isang minutong time frame, napapakinabangan kahit ang maliliit na galaw ng presyo. Pinatataas naman ng agresibong setting ang tindi ng pag-trade.</p>
+<p>Pinili ang <span class="protected-name">EUR/USD</span> dahil sa mataas na liquidity at relatibong mababang gastos sa pag-trade.</p>
+<p>Sa isang minutong time frame, napapakinabangan kahit ang maliliit na galaw ng presyo. Pinatataas naman ng agresibong setting ang tindi ng pag-trade.</p>
 <h2><span class="protected-name">4</span>. Kapital sa <span class="protected-name">pag-trade</span> at reserbang kapital</h2>
 <p>Maaaring lumaki ang bigat ng pag-trade habang tumatagal ang isang trend. Upang mapanatili ang operasyon ng algorithm sa mga panahong iyon, inirerekomenda ang paghahanda at paggamit ng reserbang kapital.</p>
-<p><strong>Kapital sa <span class="protected-name">pag-trade</span></strong> ang pondong direktang ginagamit sa pag-trade.</p>
+<p><strong>Kapital sa pag-trade</strong> ang pondong direktang ginagamit sa pag-trade.</p>
 <p><strong>Reserbang kapital</strong> ang pondong nakahiwalay at ginagamit kung kinakailangan.</p>
-<p><span class="sentence-lead">Mas </span>mainam na itago ang reserba sa isa pang account sa parehong broker. <span class="sentence-lead">Sa </span>ganitong paraan, mabilis na maililipat ang pondo sa trading account.</p>
+<p>Mas mainam na itago ang reserba sa isa pang account sa parehong broker. Sa ganitong paraan, mabilis na maililipat ang pondo sa trading account.</p>
 <figure class="fmb-article-figure" data-figure="strategy-2"><figcaption>Estruktura ng kapital</figcaption><div class="strategy-capital-grid"><div><svg class="strategy-capital-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M6 15l4-5 4 3 6-7"></path></svg>
       <strong data-prose-block="">Kapital sa <span class="protected-name">pag-trade</span></strong><p>Ginagamit sa pag-trade</p>
       <div class="strategy-account"><strong data-prose-block="">Trading account</strong><small data-prose-block="">Aktibong kapital</small></div>
@@ -87,11 +87,11 @@ if(new URLSearchParams(location.search).get('view')==='telegram'){
       <svg x="25%" width="12" height="12" overflow="visible"><path d="M-5 7 0 2 5 7"></path></svg>
     </svg>
   </div><p class="fmb-figure-note">Paglipat ng pondo kung kailangan</p></figure>
-<p>Tinalakay nang mas detalyado ang paghahati ng kapital at paggamit ng reserba sa artikulong “<span class="protected-name">Mga</span> <span class="protected-name">tuntunin</span> <span class="protected-name">sa</span> <span class="protected-name">pag-trade</span>”.</p>
+<p>Tinalakay nang mas detalyado ang paghahati ng kapital at paggamit ng reserba sa artikulong “<span class="protected-name">Mga</span> tuntunin sa <span class="protected-name">pag-trade</span>”.</p>
 <h2><span class="protected-name">5</span>. Pamamahala ng kapital sa <span class="protected-name">pag-trade</span></h2>
-<p><span class="sentence-lead">Sa </span>konsepto ng pag-trade ng <span class="protected-name">Fast Money Bot</span>, buwanang inaalis ang tubo mula sa account ng robot upang maibalik ang balanse sa orihinal na halaga.</p>
-<p>Pangunahing layunin nito na manatiling abot-kaya para sa mga bagong kalahok ang halagang kailangan upang makasali sa FMB, anuman ang itinagal ng operasyon ng algorithm at ang naipong resulta sa pananalapi.</p>
-<p><span class="sentence-lead">Ang </span>mga kalahok ang nagpapasya sa halaga ng sarili nilang kapital sa pag-trade at sa dalas ng pag-withdraw ng tubo.</p>
+<p>Sa konsepto ng pag-trade ng <span class="protected-name">Fast Money Bot</span>, buwanang inaalis ang tubo mula sa account ng robot upang maibalik ang balanse sa orihinal na halaga.</p>
+<p>Pangunahing layunin nito na manatiling abot-kaya para sa mga bagong kalahok ang halagang kailangan upang makasali sa <span class="protected-name">FMB</span>, anuman ang itinagal ng operasyon ng algorithm at ang naipong resulta sa pananalapi.</p>
+<p>Ang mga kalahok ang nagpapasya sa halaga ng sarili nilang kapital sa pag-trade at sa dalas ng pag-withdraw ng tubo.</p>
 
 <!-- fmb-article-footer --><nav class="fmb-article-links" data-fmb-article-footer aria-label="Lahat ng artikulo"><a href="../report/?view=telegram"><span>Ulat ng pagsusuri ng AI</span></a><a href="../rules/?view=telegram"><span>Mga tuntunin sa pag-trade gamit ang FMB</span></a><button type="button" class="button secondary" hidden>Isara ang mga artikulo</button></nav><!-- /fmb-article-footer --></article>
 </main>

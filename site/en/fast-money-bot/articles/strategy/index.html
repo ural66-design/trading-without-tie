@@ -7,11 +7,11 @@
 <meta name="robots" content="noindex">
 <title>Fast Money Bot trading strategy — Fast Money Bot</title>
 <link rel="icon" href="../../../../assets/tabs/fmb.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../../../src/site.css?v=static-center-1">
+<link rel="stylesheet" href="../../../../src/site.css?v=typography-clean-20261219">
 <link rel="stylesheet" href="../../../../src/fmb-articles.css?v=table-centers">
 <script type="module" src="../../../../src/fmb-timezone.js?v=article-nav-static-1"></script>
 <script type="module" src="../../../../src/fmb-articles.js?v=stable-first-paint"></script>
-<link rel="stylesheet" href="../../../../src/fmb-articles-stable.css"></head>
+<link rel="stylesheet" href="../../../../src/fmb-articles-stable.css?v=typography-clean-20261219"></head>
 <body class="guide fmb fmb-guide telegram-guide fmb-articles fmb-strategy" data-page="fmb-articles"><!-- fmb-article-mode --><script>
 if(new URLSearchParams(location.search).get('view')==='telegram'){
   document.documentElement.dataset.fmbArticleView='telegram';
@@ -29,18 +29,18 @@ if(new URLSearchParams(location.search).get('view')==='telegram'){
 
 <article>
 <h1><span class="protected-name">Fast Money Bot</span> trading strategy</h1>
-<p><span class="protected-name">Fast Money Bot</span> (FMB) is an automated trading system for the foreign exchange market.</p>
+<p><span class="protected-name">Fast Money Bot</span> (<span class="protected-name">FMB</span>) is an automated trading system for the foreign exchange market.</p>
 <h2><span class="protected-name">1</span>. Trading strategy</h2>
-<p><span class="sentence-lead">FMB </span>is built around three trading baskets, each of which follows its own trading logic.</p>
+<p><span class="protected-name">FMB</span> is built around three trading baskets, each of which follows its own trading logic.</p>
 <h3><strong><span class="protected-name">Trend-following</span> basket</strong></h3>
 <p>Designed to trade in the direction of the main price movement: buying in an uptrend and selling in a downtrend.</p>
 <h3><strong>Countertrend</strong><strong> basket</strong></h3>
-<p><span class="sentence-lead">It </span>is based on an important feature of the foreign exchange market: pullbacks.</p>
-<p><span class="sentence-lead">A </span>pullback is a temporary price movement against the main trend. Large market participants use pullbacks to build positions, while the closing of trades and execution of opposing orders contribute to their occurrence.</p>
-<p><span class="sentence-lead">Even </span>in a strong trend, prices move in waves. Pullbacks are an integral part of the foreign exchange market. <span class="sentence-lead">This </span>is the feature behind FMB's countertrend strategy, which uses price averaging.</p>
+<p>It is based on an important feature of the foreign exchange market: pullbacks.</p>
+<p>A pullback is a temporary price movement against the main trend. Large market participants use pullbacks to build positions, while the closing of trades and execution of opposing orders contribute to their occurrence.</p>
+<p>Even in a strong trend, prices move in waves. Pullbacks are an integral part of the foreign exchange market. This is the feature behind <span class="protected-name">FMB</span>'s countertrend strategy, which uses price averaging.</p>
 <h3><strong>Compensator</strong></h3>
-<p><span class="sentence-lead">A </span>proprietary FMB development designed to trade in sideways markets, offset trading load, and accelerate capital recovery.</p>
-<figure class="fmb-article-figure" data-figure="strategy-1"><figcaption><span class="sentence-lead">Main </span>foreign exchange market movements</figcaption><div class="strategy-market-grid"><div><svg viewBox="-8 -8 266 176" aria-hidden="true">
+<p>A proprietary <span class="protected-name">FMB</span> development designed to trade in sideways markets, offset trading load, and accelerate capital recovery.</p>
+<figure class="fmb-article-figure" data-figure="strategy-1"><figcaption>Main foreign exchange market movements</figcaption><div class="strategy-market-grid"><div><svg viewBox="-8 -8 266 176" aria-hidden="true">
       <path class="strategy-gridlines" d="M0 10h250 M0 47h250 M0 85h250 M0 123h250 M0 158h250"></path>
       <polyline class="trend" points="6,156 47,112 78,128 121,64 153,83 193,15 246,33"></polyline><polyline class="pullback" points="47,112 78,128"></polyline><polyline class="pullback" points="121,64 153,83"></polyline><polyline class="pullback" points="193,15 246,33"></polyline>
     </svg><strong data-prose-block="">Uptrend</strong></div><div><svg viewBox="-8 -8 266 176" aria-hidden="true">
@@ -50,34 +50,34 @@ if(new URLSearchParams(location.search).get('view')==='telegram'){
       <path class="strategy-gridlines" d="M0 10h250 M0 47h250 M0 85h250 M0 123h250 M0 158h250"></path>
       <polyline class="trend" points="6,0 45,48 73,28 116,94 146,73 185,139 211,119 246,157"></polyline><polyline class="pullback" points="45,48 73,28"></polyline><polyline class="pullback" points="116,94 146,73"></polyline><polyline class="pullback" points="185,139 211,119"></polyline>
     </svg><strong data-prose-block="">Downtrend</strong></div></div><ul class="fmb-figure-legend"><li><i class="trend" aria-hidden="true"></i>Trend</li><li><i class="pullback" aria-hidden="true"></i>Pullbacks</li><li><i class="sideways" aria-hidden="true"></i>Sideways movement</li></ul><p class="fmb-figure-note">Schematic representation of price movement</p></figure>
-<p><span class="sentence-lead">All </span>three baskets operate simultaneously and complement each other, making it possible to use different market movements within a single trading system.</p>
+<p>All three baskets operate simultaneously and complement each other, making it possible to use different market movements within a single trading system.</p>
 <h2><span class="protected-name">2</span>. Trading technologies</h2>
-<p><span class="sentence-lead">All </span>three baskets use proprietary algorithms to manage trading parameters dynamically.</p>
-<p><span class="sentence-lead">This </span>makes it possible to:</p>
+<p>All three baskets use proprietary algorithms to manage trading parameters dynamically.</p>
+<p>This makes it possible to:</p>
 <ul>
-<li><span class="sentence-lead">Make </span>more effective use of small price movements in quiet markets.</li>
+<li>Make more effective use of small price movements in quiet markets.</li>
 <li>Adapt trading intensity to changes in market activity.</li>
 <li>Manage trading load during prolonged trends.</li>
 <li>Reduce the size of the pullback needed to close a trading basket.</li>
 </ul>
 <h2><span class="protected-name">3</span>. Trading configuration</h2>
 <ul>
-<li><strong>Currency pair: </strong>EUR/USD.</li>
-<li><strong><span class="sentence-lead">Time </span>frame: </strong>M1 (<span class="protected-name">1 minute</span>).</li>
+<li><strong>Currency pair: </strong><span class="protected-name">EUR/USD</span>.</li>
+<li><strong>Time frame: </strong>M1 (<span class="protected-name">1 minute</span>).</li>
 <li><strong>Configuration: </strong>aggressive.</li>
 </ul>
-<p>EUR/USD was chosen for its high liquidity and relatively low trading costs.</p>
-<p><span class="sentence-lead">The </span>one-minute time frame makes it possible to use even small price movements, while the aggressive settings increase trading intensity.</p>
+<p><span class="protected-name">EUR/USD</span> was chosen for its high liquidity and relatively low trading costs.</p>
+<p>The one-minute time frame makes it possible to use even small price movements, while the aggressive settings increase trading intensity.</p>
 <h2><span class="protected-name">4</span>. Trading and reserve capital</h2>
-<p>Trading load can increase during prolonged trends. <span class="sentence-lead">To </span>keep the algorithm operating during such periods, it is advisable to have reserve capital available and use it.</p>
+<p>Trading load can increase during prolonged trends. To keep the algorithm operating during such periods, it is advisable to have reserve capital available and use it.</p>
 <p><strong>Trading capital</strong> is the money used directly for trading.</p>
 <p><strong>Reserve capital</strong> is money kept separately and used as needed.</p>
-<p><span class="sentence-lead">The </span>preferred place to hold the reserve is another account with the same broker. <span class="sentence-lead">This </span>allows funds to be transferred promptly to the trading account.</p>
+<p>The preferred place to hold the reserve is another account with the same broker. This allows funds to be transferred promptly to the trading account.</p>
 <figure class="fmb-article-figure" data-figure="strategy-2"><figcaption>Capital structure</figcaption><div class="strategy-capital-grid"><div><svg class="strategy-capital-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M6 15l4-5 4 3 6-7"></path></svg>
-      <strong data-prose-block="">Trading capital</strong><p><span class="sentence-lead">Used </span>for trading</p>
+      <strong data-prose-block="">Trading capital</strong><p>Used for trading</p>
       <div class="strategy-account"><strong data-prose-block="">Trading account</strong><small data-prose-block="">Active capital</small></div>
     </div><div><svg class="strategy-capital-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"></rect><path d="M3 10h18m-7 4h3"></path></svg>
-      <strong data-prose-block="">Reserve capital</strong><p><span class="sentence-lead">Held </span>outside trading</p>
+      <strong data-prose-block="">Reserve capital</strong><p>Held outside trading</p>
       <div class="strategy-account"><strong data-prose-block="">Separate account with the broker</strong><small data-prose-block="">Preferred option</small></div><div class="strategy-account"><strong data-prose-block="">Bank account / card</strong><small data-prose-block="">Alternative option</small></div>
     </div>
     <svg class="strategy-capital-arrow" aria-hidden="true">
@@ -87,10 +87,10 @@ if(new URLSearchParams(location.search).get('view')==='telegram'){
       <svg x="25%" width="12" height="12" overflow="visible"><path d="M-5 7 0 2 5 7"></path></svg>
     </svg>
   </div><p class="fmb-figure-note">Transfer funds when needed</p></figure>
-<p><span class="sentence-lead">For </span>more on capital allocation and using the reserve, see “<span class="protected-name">Rules</span> <span class="protected-name">for</span> <span class="protected-name">trading</span> <span class="protected-name">with</span> <span class="protected-name">Fast Money Bot</span>.”</p>
+<p>For more on capital allocation and using the reserve, see “<span class="protected-name">Rules</span> for trading with <span class="protected-name">Fast Money Bot</span>.”</p>
 <h2><span class="protected-name">5</span>. Trading capital management</h2>
-<p><span class="sentence-lead">The </span><span class="protected-name">Fast Money Bot</span> trading concept calls for withdrawing profits from the trading bot's account each month, returning the balance to its initial level.</p>
-<p><span class="sentence-lead">The </span>main purpose of this approach is to keep the entry threshold accessible to new FMB participants, regardless of how long the trading algorithm has been running or the financial result it has accumulated.</p>
+<p>The <span class="protected-name">Fast Money Bot</span> trading concept calls for withdrawing profits from the trading bot's account each month, returning the balance to its initial level.</p>
+<p>The main purpose of this approach is to keep the entry threshold accessible to new <span class="protected-name">FMB</span> participants, regardless of how long the trading algorithm has been running or the financial result it has accumulated.</p>
 <p>Participants decide the amount of their own trading capital and how often to withdraw profits.</p>
 
 <!-- fmb-article-footer --><nav class="fmb-article-links" data-fmb-article-footer aria-label="All articles"><a href="../report/?view=telegram"><span>AI analytical report</span></a><a href="../rules/?view=telegram"><span>Rules for trading with FMB</span></a><button type="button" class="button secondary" hidden>Close articles</button></nav><!-- /fmb-article-footer --></article>

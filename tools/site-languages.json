@@ -1,0 +1,21 @@
+{
+  "locales": [
+    "ru",
+    "en",
+    "es",
+    "pt-BR",
+    "tr",
+    "fil",
+    "id",
+    "ms",
+    "th",
+    "vi",
+    "hi"
+  ],
+  "hidden": [
+    "fil",
+    "hi"
+  ],
+  "fallback": "en",
+  "reference": "ca8c14fe5779394175774fff39941e72ce7949aa"
+}

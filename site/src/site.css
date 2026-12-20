@@ -888,3 +888,16 @@ body:not(.home) :is(p,li,blockquote,dd) .protected-domain:not(.guide-inline-scro
 body:not(.home) :is(main:not(.placeholder), .legal-copy, dialog [data-panel=leader]) :is(p:not([role="status"]),li,blockquote,dd):not(:lang(th)):not(:where(figure,table,nav,form,button,summary,label,.button,.support-card,.guide-footer,.progress,.actions) *) {
   text-wrap: pretty;
 }
+
+/* V1 typography A: standard language-aware justification, no spacing or tail overrides. */
+body:not(.home) :is(main:not(.placeholder), .legal-copy, dialog [data-panel=leader]) :is(p:not([role="status"]),li,blockquote,dd):not(:where(figure,table,nav,form,button,summary,label,.button,.support-card,.guide-footer,.progress,.actions) *):not(.tc-setup-time,.fmb-article-caption):not(:has(> button,> .button,> input,> select,> textarea)) {
+  text-align: justify;
+  text-align-last: start;
+  text-wrap: wrap !important;
+  word-spacing: normal;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+body:not(.home) :is(main:not(.placeholder), .legal-copy, dialog [data-panel=leader]) :is(p:not([role="status"]),li,blockquote,dd):not(:where(figure,table,nav,form,button,summary,label,.button,.support-card,.guide-footer,.progress,.actions) *):not(.tc-setup-time,.fmb-article-caption):not(:has(> button,> .button,> input,> select,> textarea)):lang(th) { -webkit-hyphens: none; hyphens: none; }

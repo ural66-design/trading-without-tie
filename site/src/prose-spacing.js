@@ -623,6 +623,15 @@ function limitHyphenRuns(block,spaceWidths){
 }
 
 function refreshSpacing(candidates) {
+  // V1 typography A: native justification and language hyphenation only.
+  // Preserve the established homepage rules and technical atom fitting.
+  if (!document.body.classList.contains("home")) {
+    const visible=[...candidates].filter(block=>block.getClientRects().length && !(block.matches("summary")?block.parentElement.parentElement:block).closest("details:not([open])"));
+    for (const block of visible) if (!block.closest(".legal-copy,.fmb-articles") && !prepared.has(block)) prepare(block);
+    fitAtoms(visible.filter(block=>!block.closest(".legal-copy,.fmb-articles")).map(block=>({block})));
+    return;
+  }
+
   const pending=[],selection=document.getSelection();
   const selected=selection&&!selection.isCollapsed&&selection.rangeCount?selection.getRangeAt(0):null;
   const visible=[...candidates].filter(block=>{

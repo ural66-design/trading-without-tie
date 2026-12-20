@@ -901,3 +901,37 @@ body:not(.home) :is(main:not(.placeholder), .legal-copy, dialog [data-panel=lead
   word-break: normal;
 }
 body:not(.home) :is(main:not(.placeholder), .legal-copy, dialog [data-panel=leader]) :is(p:not([role="status"]),li,blockquote,dd):not(:where(figure,table,nav,form,button,summary,label,.button,.support-card,.guide-footer,.progress,.actions) *):not(.tc-setup-time,.fmb-article-caption):not(:has(> button,> .button,> input,> select,> textarea)):lang(th) { -webkit-hyphens: none; hyphens: none; }
+
+
+/* V1 tablet layout: touch viewport only; preserve phone landscape and desktop. */
+@media (min-width:601px) and (max-width:1366px) and (min-height:540px) and (pointer:coarse) {
+ body[data-page]:not(.home) > main.panel {
+   max-width: min(620px, calc(100vw - 64px));
+   max-inline-size: min(620px, calc(100vw - 64px));
+   margin-inline:auto;
+ }
+ body[data-page]:not(.home) .legal-dialog {
+   max-width:min(620px, calc(100vw - 48px));
+ }
+ body.tc-guide #faq summary > .faq-arrow {
+   display:inline-block; flex:none; width:8px; height:8px; margin-inline:3px;
+   border-block-start:2px solid currentColor; border-inline-end:2px solid currentColor;
+   overflow:hidden; text-indent:16px; font-size:0; transform:rotate(45deg);
+ }
+ body.tc-guide #faq details[open] > summary > .faq-arrow {transform:rotate(135deg)}
+ body.trading .tc-actions {grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.trading .tc-actions > a {grid-column:auto !important}
+}
+
+@media (min-width:601px) and (max-width:1366px) and (min-height:540px) and (pointer:coarse) {
+ body.home { --home-panel-width: min(620px, calc(100vw - 64px)); }
+ body.home > .language-picker { right:max(32px, calc((100vw - 620px)/2), env(safe-area-inset-right)); }
+}
+
+@media (min-width:601px) and (max-width:1366px) and (min-height:540px) and (pointer:coarse) {
+ body.faq-page[data-page] > main.panel {padding-inline:0;border-inline-width:0;}
+}
+
+@media (min-width:601px) and (max-width:1366px) and (min-height:540px) and (pointer:coarse) {
+ body:not(.home):is(.fmb,.trading,.guide,.legal-page) > main.panel h1 {font-size:28px;line-height:1.2;}
+}

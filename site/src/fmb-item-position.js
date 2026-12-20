@@ -72,8 +72,16 @@ export function createItemPositioner(topInset) {
       const to = Math.max(0, Math.min(desired, max));
       for (const {box, start} of items) box.style.height = start + 'px';
       const duration = reduced ? 0 : 260;
+      // A slow first measurement must not consume the FAQ animation. Keep each
+      // painted step bounded on slower WebViews; other transitions are unchanged.
+      const faqMotion = document.body.matches('.faq-page,[data-page="guide"]') && items.length > 0 && items.every(({box}) => box.matches('#faq details'));
+      let previousFrame, elapsed = 0;
       function paint(now) {
-        const time = duration ? Math.min(1, (now - started) / duration) : 1;
+        if (faqMotion && duration) {
+          if (previousFrame !== undefined) elapsed += Math.min(32, Math.max(0, now - previousFrame));
+          previousFrame = now;
+        }
+        const time = duration ? Math.min(1, (faqMotion ? elapsed : now - started) / duration) : 1;
         const eased = time * time * (3 - 2 * time);
         for (const {box, start, end} of items) box.style.height = start + (end - start) * eased + 'px';
         if (pan && Math.abs(from + (to - from) * eased - scrollY) > 0.5) {
@@ -82,7 +90,10 @@ export function createItemPositioner(topInset) {
         if (time === 1) finish();
         else frame = requestAnimationFrame(paint);
       }
-      paint(started);
+      if (faqMotion && duration) {
+        // Begin at zero after all synchronous layout work has completed.
+        frame = requestAnimationFrame(paint);
+      } else paint(started);
     });
   }
 

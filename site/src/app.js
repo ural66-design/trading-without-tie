@@ -1,6 +1,6 @@
 import {loadLegalCopy} from './legal-copy.js?v=stable-document';
 import {normalise,checkStep,toggleStep,progressSticky} from './state.js?v=guide-step-guard-1';
-import {bindFaq, createItemPositioner} from './fmb-item-position.js?v=telegram-back';
+import {bindFaq, createItemPositioner} from './fmb-item-position.js?v=faq-motion-1';
 const body=document.body, page=body.dataset.page,lang=document.documentElement.lang;
 const tcGuide=page==='guide'&&body.classList.contains('tc-guide');
 const fmbGuide=page==='guide'&&body.classList.contains('fmb-guide');

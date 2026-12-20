@@ -1,4 +1,4 @@
-import './fmb-faq.js?v=visual-262';
+import './fmb-faq.js?v=faq-motion-1';
 import {initBackButton} from './fmb-back-button.js?v=visual-262';
 
 if (new URLSearchParams(location.search).get('view') === 'telegram') {

@@ -75,11 +75,7 @@ def generate(check):
                 body_script = COMPACT_JS + '\n' + body_script.replace(anchor, boot)
             new = replace_generated(old, css + '<script>\n' + script + '\n</script>',
                                     (templates if modal else '') + '<script>\n' + body_script + '\n</script>')
-            if dest.endswith('/instruction/'):
-                revision = 'static-center-guide-1'
-            else:
-                revision = 'static-center-legal-1' if modal else 'static-center-doc-1'
-            new = re.sub(r'(/src/app\.js\?v=)[^"]+', r'\g<1>' + revision, new)
+            # Keep the existing app.js release version; regenerating legal text must not downgrade it.
             if new != old:
                 changed.append(str(file.relative_to(SITE)))
                 if not check:

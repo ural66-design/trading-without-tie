@@ -100,7 +100,7 @@ dialog.legal-dialog.legal-header-compact .legal-tabs {display:none;}</style><scr
 </script><!-- /legal-first-frame-head --><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Fast Money Bot — कॉपी ट्रेडिंग से जुड़ने की निर्देशिका</title><meta name="description" content="Fast Money Bot कॉपी ट्रेडिंग से जुड़ने के चार चरण: पंजीकरण, सत्यापन, सूचनाएँ और कॉपी की सेटिंग्स।"><link rel="canonical" href="https://www.vladimir1.com/hi/fast-money-bot/instruction/"><link rel="alternate" hreflang="ru" href="https://www.vladimir1.com/ru/fast-money-bot/instruction/"><link rel="alternate" hreflang="en" href="https://www.vladimir1.com/en/fast-money-bot/instruction/"><link rel="alternate" hreflang="es" href="https://www.vladimir1.com/es/fast-money-bot/instruction/"><link rel="alternate" hreflang="pt-BR" href="https://www.vladimir1.com/pt-BR/fast-money-bot/instruction/"><link rel="alternate" hreflang="tr" href="https://www.vladimir1.com/tr/fast-money-bot/instruction/"><link rel="alternate" hreflang="fil" href="https://www.vladimir1.com/fil/fast-money-bot/instruction/"><link rel="alternate" hreflang="id" href="https://www.vladimir1.com/id/fast-money-bot/instruction/"><link rel="alternate" hreflang="ms" href="https://www.vladimir1.com/ms/fast-money-bot/instruction/"><link rel="alternate" hreflang="th" href="https://www.vladimir1.com/th/fast-money-bot/instruction/"><link rel="alternate" hreflang="vi" href="https://www.vladimir1.com/vi/fast-money-bot/instruction/"><link rel="alternate" hreflang="hi" href="https://www.vladimir1.com/hi/fast-money-bot/instruction/"><link rel="alternate" hreflang="x-default" href="https://www.vladimir1.com/fast-money-bot/instruction/">
 <link rel="icon" href="../../../assets/tabs/fmb.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="../../../assets/shortcuts/fmb-any-192.png">
 <noscript><style>.guide .step-content[hidden]{display:block!important}</style></noscript>
-<meta property="og:type" content="website"><meta property="og:title" content="Fast Money Bot — कॉपी ट्रेडिंग से जुड़ने की निर्देशिका"><meta property="og:description" content="Fast Money Bot कॉपी ट्रेडिंग से जुड़ने के चार चरण: पंजीकरण, सत्यापन, सूचनाएँ और कॉपी की सेटिंग्स।"><meta property="og:url" content="https://www.vladimir1.com/hi/fast-money-bot/instruction/"><meta property="og:site_name" content="Vladimir1.com"><meta property="og:locale" content="hi_IN"><meta property="og:image" content="https://www.vladimir1.com/assets/og/hi/fmb-v3.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Fast Money Bot — कॉपी ट्रेडिंग से जुड़ने की निर्देशिका"><meta name="twitter:description" content="Fast Money Bot कॉपी ट्रेडिंग से जुड़ने के चार चरण: पंजीकरण, सत्यापन, सूचनाएँ और कॉपी की सेटिंग्स।"><meta name="twitter:image" content="https://www.vladimir1.com/assets/og/hi/fmb-v3.jpg"><link rel="stylesheet" href="../../../src/site.css?v=tablet-mini-20261221"><link rel="stylesheet" href="../../../src/legal-list-inset.css?v=legal-lists-20"><link rel="manifest" href="shortcut.webmanifest"><meta name="fmb-timezone-endpoint" content="https://api.vladimir1.com/miniapp/timezone"><script type="module" src="../../../src/fmb-timezone.js?v=visual-262"></script><script>
+<meta property="og:type" content="website"><meta property="og:title" content="Fast Money Bot — कॉपी ट्रेडिंग से जुड़ने की निर्देशिका"><meta property="og:description" content="Fast Money Bot कॉपी ट्रेडिंग से जुड़ने के चार चरण: पंजीकरण, सत्यापन, सूचनाएँ और कॉपी की सेटिंग्स।"><meta property="og:url" content="https://www.vladimir1.com/hi/fast-money-bot/instruction/"><meta property="og:site_name" content="Vladimir1.com"><meta property="og:locale" content="hi_IN"><meta property="og:image" content="https://www.vladimir1.com/assets/og/hi/fmb-v3.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Fast Money Bot — कॉपी ट्रेडिंग से जुड़ने की निर्देशिका"><meta name="twitter:description" content="Fast Money Bot कॉपी ट्रेडिंग से जुड़ने के चार चरण: पंजीकरण, सत्यापन, सूचनाएँ और कॉपी की सेटिंग्स।"><meta name="twitter:image" content="https://www.vladimir1.com/assets/og/hi/fmb-v3.jpg"><link rel="stylesheet" href="../../../src/site.css?v=stable-viewport-20261225"><link rel="stylesheet" href="../../../src/legal-list-inset.css?v=legal-lists-20"><link rel="manifest" href="shortcut.webmanifest"><meta name="fmb-timezone-endpoint" content="https://api.vladimir1.com/miniapp/timezone"><script type="module" src="../../../src/fmb-timezone.js?v=visual-262"></script><script>
 (() => {
   const root = document.documentElement;
   root.setAttribute('data-guide-loading', '');
@@ -891,6 +891,7 @@ if(!document[initialized]){
   const updateKey = Symbol.for('vladimir1.compact-legal-header');
   if (document[updateKey]) return;
   const states = new WeakMap();
+  const layouts = new WeakMap();
 
   function createControl(header, tabs) {
     const box = document.createElement('label');
@@ -934,6 +935,16 @@ if(!document[initialized]){
     const tabs = [...header.querySelectorAll('[data-legal-tab]')];
     const currentTab = tabs.find(tab => tab.getAttribute('aria-selected') === 'true');
     const language = header.querySelector('.legal-language-slot');
+    // Decide the header layout once per open and width. A browser toolbar or
+    // keyboard must not replace the controls while the document is being read.
+    const width = dialog.getBoundingClientRect().width;
+    const previousLayout = layouts.get(dialog);
+    if (previousLayout && Math.abs(previousLayout.width - width) < .5) {
+      const state = states.get(header);
+      if (previousLayout.compact) state?.showSelection();
+      return previousLayout.compact ? state?.select ?? null : null;
+    }
+    if (!previousLayout) dialog.addEventListener('close', () => layouts.delete(dialog), {once:true});
     const previousFocus = document.activeElement;
     const previousStyle = dialog.classList.contains('legal-header-compact');
     const previousTop = dialog.scrollTop;
@@ -945,10 +956,13 @@ if(!document[initialized]){
     dialog.classList.remove('legal-header-compact', 'legal-header-no-language');
     const rects = tabs.map(tab => tab.getBoundingClientRect());
     const wraps = rects.some(rect => rect.top > rects[0].top + 2);
-    const viewportHeight = Math.min(innerHeight, window.visualViewport?.height || innerHeight);
+    // The shared root minimum is 100svh: independent of moving browser chrome.
+    const stableHeight = parseFloat(getComputedStyle(document.documentElement).minHeight);
+    const viewportHeight = stableHeight > 0 ? stableHeight : innerHeight;
     const fullHeight = header.getBoundingClientRect().height;
     const fullSize = headerSize();
     const compact = wraps && fullHeight > viewportHeight * .4;
+    layouts.set(dialog, {width, compact});
     let state = states.get(header);
 
     if (compact) {

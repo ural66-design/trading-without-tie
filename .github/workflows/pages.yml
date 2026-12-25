@@ -2,7 +2,7 @@ name: Publish multilingual site
 on:
   push:
     branches: [main]
-    paths: ['site/**', 'tools/site-languages.*', '.github/workflows/pages.yml']
+    paths: ['site/**', 'tools/site-languages.*', 'tools/legal-compact-header.js', 'tools/check-layout-stability.py', 'tools/generate-legal-first-frame.py', '.github/workflows/pages.yml']
   workflow_dispatch:
 permissions:
   actions: read
@@ -22,6 +22,8 @@ jobs:
       - uses: actions/checkout@v6
       - name: Check language selectors and translated routes
         run: node tools/site-languages.cjs --check
+      - name: Check stable viewport and generated legal headers
+        run: python3 tools/check-layout-stability.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:

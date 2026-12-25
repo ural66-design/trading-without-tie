@@ -2,6 +2,7 @@
   const updateKey = Symbol.for('vladimir1.compact-legal-header');
   if (document[updateKey]) return;
   const states = new WeakMap();
+  const layouts = new WeakMap();
 
   function createControl(header, tabs) {
     const box = document.createElement('label');
@@ -45,6 +46,16 @@
     const tabs = [...header.querySelectorAll('[data-legal-tab]')];
     const currentTab = tabs.find(tab => tab.getAttribute('aria-selected') === 'true');
     const language = header.querySelector('.legal-language-slot');
+    // Decide the header layout once per open and width. A browser toolbar or
+    // keyboard must not replace the controls while the document is being read.
+    const width = dialog.getBoundingClientRect().width;
+    const previousLayout = layouts.get(dialog);
+    if (previousLayout && Math.abs(previousLayout.width - width) < .5) {
+      const state = states.get(header);
+      if (previousLayout.compact) state?.showSelection();
+      return previousLayout.compact ? state?.select ?? null : null;
+    }
+    if (!previousLayout) dialog.addEventListener('close', () => layouts.delete(dialog), {once:true});
     const previousFocus = document.activeElement;
     const previousStyle = dialog.classList.contains('legal-header-compact');
     const previousTop = dialog.scrollTop;
@@ -56,10 +67,13 @@
     dialog.classList.remove('legal-header-compact', 'legal-header-no-language');
     const rects = tabs.map(tab => tab.getBoundingClientRect());
     const wraps = rects.some(rect => rect.top > rects[0].top + 2);
-    const viewportHeight = Math.min(innerHeight, window.visualViewport?.height || innerHeight);
+    // The shared root minimum is 100svh: independent of moving browser chrome.
+    const stableHeight = parseFloat(getComputedStyle(document.documentElement).minHeight);
+    const viewportHeight = stableHeight > 0 ? stableHeight : innerHeight;
     const fullHeight = header.getBoundingClientRect().height;
     const fullSize = headerSize();
     const compact = wraps && fullHeight > viewportHeight * .4;
+    layouts.set(dialog, {width, compact});
     let state = states.get(header);
 
     if (compact) {

@@ -1,1 +1,57 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Учёт посещений</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f4f6f5;color:#182321;font:16px/1.5 system-ui,sans-serif;padding:20px;box-sizing:border-box}main{position:relative;max-width:380px;background:white;border:1px solid #d5ddd8;border-radius:12px;padding:22px}button{display:block;width:100%;margin:12px 0;padding:12px;border:1px solid #aebfb4;background:#e8f4e7;border-radius:8px;font:inherit;cursor:pointer}h1{font-size:23px;margin:0 0 12px}#state{font-weight:600}.close{position:absolute;top:10px;right:10px;width:36px;height:36px;padding:0;margin:0;display:grid;place-items:center;border:1px solid #d5ddd8;background:#fff;color:#29413b;border-radius:8px;font-size:24px;line-height:1}.close:focus-visible{outline:2px solid #29413b;outline-offset:2px}h1{padding-right:34px}#closeHint{font-size:14px;color:#53665c}</style></head><body><main><button type="button" class="close" id="close" aria-label="Закрыть окно">×</button><h1>Учёт посещений</h1><p id="state" aria-live="polite"></p><button id="exclude">Не учитывать этот браузер</button><button id="include">Вернуть учёт</button><p>Настройка действует только в этом браузере. Если очистить данные сайта, её надо включить снова.</p><p id="closeHint" hidden aria-live="polite">Можно закрыть эту вкладку.</p></main><script>(()=>{const key='v1:analytics:excluded',state=document.getElementById('state');function show(){try{state.textContent=localStorage.getItem(key)==='1'?'Посещения этого браузера исключены.':'Исключение не включено.'}catch{state.textContent='Хранилище браузера недоступно; счётчик в таком случае не работает.'}}document.getElementById('close').onclick=()=>{window.close();setTimeout(()=>{document.getElementById('closeHint').hidden=false},100)};document.getElementById('exclude').onclick=()=>{try{localStorage.setItem(key,'1')}catch{}show()};document.getElementById('include').onclick=()=>{try{localStorage.removeItem(key)}catch{}show()};show()})();</script></body></html>
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#102e43">
+<title>Учёт посещений · V1 Analytics</title>
+<style>
+:root{--ui-font:system-ui,-apple-system,"Segoe UI",sans-serif;--ui-bg:#102e43;--ui-panel:#fcfdff;--ui-ink:#142b3c;--ui-muted:#526b7a;--ui-edge:#e1e9ed;--ui-primary:#2469a0;--ui-radius:20px;--ui-control-radius:12px}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;min-height:100dvh;background:var(--ui-bg);color:var(--ui-ink);font:14px/1.35 var(--ui-font);display:grid;place-items:center;padding:18px}
+main{width:min(100%,390px);background:var(--ui-panel);border:1px solid var(--ui-edge);border-radius:var(--ui-radius);position:relative;padding:26px 24px;text-align:center;box-shadow:0 12px 35px #061b2b50}
+.brand{display:block;width:60px;height:60px;margin:0 auto 15px}
+h1{font-size:22px;font-weight:700;letter-spacing:-.3px;line-height:1.2;margin:0 0 16px}
+button{font:600 14px/1.25 var(--ui-font);border:1px solid transparent;cursor:pointer;background:var(--ui-primary);color:white;border-radius:var(--ui-control-radius);min-height:44px;padding:12px;width:100%}
+button:focus-visible{outline:2px solid #ff8000;outline-offset:3px}
+button:disabled{opacity:.55;cursor:default}
+.close{position:absolute;top:14px;right:14px;width:36px;height:36px;min-height:36px;display:grid;place-items:center;padding:0;border:1px solid #cbd9e2;background:#e6edf2;color:var(--ui-ink)}
+.close svg{width:18px;height:18px;display:block}
+.status{background:#e8f1fa;color:#1b558b;border:1px solid #c9deef;border-radius:var(--ui-control-radius);min-height:88px;padding:13px 10px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;margin:0 0 14px}
+.status[data-mode="excluded"]{background:#dff4e9;color:#125b47;border-color:#bddfce}
+.status[data-mode="blocked"]{background:#ffead8;color:#8f4c18;border-color:#efd3b9}
+.status-title{display:flex;justify-content:center;align-items:center;gap:7px;min-width:0;font-size:15px;line-height:1.2;font-weight:700}
+.status-title svg{flex:none;width:19px;height:19px;display:block}
+.status-title .state-off{display:none}.status:not([data-mode="included"]) .state-on{display:none}.status:not([data-mode="included"]) .state-off{display:block}
+#reason{font-size:12px;line-height:1.35;margin:0;color:inherit}
+#actions{display:grid;min-height:44px}
+#include{color:var(--ui-ink);background:#e6edf2;border-color:#cbd9e2}
+.note,#closeHint{font-size:12px;color:var(--ui-muted);line-height:1.4;margin:13px 0 0}
+@media(max-width:359px){main{padding:24px 16px}h1{font-size:21px}}
+</style></head>
+<body><main>
+<button type="button" class="close" id="close" aria-label="Закрыть окно"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+<svg class="brand" role="img" aria-label="V1 Analytics" xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" rx="13" fill="#061B2B"/><rect x=".625" y=".625" width="62.75" height="62.75" rx="12.375" fill="none" stroke="#63778A" stroke-width="1.25"/><svg x="8.96" y="16.3265306122449" width="46.08" height="31.346938775510203" viewBox="0 0 147 100"><path fill="#FFFFFF" d="M0 1H25L52 66 79 1H104L62 100H42Z"/><path fill="#FF8000" d="M107 17L126 0H147V100H122V28L107 33Z"/></svg></svg>
+<h1>Учёт посещений</h1>
+<div class="status" id="stateBox" data-mode="included" role="status" aria-live="polite">
+<div class="status-title">
+<svg class="state-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+<svg class="state-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg>
+<span id="state">Проверка настройки…</span></div>
+<p id="reason"></p>
+</div>
+<div id="actions"><button type="button" id="exclude" hidden>Не учитывать этот браузер</button><button type="button" id="include" hidden>Вернуть учёт</button></div>
+<p class="note">Настройка действует только в этом браузере. После очистки данных сайта её нужно установить заново.</p>
+<p id="closeHint" hidden aria-live="polite">Можно закрыть эту вкладку.</p>
+</main><script>
+(()=>{'use strict';const key='v1:analytics:excluded',box=document.getElementById('stateBox'),state=document.getElementById('state'),reason=document.getElementById('reason'),exclude=document.getElementById('exclude'),include=document.getElementById('include');
+function privacyOff(){return navigator.globalPrivacyControl===true||navigator.doNotTrack==='1'||window.doNotTrack==='1'}
+function show(){let manual=false,available=true;try{manual=localStorage.getItem(key)==='1'}catch{available=false}
+const privacy=privacyOff(),off=manual||privacy||!available;box.dataset.mode=!available||privacy?'blocked':manual?'excluded':'included';
+state.textContent=off?'Посещения не учитываются':'Посещения учитываются';
+reason.textContent=!available?'Хранилище браузера недоступно.':privacy?'Учёт отключён настройкой конфиденциальности браузера.':manual?'Исключение для этого браузера включено.':'Этот браузер не исключён из статистики.';
+exclude.hidden=off;include.hidden=!manual||!available;include.textContent=privacy?'Снять ручное исключение':'Вернуть учёт';
+document.getElementById('actions').hidden=exclude.hidden&&include.hidden}
+function change(off){try{if(off)localStorage.setItem(key,'1');else localStorage.removeItem(key)}catch{}show()}
+exclude.onclick=()=>change(true);include.onclick=()=>change(false);
+document.getElementById('close').onclick=()=>{window.close();setTimeout(()=>{document.getElementById('closeHint').hidden=false},100)};
+window.addEventListener('pageshow',show);window.addEventListener('storage',e=>{if(e.key===key||e.key===null)show()});show();
+})();</script></body></html>

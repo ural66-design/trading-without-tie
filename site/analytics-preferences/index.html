@@ -68,6 +68,20 @@ exclude.hidden=off;include.hidden=!manual||!available;include.textContent=privac
 document.getElementById('actions').hidden=exclude.hidden&&include.hidden}
 function change(off){try{if(off)localStorage.setItem(key,'1');else localStorage.removeItem(key)}catch{}show()}
 exclude.onclick=()=>change(true);include.onclick=()=>change(false);
-document.getElementById('close').onclick=()=>{window.close();setTimeout(()=>{document.getElementById('closeHint').hidden=false},100)};
+let closePending=false,closeTimer=0;
+document.getElementById('close').onclick=()=>{
+ if(closePending)return;closePending=true;
+ try{window.close()}catch{}
+ closeTimer=setTimeout(()=>{
+  if(window.closed)return;
+  let previous=document.referrer;
+  try{const nav=window.navigation,i=nav?.currentEntry?.index;const entry=nav?.entries().find(e=>e.index===i-1);if(entry?.url)previous=entry.url}catch{}
+  let canBack=false;
+  try{const ref=new URL(previous);const same=ref.origin===location.origin&&ref.pathname.replace(/[/]+$/,'')===location.pathname.replace(/[/]+$/,'');canBack=history.length>1&&['http:','https:'].includes(ref.protocol)&&!same}catch{}
+  if(canBack){try{history.back();return}catch{}}
+  location.replace('/');
+ },120);
+};
+window.addEventListener('pagehide',()=>{clearTimeout(closeTimer);closePending=false});
 window.addEventListener('pageshow',show);window.addEventListener('storage',e=>{if(e.key===key||e.key===null)show()});show();
 })();</script></body></html>

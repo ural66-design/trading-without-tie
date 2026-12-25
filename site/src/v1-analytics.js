@@ -7,7 +7,7 @@
   const languages = new Map(['ru','en','es','pt-BR','tr','id','ms','th','vi','hi','fil'].map(x=>[x.toLowerCase(),x]));
   const sections = new Set(['','fast-money-bot','fast-money-bot/instruction','fast-money-bot/faq','fast-money-bot/articles','fast-money-bot/articles/strategy','fast-money-bot/articles/report','fast-money-bot/articles/rules','fast-money-bot/legal','t-capital','t-capital/instruction','t-capital/faq','legal','privacy','risks']);
   const optKey='v1:analytics:excluded';
-  const isOff=()=>{try{return localStorage.getItem(optKey)==='1'||navigator.globalPrivacyControl===true||navigator.doNotTrack==='1'||window.doNotTrack==='1'}catch{return true}};
+  const isOff=()=>{try{return localStorage.getItem(optKey)==='1'||navigator.globalPrivacyControl===true}catch{return true}};
   if(window.top!==window||isOff()||!hosts.has(location.hostname))return;
   function route(u){
     if(!hosts.has(u.hostname))return null;

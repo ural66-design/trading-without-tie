@@ -59,7 +59,7 @@ main{max-height:100%;min-height:0;overflow:auto;overscroll-behavior:contain;scro
 <p id="closeHint" hidden aria-live="polite">Можно закрыть эту вкладку.</p>
 </main><script>
 (()=>{'use strict';const key='v1:analytics:excluded',box=document.getElementById('stateBox'),state=document.getElementById('state'),reason=document.getElementById('reason'),exclude=document.getElementById('exclude'),include=document.getElementById('include');
-function privacyOff(){return navigator.globalPrivacyControl===true||navigator.doNotTrack==='1'||window.doNotTrack==='1'}
+function privacyOff(){return navigator.globalPrivacyControl===true}
 function show(){let manual=false,available=true;try{manual=localStorage.getItem(key)==='1'}catch{available=false}
 const privacy=privacyOff(),off=manual||privacy||!available;box.dataset.mode=!available||privacy?'blocked':manual?'excluded':'included';
 state.textContent=off?'Посещения не учитываются':'Посещения учитываются';
